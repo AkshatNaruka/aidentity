@@ -92,9 +92,40 @@ Exports `function createHubs(ctx)` where `ctx = { ROOT, SITE, REPO, GENERATED, c
 
 - [x] Phase 1: Parallel research & audits (3 OpenCode Go Free subagents completed)
 - [x] Phase 2: Master plan & OpenCode Free backup protocol written
-- [ ] Phase 3A: Create `site/lib/schema.js` & `site/lib/hubs.js` (OpenCode Go Free delegate)
-- [ ] Phase 3B: Upgrade `scripts/indexnow.js`, `docs/indexing.md`, `package.json` (OpenCode Go Free delegate)
-- [ ] Phase 3C: Create `tests/seo-aeo-geo.test.js` (OpenCode Go Free delegate)
-- [ ] Phase 4: Wire `site/build.js`, `site/lib/discovery.js`, `site/lib/product.js`, `site/lib/shell.js`
-- [ ] Phase 5: Build, run full test & browser gates, fix any failures
-- [ ] Phase 6: Commit, push to `main`, verify live GitHub Pages deployment + IndexNow
+- [x] Phase 3A: Create `site/lib/schema.js` & `site/lib/hubs.js` (OpenCode Go Free delegate)
+- [x] Phase 3B: Upgrade `scripts/indexnow.js`, `docs/indexing.md`, `package.json` (OpenCode Go Free delegate)
+- [x] Phase 3C: Create `tests/seo-aeo-geo.test.js` (OpenCode Go Free delegate)
+- [x] Phase 4: Wire `site/build.js`, `site/lib/discovery.js`, `site/lib/product.js`, `site/lib/shell.js`
+- [x] Phase 5: Build, run full test & browser gates, fix any failures
+- [x] Phase 6: Commit, push to `main`, verify live GitHub Pages deployment + IndexNow
+
+---
+
+## Verification Evidence (2026-11-30)
+
+Local gates:
+
+- `node --test tests/*.test.js` — 57 tests, 57 pass (includes the 17 SEO/AEO/GEO contracts).
+- `bash scripts/check-all.sh` — all checks passed (25 behavioural checks + repository gate).
+- `node site/build.js` — 1302 pages, 640 resources, 6 client hubs, 11 format hubs, 33 topic hubs, 31 source hubs.
+- `node scripts/test-product-browser.js` — 105 checks passed, screenshots refreshed in `docs/assets`.
+
+CI (commit `378733c9`): `Registry` and `Deploy site` runs both succeeded, `pages build and deployment` succeeded.
+
+Live checks on `https://akshatnaruka.github.io/aidentity/`:
+
+- `sitemap.xml` lists 760 canonical URLs.
+- `llms.txt` is 16.6 KB; `llms-full.txt`, `feed.json`, `feed.xml`, `robots.txt`, `pricing.md`, `openapi.json`, `.well-known/ai-catalog.json` all return 200.
+- Homepage JSON-LD graph: Organization, Person, WebSite, SoftwareApplication, Dataset, Offer, DataDownload, ImageObject. No `SearchAction`.
+- Hub pages emit BreadcrumbList + CollectionPage + ItemList; resource pages emit BreadcrumbList + TechArticle (plus `SoftwareSourceCode` when the licence allows hosting) + Person.
+- Duplicate `/library/<id>/` pages return `noindex,follow` with a canonical to `/skills/<id>/`.
+- IndexNow accepted all 760 URLs: `IndexNow batch 1/1: 200 OK (760 URLs)`.
+
+Build concurrency fix: two test files run `site/build.js` in the same directory, so the build now writes into `site/.build-<random>` and renames into `site/dist` under a `site/.build.lock`. Runs that arrive mid-build wait and reuse the finished artifact. This removed the flaky CI failure where one build deleted pages another was asserting on.
+
+Still manual (needs account access, not code):
+
+1. Google Search Console: add the property, submit `sitemap.xml`, set `GOOGLE_SITE_VERIFICATION` repo variable.
+2. Bing Webmaster Tools: import from Google, check the AI Performance report, set `BING_SITE_VERIFICATION`.
+3. Yandex Webmaster and Brave Search submission, optional `YANDEX_VERIFICATION`.
+4. Ask for inclusion in AI/agent directories listed in `docs/indexing.md`.
