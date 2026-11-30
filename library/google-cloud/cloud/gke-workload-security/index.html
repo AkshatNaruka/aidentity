@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-buttons="solid" data-motion="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="page-type" content="software"><meta name="site-kind" content="software">
+<title>gke workload security | Aidentity</title>
+<meta name="description" content="Audits, configures, and hardens workload-level security controls for Google Kubernetes Engine (GKE) applications and namespaces. Covers running cluster security">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://akshatnaruka.github.io/aidentity/skills/google-cloud/cloud/gke-workload-security/">
+<meta property="og:site_name" content="Aidentity"><meta property="og:type" content="website">
+<meta property="og:title" content="gke workload security | Aidentity"><meta property="og:description" content="Audits, configures, and hardens workload-level security controls for Google Kubernetes Engine (GKE) applications and namespaces. Covers running cluster security audits (`audit_cluster.sh`), configuring Workload Identity Federation (impersonation, KSA/GSA binding, and pod setup), enforcing Network Policies (default-deny and Dataplane V2 logging), isolating high-risk pods inside GKE Sandbox (`gVisor`), enforcing Pod Security Standards (`restricted` labeling), and mounting Secret Manager secrets via CSI (`SecretProviderClass`). Use when auditing cluster security posture, isolating namespaces, applying pod security standards, setting up Workload Identity, or configuring network policies and secret volume mounts. Don&#39;t use for cluster-wide control plane security, RBAC hardening, Binary Authorization, Shielded Nodes, or enabling platform-level GKE add-ons (use gke-platform-security instead).">
+<meta property="og:url" content="https://akshatnaruka.github.io/aidentity/skills/google-cloud/cloud/gke-workload-security/"><meta property="og:image" content="https://akshatnaruka.github.io/aidentity/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aidentity: a resource library for your AI agents">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="gke workload security | Aidentity">
+<meta name="twitter:description" content="Audits, configures, and hardens workload-level security controls for Google Kubernetes Engine (GKE) applications and namespaces. Covers running cluster security audits (`audit_cluster.sh`), configuring Workload Identity Federation (impersonation, KSA/GSA binding, and pod setup), enforcing Network Policies (default-deny and Dataplane V2 logging), isolating high-risk pods inside GKE Sandbox (`gVisor`), enforcing Pod Security Standards (`restricted` labeling), and mounting Secret Manager secrets via CSI (`SecretProviderClass`). Use when auditing cluster security posture, isolating namespaces, applying pod security standards, setting up Workload Identity, or configuring network policies and secret volume mounts. Don&#39;t use for cluster-wide control plane security, RBAC hardening, Binary Authorization, Shielded Nodes, or enabling platform-level GKE add-ons (use gke-platform-security instead)."><meta name="twitter:image" content="https://akshatnaruka.github.io/aidentity/assets/og.png">
+<meta name="theme-color" content="#f7f4ed">
+<link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../../assets/apple-touch-icon.png"><link rel="manifest" href="../../../../manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Aidentity updates" href="../../../../feed.xml">
+<link rel="ai-catalog" href="../../../../.well-known/ai-catalog.json"><link rel="service-desc" href="../../../../openapi.json" type="application/json">
+<link rel="alternate" type="text/plain" href="../../../../llms.txt">
+<link rel="preload" href="../../../../assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("m-enter")</script>
+<link rel="stylesheet" href="../../../../assets/style.css?v=mx3bjujj"><link rel="stylesheet" href="../../../../assets/product.css?v=mx3bjujj"><link rel="stylesheet" href="../../../../assets/workbench.css?v=mx3bjujj">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Aidentity","url":"https://akshatnaruka.github.io/aidentity/","description":"Audits, configures, and hardens workload-level security controls for Google Kubernetes Engine (GKE) applications and namespaces. Covers running cluster security audits (`audit_cluster.sh`), configuring Workload Identity Federation (impersonation, KSA/GSA binding, and pod setup), enforcing Network Policies (default-deny and Dataplane V2 logging), isolating high-risk pods inside GKE Sandbox (`gVisor`), enforcing Pod Security Standards (`restricted` labeling), and mounting Secret Manager secrets via CSI (`SecretProviderClass`). Use when auditing cluster security posture, isolating namespaces, applying pod security standards, setting up Workload Identity, or configuring network policies and secret volume mounts. Don't use for cluster-wide control plane security, RBAC hardening, Binary Authorization, Shielded Nodes, or enabling platform-level GKE add-ons (use gke-platform-security instead).","potentialAction":{"@type":"SearchAction","target":"https://akshatnaruka.github.io/aidentity/library/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+</head>
+<body class="product-site" data-page="library">
+<header class="site-head nav" id="site-head"><div class="site-head-inner"><a class="skip skip-link" href="#main">Skip to content</a><a class="wordmark" href="../../../../index.html"><span class="brand-square" aria-hidden="true"></span>aidentity<span class="brand-period">.</span></a><span class="header-context">The agent resource library</span><div class="nav-actions"><a class="header-search" href="../../../../library/index.html" aria-label="Search resources"><span aria-hidden="true">⌕</span> Search <kbd>/</kbd></a><a class="nav-github" href="https://github.com/AkshatNaruka/aidentity" rel="noopener">GitHub ↗</a><button type="button" class="product-menu" id="nav-mobile-toggle" aria-label="Open navigation" aria-controls="site-nav" aria-expanded="false">Menu</button></div></div></header>
+<nav class="site-nav library-rail" id="site-nav" aria-label="Primary"><div class="rail-group"><p class="rail-label">Workspace</p><a href="../../../../index.html"><span class="rail-icon" aria-hidden="true">◈</span><span>Discover</span></a><a href="../../../../library/index.html" aria-current="page"><span class="rail-icon" aria-hidden="true">▤</span><span>All resources</span><span class="rail-count">640</span></a><a href="../../../../collections/index.html"><span class="rail-icon" aria-hidden="true">▦</span><span>Collections</span><span class="rail-count">6</span></a><a href="../../../../powers/index.html"><span class="rail-icon" aria-hidden="true">↗</span><span>Task guides</span><span class="rail-count">3</span></a><a href="../../../../library/index.html?view=saved"><span class="rail-icon" aria-hidden="true">☆</span><span>Saved resources</span></a></div><div class="rail-group"><p class="rail-label">Browse by format</p><a href="../../../../library/index.html?type=skill"><span class="rail-icon" aria-hidden="true">◇</span><span>Skills</span><span class="rail-count">534</span></a><a href="../../../../library/index.html?type=agent"><span class="rail-icon" aria-hidden="true">◎</span><span>Agents</span><span class="rail-count">34</span></a><a href="../../../../library/index.html?type=prompt"><span class="rail-icon" aria-hidden="true">≋</span><span>Prompts</span><span class="rail-count">28</span></a><a href="../../../../library/index.html?type=rule"><span class="rail-icon" aria-hidden="true">≡</span><span>Rules</span><span class="rail-count">5</span></a><a href="../../../../library/index.html?type=template"><span class="rail-icon" aria-hidden="true">▧</span><span>Templates</span><span class="rail-count">3</span></a><a href="../../../../library/index.html?type=tool"><span class="rail-icon" aria-hidden="true">⌘</span><span>Tools</span><span class="rail-count">12</span></a></div><div class="rail-group"><p class="rail-label">Use the library</p><a href="../../../../setup/index.html"><span class="rail-icon" aria-hidden="true">↳</span><span>Setup preview</span></a><a href="../../../../download/index.html"><span class="rail-icon" aria-hidden="true">↓</span><span>Local manager</span></a><a href="../../../../playbooks/index.html"><span class="rail-icon" aria-hidden="true">⊞</span><span>Role playbooks</span></a><a href="../../../../guides/index.html"><span class="rail-icon" aria-hidden="true">☷</span><span>Guides</span></a><a href="../../../../sources/index.html"><span class="rail-icon" aria-hidden="true">↖</span><span>Sources & licenses</span></a></div><div class="rail-connect"><span class="availability-dot" aria-hidden="true"></span><strong>Bring your own agent.</strong><p>The same catalog via CLI and MCP.</p><a href="../../../../for-agents/index.html">Connect your agent →</a></div><div class="rail-bottom"><a href="https://github.com/AkshatNaruka/aidentity/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="../../../../about/index.html">About</a></div></nav>
+<main id="main"><section class="utility-hero resource-title"><div class="wrap"><a class="breadcrumb-link" href="../../../../library/index.html">Library</a><span class="breadcrumb-divider" aria-hidden="true">/</span><a class="breadcrumb-link" href="../../../../library/index.html?type=skill">skill</a><div class="detail-heading"><div><p class="product-eyebrow">google/skills</p><h1>gke workload security</h1><p class="product-lead">Audits, configures, and hardens workload-level security controls for Google Kubernetes Engine (GKE) applications and namespaces. Covers running cluster security audits (`audit_cluster.sh`), configuring Workload Identity Federation (impersonation, KSA/GSA binding, and pod setup), enforcing Network Policies (default-deny and Dataplane V2 logging), isolating high-risk pods inside GKE Sandbox (`gVisor`), enforcing Pod Security Standards (`restricted` labeling), and mounting Secret Manager secrets via CSI (`SecretProviderClass`). Use when auditing cluster security posture, isolating namespaces, applying pod security standards, setting up Workload Identity, or configuring network policies and secret volume mounts. Don&#39;t use for cluster-wide control plane security, RBAC hardening, Binary Authorization, Shielded Nodes, or enabling platform-level GKE add-ons (use gke-platform-security instead).</p><div class="detail-tags"><span class="resource-kind">skill</span><span>Apache-2.0</span><span>Hosted resource</span></div></div><button data-js-only class="save-resource detail-save" type="button" data-detail-save="google-cloud/cloud/gke-workload-security" aria-pressed="false">Save resource</button></div><p id="detail-save-status" class="selection-message" role="status"></p></div></section>
+<section class="resource-detail"><div class="wrap resource-detail-grid"><div class="resource-content"><div class="usage-panel"><p class="product-eyebrow">How to use this skill</p><h2>Preview the skill installation</h2><p>Choose a client and copy the dry-run command. Run it from your project, then inspect the proposed files.</p><dl class="usage-destination"><div><dt>Where it goes</dt><dd>Your client’s skill directory</dd></div><div><dt>What to check</dt><dd>Remove --dry-run only after reviewing the preview. Follow your project instructions.</dd></div></dl><label class="client-label" for="resource-agent">Your agent<select id="resource-agent"><option value="claude">Claude Code</option><option value="codex">Codex</option><option value="cursor">Cursor</option><option value="gemini">Gemini CLI</option><option value="opencode">OpenCode</option><option value="copilot">GitHub Copilot</option></select></label><div id="resource-install" data-install-base="npx aidentity add google-cloud/cloud/gke-workload-security"><div class="product-command"><pre><code>npx aidentity add google-cloud/cloud/gke-workload-security --agent claude --dry-run</code></pre><button type="button" class="copy-control" data-copy="npx aidentity add google-cloud/cloud/gke-workload-security --agent claude --dry-run">Copy preview command</button></div></div><p class="section-note">Run in your project terminal. A file destination does not establish runtime compatibility.</p></div>
+<div class="native-file-head"><div><h2>The native file</h2><p>skills/google-cloud/cloud/gke-workload-security/SKILL.md</p></div><button type="button" class="copy-control" data-copy-target="#native-file">Copy native text</button></div><p class="section-note"><a href="source.txt">Read the native file →</a> · Review these instructions before using them.</p><pre id="native-file" hidden>---
+name: gke-workload-security
+description: &gt;-
+  Audits, configures, and hardens workload-level security controls for Google
+  Kubernetes Engine (GKE) applications and namespaces. Covers running cluster security
+  audits (`audit_cluster.sh`), configuring Workload Identity Federation (impersonation,
+  KSA/GSA binding, and pod setup), enforcing Network Policies (default-deny and Dataplane
+  V2 logging), isolating high-risk pods inside GKE Sandbox (`gVisor`), enforcing Pod
+  Security Standards (`restricted` labeling), and mounting Secret Manager secrets via
+  CSI (`SecretProviderClass`). Use when auditing cluster security posture, isolating
+  namespaces, applying pod security standards, setting up Workload Identity, or
+  configuring network policies and secret volume mounts. Don&#39;t use for cluster-wide
+  control plane security, RBAC hardening, Binary Authorization, Shielded Nodes,
+  or enabling platform-level GKE add-ons (use gke-platform-security instead).
+metadata:
+  category: Security
+---
+
+# GKE Workload Security
+
+This skill provides workflows and best practices for securing GKE workloads. It
+covers security auditing, Identity and Access Management (Workload Identity),
+Network Security (Network Policies), and Node Security.
+
+## Workflows
+
+### 1. Security Audit
+
+Assess the current security posture of your cluster using the provided audit
+script.
+
+**Prerequisites:**
+
+-   `gcloud` CLI authenticated.
+-   `jq` command-line JSON processor installed.
+
+**Capabilities:**
+
+-   Checks for Workload Identity.
+-   Verifies Network Policy is enabled.
+-   Checks if Shielded Nodes are enabled.
+-   Checks if Binary Authorization is enabled.
+-   Checks for Private Cluster configuration.
+
+**Command:**
+
+```bash
+scripts/audit_cluster.sh &lt;cluster-name&gt; &lt;region&gt; &lt;project-id&gt;
+```
+
+### 2. Configure Workload Identity
+
+Workload Identity allows Kubernetes Service Accounts (KSAs) to impersonate
+Google Service Accounts (GSAs). This is the recommended method for workloads to
+access Google Cloud APIs.
+
+**Steps:**
+
+1.  **Create Namespace and KSA:**
+
+    ```bash
+    kubectl create namespace workload-identity-test-ns
+    kubectl create serviceaccount &lt;ksa-name&gt; \
+        --namespace workload-identity-test-ns
+    ```
+
+2.  **Bind KSA to GSA:**
+
+    ```bash
+    gcloud iam service-accounts add-iam-policy-binding &lt;gsa-name&gt;@&lt;project-id&gt;.iam.gserviceaccount.com \
+        --role roles/iam.workloadIdentityUser \
+        --member &quot;serviceAccount:&lt;project-id&gt;.svc.id.goog[workload-identity-test-ns/&lt;ksa-name&gt;]&quot;
+    ```
+
+3.  **Annotate KSA:**
+
+    ```bash
+    kubectl annotate serviceaccount &lt;ksa-name&gt; \
+        --namespace workload-identity-test-ns \
+        iam.gke.io/gcp-service-account=&lt;gsa-name&gt;@&lt;project-id&gt;.iam.gserviceaccount.com
+    ```
+
+4.  **Verify Example Pod:** Use existing asset
+    `assets/workload-identity-pod.yaml` to test the configuration. Update the
+    `&lt;ksa-name&gt;` in the file first.
+
+    ```bash
+    kubectl apply -f assets/workload-identity-pod.yaml -n workload-identity-test-ns
+    ```
+
+### 3. Implement Network Policies
+
+Control traffic flow between Pods using Network Policies. By default, all
+traffic is allowed.
+
+**Enable Network Policy Enforcement:**
+
+```bash
+gcloud container clusters update &lt;cluster-name&gt; \
+    --update-addons=NetworkPolicy=ENABLED \
+    --region &lt;region&gt;
+```
+
+&gt; [!NOTE] If your cluster uses Dataplane V2 (`--enable-dataplane-v2`), Network
+&gt; Policy enforcement is built-in and this step is not required (and may fail).
+
+**Apply Default Deny Policy:** Isolate namespaces by denying all ingress and
+egress traffic by default.
+
+**Replace `&lt;target-namespace&gt;` with the namespace you want to isolate.**
+
+```bash
+kubectl apply -f assets/default-deny-netpol.yaml -n &lt;target-namespace&gt;
+```
+
+### 4. GKE Sandbox (gVisor) Pod Isolation
+
+Run untrusted workloads in a sandbox for extra kernel isolation. *(Note:
+Enabling Shielded Nodes (`--enable-shielded-nodes`) and GKE Sandbox
+(`--enable-gke-sandbox`) at the cluster control plane level are platform-level
+actions covered in the `gke-platform-security` skill.)*
+
+**Run a Sandboxed Pod:** Add `runtimeClassName: gvisor` to your Pod spec:
+
+```yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: sandboxed-pod
+spec:
+  runtimeClassName: gvisor
+  containers:
+  - name: app
+    image: nginx
+```
+
+### 5. Pod Security Standards
+
+Enforce security policies on namespaces using labels.
+
+**Enforce Restricted Profile:**
+
+```bash
+kubectl label --overwrite ns &lt;namespace&gt; \
+    pod-security.kubernetes.io/enforce=restricted \
+    pod-security.kubernetes.io/enforce-version=latest
+```
+
+&gt; [!NOTE] Using `latest` ensures you use the policies corresponding to the
+&gt; cluster&#39;s current version. You can pin it to a specific version (e.g.,
+&gt; `v1.30`) to lock down the namespace to policies of a specific release.
+
+### 6. Secret Manager Integration (CSI Driver)
+
+Mount secrets from Google Cloud Secret Manager directly as volumes in your pods.
+
+**Prerequisites**: Secret Manager CSI driver must be enabled on the cluster.
+
+**Example SecretProviderClass:**
+
+```yaml
+apiVersion: secrets-store.csi.x-k8s.io/v1
+kind: SecretProviderClass
+metadata:
+  name: my-secret-provider
+spec:
+  provider: gcp
+  parameters:
+    secrets: |
+      - resourceName: &quot;projects/&lt;project-id&gt;/secrets/my-secret/versions/latest&quot;
+        fileName: &quot;my-secret-file&quot;
+```
+
+**Example Pod Spec excerpt:**
+
+```yaml
+spec:
+  containers:
+    - name: my-app
+      volumeMounts:
+        - name: secrets-store-inline
+          mountPath: &quot;/mnt/secrets&quot;
+          readOnly: true
+  volumes:
+    - name: secrets-store-inline
+      csi:
+        driver: secrets-store.csi.k8s.io
+        readOnly: true
+        volumeAttributes:
+          secretProviderClass: &quot;my-secret-provider&quot;
+```
+
+### 7. Enable Network Policy Logging
+
+If using GKE Dataplane V2, you can log allowed and denied connections.
+
+**Steps:**
+
+1.  Configure the `NetworkLogging` custom resource.
+
+**Example NetworkLogging Manifest:**
+
+```yaml
+apiVersion: networking.gke.io/v1alpha1
+kind: NetworkLogging
+metadata:
+  name: default
+spec:
+  cluster:
+    allow:
+      log: true
+      delegate: true
+    deny:
+      log: true
+      delegate: true
+```
+
+This will log connection details to Cloud Logging.
+
+## Best Practices
+
+1.  **Least Privilege:** Always use Workload Identity with minimal IAM roles.
+    Avoid using Node default service accounts.
+2.  **Network Isolation:** Use Network Policies to restrict Pod-to-Pod
+    communication. Enable Network Policy Logging for visibility.
+3.  **Image Security:** Use Binary Authorization to ensure only trusted images
+    are deployed.
+4.  **Secret Management**: Use Secret Manager CSI driver instead of default
+    Kubernetes secrets for sensitive data.
+5.  **Pod Security**: Enforce `baseline` or `restricted` Pod Security Standards
+    on all non-system namespaces.
+6.  **Policy Enforcement**: Consider using **Policy Controller** (Gatekeeper) to
+    enforce custom security and compliance policies across the cluster.
+
+## Resources
+
+-   [Workload Identity Federation for GKE](https://cloud.google.com/kubernetes-engine/docs/how-to/workload-identity)
+-   [GKE Network Policies](https://cloud.google.com/kubernetes-engine/docs/how-to/network-policy)
+-   [Pod Security Standards in GKE](https://cloud.google.com/kubernetes-engine/docs/how-to/pod-security-standards)
+-   [Google Secret Manager CSI Driver](https://cloud.google.com/kubernetes-engine/docs/how-to/secret-manager)
+-   [GKE Dataplane V2 Network Logging](https://cloud.google.com/kubernetes-engine/docs/how-to/network-policy-logging)
+</pre><details class="native-document" open><summary>Read resource instructions</summary><div class="prose native-content"><h5>GKE Workload Security</h5>
+<p>This skill provides workflows and best practices for securing GKE workloads. It</p>
+<p>covers security auditing, Identity and Access Management (Workload Identity),</p>
+<p>Network Security (Network Policies), and Node Security.</p>
+<h6>Workflows</h6>
+<h6>1. Security Audit</h6>
+<p>Assess the current security posture of your cluster using the provided audit</p>
+<p>script.</p>
+<p><strong>Prerequisites:</strong></p>
+<ul>
+<li><code>gcloud</code> CLI authenticated.</li>
+<li><code>jq</code> command-line JSON processor installed.</li>
+</ul>
+<p><strong>Capabilities:</strong></p>
+<ul>
+<li>Checks for Workload Identity.</li>
+<li>Verifies Network Policy is enabled.</li>
+<li>Checks if Shielded Nodes are enabled.</li>
+<li>Checks if Binary Authorization is enabled.</li>
+<li>Checks for Private Cluster configuration.</li>
+</ul>
+<p><strong>Command:</strong></p>
+<p><pre><code>scripts/audit_cluster.sh &lt;cluster-name&gt; &lt;region&gt; &lt;project-id&gt;</code></pre></p>
+<h6>2. Configure Workload Identity</h6>
+<p>Workload Identity allows Kubernetes Service Accounts (KSAs) to impersonate</p>
+<p>Google Service Accounts (GSAs). This is the recommended method for workloads to</p>
+<p>access Google Cloud APIs.</p>
+<p><strong>Steps:</strong></p>
+<ol>
+<li><strong>Create Namespace and KSA:</strong></li>
+</ol>
+<p>    <pre><code>    kubectl create namespace workload-identity-test-ns
+    kubectl create serviceaccount &lt;ksa-name&gt; \
+        --namespace workload-identity-test-ns
+    </code></pre></p>
+<ol>
+<li><strong>Bind KSA to GSA:</strong></li>
+</ol>
+<p>    <pre><code>    gcloud iam service-accounts add-iam-policy-binding &lt;gsa-name&gt;@&lt;project-id&gt;.iam.gserviceaccount.com \
+        --role roles/iam.workloadIdentityUser \
+        --member &quot;serviceAccount:&lt;project-id&gt;.svc.id.goog[workload-identity-test-ns/&lt;ksa-name&gt;]&quot;
+    </code></pre></p>
+<ol>
+<li><strong>Annotate KSA:</strong></li>
+</ol>
+<p>    <pre><code>    kubectl annotate serviceaccount &lt;ksa-name&gt; \
+        --namespace workload-identity-test-ns \
+        iam.gke.io/gcp-service-account=&lt;gsa-name&gt;@&lt;project-id&gt;.iam.gserviceaccount.com
+    </code></pre></p>
+<ol>
+<li><strong>Verify Example Pod:</strong> Use existing asset</li>
+</ol>
+<p>    <code>assets/workload-identity-pod.yaml</code> to test the configuration. Update the</p>
+<p>    <code>&lt;ksa-name&gt;</code> in the file first.</p>
+<p>    <pre><code>    kubectl apply -f assets/workload-identity-pod.yaml -n workload-identity-test-ns
+    </code></pre></p>
+<h6>3. Implement Network Policies</h6>
+<p>Control traffic flow between Pods using Network Policies. By default, all</p>
+<p>traffic is allowed.</p>
+<p><strong>Enable Network Policy Enforcement:</strong></p>
+<p><pre><code>gcloud container clusters update &lt;cluster-name&gt; \
+    --update-addons=NetworkPolicy=ENABLED \
+    --region &lt;region&gt;</code></pre></p>
+<p>&gt; [!NOTE] If your cluster uses Dataplane V2 (<code>--enable-dataplane-v2</code>), Network</p>
+<p>&gt; Policy enforcement is built-in and this step is not required (and may fail).</p>
+<p><strong>Apply Default Deny Policy:</strong> Isolate namespaces by denying all ingress and</p>
+<p>egress traffic by default.</p>
+<p><strong>Replace <code>&lt;target-namespace&gt;</code> with the namespace you want to isolate.</strong></p>
+<p><pre><code>kubectl apply -f assets/default-deny-netpol.yaml -n &lt;target-namespace&gt;</code></pre></p>
+<h6>4. GKE Sandbox (gVisor) Pod Isolation</h6>
+<p>Run untrusted workloads in a sandbox for extra kernel isolation. *(Note:</p>
+<p>Enabling Shielded Nodes (<code>--enable-shielded-nodes</code>) and GKE Sandbox</p>
+<p>(<code>--enable-gke-sandbox</code>) at the cluster control plane level are platform-level</p>
+<p>actions covered in the <code>gke-platform-security</code> skill.)*</p>
+<p><strong>Run a Sandboxed Pod:</strong> Add <code>runtimeClassName: gvisor</code> to your Pod spec:</p>
+<p><pre><code>apiVersion: v1
+kind: Pod
+metadata:
+  name: sandboxed-pod
+spec:
+  runtimeClassName: gvisor
+  containers:
+  - name: app
+    image: nginx</code></pre></p>
+<h6>5. Pod Security Standards</h6>
+<p>Enforce security policies on namespaces using labels.</p>
+<p><strong>Enforce Restricted Profile:</strong></p>
+<p><pre><code>kubectl label --overwrite ns &lt;namespace&gt; \
+    pod-security.kubernetes.io/enforce=restricted \
+    pod-security.kubernetes.io/enforce-version=latest</code></pre></p>
+<p>&gt; [!NOTE] Using <code>latest</code> ensures you use the policies corresponding to the</p>
+<p>&gt; cluster&#39;s current version. You can pin it to a specific version (e.g.,</p>
+<p>&gt; <code>v1.30</code>) to lock down the namespace to policies of a specific release.</p>
+<h6>6. Secret Manager Integration (CSI Driver)</h6>
+<p>Mount secrets from Google Cloud Secret Manager directly as volumes in your pods.</p>
+<p><strong>Prerequisites</strong>: Secret Manager CSI driver must be enabled on the cluster.</p>
+<p><strong>Example SecretProviderClass:</strong></p>
+<p><pre><code>apiVersion: secrets-store.csi.x-k8s.io/v1
+kind: SecretProviderClass
+metadata:
+  name: my-secret-provider
+spec:
+  provider: gcp
+  parameters:
+    secrets: |
+      - resourceName: &quot;projects/&lt;project-id&gt;/secrets/my-secret/versions/latest&quot;
+        fileName: &quot;my-secret-file&quot;</code></pre></p>
+<p><strong>Example Pod Spec excerpt:</strong></p>
+<p><pre><code>spec:
+  containers:
+    - name: my-app
+      volumeMounts:
+        - name: secrets-store-inline
+          mountPath: &quot;/mnt/secrets&quot;
+          readOnly: true
+  volumes:
+    - name: secrets-store-inline
+      csi:
+        driver: secrets-store.csi.k8s.io
+        readOnly: true
+        volumeAttributes:
+          secretProviderClass: &quot;my-secret-provider&quot;</code></pre></p>
+<h6>7. Enable Network Policy Logging</h6>
+<p>If using GKE Dataplane V2, you can log allowed and denied connections.</p>
+<p><strong>Steps:</strong></p>
+<ol>
+<li>Configure the <code>NetworkLogging</code> custom resource.</li>
+</ol>
+<p><strong>Example NetworkLogging Manifest:</strong></p>
+<p><pre><code>apiVersion: networking.gke.io/v1alpha1
+kind: NetworkLogging
+metadata:
+  name: default
+spec:
+  cluster:
+    allow:
+      log: true
+      delegate: true
+    deny:
+      log: true
+      delegate: true</code></pre></p>
+<p>This will log connection details to Cloud Logging.</p>
+<h6>Best Practices</h6>
+<ol>
+<li><strong>Least Privilege:</strong> Always use Workload Identity with minimal IAM roles.</li>
+</ol>
+<p>    Avoid using Node default service accounts.</p>
+<ol>
+<li><strong>Network Isolation:</strong> Use Network Policies to restrict Pod-to-Pod</li>
+</ol>
+<p>    communication. Enable Network Policy Logging for visibility.</p>
+<ol>
+<li><strong>Image Security:</strong> Use Binary Authorization to ensure only trusted images</li>
+</ol>
+<p>    are deployed.</p>
+<ol>
+<li><strong>Secret Management</strong>: Use Secret Manager CSI driver instead of default</li>
+</ol>
+<p>    Kubernetes secrets for sensitive data.</p>
+<ol>
+<li><strong>Pod Security</strong>: Enforce <code>baseline</code> or <code>restricted</code> Pod Security Standards</li>
+</ol>
+<p>    on all non-system namespaces.</p>
+<ol>
+<li><strong>Policy Enforcement</strong>: Consider using <strong>Policy Controller</strong> (Gatekeeper) to</li>
+</ol>
+<p>    enforce custom security and compliance policies across the cluster.</p>
+<h6>Resources</h6>
+<ul>
+<li><a href="https://cloud.google.com/kubernetes-engine/docs/how-to/workload-identity" rel="noopener">Workload Identity Federation for GKE</a></li>
+<li><a href="https://cloud.google.com/kubernetes-engine/docs/how-to/network-policy" rel="noopener">GKE Network Policies</a></li>
+<li><a href="https://cloud.google.com/kubernetes-engine/docs/how-to/pod-security-standards" rel="noopener">Pod Security Standards in GKE</a></li>
+<li><a href="https://cloud.google.com/kubernetes-engine/docs/how-to/secret-manager" rel="noopener">Google Secret Manager CSI Driver</a></li>
+<li><a href="https://cloud.google.com/kubernetes-engine/docs/how-to/network-policy-logging" rel="noopener">GKE Dataplane V2 Network Logging</a></li>
+</ul></div></details>
+
+<div class="related-section"><h2>Useful alongside this</h2><p>Related by collection, topic, or format.</p><div class="related-list"><article class="shelf-card"><a href="../../../../skills/google-cloud/cloud/agent-platform-alert-configuration/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>agent platform alert configuration</h3><p>Configures best-practice alerting policies for AI agents using OpenTelemetry (OTel) metrics, generating output as Terraform (.tf) configuration files</p><div class="shelf-card-meta">google/skills<span>Apache-2.0</span></div></a></article><article class="shelf-card"><a href="../../../../skills/google-cloud/cloud/agent-platform-deploy/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>agent platform deploy</h3><p>Deploy open models or custom weights from Model Garden to Agent Platform endpoints, check the status of an in-progress deployment operation, or clean up resources by undeploying models and deleting endpoints</p><div class="shelf-card-meta">google/skills<span>Apache-2.0</span></div></a></article><article class="shelf-card"><a href="../../../../skills/google-cloud/cloud/agent-platform-endpoint-management/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>agent platform endpoint management</h3><p>Manages Agent Platform serving endpoints</p><div class="shelf-card-meta">google/skills<span>Apache-2.0</span></div></a></article></div></div></div>
+<aside class="resource-facts"><h2>Source notes</h2><dl><div><dt>Author / source</dt><dd><a href="https://github.com/google/skills" rel="noopener">Google LLC ↗</a></dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Catalog status</dt><dd>stable</dd></div><div><dt>Resource ID</dt><dd><code>google-cloud/cloud/gke-workload-security</code></dd></div><div><dt>Native path</dt><dd><code>skills/google-cloud/cloud/gke-workload-security/SKILL.md</code></dd></div><div><dt>Recorded static scan</dt><dd>0 findings across 4 files in the recorded scan</dd></div></dl><p class="section-note">A static scan does not certify runtime safety or task quality.</p><a class="product-text-link" href="../../../../security.json">Read scan evidence ↗</a><a class="product-text-link" href="../../../../about/index.html">Understand the checks →</a><a class="product-text-link" href="https://github.com/google/skills" rel="noopener">View upstream ↗</a></aside></div></section></main>
+<footer class="product-footer"><div class="wrap"><div class="footer-library-top"><a class="wordmark" href="../../../../index.html"><span class="brand-square" aria-hidden="true"></span>aidentity.</a><p>A useful resource for your next task.</p><a href="../../../../setup/index.html">Find a setup →</a></div><div class="footer-product-bottom"><p>© 2026 Aidentity contributors. Resources retain their upstream licenses.</p><div><a href="../../../../catalog.json">Catalog JSON</a><a href="../../../../collections.json">Collections JSON</a><a href="../../../../llms.txt">llms.txt</a><a href="../../../../sources/index.html">Source credits</a></div></div></div></footer>
+<script src="../../../../assets/app.js?v=mx3bjujj" defer></script><script src="../../../../assets/product.js?v=mx3bjujj" defer></script>
+</body></html>

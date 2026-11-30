@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-buttons="solid" data-motion="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="page-type" content="software"><meta name="site-kind" content="software">
+<title>e2e testing | Aidentity</title>
+<meta name="description" content="Playwright E2E testing patterns, Page Object Model, configuration, CI/CD integration, artifact management, and flaky test strategies. Use when writing Playwrigh">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://akshatnaruka.github.io/aidentity/skills/everything-claude-code/e2e-testing/">
+<meta property="og:site_name" content="Aidentity"><meta property="og:type" content="website">
+<meta property="og:title" content="e2e testing | Aidentity"><meta property="og:description" content="Playwright E2E testing patterns, Page Object Model, configuration, CI/CD integration, artifact management, and flaky test strategies. Use when writing Playwright tests, structuring page objects, or fixing flaky E2E runs in CI.">
+<meta property="og:url" content="https://akshatnaruka.github.io/aidentity/skills/everything-claude-code/e2e-testing/"><meta property="og:image" content="https://akshatnaruka.github.io/aidentity/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aidentity: a resource library for your AI agents">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="e2e testing | Aidentity">
+<meta name="twitter:description" content="Playwright E2E testing patterns, Page Object Model, configuration, CI/CD integration, artifact management, and flaky test strategies. Use when writing Playwright tests, structuring page objects, or fixing flaky E2E runs in CI."><meta name="twitter:image" content="https://akshatnaruka.github.io/aidentity/assets/og.png">
+<meta name="theme-color" content="#f7f4ed">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png"><link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Aidentity updates" href="../../../feed.xml">
+<link rel="ai-catalog" href="../../../.well-known/ai-catalog.json"><link rel="service-desc" href="../../../openapi.json" type="application/json">
+<link rel="alternate" type="text/plain" href="../../../llms.txt">
+<link rel="preload" href="../../../assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("m-enter")</script>
+<link rel="stylesheet" href="../../../assets/style.css?v=mx3bjujj"><link rel="stylesheet" href="../../../assets/product.css?v=mx3bjujj"><link rel="stylesheet" href="../../../assets/workbench.css?v=mx3bjujj">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Aidentity","url":"https://akshatnaruka.github.io/aidentity/","description":"Playwright E2E testing patterns, Page Object Model, configuration, CI/CD integration, artifact management, and flaky test strategies. Use when writing Playwright tests, structuring page objects, or fixing flaky E2E runs in CI.","potentialAction":{"@type":"SearchAction","target":"https://akshatnaruka.github.io/aidentity/library/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+</head>
+<body class="product-site" data-page="library">
+<header class="site-head nav" id="site-head"><div class="site-head-inner"><a class="skip skip-link" href="#main">Skip to content</a><a class="wordmark" href="../../../index.html"><span class="brand-square" aria-hidden="true"></span>aidentity<span class="brand-period">.</span></a><span class="header-context">The agent resource library</span><div class="nav-actions"><a class="header-search" href="../../../library/index.html" aria-label="Search resources"><span aria-hidden="true">⌕</span> Search <kbd>/</kbd></a><a class="nav-github" href="https://github.com/AkshatNaruka/aidentity" rel="noopener">GitHub ↗</a><button type="button" class="product-menu" id="nav-mobile-toggle" aria-label="Open navigation" aria-controls="site-nav" aria-expanded="false">Menu</button></div></div></header>
+<nav class="site-nav library-rail" id="site-nav" aria-label="Primary"><div class="rail-group"><p class="rail-label">Workspace</p><a href="../../../index.html"><span class="rail-icon" aria-hidden="true">◈</span><span>Discover</span></a><a href="../../../library/index.html" aria-current="page"><span class="rail-icon" aria-hidden="true">▤</span><span>All resources</span><span class="rail-count">640</span></a><a href="../../../collections/index.html"><span class="rail-icon" aria-hidden="true">▦</span><span>Collections</span><span class="rail-count">6</span></a><a href="../../../powers/index.html"><span class="rail-icon" aria-hidden="true">↗</span><span>Task guides</span><span class="rail-count">3</span></a><a href="../../../library/index.html?view=saved"><span class="rail-icon" aria-hidden="true">☆</span><span>Saved resources</span></a></div><div class="rail-group"><p class="rail-label">Browse by format</p><a href="../../../library/index.html?type=skill"><span class="rail-icon" aria-hidden="true">◇</span><span>Skills</span><span class="rail-count">534</span></a><a href="../../../library/index.html?type=agent"><span class="rail-icon" aria-hidden="true">◎</span><span>Agents</span><span class="rail-count">34</span></a><a href="../../../library/index.html?type=prompt"><span class="rail-icon" aria-hidden="true">≋</span><span>Prompts</span><span class="rail-count">28</span></a><a href="../../../library/index.html?type=rule"><span class="rail-icon" aria-hidden="true">≡</span><span>Rules</span><span class="rail-count">5</span></a><a href="../../../library/index.html?type=template"><span class="rail-icon" aria-hidden="true">▧</span><span>Templates</span><span class="rail-count">3</span></a><a href="../../../library/index.html?type=tool"><span class="rail-icon" aria-hidden="true">⌘</span><span>Tools</span><span class="rail-count">12</span></a></div><div class="rail-group"><p class="rail-label">Use the library</p><a href="../../../setup/index.html"><span class="rail-icon" aria-hidden="true">↳</span><span>Setup preview</span></a><a href="../../../download/index.html"><span class="rail-icon" aria-hidden="true">↓</span><span>Local manager</span></a><a href="../../../playbooks/index.html"><span class="rail-icon" aria-hidden="true">⊞</span><span>Role playbooks</span></a><a href="../../../guides/index.html"><span class="rail-icon" aria-hidden="true">☷</span><span>Guides</span></a><a href="../../../sources/index.html"><span class="rail-icon" aria-hidden="true">↖</span><span>Sources & licenses</span></a></div><div class="rail-connect"><span class="availability-dot" aria-hidden="true"></span><strong>Bring your own agent.</strong><p>The same catalog via CLI and MCP.</p><a href="../../../for-agents/index.html">Connect your agent →</a></div><div class="rail-bottom"><a href="https://github.com/AkshatNaruka/aidentity/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="../../../about/index.html">About</a></div></nav>
+<main id="main"><section class="utility-hero resource-title"><div class="wrap"><a class="breadcrumb-link" href="../../../library/index.html">Library</a><span class="breadcrumb-divider" aria-hidden="true">/</span><a class="breadcrumb-link" href="../../../library/index.html?type=skill">skill</a><div class="detail-heading"><div><p class="product-eyebrow">affaan-m/everything-claude-code</p><h1>e2e testing</h1><p class="product-lead">Playwright E2E testing patterns, Page Object Model, configuration, CI/CD integration, artifact management, and flaky test strategies. Use when writing Playwright tests, structuring page objects, or fixing flaky E2E runs in CI.</p><div class="detail-tags"><span class="resource-kind">skill</span><span>MIT</span><span>Hosted resource</span></div></div><button data-js-only class="save-resource detail-save" type="button" data-detail-save="everything-claude-code/e2e-testing" aria-pressed="false">Save resource</button></div><p id="detail-save-status" class="selection-message" role="status"></p></div></section>
+<section class="resource-detail"><div class="wrap resource-detail-grid"><div class="resource-content"><div class="usage-panel"><p class="product-eyebrow">How to use this skill</p><h2>Preview the skill installation</h2><p>Choose a client and copy the dry-run command. Run it from your project, then inspect the proposed files.</p><dl class="usage-destination"><div><dt>Where it goes</dt><dd>Your client’s skill directory</dd></div><div><dt>What to check</dt><dd>Remove --dry-run only after reviewing the preview. Follow your project instructions.</dd></div></dl><label class="client-label" for="resource-agent">Your agent<select id="resource-agent"><option value="claude">Claude Code</option><option value="codex">Codex</option><option value="cursor">Cursor</option><option value="gemini">Gemini CLI</option><option value="opencode">OpenCode</option><option value="copilot">GitHub Copilot</option></select></label><div id="resource-install" data-install-base="npx aidentity add everything-claude-code/e2e-testing"><div class="product-command"><pre><code>npx aidentity add everything-claude-code/e2e-testing --agent claude --dry-run</code></pre><button type="button" class="copy-control" data-copy="npx aidentity add everything-claude-code/e2e-testing --agent claude --dry-run">Copy preview command</button></div></div><p class="section-note">Run in your project terminal. A file destination does not establish runtime compatibility.</p></div>
+<div class="native-file-head"><div><h2>The native file</h2><p>skills/everything-claude-code/e2e-testing/SKILL.md</p></div><button type="button" class="copy-control" data-copy-target="#native-file">Copy native text</button></div><p class="section-note"><a href="source.txt">Read the native file →</a> · Review these instructions before using them.</p><pre id="native-file" hidden>---
+name: e2e-testing
+description: Playwright E2E testing patterns, Page Object Model, configuration, CI/CD integration, artifact management, and flaky test strategies. Use when writing Playwright tests, structuring page objects, or fixing flaky E2E runs in CI.
+license: MIT
+---
+
+# E2E Testing Patterns
+
+Comprehensive Playwright patterns for building stable, fast, and maintainable E2E test suites.
+
+## Test File Organization
+
+```
+tests/
+├── e2e/
+│   ├── auth/
+│   │   ├── login.spec.ts
+│   │   ├── logout.spec.ts
+│   │   └── register.spec.ts
+│   ├── features/
+│   │   ├── browse.spec.ts
+│   │   ├── search.spec.ts
+│   │   └── create.spec.ts
+│   └── api/
+│       └── endpoints.spec.ts
+├── fixtures/
+│   ├── auth.ts
+│   └── data.ts
+└── playwright.config.ts
+```
+
+## Page Object Model (POM)
+
+```typescript
+import { Page, Locator } from &#39;@playwright/test&#39;
+
+export class ItemsPage {
+  readonly page: Page
+  readonly searchInput: Locator
+  readonly itemCards: Locator
+  readonly createButton: Locator
+
+  constructor(page: Page) {
+    this.page = page
+    this.searchInput = page.locator(&#39;[data-testid=&quot;search-input&quot;]&#39;)
+    this.itemCards = page.locator(&#39;[data-testid=&quot;item-card&quot;]&#39;)
+    this.createButton = page.locator(&#39;[data-testid=&quot;create-btn&quot;]&#39;)
+  }
+
+  async goto() {
+    await this.page.goto(&#39;/items&#39;)
+    await this.page.waitForLoadState(&#39;networkidle&#39;)
+  }
+
+  async search(query: string) {
+    await this.searchInput.fill(query)
+    await this.page.waitForResponse(resp =&gt; resp.url().includes(&#39;/api/search&#39;))
+    await this.page.waitForLoadState(&#39;networkidle&#39;)
+  }
+
+  async getItemCount() {
+    return await this.itemCards.count()
+  }
+}
+```
+
+## Test Structure
+
+```typescript
+import { test, expect } from &#39;@playwright/test&#39;
+import { ItemsPage } from &#39;../../pages/ItemsPage&#39;
+
+test.describe(&#39;Item Search&#39;, () =&gt; {
+  let itemsPage: ItemsPage
+
+  test.beforeEach(async ({ page }) =&gt; {
+    itemsPage = new ItemsPage(page)
+    await itemsPage.goto()
+  })
+
+  test(&#39;should search by keyword&#39;, async ({ page }) =&gt; {
+    await itemsPage.search(&#39;test&#39;)
+
+    const count = await itemsPage.getItemCount()
+    expect(count).toBeGreaterThan(0)
+
+    await expect(itemsPage.itemCards.first()).toContainText(/test/i)
+    await page.screenshot({ path: &#39;artifacts/search-results.png&#39; })
+  })
+
+  test(&#39;should handle no results&#39;, async ({ page }) =&gt; {
+    await itemsPage.search(&#39;xyznonexistent123&#39;)
+
+    await expect(page.locator(&#39;[data-testid=&quot;no-results&quot;]&#39;)).toBeVisible()
+    expect(await itemsPage.getItemCount()).toBe(0)
+  })
+})
+```
+
+## Playwright Configuration
+
+```typescript
+import { defineConfig, devices } from &#39;@playwright/test&#39;
+
+export default defineConfig({
+  testDir: &#39;./tests/e2e&#39;,
+  fullyParallel: true,
+  forbidOnly: !!process.env.CI,
+  retries: process.env.CI ? 2 : 0,
+  workers: process.env.CI ? 1 : undefined,
+  reporter: [
+    [&#39;html&#39;, { outputFolder: &#39;playwright-report&#39; }],
+    [&#39;junit&#39;, { outputFile: &#39;playwright-results.xml&#39; }],
+    [&#39;json&#39;, { outputFile: &#39;playwright-results.json&#39; }]
+  ],
+  use: {
+    baseURL: process.env.BASE_URL || &#39;http://localhost:3000&#39;,
+    trace: &#39;on-first-retry&#39;,
+    screenshot: &#39;only-on-failure&#39;,
+    video: &#39;retain-on-failure&#39;,
+    actionTimeout: 10000,
+    navigationTimeout: 30000,
+  },
+  projects: [
+    { name: &#39;chromium&#39;, use: { ...devices[&#39;Desktop Chrome&#39;] } },
+    { name: &#39;firefox&#39;, use: { ...devices[&#39;Desktop Firefox&#39;] } },
+    { name: &#39;webkit&#39;, use: { ...devices[&#39;Desktop Safari&#39;] } },
+    { name: &#39;mobile-chrome&#39;, use: { ...devices[&#39;Pixel 5&#39;] } },
+  ],
+  webServer: {
+    command: &#39;npm run dev&#39;,
+    url: &#39;http://localhost:3000&#39;,
+    reuseExistingServer: !process.env.CI,
+    timeout: 120000,
+  },
+})
+```
+
+## Flaky Test Patterns
+
+### Quarantine
+
+```typescript
+test(&#39;flaky: complex search&#39;, async ({ page }) =&gt; {
+  test.fixme(true, &#39;Flaky - Issue #123&#39;)
+  // test code...
+})
+
+test(&#39;conditional skip&#39;, async ({ page }) =&gt; {
+  test.skip(process.env.CI, &#39;Flaky in CI - Issue #123&#39;)
+  // test code...
+})
+```
+
+### Identify Flakiness
+
+```bash
+npx playwright test tests/search.spec.ts --repeat-each=10
+npx playwright test tests/search.spec.ts --retries=3
+```
+
+### Common Causes &amp; Fixes
+
+**Race conditions:**
+```typescript
+// Bad: assumes element is ready
+await page.click(&#39;[data-testid=&quot;button&quot;]&#39;)
+
+// Good: auto-wait locator
+await page.locator(&#39;[data-testid=&quot;button&quot;]&#39;).click()
+```
+
+**Network timing:**
+```typescript
+// Bad: arbitrary timeout
+await page.waitForTimeout(5000)
+
+// Good: wait for specific condition
+await page.waitForResponse(resp =&gt; resp.url().includes(&#39;/api/data&#39;))
+```
+
+**Animation timing:**
+```typescript
+// Bad: click during animation
+await page.click(&#39;[data-testid=&quot;menu-item&quot;]&#39;)
+
+// Good: wait for stability
+await page.locator(&#39;[data-testid=&quot;menu-item&quot;]&#39;).waitFor({ state: &#39;visible&#39; })
+await page.waitForLoadState(&#39;networkidle&#39;)
+await page.locator(&#39;[data-testid=&quot;menu-item&quot;]&#39;).click()
+```
+
+## Artifact Management
+
+### Screenshots
+
+```typescript
+await page.screenshot({ path: &#39;artifacts/after-login.png&#39; })
+await page.screenshot({ path: &#39;artifacts/full-page.png&#39;, fullPage: true })
+await page.locator(&#39;[data-testid=&quot;chart&quot;]&#39;).screenshot({ path: &#39;artifacts/chart.png&#39; })
+```
+
+### Traces
+
+```typescript
+await browser.startTracing(page, {
+  path: &#39;artifacts/trace.json&#39;,
+  screenshots: true,
+  snapshots: true,
+})
+// ... test actions ...
+await browser.stopTracing()
+```
+
+### Video
+
+```typescript
+// In playwright.config.ts
+use: {
+  video: &#39;retain-on-failure&#39;,
+  videosPath: &#39;artifacts/videos/&#39;
+}
+```
+
+## CI/CD Integration
+
+```yaml
+# .github/workflows/e2e.yml
+name: E2E Tests
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - run: npx playwright install --with-deps
+      - run: npx playwright test
+        env:
+          BASE_URL: ${{ vars.STAGING_URL }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 30
+```
+
+## Test Report Template
+
+```markdown
+# E2E Test Report
+
+**Date:** YYYY-MM-DD HH:MM
+**Duration:** Xm Ys
+**Status:** PASSING / FAILING
+
+## Summary
+- Total: X | Passed: Y (Z%) | Failed: A | Flaky: B | Skipped: C
+
+## Failed Tests
+
+### test-name
+**File:** `tests/e2e/feature.spec.ts:45`
+**Error:** Expected element to be visible
+**Screenshot:** artifacts/failed.png
+**Recommended Fix:** [description]
+
+## Artifacts
+- HTML Report: playwright-report/index.html
+- Screenshots: artifacts/*.png
+- Videos: artifacts/videos/*.webm
+- Traces: artifacts/*.zip
+```
+
+## Wallet / Web3 Testing
+
+```typescript
+test(&#39;wallet connection&#39;, async ({ page, context }) =&gt; {
+  // Mock wallet provider
+  await context.addInitScript(() =&gt; {
+    window.ethereum = {
+      isMetaMask: true,
+      request: async ({ method }) =&gt; {
+        if (method === &#39;eth_requestAccounts&#39;)
+          return [&#39;0x1234567890123456789012345678901234567890&#39;]
+        if (method === &#39;eth_chainId&#39;) return &#39;0x1&#39;
+      }
+    }
+  })
+
+  await page.goto(&#39;/&#39;)
+  await page.locator(&#39;[data-testid=&quot;connect-wallet&quot;]&#39;).click()
+  await expect(page.locator(&#39;[data-testid=&quot;wallet-address&quot;]&#39;)).toContainText(&#39;0x1234&#39;)
+})
+```
+
+## Financial / Critical Flow Testing
+
+```typescript
+test(&#39;trade execution&#39;, async ({ page }) =&gt; {
+  // Skip on production — real money
+  test.skip(process.env.NODE_ENV === &#39;production&#39;, &#39;Skip on production&#39;)
+
+  await page.goto(&#39;/markets/test-market&#39;)
+  await page.locator(&#39;[data-testid=&quot;position-yes&quot;]&#39;).click()
+  await page.locator(&#39;[data-testid=&quot;trade-amount&quot;]&#39;).fill(&#39;1.0&#39;)
+
+  // Verify preview
+  const preview = page.locator(&#39;[data-testid=&quot;trade-preview&quot;]&#39;)
+  await expect(preview).toContainText(&#39;1.0&#39;)
+
+  // Confirm and wait for blockchain
+  await page.locator(&#39;[data-testid=&quot;confirm-trade&quot;]&#39;).click()
+  await page.waitForResponse(
+    resp =&gt; resp.url().includes(&#39;/api/trade&#39;) &amp;&amp; resp.status() === 200,
+    { timeout: 30000 }
+  )
+
+  await expect(page.locator(&#39;[data-testid=&quot;trade-success&quot;]&#39;)).toBeVisible()
+})
+```
+</pre><details class="native-document" open><summary>Read resource instructions</summary><div class="prose native-content"><h5>E2E Testing Patterns</h5>
+<p>Comprehensive Playwright patterns for building stable, fast, and maintainable E2E test suites.</p>
+<h6>Test File Organization</h6>
+<p><pre><code>tests/
+├── e2e/
+│   ├── auth/
+│   │   ├── login.spec.ts
+│   │   ├── logout.spec.ts
+│   │   └── register.spec.ts
+│   ├── features/
+│   │   ├── browse.spec.ts
+│   │   ├── search.spec.ts
+│   │   └── create.spec.ts
+│   └── api/
+│       └── endpoints.spec.ts
+├── fixtures/
+│   ├── auth.ts
+│   └── data.ts
+└── playwright.config.ts</code></pre></p>
+<h6>Page Object Model (POM)</h6>
+<p><pre><code>import { Page, Locator } from &#39;@playwright/test&#39;
+
+export class ItemsPage {
+  readonly page: Page
+  readonly searchInput: Locator
+  readonly itemCards: Locator
+  readonly createButton: Locator
+
+  constructor(page: Page) {
+    this.page = page
+    this.searchInput = page.locator(&#39;[data-testid=&quot;search-input&quot;]&#39;)
+    this.itemCards = page.locator(&#39;[data-testid=&quot;item-card&quot;]&#39;)
+    this.createButton = page.locator(&#39;[data-testid=&quot;create-btn&quot;]&#39;)
+  }
+
+  async goto() {
+    await this.page.goto(&#39;/items&#39;)
+    await this.page.waitForLoadState(&#39;networkidle&#39;)
+  }
+
+  async search(query: string) {
+    await this.searchInput.fill(query)
+    await this.page.waitForResponse(resp =&gt; resp.url().includes(&#39;/api/search&#39;))
+    await this.page.waitForLoadState(&#39;networkidle&#39;)
+  }
+
+  async getItemCount() {
+    return await this.itemCards.count()
+  }
+}</code></pre></p>
+<h6>Test Structure</h6>
+<p><pre><code>import { test, expect } from &#39;@playwright/test&#39;
+import { ItemsPage } from &#39;../../pages/ItemsPage&#39;
+
+test.describe(&#39;Item Search&#39;, () =&gt; {
+  let itemsPage: ItemsPage
+
+  test.beforeEach(async ({ page }) =&gt; {
+    itemsPage = new ItemsPage(page)
+    await itemsPage.goto()
+  })
+
+  test(&#39;should search by keyword&#39;, async ({ page }) =&gt; {
+    await itemsPage.search(&#39;test&#39;)
+
+    const count = await itemsPage.getItemCount()
+    expect(count).toBeGreaterThan(0)
+
+    await expect(itemsPage.itemCards.first()).toContainText(/test/i)
+    await page.screenshot({ path: &#39;artifacts/search-results.png&#39; })
+  })
+
+  test(&#39;should handle no results&#39;, async ({ page }) =&gt; {
+    await itemsPage.search(&#39;xyznonexistent123&#39;)
+
+    await expect(page.locator(&#39;[data-testid=&quot;no-results&quot;]&#39;)).toBeVisible()
+    expect(await itemsPage.getItemCount()).toBe(0)
+  })
+})</code></pre></p>
+<h6>Playwright Configuration</h6>
+<p><pre><code>import { defineConfig, devices } from &#39;@playwright/test&#39;
+
+export default defineConfig({
+  testDir: &#39;./tests/e2e&#39;,
+  fullyParallel: true,
+  forbidOnly: !!process.env.CI,
+  retries: process.env.CI ? 2 : 0,
+  workers: process.env.CI ? 1 : undefined,
+  reporter: [
+    [&#39;html&#39;, { outputFolder: &#39;playwright-report&#39; }],
+    [&#39;junit&#39;, { outputFile: &#39;playwright-results.xml&#39; }],
+    [&#39;json&#39;, { outputFile: &#39;playwright-results.json&#39; }]
+  ],
+  use: {
+    baseURL: process.env.BASE_URL || &#39;http://localhost:3000&#39;,
+    trace: &#39;on-first-retry&#39;,
+    screenshot: &#39;only-on-failure&#39;,
+    video: &#39;retain-on-failure&#39;,
+    actionTimeout: 10000,
+    navigationTimeout: 30000,
+  },
+  projects: [
+    { name: &#39;chromium&#39;, use: { ...devices[&#39;Desktop Chrome&#39;] } },
+    { name: &#39;firefox&#39;, use: { ...devices[&#39;Desktop Firefox&#39;] } },
+    { name: &#39;webkit&#39;, use: { ...devices[&#39;Desktop Safari&#39;] } },
+    { name: &#39;mobile-chrome&#39;, use: { ...devices[&#39;Pixel 5&#39;] } },
+  ],
+  webServer: {
+    command: &#39;npm run dev&#39;,
+    url: &#39;http://localhost:3000&#39;,
+    reuseExistingServer: !process.env.CI,
+    timeout: 120000,
+  },
+})</code></pre></p>
+<h6>Flaky Test Patterns</h6>
+<h6>Quarantine</h6>
+<p><pre><code>test(&#39;flaky: complex search&#39;, async ({ page }) =&gt; {
+  test.fixme(true, &#39;Flaky - Issue #123&#39;)
+  // test code...
+})
+
+test(&#39;conditional skip&#39;, async ({ page }) =&gt; {
+  test.skip(process.env.CI, &#39;Flaky in CI - Issue #123&#39;)
+  // test code...
+})</code></pre></p>
+<h6>Identify Flakiness</h6>
+<p><pre><code>npx playwright test tests/search.spec.ts --repeat-each=10
+npx playwright test tests/search.spec.ts --retries=3</code></pre></p>
+<h6>Common Causes &amp; Fixes</h6>
+<p><strong>Race conditions:</strong></p>
+<p><pre><code>// Bad: assumes element is ready
+await page.click(&#39;[data-testid=&quot;button&quot;]&#39;)
+
+// Good: auto-wait locator
+await page.locator(&#39;[data-testid=&quot;button&quot;]&#39;).click()</code></pre></p>
+<p><strong>Network timing:</strong></p>
+<p><pre><code>// Bad: arbitrary timeout
+await page.waitForTimeout(5000)
+
+// Good: wait for specific condition
+await page.waitForResponse(resp =&gt; resp.url().includes(&#39;/api/data&#39;))</code></pre></p>
+<p><strong>Animation timing:</strong></p>
+<p><pre><code>// Bad: click during animation
+await page.click(&#39;[data-testid=&quot;menu-item&quot;]&#39;)
+
+// Good: wait for stability
+await page.locator(&#39;[data-testid=&quot;menu-item&quot;]&#39;).waitFor({ state: &#39;visible&#39; })
+await page.waitForLoadState(&#39;networkidle&#39;)
+await page.locator(&#39;[data-testid=&quot;menu-item&quot;]&#39;).click()</code></pre></p>
+<h6>Artifact Management</h6>
+<h6>Screenshots</h6>
+<p><pre><code>await page.screenshot({ path: &#39;artifacts/after-login.png&#39; })
+await page.screenshot({ path: &#39;artifacts/full-page.png&#39;, fullPage: true })
+await page.locator(&#39;[data-testid=&quot;chart&quot;]&#39;).screenshot({ path: &#39;artifacts/chart.png&#39; })</code></pre></p>
+<h6>Traces</h6>
+<p><pre><code>await browser.startTracing(page, {
+  path: &#39;artifacts/trace.json&#39;,
+  screenshots: true,
+  snapshots: true,
+})
+// ... test actions ...
+await browser.stopTracing()</code></pre></p>
+<h6>Video</h6>
+<p><pre><code>// In playwright.config.ts
+use: {
+  video: &#39;retain-on-failure&#39;,
+  videosPath: &#39;artifacts/videos/&#39;
+}</code></pre></p>
+<h6>CI/CD Integration</h6>
+<p><pre><code># .github/workflows/e2e.yml
+name: E2E Tests
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - run: npx playwright install --with-deps
+      - run: npx playwright test
+        env:
+          BASE_URL: ${{ vars.STAGING_URL }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 30</code></pre></p>
+<h6>Test Report Template</h6>
+<p><pre><code># E2E Test Report
+
+**Date:** YYYY-MM-DD HH:MM
+**Duration:** Xm Ys
+**Status:** PASSING / FAILING
+
+## Summary
+- Total: X | Passed: Y (Z%) | Failed: A | Flaky: B | Skipped: C
+
+## Failed Tests
+
+### test-name
+**File:** `tests/e2e/feature.spec.ts:45`
+**Error:** Expected element to be visible
+**Screenshot:** artifacts/failed.png
+**Recommended Fix:** [description]
+
+## Artifacts
+- HTML Report: playwright-report/index.html
+- Screenshots: artifacts/*.png
+- Videos: artifacts/videos/*.webm
+- Traces: artifacts/*.zip</code></pre></p>
+<h6>Wallet / Web3 Testing</h6>
+<p><pre><code>test(&#39;wallet connection&#39;, async ({ page, context }) =&gt; {
+  // Mock wallet provider
+  await context.addInitScript(() =&gt; {
+    window.ethereum = {
+      isMetaMask: true,
+      request: async ({ method }) =&gt; {
+        if (method === &#39;eth_requestAccounts&#39;)
+          return [&#39;0x1234567890123456789012345678901234567890&#39;]
+        if (method === &#39;eth_chainId&#39;) return &#39;0x1&#39;
+      }
+    }
+  })
+
+  await page.goto(&#39;/&#39;)
+  await page.locator(&#39;[data-testid=&quot;connect-wallet&quot;]&#39;).click()
+  await expect(page.locator(&#39;[data-testid=&quot;wallet-address&quot;]&#39;)).toContainText(&#39;0x1234&#39;)
+})</code></pre></p>
+<h6>Financial / Critical Flow Testing</h6>
+<p><pre><code>test(&#39;trade execution&#39;, async ({ page }) =&gt; {
+  // Skip on production, real money
+  test.skip(process.env.NODE_ENV === &#39;production&#39;, &#39;Skip on production&#39;)
+
+  await page.goto(&#39;/markets/test-market&#39;)
+  await page.locator(&#39;[data-testid=&quot;position-yes&quot;]&#39;).click()
+  await page.locator(&#39;[data-testid=&quot;trade-amount&quot;]&#39;).fill(&#39;1.0&#39;)
+
+  // Verify preview
+  const preview = page.locator(&#39;[data-testid=&quot;trade-preview&quot;]&#39;)
+  await expect(preview).toContainText(&#39;1.0&#39;)
+
+  // Confirm and wait for blockchain
+  await page.locator(&#39;[data-testid=&quot;confirm-trade&quot;]&#39;).click()
+  await page.waitForResponse(
+    resp =&gt; resp.url().includes(&#39;/api/trade&#39;) &amp;&amp; resp.status() === 200,
+    { timeout: 30000 }
+  )
+
+  await expect(page.locator(&#39;[data-testid=&quot;trade-success&quot;]&#39;)).toBeVisible()
+})</code></pre></p></div></details>
+
+<div class="related-section"><h2>Useful alongside this</h2><p>Related by collection, topic, or format.</p><div class="related-list"><article class="shelf-card"><a href="../../../skills/addyosmani/browser-testing-with-devtools/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>browser testing with devtools</h3><p>Tests in real browsers via Chrome DevTools MCP</p><div class="shelf-card-meta">addyosmani/agent-skills<span>MIT</span></div></a></article><article class="shelf-card"><a href="../../../skills/addyosmani/idea-refine/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>idea refine</h3><p>Refines raw ideas into sharp, actionable concepts through structured divergent and convergent thinking</p><div class="shelf-card-meta">addyosmani/agent-skills<span>MIT</span></div></a></article><article class="shelf-card"><a href="../../../skills/addyosmani/test-driven-development/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>test driven development</h3><p>Drives development with tests</p><div class="shelf-card-meta">addyosmani/agent-skills<span>MIT</span></div></a></article></div></div></div>
+<aside class="resource-facts"><h2>Source notes</h2><dl><div><dt>Author / source</dt><dd><a href="https://github.com/affaan-m/everything-claude-code" rel="noopener">Affaan Mustafa ↗</a></dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Catalog status</dt><dd>stable</dd></div><div><dt>Resource ID</dt><dd><code>everything-claude-code/e2e-testing</code></dd></div><div><dt>Native path</dt><dd><code>skills/everything-claude-code/e2e-testing/SKILL.md</code></dd></div><div><dt>Recorded static scan</dt><dd>0 findings across 2 files in the recorded scan</dd></div></dl><p class="section-note">A static scan does not certify runtime safety or task quality.</p><a class="product-text-link" href="../../../security.json">Read scan evidence ↗</a><a class="product-text-link" href="../../../about/index.html">Understand the checks →</a><a class="product-text-link" href="https://github.com/affaan-m/everything-claude-code" rel="noopener">View upstream ↗</a></aside></div></section></main>
+<footer class="product-footer"><div class="wrap"><div class="footer-library-top"><a class="wordmark" href="../../../index.html"><span class="brand-square" aria-hidden="true"></span>aidentity.</a><p>A useful resource for your next task.</p><a href="../../../setup/index.html">Find a setup →</a></div><div class="footer-product-bottom"><p>© 2026 Aidentity contributors. Resources retain their upstream licenses.</p><div><a href="../../../catalog.json">Catalog JSON</a><a href="../../../collections.json">Collections JSON</a><a href="../../../llms.txt">llms.txt</a><a href="../../../sources/index.html">Source credits</a></div></div></div></footer>
+<script src="../../../assets/app.js?v=mx3bjujj" defer></script><script src="../../../assets/product.js?v=mx3bjujj" defer></script>
+</body></html>

@@ -4,12 +4,12 @@ title: "Growth marketer AI Agent Setup Playbook (Individual & Enterprise)"
 description: "Acquisition, ads, CRO, analytics, email, launch and retention. Verified skills, rules, subagents, and safety hooks for Claude Code, Cursor, Codex, and Gemini CLI."
 resource: https://akshatnaruka.github.io/aidentity/playbooks/marketer/
 tags: [marketer, growth, ads, analytics, cro, email, playbook, agent-setup]
-timestamp: 2026-11-27
+timestamp: 2026-11-30
 ---
 
 # Growth marketer AI Agent Setup Playbook (Individual & Enterprise)
 
-**Definition:** The **Growth marketer AI Agent Playbook** configures any coding agent (Claude Code, Cursor, Codex, Gemini CLI, OpenCode, or GitHub Copilot) for acquisition, ads, cro, analytics, email, launch and retention. It installs 13 SHA-256 security-verified skills in the Individual profile and 17 skills plus 4 runtime guardrails in the Enterprise profile.
+**Definition:** The **Growth marketer AI Agent Playbook** provides a role-based resource setup for Claude Code, Cursor, Codex, Gemini CLI, OpenCode, or GitHub Copilot for acquisition, ads, cro, analytics, email, launch and retention. It proposes 13 skills in the Individual profile and 17 skills in the Enterprise profile. Recorded static scans and file digests are evidence, not runtime protection. Native rules, agent definitions, and hooks differ by client.
 
 ## Quick Commands
 

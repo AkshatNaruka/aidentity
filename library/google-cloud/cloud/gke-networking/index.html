@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-buttons="solid" data-motion="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="page-type" content="software"><meta name="site-kind" content="software">
+<title>gke networking | Aidentity</title>
+<meta name="description" content="Plans, configures, and manages core GKE cluster networking. Covers private clusters, VPC-native configurations, DNS, node egress, Dataplane V2, and IP planning.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://akshatnaruka.github.io/aidentity/skills/google-cloud/cloud/gke-networking/">
+<meta property="og:site_name" content="Aidentity"><meta property="og:type" content="website">
+<meta property="og:title" content="gke networking | Aidentity"><meta property="og:description" content="Plans, configures, and manages core GKE cluster networking. Covers private clusters, VPC-native configurations, DNS, node egress, Dataplane V2, and IP planning. Use when designing GKE networking layouts, configuring private clusters, setting up Dataplane V2, planning GKE IP ranges, or managing VPC- native cluster modes. Don&#39;t use for application ingress, load balancing, or service networking (use gke-service-networking instead).">
+<meta property="og:url" content="https://akshatnaruka.github.io/aidentity/skills/google-cloud/cloud/gke-networking/"><meta property="og:image" content="https://akshatnaruka.github.io/aidentity/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aidentity: a resource library for your AI agents">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="gke networking | Aidentity">
+<meta name="twitter:description" content="Plans, configures, and manages core GKE cluster networking. Covers private clusters, VPC-native configurations, DNS, node egress, Dataplane V2, and IP planning. Use when designing GKE networking layouts, configuring private clusters, setting up Dataplane V2, planning GKE IP ranges, or managing VPC- native cluster modes. Don&#39;t use for application ingress, load balancing, or service networking (use gke-service-networking instead)."><meta name="twitter:image" content="https://akshatnaruka.github.io/aidentity/assets/og.png">
+<meta name="theme-color" content="#f7f4ed">
+<link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../../assets/apple-touch-icon.png"><link rel="manifest" href="../../../../manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Aidentity updates" href="../../../../feed.xml">
+<link rel="ai-catalog" href="../../../../.well-known/ai-catalog.json"><link rel="service-desc" href="../../../../openapi.json" type="application/json">
+<link rel="alternate" type="text/plain" href="../../../../llms.txt">
+<link rel="preload" href="../../../../assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("m-enter")</script>
+<link rel="stylesheet" href="../../../../assets/style.css?v=mx3bjujj"><link rel="stylesheet" href="../../../../assets/product.css?v=mx3bjujj"><link rel="stylesheet" href="../../../../assets/workbench.css?v=mx3bjujj">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Aidentity","url":"https://akshatnaruka.github.io/aidentity/","description":"Plans, configures, and manages core GKE cluster networking. Covers private clusters, VPC-native configurations, DNS, node egress, Dataplane V2, and IP planning. Use when designing GKE networking layouts, configuring private clusters, setting up Dataplane V2, planning GKE IP ranges, or managing VPC- native cluster modes. Don't use for application ingress, load balancing, or service networking (use gke-service-networking instead).","potentialAction":{"@type":"SearchAction","target":"https://akshatnaruka.github.io/aidentity/library/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+</head>
+<body class="product-site" data-page="library">
+<header class="site-head nav" id="site-head"><div class="site-head-inner"><a class="skip skip-link" href="#main">Skip to content</a><a class="wordmark" href="../../../../index.html"><span class="brand-square" aria-hidden="true"></span>aidentity<span class="brand-period">.</span></a><span class="header-context">The agent resource library</span><div class="nav-actions"><a class="header-search" href="../../../../library/index.html" aria-label="Search resources"><span aria-hidden="true">⌕</span> Search <kbd>/</kbd></a><a class="nav-github" href="https://github.com/AkshatNaruka/aidentity" rel="noopener">GitHub ↗</a><button type="button" class="product-menu" id="nav-mobile-toggle" aria-label="Open navigation" aria-controls="site-nav" aria-expanded="false">Menu</button></div></div></header>
+<nav class="site-nav library-rail" id="site-nav" aria-label="Primary"><div class="rail-group"><p class="rail-label">Workspace</p><a href="../../../../index.html"><span class="rail-icon" aria-hidden="true">◈</span><span>Discover</span></a><a href="../../../../library/index.html" aria-current="page"><span class="rail-icon" aria-hidden="true">▤</span><span>All resources</span><span class="rail-count">640</span></a><a href="../../../../collections/index.html"><span class="rail-icon" aria-hidden="true">▦</span><span>Collections</span><span class="rail-count">6</span></a><a href="../../../../powers/index.html"><span class="rail-icon" aria-hidden="true">↗</span><span>Task guides</span><span class="rail-count">3</span></a><a href="../../../../library/index.html?view=saved"><span class="rail-icon" aria-hidden="true">☆</span><span>Saved resources</span></a></div><div class="rail-group"><p class="rail-label">Browse by format</p><a href="../../../../library/index.html?type=skill"><span class="rail-icon" aria-hidden="true">◇</span><span>Skills</span><span class="rail-count">534</span></a><a href="../../../../library/index.html?type=agent"><span class="rail-icon" aria-hidden="true">◎</span><span>Agents</span><span class="rail-count">34</span></a><a href="../../../../library/index.html?type=prompt"><span class="rail-icon" aria-hidden="true">≋</span><span>Prompts</span><span class="rail-count">28</span></a><a href="../../../../library/index.html?type=rule"><span class="rail-icon" aria-hidden="true">≡</span><span>Rules</span><span class="rail-count">5</span></a><a href="../../../../library/index.html?type=template"><span class="rail-icon" aria-hidden="true">▧</span><span>Templates</span><span class="rail-count">3</span></a><a href="../../../../library/index.html?type=tool"><span class="rail-icon" aria-hidden="true">⌘</span><span>Tools</span><span class="rail-count">12</span></a></div><div class="rail-group"><p class="rail-label">Use the library</p><a href="../../../../setup/index.html"><span class="rail-icon" aria-hidden="true">↳</span><span>Setup preview</span></a><a href="../../../../download/index.html"><span class="rail-icon" aria-hidden="true">↓</span><span>Local manager</span></a><a href="../../../../playbooks/index.html"><span class="rail-icon" aria-hidden="true">⊞</span><span>Role playbooks</span></a><a href="../../../../guides/index.html"><span class="rail-icon" aria-hidden="true">☷</span><span>Guides</span></a><a href="../../../../sources/index.html"><span class="rail-icon" aria-hidden="true">↖</span><span>Sources & licenses</span></a></div><div class="rail-connect"><span class="availability-dot" aria-hidden="true"></span><strong>Bring your own agent.</strong><p>The same catalog via CLI and MCP.</p><a href="../../../../for-agents/index.html">Connect your agent →</a></div><div class="rail-bottom"><a href="https://github.com/AkshatNaruka/aidentity/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="../../../../about/index.html">About</a></div></nav>
+<main id="main"><section class="utility-hero resource-title"><div class="wrap"><a class="breadcrumb-link" href="../../../../library/index.html">Library</a><span class="breadcrumb-divider" aria-hidden="true">/</span><a class="breadcrumb-link" href="../../../../library/index.html?type=skill">skill</a><div class="detail-heading"><div><p class="product-eyebrow">google/skills</p><h1>gke networking</h1><p class="product-lead">Plans, configures, and manages core GKE cluster networking. Covers private clusters, VPC-native configurations, DNS, node egress, Dataplane V2, and IP planning. Use when designing GKE networking layouts, configuring private clusters, setting up Dataplane V2, planning GKE IP ranges, or managing VPC- native cluster modes. Don&#39;t use for application ingress, load balancing, or service networking (use gke-service-networking instead).</p><div class="detail-tags"><span class="resource-kind">skill</span><span>Apache-2.0</span><span>Hosted resource</span></div></div><button data-js-only class="save-resource detail-save" type="button" data-detail-save="google-cloud/cloud/gke-networking" aria-pressed="false">Save resource</button></div><p id="detail-save-status" class="selection-message" role="status"></p></div></section>
+<section class="resource-detail"><div class="wrap resource-detail-grid"><div class="resource-content"><div class="usage-panel"><p class="product-eyebrow">How to use this skill</p><h2>Preview the skill installation</h2><p>Choose a client and copy the dry-run command. Run it from your project, then inspect the proposed files.</p><dl class="usage-destination"><div><dt>Where it goes</dt><dd>Your client’s skill directory</dd></div><div><dt>What to check</dt><dd>Remove --dry-run only after reviewing the preview. Follow your project instructions.</dd></div></dl><label class="client-label" for="resource-agent">Your agent<select id="resource-agent"><option value="claude">Claude Code</option><option value="codex">Codex</option><option value="cursor">Cursor</option><option value="gemini">Gemini CLI</option><option value="opencode">OpenCode</option><option value="copilot">GitHub Copilot</option></select></label><div id="resource-install" data-install-base="npx aidentity add google-cloud/cloud/gke-networking"><div class="product-command"><pre><code>npx aidentity add google-cloud/cloud/gke-networking --agent claude --dry-run</code></pre><button type="button" class="copy-control" data-copy="npx aidentity add google-cloud/cloud/gke-networking --agent claude --dry-run">Copy preview command</button></div></div><p class="section-note">Run in your project terminal. A file destination does not establish runtime compatibility.</p></div>
+<div class="native-file-head"><div><h2>The native file</h2><p>skills/google-cloud/cloud/gke-networking/SKILL.md</p></div><button type="button" class="copy-control" data-copy-target="#native-file">Copy native text</button></div><p class="section-note"><a href="source.txt">Read the native file →</a> · Review these instructions before using them.</p><pre id="native-file" hidden>---
+name: gke-networking
+description: &gt;-
+  Plans, configures, and manages core GKE cluster networking. Covers private
+  clusters, VPC-native configurations, DNS, node egress, Dataplane V2, and
+  IP planning. Use when designing GKE networking layouts, configuring private
+  clusters, setting up Dataplane V2, planning GKE IP ranges, or managing VPC-
+  native cluster modes. Don&#39;t use for application ingress, load balancing, or
+  service networking (use gke-service-networking instead).
+metadata:
+  category: Networking
+---
+
+# GKE Networking
+
+This reference covers networking configuration for GKE clusters. The golden path
+enforces private, VPC-native clusters with Dataplane V2.
+
+&gt; **MCP Tools:** `get_cluster`, `update_cluster`, `apply_k8s_manifest`,
+&gt; `get_k8s_resource`
+
+## Golden Path Networking Defaults
+
+Setting                                                              | Golden Path Value                  | Day-0/1 | Notes
+-------------------------------------------------------------------- | ---------------------------------- | ------- | -----
+`privateClusterConfig.enablePrivateNodes`                            | `true`                             | Day-0   | Nodes have no public IPs
+`masterAuthorizedNetworksConfig.privateEndpointEnforcementEnabled`   | `true`                             | Day-0   | Control plane only reachable via private endpoint or DNS
+`controlPlaneEndpointsConfig.dnsEndpointConfig.allowExternalTraffic` | `true`                             | Day-0   | Allows DNS-based access from outside VPC
+`networkConfig.datapathProvider`                                     | `ADVANCED_DATAPATH` (Dataplane V2) | Day-0   | eBPF-based, built-in Network Policy
+`networkConfig.dnsConfig.clusterDns`                                 | `CLOUD_DNS`                        | Day-0   | Managed DNS, more reliable than kube-dns
+`networkConfig.enableIntraNodeVisibility`                            | `true`                             | Day-1   | VPC Flow Logs for intra-node traffic
+`ipAllocationPolicy.autoIpamConfig.enabled`                          | `true`                             | Day-0   | Automatic IP range management
+`ipAllocationPolicy.createSubnetwork`                                | `true`                             | Day-0   | Auto-create dedicated subnet
+`defaultMaxPodsConstraint.maxPodsPerNode`                            | `48`                               | Day-0   | Conservative default; 110 for high density
+
+## Private Cluster Access Patterns
+
+The golden path creates a private cluster. Users access it via:
+
+1.  **DNS endpoint (default)**: `allowExternalTraffic: true` enables access via
+    the cluster&#39;s DNS endpoint from outside the VPC. No VPN required.
+2.  **Private endpoint**: Direct access from within the VPC or via Cloud
+    VPN/Interconnect.
+3.  **Authorized networks**: Add specific CIDRs to
+    `masterAuthorizedNetworksConfig` for IP-based access control.
+
+```bash
+# Access private cluster via DNS endpoint (golden path default)
+gcloud container clusters get-credentials {cluster_name} \
+  --region {region} --dns-endpoint \
+  --quiet
+
+# Access via private endpoint (from within VPC)
+gcloud container clusters get-credentials {cluster_name} \
+  --region {region} --internal-ip \
+  --quiet
+```
+
+## Bring-Your-Own VPC/Subnet
+
+If the customer has existing network infrastructure:
+
+```bash
+gcloud container clusters create-auto {cluster_name} \
+  --region {region} \
+  --network {vpc_name} \
+  --subnetwork {subnet_name} \
+  --cluster-secondary-range-name {pod_range} \
+  --services-secondary-range-name {svc_range} \
+  --enable-private-nodes \
+  --enable-master-authorized-networks \
+  --quiet
+```
+
+&gt; **Day-0 Warning**: VPC, subnet, and IP ranges cannot be changed after cluster
+&gt; creation.
+
+## VPC-Native Mode Benefits
+
+VPC-native clusters route traffic natively using GCP Alias IP ranges. Key
+benefits to cover:
+
+1.  **Scalability**: Traffic routes natively inside the VPC, bypassing the need
+    for custom routes and avoiding custom route limit bottlenecks.
+2.  **Direct VPC Integration**: Direct resource integration across GCP networks
+    without complex bridging or routing tunnels.
+3.  **Avoiding IP Exhaustion**: Supports discontiguous IP ranges and optimizes
+    allocation, reducing the risk of exhausting subnet IP ranges.
+
+## IP Planning
+
+| Resource      | Golden Path  | Notes                                      |
+| ------------- | ------------ | ------------------------------------------ |
+| Pod CIDR      | `/17` (auto) | ~32K pod IPs; size based on maxPodsPerNode |
+| Service CIDR  | `/20` (auto) | ~4K service IPs                            |
+| Node subnet   | auto-created | /20 recommended for growth                 |
+| Max pods/node | 48           | Each node gets a /25 pod range; set to 110 |
+:               :              : for /24 per node                           :
+
+**Pod CIDR sizing rule of thumb:**
+
+-   `maxPodsPerNode=48` -&gt; each node uses a `/25` (128 IPs) from pod CIDR
+-   `maxPodsPerNode=110` -&gt; each node uses a `/24` (256 IPs) from pod CIDR
+-   Larger maxPodsPerNode = fewer nodes fit in a given CIDR
+
+## Egress
+
+-   Default: nodes use Cloud NAT for outbound internet access (private nodes
+    have no public IPs) to allow private nodes to reach the internet without
+    public IP exposure.
+-   For static egress IPs: configure Cloud NAT with manual IP allocation to
+    maintain a consistent source IP for external allowlists or partner
+    firewalls.
+-   For restricted egress: route through a firewall appliance via custom routes
+    to inspect and filter outbound traffic according to organization security
+    policies.
+
+## Network Policy
+
+Dataplane V2 (golden path) provides built-in Network Policy enforcement — no
+additional addon needed. Apply default-deny per namespace, then allow specific
+flows.
+
+&gt; See the `gke-workload-security` skill for default-deny policy and the
+&gt; `gke-multitenancy` skill for per-team allow policies.
+</pre><details class="native-document" open><summary>Read resource instructions</summary><div class="prose native-content"><h5>GKE Networking</h5>
+<p>This reference covers networking configuration for GKE clusters. The golden path</p>
+<p>enforces private, VPC-native clusters with Dataplane V2.</p>
+<p>&gt; <strong>MCP Tools:</strong> <code>get_cluster</code>, <code>update_cluster</code>, <code>apply_k8s_manifest</code>,</p>
+<p>&gt; <code>get_k8s_resource</code></p>
+<h6>Golden Path Networking Defaults</h6>
+<p>Setting                                                              | Golden Path Value                  | Day-0/1 | Notes</p>
+<p>-------------------------------------------------------------------- | ---------------------------------- | ------- | -----</p>
+<p><code>privateClusterConfig.enablePrivateNodes</code>                            | <code>true</code>                             | Day-0   | Nodes have no public IPs</p>
+<p><code>masterAuthorizedNetworksConfig.privateEndpointEnforcementEnabled</code>   | <code>true</code>                             | Day-0   | Control plane only reachable via private endpoint or DNS</p>
+<p><code>controlPlaneEndpointsConfig.dnsEndpointConfig.allowExternalTraffic</code> | <code>true</code>                             | Day-0   | Allows DNS-based access from outside VPC</p>
+<p><code>networkConfig.datapathProvider</code>                                     | <code>ADVANCED_DATAPATH</code> (Dataplane V2) | Day-0   | eBPF-based, built-in Network Policy</p>
+<p><code>networkConfig.dnsConfig.clusterDns</code>                                 | <code>CLOUD_DNS</code>                        | Day-0   | Managed DNS, more reliable than kube-dns</p>
+<p><code>networkConfig.enableIntraNodeVisibility</code>                            | <code>true</code>                             | Day-1   | VPC Flow Logs for intra-node traffic</p>
+<p><code>ipAllocationPolicy.autoIpamConfig.enabled</code>                          | <code>true</code>                             | Day-0   | Automatic IP range management</p>
+<p><code>ipAllocationPolicy.createSubnetwork</code>                                | <code>true</code>                             | Day-0   | Auto-create dedicated subnet</p>
+<p><code>defaultMaxPodsConstraint.maxPodsPerNode</code>                            | <code>48</code>                               | Day-0   | Conservative default; 110 for high density</p>
+<h6>Private Cluster Access Patterns</h6>
+<p>The golden path creates a private cluster. Users access it via:</p>
+<ol>
+<li><strong>DNS endpoint (default)</strong>: <code>allowExternalTraffic: true</code> enables access via</li>
+</ol>
+<p>    the cluster&#39;s DNS endpoint from outside the VPC. No VPN required.</p>
+<ol>
+<li><strong>Private endpoint</strong>: Direct access from within the VPC or via Cloud</li>
+</ol>
+<p>    VPN/Interconnect.</p>
+<ol>
+<li><strong>Authorized networks</strong>: Add specific CIDRs to</li>
+</ol>
+<p>    <code>masterAuthorizedNetworksConfig</code> for IP-based access control.</p>
+<p><pre><code># Access private cluster via DNS endpoint (golden path default)
+gcloud container clusters get-credentials {cluster_name} \
+  --region {region} --dns-endpoint \
+  --quiet
+
+# Access via private endpoint (from within VPC)
+gcloud container clusters get-credentials {cluster_name} \
+  --region {region} --internal-ip \
+  --quiet</code></pre></p>
+<h6>Bring-Your-Own VPC/Subnet</h6>
+<p>If the customer has existing network infrastructure:</p>
+<p><pre><code>gcloud container clusters create-auto {cluster_name} \
+  --region {region} \
+  --network {vpc_name} \
+  --subnetwork {subnet_name} \
+  --cluster-secondary-range-name {pod_range} \
+  --services-secondary-range-name {svc_range} \
+  --enable-private-nodes \
+  --enable-master-authorized-networks \
+  --quiet</code></pre></p>
+<p>&gt; <strong>Day-0 Warning</strong>: VPC, subnet, and IP ranges cannot be changed after cluster</p>
+<p>&gt; creation.</p>
+<h6>VPC-Native Mode Benefits</h6>
+<p>VPC-native clusters route traffic natively using GCP Alias IP ranges. Key</p>
+<p>benefits to cover:</p>
+<ol>
+<li><strong>Scalability</strong>: Traffic routes natively inside the VPC, bypassing the need</li>
+</ol>
+<p>    for custom routes and avoiding custom route limit bottlenecks.</p>
+<ol>
+<li><strong>Direct VPC Integration</strong>: Direct resource integration across GCP networks</li>
+</ol>
+<p>    without complex bridging or routing tunnels.</p>
+<ol>
+<li><strong>Avoiding IP Exhaustion</strong>: Supports discontiguous IP ranges and optimizes</li>
+</ol>
+<p>    allocation, reducing the risk of exhausting subnet IP ranges.</p>
+<h6>IP Planning</h6>
+<table><thead><tr><th>Resource</th><th>Golden Path</th><th>Notes</th></tr></thead><tbody>
+<tr><td>Pod CIDR</td><td><code>/17</code> (auto)</td><td>~32K pod IPs; size based on maxPodsPerNode</td></tr>
+<tr><td>Service CIDR</td><td><code>/20</code> (auto)</td><td>~4K service IPs</td></tr>
+<tr><td>Node subnet</td><td>auto-created</td><td>/20 recommended for growth</td></tr>
+<tr><td>Max pods/node</td><td>48</td><td>Each node gets a /25 pod range; set to 110</td></tr>
+</tbody></table>
+<p>:               :              : for /24 per node                           :</p>
+<p><strong>Pod CIDR sizing rule of thumb:</strong></p>
+<ul>
+<li><code>maxPodsPerNode=48</code> -&gt; each node uses a <code>/25</code> (128 IPs) from pod CIDR</li>
+<li><code>maxPodsPerNode=110</code> -&gt; each node uses a <code>/24</code> (256 IPs) from pod CIDR</li>
+<li>Larger maxPodsPerNode = fewer nodes fit in a given CIDR</li>
+</ul>
+<h6>Egress</h6>
+<ul>
+<li>Default: nodes use Cloud NAT for outbound internet access (private nodes</li>
+</ul>
+<p>    have no public IPs) to allow private nodes to reach the internet without</p>
+<p>    public IP exposure.</p>
+<ul>
+<li>For static egress IPs: configure Cloud NAT with manual IP allocation to</li>
+</ul>
+<p>    maintain a consistent source IP for external allowlists or partner</p>
+<p>    firewalls.</p>
+<ul>
+<li>For restricted egress: route through a firewall appliance via custom routes</li>
+</ul>
+<p>    to inspect and filter outbound traffic according to organization security</p>
+<p>    policies.</p>
+<h6>Network Policy</h6>
+<p>Dataplane V2 (golden path) provides built-in Network Policy enforcement, no</p>
+<p>additional addon needed. Apply default-deny per namespace, then allow specific</p>
+<p>flows.</p>
+<p>&gt; See the <code>gke-workload-security</code> skill for default-deny policy and the</p>
+<p>&gt; <code>gke-multitenancy</code> skill for per-team allow policies.</p></div></details>
+
+<div class="related-section"><h2>Useful alongside this</h2><p>Related by collection, topic, or format.</p><div class="related-list"><article class="shelf-card"><a href="../../../../skills/google-cloud/cloud/agent-platform-alert-configuration/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>agent platform alert configuration</h3><p>Configures best-practice alerting policies for AI agents using OpenTelemetry (OTel) metrics, generating output as Terraform (.tf) configuration files</p><div class="shelf-card-meta">google/skills<span>Apache-2.0</span></div></a></article><article class="shelf-card"><a href="../../../../skills/google-cloud/cloud/agent-platform-deploy/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>agent platform deploy</h3><p>Deploy open models or custom weights from Model Garden to Agent Platform endpoints, check the status of an in-progress deployment operation, or clean up resources by undeploying models and deleting endpoints</p><div class="shelf-card-meta">google/skills<span>Apache-2.0</span></div></a></article><article class="shelf-card"><a href="../../../../skills/google-cloud/cloud/agent-platform-endpoint-management/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>agent platform endpoint management</h3><p>Manages Agent Platform serving endpoints</p><div class="shelf-card-meta">google/skills<span>Apache-2.0</span></div></a></article></div></div></div>
+<aside class="resource-facts"><h2>Source notes</h2><dl><div><dt>Author / source</dt><dd><a href="https://github.com/google/skills" rel="noopener">Google LLC ↗</a></dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Catalog status</dt><dd>stable</dd></div><div><dt>Resource ID</dt><dd><code>google-cloud/cloud/gke-networking</code></dd></div><div><dt>Native path</dt><dd><code>skills/google-cloud/cloud/gke-networking/SKILL.md</code></dd></div><div><dt>Recorded static scan</dt><dd>0 findings across 1 files in the recorded scan</dd></div></dl><p class="section-note">A static scan does not certify runtime safety or task quality.</p><a class="product-text-link" href="../../../../security.json">Read scan evidence ↗</a><a class="product-text-link" href="../../../../about/index.html">Understand the checks →</a><a class="product-text-link" href="https://github.com/google/skills" rel="noopener">View upstream ↗</a></aside></div></section></main>
+<footer class="product-footer"><div class="wrap"><div class="footer-library-top"><a class="wordmark" href="../../../../index.html"><span class="brand-square" aria-hidden="true"></span>aidentity.</a><p>A useful resource for your next task.</p><a href="../../../../setup/index.html">Find a setup →</a></div><div class="footer-product-bottom"><p>© 2026 Aidentity contributors. Resources retain their upstream licenses.</p><div><a href="../../../../catalog.json">Catalog JSON</a><a href="../../../../collections.json">Collections JSON</a><a href="../../../../llms.txt">llms.txt</a><a href="../../../../sources/index.html">Source credits</a></div></div></div></footer>
+<script src="../../../../assets/app.js?v=mx3bjujj" defer></script><script src="../../../../assets/product.js?v=mx3bjujj" defer></script>
+</body></html>

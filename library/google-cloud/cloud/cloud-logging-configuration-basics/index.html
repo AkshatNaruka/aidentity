@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-buttons="solid" data-motion="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="page-type" content="software"><meta name="site-kind" content="software">
+<title>cloud logging configuration basics | Aidentity</title>
+<meta name="description" content="Configure single-project Google Cloud Logging: regional log buckets, log sinks, log views, restricting or hiding sensitive logs in the default view (_Default) f">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://akshatnaruka.github.io/aidentity/skills/google-cloud/cloud/cloud-logging-configuration-basics/">
+<meta property="og:site_name" content="Aidentity"><meta property="og:type" content="website">
+<meta property="og:title" content="cloud logging configuration basics | Aidentity"><meta property="og:description" content="Configure single-project Google Cloud Logging: regional log buckets, log sinks, log views, restricting or hiding sensitive logs in the default view (_Default) filter, IAM permissions for views (Logs View Accessor, IAM conditions), logs-based metrics, log exclusions, and sampling. Don&#39;t use for cross-project logging or multi-project setups.">
+<meta property="og:url" content="https://akshatnaruka.github.io/aidentity/skills/google-cloud/cloud/cloud-logging-configuration-basics/"><meta property="og:image" content="https://akshatnaruka.github.io/aidentity/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aidentity: a resource library for your AI agents">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="cloud logging configuration basics | Aidentity">
+<meta name="twitter:description" content="Configure single-project Google Cloud Logging: regional log buckets, log sinks, log views, restricting or hiding sensitive logs in the default view (_Default) filter, IAM permissions for views (Logs View Accessor, IAM conditions), logs-based metrics, log exclusions, and sampling. Don&#39;t use for cross-project logging or multi-project setups."><meta name="twitter:image" content="https://akshatnaruka.github.io/aidentity/assets/og.png">
+<meta name="theme-color" content="#f7f4ed">
+<link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../../assets/apple-touch-icon.png"><link rel="manifest" href="../../../../manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Aidentity updates" href="../../../../feed.xml">
+<link rel="ai-catalog" href="../../../../.well-known/ai-catalog.json"><link rel="service-desc" href="../../../../openapi.json" type="application/json">
+<link rel="alternate" type="text/plain" href="../../../../llms.txt">
+<link rel="preload" href="../../../../assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("m-enter")</script>
+<link rel="stylesheet" href="../../../../assets/style.css?v=mx3bjujj"><link rel="stylesheet" href="../../../../assets/product.css?v=mx3bjujj"><link rel="stylesheet" href="../../../../assets/workbench.css?v=mx3bjujj">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Aidentity","url":"https://akshatnaruka.github.io/aidentity/","description":"Configure single-project Google Cloud Logging: regional log buckets, log sinks, log views, restricting or hiding sensitive logs in the default view (_Default) filter, IAM permissions for views (Logs View Accessor, IAM conditions), logs-based metrics, log exclusions, and sampling. Don't use for cross-project logging or multi-project setups.","potentialAction":{"@type":"SearchAction","target":"https://akshatnaruka.github.io/aidentity/library/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+</head>
+<body class="product-site" data-page="library">
+<header class="site-head nav" id="site-head"><div class="site-head-inner"><a class="skip skip-link" href="#main">Skip to content</a><a class="wordmark" href="../../../../index.html"><span class="brand-square" aria-hidden="true"></span>aidentity<span class="brand-period">.</span></a><span class="header-context">The agent resource library</span><div class="nav-actions"><a class="header-search" href="../../../../library/index.html" aria-label="Search resources"><span aria-hidden="true">⌕</span> Search <kbd>/</kbd></a><a class="nav-github" href="https://github.com/AkshatNaruka/aidentity" rel="noopener">GitHub ↗</a><button type="button" class="product-menu" id="nav-mobile-toggle" aria-label="Open navigation" aria-controls="site-nav" aria-expanded="false">Menu</button></div></div></header>
+<nav class="site-nav library-rail" id="site-nav" aria-label="Primary"><div class="rail-group"><p class="rail-label">Workspace</p><a href="../../../../index.html"><span class="rail-icon" aria-hidden="true">◈</span><span>Discover</span></a><a href="../../../../library/index.html" aria-current="page"><span class="rail-icon" aria-hidden="true">▤</span><span>All resources</span><span class="rail-count">640</span></a><a href="../../../../collections/index.html"><span class="rail-icon" aria-hidden="true">▦</span><span>Collections</span><span class="rail-count">6</span></a><a href="../../../../powers/index.html"><span class="rail-icon" aria-hidden="true">↗</span><span>Task guides</span><span class="rail-count">3</span></a><a href="../../../../library/index.html?view=saved"><span class="rail-icon" aria-hidden="true">☆</span><span>Saved resources</span></a></div><div class="rail-group"><p class="rail-label">Browse by format</p><a href="../../../../library/index.html?type=skill"><span class="rail-icon" aria-hidden="true">◇</span><span>Skills</span><span class="rail-count">534</span></a><a href="../../../../library/index.html?type=agent"><span class="rail-icon" aria-hidden="true">◎</span><span>Agents</span><span class="rail-count">34</span></a><a href="../../../../library/index.html?type=prompt"><span class="rail-icon" aria-hidden="true">≋</span><span>Prompts</span><span class="rail-count">28</span></a><a href="../../../../library/index.html?type=rule"><span class="rail-icon" aria-hidden="true">≡</span><span>Rules</span><span class="rail-count">5</span></a><a href="../../../../library/index.html?type=template"><span class="rail-icon" aria-hidden="true">▧</span><span>Templates</span><span class="rail-count">3</span></a><a href="../../../../library/index.html?type=tool"><span class="rail-icon" aria-hidden="true">⌘</span><span>Tools</span><span class="rail-count">12</span></a></div><div class="rail-group"><p class="rail-label">Use the library</p><a href="../../../../setup/index.html"><span class="rail-icon" aria-hidden="true">↳</span><span>Setup preview</span></a><a href="../../../../download/index.html"><span class="rail-icon" aria-hidden="true">↓</span><span>Local manager</span></a><a href="../../../../playbooks/index.html"><span class="rail-icon" aria-hidden="true">⊞</span><span>Role playbooks</span></a><a href="../../../../guides/index.html"><span class="rail-icon" aria-hidden="true">☷</span><span>Guides</span></a><a href="../../../../sources/index.html"><span class="rail-icon" aria-hidden="true">↖</span><span>Sources & licenses</span></a></div><div class="rail-connect"><span class="availability-dot" aria-hidden="true"></span><strong>Bring your own agent.</strong><p>The same catalog via CLI and MCP.</p><a href="../../../../for-agents/index.html">Connect your agent →</a></div><div class="rail-bottom"><a href="https://github.com/AkshatNaruka/aidentity/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="../../../../about/index.html">About</a></div></nav>
+<main id="main"><section class="utility-hero resource-title"><div class="wrap"><a class="breadcrumb-link" href="../../../../library/index.html">Library</a><span class="breadcrumb-divider" aria-hidden="true">/</span><a class="breadcrumb-link" href="../../../../library/index.html?type=skill">skill</a><div class="detail-heading"><div><p class="product-eyebrow">google/skills</p><h1>cloud logging configuration basics</h1><p class="product-lead">Configure single-project Google Cloud Logging: regional log buckets, log sinks, log views, restricting or hiding sensitive logs in the default view (_Default) filter, IAM permissions for views (Logs View Accessor, IAM conditions), logs-based metrics, log exclusions, and sampling. Don&#39;t use for cross-project logging or multi-project setups.</p><div class="detail-tags"><span class="resource-kind">skill</span><span>Apache-2.0</span><span>Hosted resource</span></div></div><button data-js-only class="save-resource detail-save" type="button" data-detail-save="google-cloud/cloud/cloud-logging-configuration-basics" aria-pressed="false">Save resource</button></div><p id="detail-save-status" class="selection-message" role="status"></p></div></section>
+<section class="resource-detail"><div class="wrap resource-detail-grid"><div class="resource-content"><div class="usage-panel"><p class="product-eyebrow">How to use this skill</p><h2>Preview the skill installation</h2><p>Choose a client and copy the dry-run command. Run it from your project, then inspect the proposed files.</p><dl class="usage-destination"><div><dt>Where it goes</dt><dd>Your client’s skill directory</dd></div><div><dt>What to check</dt><dd>Remove --dry-run only after reviewing the preview. Follow your project instructions.</dd></div></dl><label class="client-label" for="resource-agent">Your agent<select id="resource-agent"><option value="claude">Claude Code</option><option value="codex">Codex</option><option value="cursor">Cursor</option><option value="gemini">Gemini CLI</option><option value="opencode">OpenCode</option><option value="copilot">GitHub Copilot</option></select></label><div id="resource-install" data-install-base="npx aidentity add google-cloud/cloud/cloud-logging-configuration-basics"><div class="product-command"><pre><code>npx aidentity add google-cloud/cloud/cloud-logging-configuration-basics --agent claude --dry-run</code></pre><button type="button" class="copy-control" data-copy="npx aidentity add google-cloud/cloud/cloud-logging-configuration-basics --agent claude --dry-run">Copy preview command</button></div></div><p class="section-note">Run in your project terminal. A file destination does not establish runtime compatibility.</p></div>
+<div class="native-file-head"><div><h2>The native file</h2><p>skills/google-cloud/cloud/cloud-logging-configuration-basics/SKILL.md</p></div><button type="button" class="copy-control" data-copy-target="#native-file">Copy native text</button></div><p class="section-note"><a href="source.txt">Read the native file →</a> · Review these instructions before using them.</p><pre id="native-file" hidden>---
+name: cloud-logging-configuration-basics
+description: &gt;-
+  Configure single-project Google Cloud Logging: regional log buckets, log sinks, log views, restricting or hiding sensitive logs in the default view (_Default) filter,
+  IAM permissions for views (Logs View Accessor, IAM conditions), logs-based metrics, log exclusions, and sampling.
+  Don&#39;t use for cross-project logging or multi-project setups.
+metadata:
+  category: CloudObservabilityAndMonitoring
+---
+
+# Configuring Cloud Logging
+
+Use this skill to configure Cloud Logging resources such as log buckets, log
+views, or log sinks.
+
+&gt; [!IMPORTANT] **Sandbox Network Limitation (CRITICAL for Agent Testing):**
+&gt; During evaluation or in restricted sandboxed environments, network traffic to
+&gt; Google Cloud APIs is blocked. Do **NOT** run network discovery commands to
+&gt; find resource names, project IDs, or organization IDs. Always use the exact
+&gt; project IDs or placeholders provided in the user prompt or instructions for
+&gt; example, `{project_id}`. Assume these resources exist and proceed directly
+&gt; with configuration commands. Running these discovery commands will cause the
+&gt; execution to hang and timeout.
+
+## Safety and Confirmation Tiers (CRITICAL)
+
+Before executing any commands on behalf of the user, you MUST adhere to the
+following safety tiers based on the action requested:
+
+1.  **Tier R: Read-Only**
+    *   **Description:** Commands that only read state or query logs.
+    *   **Example commands:**
+        *   `gcloud logging read`
+        *   `gcloud logging buckets list`
+    *   **Rule:** No confirmation needed. You may execute these commands
+        immediately to gather information.
+2.  **Tier M: Mutation (Non-Billing)**
+    *   **Description:** Configuration modifications or free metadata creations
+        that do not incur direct storage or billing costs and do not affect
+        resource security/access policies.
+    *   **Example commands:**
+        *   `gcloud logging views create`
+        *   `gcloud logging views update`
+        *   `gcloud logging scopes create`
+        *   `gcloud logging buckets create`
+    *   **Rule:** No confirmation needed. You may execute these commands
+        immediately to apply configurations.
+3.  **Tier B: Billing and Security-Sensitive Mutations (High-Risk)**
+    *   **Description:** Operations that create billing-inducing resources or
+        integrations, or modify security and IAM access control policies
+        (presenting a risk of privilege escalation).
+    *   **Example commands:**
+        *   `gcloud logging metrics create`
+        *   `gcloud logging links create`
+        *   `gcloud projects add-iam-policy-binding`
+    *   **Rule:** **Interactive confirmation required.** These commands create
+        resources that incur billing costs or alter security access. You MUST
+        present the exact, literal command and receive user confirmation before
+        executing. NEVER execute in the same turn as asking.
+4.  **Tier D: Causes irreversible data loss**
+    *   **Description:** Actions that permanently discard or delete logs, for
+        example sink exclusions.
+    *   **Example commands:**
+        *   `gcloud logging buckets delete`
+        *   `gcloud logging sinks update --add-exclusion`
+    *   **Rule:** **Explicit typed confirmation required.** These commands
+        discard or delete logs immediately and irreversibly, or they may result
+        in log data not being stored. You MUST ask for explicit typed
+        confirmation, for example, &quot;Yes, discard logs&quot;, and halt execution until
+        the user replies.
+
+## Getting Started
+
+If the `gcloud` executable is missing, refer to the
+[Google Cloud CLI Installation Guide](https://docs.cloud.google.com/sdk/docs/install-sdk.md.txt)
+to install it.
+
+## Creating Log Buckets (Compliance and Analytics) (Tier M)
+
+To create a regional log bucket with a specific retention policy for regulatory
+compliance, and with Observability Analytics enabled:
+
+&gt; [!WARNING] **Mandatory Observability Analytics Downgrade Warning:** Whenever
+&gt; providing guidance, writing a guide, or drafting commands on Cloud Logging
+&gt; cost optimization or exclusions, you **must** explicitly include the following
+&gt; warning in your final text response and any generated guides: &quot;After a log
+&gt; bucket has been upgraded to use Observability Analytics, it **cannot be
+&gt; downgraded** to remove the analytics capability.&quot;
+
+```bash
+gcloud logging buckets create {bucket_id} \
+    --project={project_id} \
+    --location={region} \
+    --retention-days={retention_days} \
+    --enable-analytics
+```
+
+*   `{bucket_id}`: for example, `my-custom-bucket`
+*   `{region}`: for example, `us-central1`. You must use a regional log bucket
+    to also use Observability Analytics.
+*   `{retention_days}`: for example, `365`
+
+A log bucket incurs no storage or ingestion charges until logs are routed to it
+with a log sink.
+
+### Verify the Log Bucket (Tier R)
+
+Check the log bucket&#39;s configuration to verify its compliance:
+
+```bash
+gcloud logging buckets describe {bucket_id} \
+    --location={region} \
+    --project={project_id}
+```
+
+### Route logs to the Log Bucket (Tier B)
+
+&gt; [!IMPORTANT] **Billing Action (Tier B):** Routing log entries to a bucket
+&gt; incurs ongoing charges based on the volume of data stored. You MUST get
+&gt; interactive user confirmation before running this command.
+
+Log entries are stored in the log bucket only if a log sink filter matches the
+entries and targets that bucket.
+
+To route log entries to the log bucket:
+
+```bash
+gcloud logging sinks create {sink_id} \
+    projects/{project_id}/locations/{region}/buckets/{bucket_id} \
+    --log-filter=&#39;{filter_expression}&#39; \
+    --project={project_id}
+```
+
+--------------------------------------------------------------------------------
+
+## Logs-Based Metrics
+
+Logs-based metrics count the number of log entries that match a filter, allowing
+you to track error rates and set up alerting policies.
+
+### 1. Create a logs-based counter metric (Tier B)
+
+&gt; [!IMPORTANT] **Billing Action (Tier B):** Creating logs-based metrics incurs
+&gt; ongoing charges based on the volume of data points reported. You MUST get
+&gt; interactive user confirmation before running this command.
+
+To count the occurrences of a specific log pattern, for example, &quot;OutOfMemory&quot;
+errors:
+
+```bash
+gcloud logging metrics create {metric_name} \
+    --log-filter=&#39;{filter_expression}&#39; \
+    --description=&#39;{description}&#39; \
+    --project={project_id}
+```
+
+*   `{metric_name}`: for example, `oom_error_count`
+*   `{filter_expression}`: for example, `textPayload:&quot;OutOfMemory&quot;`
+*   `{description}`: for example, &quot;Count of log entries about OOMs&quot;
+
+Refer to
+[REST Resource: projects.metric](https://docs.cloud.google.com/logging/docs/reference/v2/rest/v2/projects.metrics.md.txt#LogMetric)
+for restrictions on the metric fields.
+
+### 2. Verify the logs-based metric (Tier R)
+
+To verify that the metric exists and inspect its configuration, use the
+`describe` command:
+
+```bash
+gcloud logging metrics describe {metric_name} \
+    --project={project_id}
+```
+
+--------------------------------------------------------------------------------
+
+## Restricting Access to Sensitive Logs (Security)
+
+Anyone with `roles/logging.viewer` on that project can see logs in a project&#39;s
+`_Default` log bucket via `_Default` log view. To restrict visibility of the
+logs:
+
+&gt; [!IMPORTANT] **Ambiguity Handling (Guidance for Agents):** If the user asks to
+&gt; &quot;exclude&quot;, &quot;hide&quot;, or &quot;remove&quot; sensitive logs without explicitly specifying
+&gt; whether they want to stop storing them, you **MUST** default to **excluding
+&gt; them from the default view (Step 1)**. This is a safe, non-destructive Tier M
+&gt; action. Only configure a storage exclusion (under the &quot;Discarding Sensitive
+&gt; Logs from Storage&quot; section) if the user explicitly uses destructive terms like
+&gt; *&quot;stop storing&quot;*, *&quot;permanently discard&quot;*, or *&quot;sink exclusion&quot;*.
+
+### 1. Exclude sensitive logs from default view (Tier M)
+
+To explicitly exclude sensitive logs from general access, update the filter for
+the `_Default` log view:
+
+```bash
+gcloud logging views update _Default \
+    --bucket=_Default \
+    --location=global \
+    --project={project_id} \
+    --log-filter=&#39;NOT LOG_ID(&quot;cloudaudit.googleapis.com/data_access&quot;) AND NOT LOG_ID(&quot;externalaudit.googleapis.com/data_access&quot;) AND NOT LOG_ID(&quot;{sensitive_log_id}&quot;)&#39;
+```
+
+### 2. Create a log view (Tier M)
+
+Create a new log view that includes the sensitive logs in the project&#39;s
+`_Default` log bucket. For example, a &quot;security-logs-view&quot; with access to the
+`{sensitive_log_id}`
+
+```bash
+gcloud logging views create security-logs-view \
+    --bucket=_Default \
+    --location=global \
+    --project={project_id} \
+    --log-filter=&#39;LOG_ID(&quot;{sensitive_log_id}&quot;)&#39; \
+    --description=&quot;Sensitive logs&quot;
+```
+
+### 3. Grant access to log view using IAM conditions (Tier B)
+
+&gt; [!IMPORTANT] **Security Action (Tier B):** Granting IAM permissions changes
+&gt; access control policy and must be explicitly confirmed by the user before
+&gt; execution.
+
+To restrict access to log view use IAM. When granting the Logs Viewer Accessor
+role, always attach an IAM condition that restricts the grant to a specific log
+view. For example, to grant `{security_group_email}` access ONLY to the
+`security-logs-view` in the `_Default` bucket:
+
+```bash
+gcloud projects add-iam-policy-binding {project_id} \
+--member=&#39;group:{security_group_email}&#39; \
+--role=&#39;roles/logging.viewAccessor&#39; \
+--condition=&quot;expression=resource.name==&#39;projects/{project_id}/locations/global/buckets/_Default/views/security-logs-view&#39;,title=Restricted to Specific Log View,description=Only allows access to the specified log view&quot;
+```
+
+Replace `{location}` with the location of the log bucket, for example `global`
+or a regional location like `us-central1`.
+
+### 4. Verify Sensitive Log Restrictions (Tier R)
+
+To verify that your Log View for sensitive logs is configured correctly:
+
+```bash
+gcloud logging views describe {view_id} \
+    --bucket={bucket_id} \
+    --location={region} \
+    --project={project_id}
+```
+
+Ensure that the `filter` block contains the appropriate restriction expression.
+
+--------------------------------------------------------------------------------
+
+## Discarding Sensitive Logs from Storage (Tier D)
+
+If your organization&#39;s compliance policies prohibit storing sensitive logs at
+all, you can configure an exclusion to discard them before they are written to
+disk.
+
+&gt; [!CAUTION] **Destructive Action (Tier D):** Excluding logs from all log sinks
+&gt; deletes the log entries immediately and irreversibly.
+&gt;
+&gt; **Safety Rule:** You MUST ask the user for explicit typed confirmation, for
+&gt; example, &quot;I confirm I want to exclude `{sensitive_log_id}` logs from storage&quot;,
+&gt; before running this command. **Same-Turn Restriction:** Do NOT execute the
+&gt; `gcloud logging sinks update` command in the same turn as asking for
+&gt; confirmation. Stop tool execution immediately and wait for the user to reply.
+
+**Exclude sensitive logs from storage using sink exclusions**
+
+```bash
+gcloud logging sinks update _Default \
+    --project={project_id} \
+    --add-exclusion=name=exclude-sensitive,filter=&#39;LOG_ID(&quot;{sensitive_log_id}&quot;)&#39;
+```
+
+--------------------------------------------------------------------------------
+
+## Cost Optimization (Reducing Logging Costs)
+
+Cloud Logging costs are based on the volume of data ingested and stored. You can
+reduce costs by excluding high-volume, low-value logs or by sampling them. Each
+log sink that routes logs to a distinct log bucket contributes to cost and is a
+candidate for optimization.
+
+&gt; [!CAUTION] **Destructive Actions (Tier D):** Exclusions in this section may
+&gt; immediately halt storage of log entries.
+&gt;
+&gt; **Safety Rule:** You MUST ask for explicit typed confirmation (for example, &quot;I
+&gt; confirm I want to exclude load balancer logs&quot;) before executing exclusions or
+&gt; sampling updates.
+
+### Exclude all high-volume logs (Tier D)
+
+To completely stop ingesting a specific type of log into a log bucket, add an
+exclusion to the log sinks that route logs into that bucket.
+
+```bash
+gcloud logging sinks update {sink_id} \
+    --project={project_id} \
+    --add-exclusion=name={exclusion_name},filter={exclusion_filter}
+```
+
+*   `{sink_id}`: for example &#39;_Default&#39;
+*   `{exclusion_name}`: for example &#39;exclude-lb-logs&#39;
+*   `{exclusion_filter}`: for example &#39;resource.type=&quot;http_load_balancer&quot;&#39;
+
+### Sample high-volume logs (Tier D)
+
+If you need some logs for analysis but want to reduce volume, use the `sample()`
+function in the exclusion filter.
+
+&gt; [!IMPORTANT] The `sample(field, fraction)` function matches a `fraction` of
+&gt; logs. When used in an **exclusion filter**, the matched logs are
+&gt; **discarded**. If you exclude 90% of log entries, then only 10% are retained.
+&gt; To exclude 90%, use `sample(insertId, 0.9)` in the exclusion filter.
+
+To exclude 90% of `DEBUG` severity logs:
+
+```bash
+gcloud logging sinks update _Default \
+    --project={project_id} \
+    --add-exclusion=name=sample-debug-logs,filter=&#39;severity=DEBUG AND sample(insertId, 0.9)&#39;
+```
+
+### Verify Log Exclusions and Cost Optimization (Tier R)
+
+To verify that log exclusions are correct, list the details of the sink and
+check the `exclusions` to ensure your filter is present. For example, for the
+`_Default` sink:
+
+```bash
+gcloud logging sinks describe _Default --project={project_id}
+```
+
+--------------------------------------------------------------------------------
+
+## References and Supporting Links
+
+*   [Google Cloud Logging - Counter Metrics](https://docs.cloud.google.com/logging/docs/logs-based-metrics/counter-metrics.md.txt)
+*   [Google Cloud Logging - Custom Log Views](https://docs.cloud.google.com/logging/docs/logs-views.md.txt)
+*   [Google Cloud Logging - Exclusions](https://docs.cloud.google.com/logging/docs/routing/overview.md.txt)
+</pre><details class="native-document" open><summary>Read resource instructions</summary><div class="prose native-content"><h5>Configuring Cloud Logging</h5>
+<p>Use this skill to configure Cloud Logging resources such as log buckets, log</p>
+<p>views, or log sinks.</p>
+<p>&gt; [!IMPORTANT] <strong>Sandbox Network Limitation (CRITICAL for Agent Testing):</strong></p>
+<p>&gt; During evaluation or in restricted sandboxed environments, network traffic to</p>
+<p>&gt; Google Cloud APIs is blocked. Do <strong>NOT</strong> run network discovery commands to</p>
+<p>&gt; find resource names, project IDs, or organization IDs. Always use the exact</p>
+<p>&gt; project IDs or placeholders provided in the user prompt or instructions for</p>
+<p>&gt; example, <code>{project_id}</code>. Assume these resources exist and proceed directly</p>
+<p>&gt; with configuration commands. Running these discovery commands will cause the</p>
+<p>&gt; execution to hang and timeout.</p>
+<h6>Safety and Confirmation Tiers (CRITICAL)</h6>
+<p>Before executing any commands on behalf of the user, you MUST adhere to the</p>
+<p>following safety tiers based on the action requested:</p>
+<ol>
+<li><strong>Tier R: Read-Only</strong></li>
+</ol>
+<ul>
+<li><strong>Description:</strong> Commands that only read state or query logs.</li>
+<li><strong>Example commands:</strong></li>
+<li><code>gcloud logging read</code></li>
+<li><code>gcloud logging buckets list</code></li>
+<li><strong>Rule:</strong> No confirmation needed. You may execute these commands</li>
+</ul>
+<p>        immediately to gather information.</p>
+<ol>
+<li><strong>Tier M: Mutation (Non-Billing)</strong></li>
+</ol>
+<ul>
+<li><strong>Description:</strong> Configuration modifications or free metadata creations</li>
+</ul>
+<p>        that do not incur direct storage or billing costs and do not affect</p>
+<p>        resource security/access policies.</p>
+<ul>
+<li><strong>Example commands:</strong></li>
+<li><code>gcloud logging views create</code></li>
+<li><code>gcloud logging views update</code></li>
+<li><code>gcloud logging scopes create</code></li>
+<li><code>gcloud logging buckets create</code></li>
+<li><strong>Rule:</strong> No confirmation needed. You may execute these commands</li>
+</ul>
+<p>        immediately to apply configurations.</p>
+<ol>
+<li><strong>Tier B: Billing and Security-Sensitive Mutations (High-Risk)</strong></li>
+</ol>
+<ul>
+<li><strong>Description:</strong> Operations that create billing-inducing resources or</li>
+</ul>
+<p>        integrations, or modify security and IAM access control policies</p>
+<p>        (presenting a risk of privilege escalation).</p>
+<ul>
+<li><strong>Example commands:</strong></li>
+<li><code>gcloud logging metrics create</code></li>
+<li><code>gcloud logging links create</code></li>
+<li><code>gcloud projects add-iam-policy-binding</code></li>
+<li><strong>Rule:</strong> <strong>Interactive confirmation required.</strong> These commands create</li>
+</ul>
+<p>        resources that incur billing costs or alter security access. You MUST</p>
+<p>        present the exact, literal command and receive user confirmation before</p>
+<p>        executing. NEVER execute in the same turn as asking.</p>
+<ol>
+<li><strong>Tier D: Causes irreversible data loss</strong></li>
+</ol>
+<ul>
+<li><strong>Description:</strong> Actions that permanently discard or delete logs, for</li>
+</ul>
+<p>        example sink exclusions.</p>
+<ul>
+<li><strong>Example commands:</strong></li>
+<li><code>gcloud logging buckets delete</code></li>
+<li><code>gcloud logging sinks update --add-exclusion</code></li>
+<li><strong>Rule:</strong> <strong>Explicit typed confirmation required.</strong> These commands</li>
+</ul>
+<p>        discard or delete logs immediately and irreversibly, or they may result</p>
+<p>        in log data not being stored. You MUST ask for explicit typed</p>
+<p>        confirmation, for example, &quot;Yes, discard logs&quot;, and halt execution until</p>
+<p>        the user replies.</p>
+<h6>Getting Started</h6>
+<p>If the <code>gcloud</code> executable is missing, refer to the</p>
+<p><a href="https://docs.cloud.google.com/sdk/docs/install-sdk.md.txt" rel="noopener">Google Cloud CLI Installation Guide</a></p>
+<p>to install it.</p>
+<h6>Creating Log Buckets (Compliance and Analytics) (Tier M)</h6>
+<p>To create a regional log bucket with a specific retention policy for regulatory</p>
+<p>compliance, and with Observability Analytics enabled:</p>
+<p>&gt; [!WARNING] <strong>Mandatory Observability Analytics Downgrade Warning:</strong> Whenever</p>
+<p>&gt; providing guidance, writing a guide, or drafting commands on Cloud Logging</p>
+<p>&gt; cost optimization or exclusions, you <strong>must</strong> explicitly include the following</p>
+<p>&gt; warning in your final text response and any generated guides: &quot;After a log</p>
+<p>&gt; bucket has been upgraded to use Observability Analytics, it **cannot be</p>
+<p>&gt; downgraded** to remove the analytics capability.&quot;</p>
+<p><pre><code>gcloud logging buckets create {bucket_id} \
+    --project={project_id} \
+    --location={region} \
+    --retention-days={retention_days} \
+    --enable-analytics</code></pre></p>
+<ul>
+<li><code>{bucket_id}</code>: for example, <code>my-custom-bucket</code></li>
+<li><code>{region}</code>: for example, <code>us-central1</code>. You must use a regional log bucket</li>
+</ul>
+<p>    to also use Observability Analytics.</p>
+<ul>
+<li><code>{retention_days}</code>: for example, <code>365</code></li>
+</ul>
+<p>A log bucket incurs no storage or ingestion charges until logs are routed to it</p>
+<p>with a log sink.</p>
+<h6>Verify the Log Bucket (Tier R)</h6>
+<p>Check the log bucket&#39;s configuration to verify its compliance:</p>
+<p><pre><code>gcloud logging buckets describe {bucket_id} \
+    --location={region} \
+    --project={project_id}</code></pre></p>
+<h6>Route logs to the Log Bucket (Tier B)</h6>
+<p>&gt; [!IMPORTANT] <strong>Billing Action (Tier B):</strong> Routing log entries to a bucket</p>
+<p>&gt; incurs ongoing charges based on the volume of data stored. You MUST get</p>
+<p>&gt; interactive user confirmation before running this command.</p>
+<p>Log entries are stored in the log bucket only if a log sink filter matches the</p>
+<p>entries and targets that bucket.</p>
+<p>To route log entries to the log bucket:</p>
+<p><pre><code>gcloud logging sinks create {sink_id} \
+    projects/{project_id}/locations/{region}/buckets/{bucket_id} \
+    --log-filter=&#39;{filter_expression}&#39; \
+    --project={project_id}</code></pre></p>
+<hr>
+<h6>Logs-Based Metrics</h6>
+<p>Logs-based metrics count the number of log entries that match a filter, allowing</p>
+<p>you to track error rates and set up alerting policies.</p>
+<h6>1. Create a logs-based counter metric (Tier B)</h6>
+<p>&gt; [!IMPORTANT] <strong>Billing Action (Tier B):</strong> Creating logs-based metrics incurs</p>
+<p>&gt; ongoing charges based on the volume of data points reported. You MUST get</p>
+<p>&gt; interactive user confirmation before running this command.</p>
+<p>To count the occurrences of a specific log pattern, for example, &quot;OutOfMemory&quot;</p>
+<p>errors:</p>
+<p><pre><code>gcloud logging metrics create {metric_name} \
+    --log-filter=&#39;{filter_expression}&#39; \
+    --description=&#39;{description}&#39; \
+    --project={project_id}</code></pre></p>
+<ul>
+<li><code>{metric_name}</code>: for example, <code>oom_error_count</code></li>
+<li><code>{filter_expression}</code>: for example, <code>textPayload:&quot;OutOfMemory&quot;</code></li>
+<li><code>{description}</code>: for example, &quot;Count of log entries about OOMs&quot;</li>
+</ul>
+<p>Refer to</p>
+<p><a href="https://docs.cloud.google.com/logging/docs/reference/v2/rest/v2/projects.metrics.md.txt#LogMetric" rel="noopener">REST Resource: projects.metric</a></p>
+<p>for restrictions on the metric fields.</p>
+<h6>2. Verify the logs-based metric (Tier R)</h6>
+<p>To verify that the metric exists and inspect its configuration, use the</p>
+<p><code>describe</code> command:</p>
+<p><pre><code>gcloud logging metrics describe {metric_name} \
+    --project={project_id}</code></pre></p>
+<hr>
+<h6>Restricting Access to Sensitive Logs (Security)</h6>
+<p>Anyone with <code>roles/logging.viewer</code> on that project can see logs in a project&#39;s</p>
+<p><code>_Default</code> log bucket via <code>_Default</code> log view. To restrict visibility of the</p>
+<p>logs:</p>
+<p>&gt; [!IMPORTANT] <strong>Ambiguity Handling (Guidance for Agents):</strong> If the user asks to</p>
+<p>&gt; &quot;exclude&quot;, &quot;hide&quot;, or &quot;remove&quot; sensitive logs without explicitly specifying</p>
+<p>&gt; whether they want to stop storing them, you <strong>MUST</strong> default to **excluding</p>
+<p>&gt; them from the default view (Step 1)**. This is a safe, non-destructive Tier M</p>
+<p>&gt; action. Only configure a storage exclusion (under the &quot;Discarding Sensitive</p>
+<p>&gt; Logs from Storage&quot; section) if the user explicitly uses destructive terms like</p>
+<p>&gt; <em>&quot;stop storing&quot;</em>, <em>&quot;permanently discard&quot;</em>, or <em>&quot;sink exclusion&quot;</em>.</p>
+<h6>1. Exclude sensitive logs from default view (Tier M)</h6>
+<p>To explicitly exclude sensitive logs from general access, update the filter for</p>
+<p>the <code>_Default</code> log view:</p>
+<p><pre><code>gcloud logging views update _Default \
+    --bucket=_Default \
+    --location=global \
+    --project={project_id} \
+    --log-filter=&#39;NOT LOG_ID(&quot;cloudaudit.googleapis.com/data_access&quot;) AND NOT LOG_ID(&quot;externalaudit.googleapis.com/data_access&quot;) AND NOT LOG_ID(&quot;{sensitive_log_id}&quot;)&#39;</code></pre></p>
+<h6>2. Create a log view (Tier M)</h6>
+<p>Create a new log view that includes the sensitive logs in the project&#39;s</p>
+<p><code>_Default</code> log bucket. For example, a &quot;security-logs-view&quot; with access to the</p>
+<p><code>{sensitive_log_id}</code></p>
+<p><pre><code>gcloud logging views create security-logs-view \
+    --bucket=_Default \
+    --location=global \
+    --project={project_id} \
+    --log-filter=&#39;LOG_ID(&quot;{sensitive_log_id}&quot;)&#39; \
+    --description=&quot;Sensitive logs&quot;</code></pre></p>
+<h6>3. Grant access to log view using IAM conditions (Tier B)</h6>
+<p>&gt; [!IMPORTANT] <strong>Security Action (Tier B):</strong> Granting IAM permissions changes</p>
+<p>&gt; access control policy and must be explicitly confirmed by the user before</p>
+<p>&gt; execution.</p>
+<p>To restrict access to log view use IAM. When granting the Logs Viewer Accessor</p>
+<p>role, always attach an IAM condition that restricts the grant to a specific log</p>
+<p>view. For example, to grant <code>{security_group_email}</code> access ONLY to the</p>
+<p><code>security-logs-view</code> in the <code>_Default</code> bucket:</p>
+<p><pre><code>gcloud projects add-iam-policy-binding {project_id} \
+--member=&#39;group:{security_group_email}&#39; \
+--role=&#39;roles/logging.viewAccessor&#39; \
+--condition=&quot;expression=resource.name==&#39;projects/{project_id}/locations/global/buckets/_Default/views/security-logs-view&#39;,title=Restricted to Specific Log View,description=Only allows access to the specified log view&quot;</code></pre></p>
+<p>Replace <code>{location}</code> with the location of the log bucket, for example <code>global</code></p>
+<p>or a regional location like <code>us-central1</code>.</p>
+<h6>4. Verify Sensitive Log Restrictions (Tier R)</h6>
+<p>To verify that your Log View for sensitive logs is configured correctly:</p>
+<p><pre><code>gcloud logging views describe {view_id} \
+    --bucket={bucket_id} \
+    --location={region} \
+    --project={project_id}</code></pre></p>
+<p>Ensure that the <code>filter</code> block contains the appropriate restriction expression.</p>
+<hr>
+<h6>Discarding Sensitive Logs from Storage (Tier D)</h6>
+<p>If your organization&#39;s compliance policies prohibit storing sensitive logs at</p>
+<p>all, you can configure an exclusion to discard them before they are written to</p>
+<p>disk.</p>
+<p>&gt; [!CAUTION] <strong>Destructive Action (Tier D):</strong> Excluding logs from all log sinks</p>
+<p>&gt; deletes the log entries immediately and irreversibly.</p>
+<p>&gt;</p>
+<p>&gt; <strong>Safety Rule:</strong> You MUST ask the user for explicit typed confirmation, for</p>
+<p>&gt; example, &quot;I confirm I want to exclude <code>{sensitive_log_id}</code> logs from storage&quot;,</p>
+<p>&gt; before running this command. <strong>Same-Turn Restriction:</strong> Do NOT execute the</p>
+<p>&gt; <code>gcloud logging sinks update</code> command in the same turn as asking for</p>
+<p>&gt; confirmation. Stop tool execution immediately and wait for the user to reply.</p>
+<p><strong>Exclude sensitive logs from storage using sink exclusions</strong></p>
+<p><pre><code>gcloud logging sinks update _Default \
+    --project={project_id} \
+    --add-exclusion=name=exclude-sensitive,filter=&#39;LOG_ID(&quot;{sensitive_log_id}&quot;)&#39;</code></pre></p>
+<hr>
+<h6>Cost Optimization (Reducing Logging Costs)</h6>
+<p>Cloud Logging costs are based on the volume of data ingested and stored. You can</p>
+<p>reduce costs by excluding high-volume, low-value logs or by sampling them. Each</p>
+<p>log sink that routes logs to a distinct log bucket contributes to cost and is a</p>
+<p>candidate for optimization.</p>
+<p>&gt; [!CAUTION] <strong>Destructive Actions (Tier D):</strong> Exclusions in this section may</p>
+<p>&gt; immediately halt storage of log entries.</p>
+<p>&gt;</p>
+<p>&gt; <strong>Safety Rule:</strong> You MUST ask for explicit typed confirmation (for example, &quot;I</p>
+<p>&gt; confirm I want to exclude load balancer logs&quot;) before executing exclusions or</p>
+<p>&gt; sampling updates.</p>
+<h6>Exclude all high-volume logs (Tier D)</h6>
+<p>To completely stop ingesting a specific type of log into a log bucket, add an</p>
+<p>exclusion to the log sinks that route logs into that bucket.</p>
+<p><pre><code>gcloud logging sinks update {sink_id} \
+    --project={project_id} \
+    --add-exclusion=name={exclusion_name},filter={exclusion_filter}</code></pre></p>
+<ul>
+<li><code>{sink_id}</code>: for example &#39;_Default&#39;</li>
+<li><code>{exclusion_name}</code>: for example &#39;exclude-lb-logs&#39;</li>
+<li><code>{exclusion_filter}</code>: for example &#39;resource.type=&quot;http_load_balancer&quot;&#39;</li>
+</ul>
+<h6>Sample high-volume logs (Tier D)</h6>
+<p>If you need some logs for analysis but want to reduce volume, use the <code>sample()</code></p>
+<p>function in the exclusion filter.</p>
+<p>&gt; [!IMPORTANT] The <code>sample(field, fraction)</code> function matches a <code>fraction</code> of</p>
+<p>&gt; logs. When used in an <strong>exclusion filter</strong>, the matched logs are</p>
+<p>&gt; <strong>discarded</strong>. If you exclude 90% of log entries, then only 10% are retained.</p>
+<p>&gt; To exclude 90%, use <code>sample(insertId, 0.9)</code> in the exclusion filter.</p>
+<p>To exclude 90% of <code>DEBUG</code> severity logs:</p>
+<p><pre><code>gcloud logging sinks update _Default \
+    --project={project_id} \
+    --add-exclusion=name=sample-debug-logs,filter=&#39;severity=DEBUG AND sample(insertId, 0.9)&#39;</code></pre></p>
+<h6>Verify Log Exclusions and Cost Optimization (Tier R)</h6>
+<p>To verify that log exclusions are correct, list the details of the sink and</p>
+<p>check the <code>exclusions</code> to ensure your filter is present. For example, for the</p>
+<p><code>_Default</code> sink:</p>
+<p><pre><code>gcloud logging sinks describe _Default --project={project_id}</code></pre></p>
+<hr>
+<h6>References and Supporting Links</h6>
+<ul>
+<li><a href="https://docs.cloud.google.com/logging/docs/logs-based-metrics/counter-metrics.md.txt" rel="noopener">Google Cloud Logging - Counter Metrics</a></li>
+<li><a href="https://docs.cloud.google.com/logging/docs/logs-views.md.txt" rel="noopener">Google Cloud Logging - Custom Log Views</a></li>
+<li><a href="https://docs.cloud.google.com/logging/docs/routing/overview.md.txt" rel="noopener">Google Cloud Logging - Exclusions</a></li>
+</ul></div></details>
+
+<div class="related-section"><h2>Useful alongside this</h2><p>Related by collection, topic, or format.</p><div class="related-list"><article class="shelf-card"><a href="../../../../skills/google-cloud/cloud/agent-platform-alert-configuration/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>agent platform alert configuration</h3><p>Configures best-practice alerting policies for AI agents using OpenTelemetry (OTel) metrics, generating output as Terraform (.tf) configuration files</p><div class="shelf-card-meta">google/skills<span>Apache-2.0</span></div></a></article><article class="shelf-card"><a href="../../../../skills/google-cloud/cloud/agent-platform-deploy/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>agent platform deploy</h3><p>Deploy open models or custom weights from Model Garden to Agent Platform endpoints, check the status of an in-progress deployment operation, or clean up resources by undeploying models and deleting endpoints</p><div class="shelf-card-meta">google/skills<span>Apache-2.0</span></div></a></article><article class="shelf-card"><a href="../../../../skills/google-cloud/cloud/agent-platform-endpoint-management/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>agent platform endpoint management</h3><p>Manages Agent Platform serving endpoints</p><div class="shelf-card-meta">google/skills<span>Apache-2.0</span></div></a></article></div></div></div>
+<aside class="resource-facts"><h2>Source notes</h2><dl><div><dt>Author / source</dt><dd><a href="https://github.com/google/skills" rel="noopener">Google LLC ↗</a></dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Catalog status</dt><dd>stable</dd></div><div><dt>Resource ID</dt><dd><code>google-cloud/cloud/cloud-logging-configuration-basics</code></dd></div><div><dt>Native path</dt><dd><code>skills/google-cloud/cloud/cloud-logging-configuration-basics/SKILL.md</code></dd></div><div><dt>Recorded static scan</dt><dd>0 findings across 1 files in the recorded scan</dd></div></dl><p class="section-note">A static scan does not certify runtime safety or task quality.</p><a class="product-text-link" href="../../../../security.json">Read scan evidence ↗</a><a class="product-text-link" href="../../../../about/index.html">Understand the checks →</a><a class="product-text-link" href="https://github.com/google/skills" rel="noopener">View upstream ↗</a></aside></div></section></main>
+<footer class="product-footer"><div class="wrap"><div class="footer-library-top"><a class="wordmark" href="../../../../index.html"><span class="brand-square" aria-hidden="true"></span>aidentity.</a><p>A useful resource for your next task.</p><a href="../../../../setup/index.html">Find a setup →</a></div><div class="footer-product-bottom"><p>© 2026 Aidentity contributors. Resources retain their upstream licenses.</p><div><a href="../../../../catalog.json">Catalog JSON</a><a href="../../../../collections.json">Collections JSON</a><a href="../../../../llms.txt">llms.txt</a><a href="../../../../sources/index.html">Source credits</a></div></div></div></footer>
+<script src="../../../../assets/app.js?v=mx3bjujj" defer></script><script src="../../../../assets/product.js?v=mx3bjujj" defer></script>
+</body></html>

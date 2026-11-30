@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-buttons="solid" data-motion="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="page-type" content="software"><meta name="site-kind" content="software">
+<title>deprecation and migration | Aidentity</title>
+<meta name="description" content="Manages deprecation and migration. Use when removing old systems, APIs, or features. Use when migrating users from one implementation to another. Use when decid">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://akshatnaruka.github.io/aidentity/skills/addyosmani/deprecation-and-migration/">
+<meta property="og:site_name" content="Aidentity"><meta property="og:type" content="website">
+<meta property="og:title" content="deprecation and migration | Aidentity"><meta property="og:description" content="Manages deprecation and migration. Use when removing old systems, APIs, or features. Use when migrating users from one implementation to another. Use when deciding whether to maintain or sunset existing code.">
+<meta property="og:url" content="https://akshatnaruka.github.io/aidentity/skills/addyosmani/deprecation-and-migration/"><meta property="og:image" content="https://akshatnaruka.github.io/aidentity/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aidentity: a resource library for your AI agents">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="deprecation and migration | Aidentity">
+<meta name="twitter:description" content="Manages deprecation and migration. Use when removing old systems, APIs, or features. Use when migrating users from one implementation to another. Use when deciding whether to maintain or sunset existing code."><meta name="twitter:image" content="https://akshatnaruka.github.io/aidentity/assets/og.png">
+<meta name="theme-color" content="#f7f4ed">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png"><link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Aidentity updates" href="../../../feed.xml">
+<link rel="ai-catalog" href="../../../.well-known/ai-catalog.json"><link rel="service-desc" href="../../../openapi.json" type="application/json">
+<link rel="alternate" type="text/plain" href="../../../llms.txt">
+<link rel="preload" href="../../../assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("m-enter")</script>
+<link rel="stylesheet" href="../../../assets/style.css?v=mx3bjujj"><link rel="stylesheet" href="../../../assets/product.css?v=mx3bjujj"><link rel="stylesheet" href="../../../assets/workbench.css?v=mx3bjujj">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Aidentity","url":"https://akshatnaruka.github.io/aidentity/","description":"Manages deprecation and migration. Use when removing old systems, APIs, or features. Use when migrating users from one implementation to another. Use when deciding whether to maintain or sunset existing code.","potentialAction":{"@type":"SearchAction","target":"https://akshatnaruka.github.io/aidentity/library/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+</head>
+<body class="product-site" data-page="library">
+<header class="site-head nav" id="site-head"><div class="site-head-inner"><a class="skip skip-link" href="#main">Skip to content</a><a class="wordmark" href="../../../index.html"><span class="brand-square" aria-hidden="true"></span>aidentity<span class="brand-period">.</span></a><span class="header-context">The agent resource library</span><div class="nav-actions"><a class="header-search" href="../../../library/index.html" aria-label="Search resources"><span aria-hidden="true">⌕</span> Search <kbd>/</kbd></a><a class="nav-github" href="https://github.com/AkshatNaruka/aidentity" rel="noopener">GitHub ↗</a><button type="button" class="product-menu" id="nav-mobile-toggle" aria-label="Open navigation" aria-controls="site-nav" aria-expanded="false">Menu</button></div></div></header>
+<nav class="site-nav library-rail" id="site-nav" aria-label="Primary"><div class="rail-group"><p class="rail-label">Workspace</p><a href="../../../index.html"><span class="rail-icon" aria-hidden="true">◈</span><span>Discover</span></a><a href="../../../library/index.html" aria-current="page"><span class="rail-icon" aria-hidden="true">▤</span><span>All resources</span><span class="rail-count">640</span></a><a href="../../../collections/index.html"><span class="rail-icon" aria-hidden="true">▦</span><span>Collections</span><span class="rail-count">6</span></a><a href="../../../powers/index.html"><span class="rail-icon" aria-hidden="true">↗</span><span>Task guides</span><span class="rail-count">3</span></a><a href="../../../library/index.html?view=saved"><span class="rail-icon" aria-hidden="true">☆</span><span>Saved resources</span></a></div><div class="rail-group"><p class="rail-label">Browse by format</p><a href="../../../library/index.html?type=skill"><span class="rail-icon" aria-hidden="true">◇</span><span>Skills</span><span class="rail-count">534</span></a><a href="../../../library/index.html?type=agent"><span class="rail-icon" aria-hidden="true">◎</span><span>Agents</span><span class="rail-count">34</span></a><a href="../../../library/index.html?type=prompt"><span class="rail-icon" aria-hidden="true">≋</span><span>Prompts</span><span class="rail-count">28</span></a><a href="../../../library/index.html?type=rule"><span class="rail-icon" aria-hidden="true">≡</span><span>Rules</span><span class="rail-count">5</span></a><a href="../../../library/index.html?type=template"><span class="rail-icon" aria-hidden="true">▧</span><span>Templates</span><span class="rail-count">3</span></a><a href="../../../library/index.html?type=tool"><span class="rail-icon" aria-hidden="true">⌘</span><span>Tools</span><span class="rail-count">12</span></a></div><div class="rail-group"><p class="rail-label">Use the library</p><a href="../../../setup/index.html"><span class="rail-icon" aria-hidden="true">↳</span><span>Setup preview</span></a><a href="../../../download/index.html"><span class="rail-icon" aria-hidden="true">↓</span><span>Local manager</span></a><a href="../../../playbooks/index.html"><span class="rail-icon" aria-hidden="true">⊞</span><span>Role playbooks</span></a><a href="../../../guides/index.html"><span class="rail-icon" aria-hidden="true">☷</span><span>Guides</span></a><a href="../../../sources/index.html"><span class="rail-icon" aria-hidden="true">↖</span><span>Sources & licenses</span></a></div><div class="rail-connect"><span class="availability-dot" aria-hidden="true"></span><strong>Bring your own agent.</strong><p>The same catalog via CLI and MCP.</p><a href="../../../for-agents/index.html">Connect your agent →</a></div><div class="rail-bottom"><a href="https://github.com/AkshatNaruka/aidentity/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="../../../about/index.html">About</a></div></nav>
+<main id="main"><section class="utility-hero resource-title"><div class="wrap"><a class="breadcrumb-link" href="../../../library/index.html">Library</a><span class="breadcrumb-divider" aria-hidden="true">/</span><a class="breadcrumb-link" href="../../../library/index.html?type=skill">skill</a><div class="detail-heading"><div><p class="product-eyebrow">addyosmani/agent-skills</p><h1>deprecation and migration</h1><p class="product-lead">Manages deprecation and migration. Use when removing old systems, APIs, or features. Use when migrating users from one implementation to another. Use when deciding whether to maintain or sunset existing code.</p><div class="detail-tags"><span class="resource-kind">skill</span><span>MIT</span><span>Hosted resource</span></div></div><button data-js-only class="save-resource detail-save" type="button" data-detail-save="addyosmani/deprecation-and-migration" aria-pressed="false">Save resource</button></div><p id="detail-save-status" class="selection-message" role="status"></p></div></section>
+<section class="resource-detail"><div class="wrap resource-detail-grid"><div class="resource-content"><div class="usage-panel"><p class="product-eyebrow">How to use this skill</p><h2>Preview the skill installation</h2><p>Choose a client and copy the dry-run command. Run it from your project, then inspect the proposed files.</p><dl class="usage-destination"><div><dt>Where it goes</dt><dd>Your client’s skill directory</dd></div><div><dt>What to check</dt><dd>Remove --dry-run only after reviewing the preview. Follow your project instructions.</dd></div></dl><label class="client-label" for="resource-agent">Your agent<select id="resource-agent"><option value="claude">Claude Code</option><option value="codex">Codex</option><option value="cursor">Cursor</option><option value="gemini">Gemini CLI</option><option value="opencode">OpenCode</option><option value="copilot">GitHub Copilot</option></select></label><div id="resource-install" data-install-base="npx aidentity add addyosmani/deprecation-and-migration"><div class="product-command"><pre><code>npx aidentity add addyosmani/deprecation-and-migration --agent claude --dry-run</code></pre><button type="button" class="copy-control" data-copy="npx aidentity add addyosmani/deprecation-and-migration --agent claude --dry-run">Copy preview command</button></div></div><p class="section-note">Run in your project terminal. A file destination does not establish runtime compatibility.</p></div>
+<div class="native-file-head"><div><h2>The native file</h2><p>skills/addyosmani/deprecation-and-migration/SKILL.md</p></div><button type="button" class="copy-control" data-copy-target="#native-file">Copy native text</button></div><p class="section-note"><a href="source.txt">Read the native file →</a> · Review these instructions before using them.</p><pre id="native-file" hidden>---
+name: deprecation-and-migration
+description: Manages deprecation and migration. Use when removing old systems, APIs, or features. Use when migrating users from one implementation to another. Use when deciding whether to maintain or sunset existing code.
+---
+
+# Deprecation and Migration
+
+## Overview
+
+Code is a liability, not an asset. Every line of code has ongoing maintenance cost — bugs to fix, dependencies to update, security patches to apply, and new engineers to onboard. Deprecation is the discipline of removing code that no longer earns its keep, and migration is the process of moving users safely from the old to the new.
+
+Most engineering organizations are good at building things. Few are good at removing them. This skill addresses that gap.
+
+## When to Use
+
+- Replacing an old system, API, or library with a new one
+- Sunsetting a feature that&#39;s no longer needed
+- Consolidating duplicate implementations
+- Removing dead code that nobody owns but everybody depends on
+- Planning the lifecycle of a new system (deprecation planning starts at design time)
+- Deciding whether to maintain a legacy system or invest in migration
+
+## Core Principles
+
+### Code Is a Liability
+
+Every line of code has ongoing cost: it needs tests, documentation, security patches, dependency updates, and mental overhead for anyone working nearby. The value of code is the functionality it provides, not the code itself. When the same functionality can be provided with less code, less complexity, or better abstractions — the old code should go.
+
+### Hyrum&#39;s Law Makes Removal Hard
+
+With enough users, every observable behavior becomes depended on — including bugs, timing quirks, and undocumented side effects. This is why deprecation requires active migration, not just announcement. Users can&#39;t &quot;just switch&quot; when they depend on behaviors the replacement doesn&#39;t replicate.
+
+### Deprecation Planning Starts at Design Time
+
+When building something new, ask: &quot;How would we remove this in 3 years?&quot; Systems designed with clean interfaces, feature flags, and minimal surface area are easier to deprecate than systems that leak implementation details everywhere.
+
+## The Deprecation Decision
+
+Before deprecating anything, answer these questions:
+
+```
+1. Does this system still provide unique value?
+   → If yes, maintain it. If no, proceed.
+
+2. How many users/consumers depend on it?
+   → Quantify the migration scope.
+
+3. Does a replacement exist?
+   → If no, build the replacement first. Don&#39;t deprecate without an alternative.
+
+4. What&#39;s the migration cost for each consumer?
+   → If trivially automated, do it. If manual and high-effort, weigh against maintenance cost.
+
+5. What&#39;s the ongoing maintenance cost of NOT deprecating?
+   → Security risk, engineer time, opportunity cost of complexity.
+```
+
+## Compulsory vs Advisory Deprecation
+
+| Type | When to Use | Mechanism |
+|------|-------------|-----------|
+| **Advisory** | Migration is optional, old system is stable | Warnings, documentation, nudges. Users migrate on their own timeline. |
+| **Compulsory** | Old system has security issues, blocks progress, or maintenance cost is unsustainable | Hard deadline. Old system will be removed by date X. Provide migration tooling. |
+
+**Default to advisory.** Use compulsory only when the maintenance cost or risk justifies forcing migration. Compulsory deprecation requires providing migration tooling, documentation, and support — you can&#39;t just announce a deadline.
+
+## The Migration Process
+
+### Step 1: Build the Replacement
+
+Don&#39;t deprecate without a working alternative. The replacement must:
+
+- Cover all critical use cases of the old system
+- Have documentation and migration guides
+- Be proven in production (not just &quot;theoretically better&quot;)
+
+### Step 2: Announce and Document
+
+```markdown
+## Deprecation Notice: OldService
+
+**Status:** Deprecated as of 2025-03-01
+**Replacement:** NewService (see migration guide below)
+**Removal date:** Advisory — no hard deadline yet
+**Reason:** OldService requires manual scaling and lacks observability.
+            NewService handles both automatically.
+
+### Migration Guide
+1. Replace `import { client } from &#39;old-service&#39;` with `import { client } from &#39;new-service&#39;`
+2. Update configuration (see examples below)
+3. Run the migration verification script: `npx migrate-check`
+```
+
+### Step 3: Migrate Incrementally
+
+Migrate consumers one at a time, not all at once. For each consumer:
+
+```
+1. Identify all touchpoints with the deprecated system
+2. Update to use the replacement
+3. Verify behavior matches (tests, integration checks)
+4. Remove references to the old system
+5. Confirm no regressions
+```
+
+**The Churn Rule:** If you own the infrastructure being deprecated, you are responsible for migrating your users — or providing backward-compatible updates that require no migration. Don&#39;t announce deprecation and leave users to figure it out.
+
+### Step 4: Remove the Old System
+
+Only after all consumers have migrated:
+
+```
+1. Verify zero active usage (metrics, logs, dependency analysis)
+2. Remove the code
+3. Remove associated tests, documentation, and configuration
+4. Remove the deprecation notices
+5. Celebrate — removing code is an achievement
+```
+
+## Migration Patterns
+
+### Strangler Pattern
+
+Run old and new systems in parallel. Route traffic incrementally from old to new. When the old system handles 0% of traffic, remove it.
+
+```
+Phase 1: New system handles 0%, old handles 100%
+Phase 2: New system handles 10% (canary)
+Phase 3: New system handles 50%
+Phase 4: New system handles 100%, old system idle
+Phase 5: Remove old system
+```
+
+### Adapter Pattern
+
+Create an adapter that translates calls from the old interface to the new implementation. Consumers keep using the old interface while you migrate the backend.
+
+```typescript
+// Adapter: old interface, new implementation
+class LegacyTaskService implements OldTaskAPI {
+  constructor(private newService: NewTaskService) {}
+
+  // Old method signature, delegates to new implementation
+  getTask(id: number): OldTask {
+    const task = this.newService.findById(String(id));
+    return this.toOldFormat(task);
+  }
+}
+```
+
+### Feature Flag Migration
+
+Use feature flags to switch consumers from old to new system one at a time:
+
+```typescript
+function getTaskService(userId: string): TaskService {
+  if (featureFlags.isEnabled(&#39;new-task-service&#39;, { userId })) {
+    return new NewTaskService();
+  }
+  return new LegacyTaskService();
+}
+```
+
+### Database Schema Migrations (Expand/Contract)
+
+A schema change is the riskiest migration because the data is the one thing you cannot roll back by reverting a deploy. The failure mode is coupling the schema change to the code change: rename a column in the same release that starts using the new name, and during the rollout window — when old and new code run at once — one of them is querying a column that doesn&#39;t exist. The fix is to **never change a column in place**. Migrate in additive phases so old and new code are both valid at every step.
+
+```
+EXPAND ──────────────→ MIGRATE ──────────────→ CONTRACT
+add the new column,    backfill existing rows,  once no code reads the
+nullable, alongside    dual-write old+new from  old column, drop it in
+the old one            the app                  a later, separate deploy
+```
+
+**Worked example — renaming `name` to `full_name`:**
+
+1. **Expand.** Add `full_name` as nullable. Deploy. (Old code ignores it; nothing breaks.)
+2. **Dual-write.** App writes both `name` and `full_name` on every insert/update. Deploy.
+3. **Backfill.** Copy `name → full_name` for existing rows, in batches, so you don&#39;t lock the table.
+4. **Switch reads.** Point the app at `full_name`, keep writing both. Deploy and bake.
+5. **Contract.** Stop writing `name`, then — in a *separate, later* deploy — drop the column.
+
+Each step is independently deployable and reversible: if step 4 misbehaves, roll the code back and `full_name` is still being populated. Treat each phase as a thin vertical slice — see the `incremental-implementation` skill.
+
+**Rules:**
+- **Additive first, destructive last and alone.** Adds (new nullable column, new table, new index) are safe in any deploy; drops and renames get their own deploy *after* no code references the old shape.
+- **Every migration has a tested down path.** A migration you can&#39;t reverse is a deploy you can&#39;t roll back. Write and run the `down` before merging.
+- **Backfill in batches, off the hot path.** A single `UPDATE` over millions of rows locks the table; chunk it and throttle.
+- **Build large indexes without blocking writes** (e.g. Postgres `CREATE INDEX CONCURRENTLY`).
+- **Decouple from code by feature flag** when the cutover is risky, exactly as in the Feature Flag Migration pattern above.
+
+## Zombie Code
+
+Zombie code is code that nobody owns but everybody depends on. It&#39;s not actively maintained, has no clear owner, and accumulates security vulnerabilities and compatibility issues. Signs:
+
+- No commits in 6+ months but active consumers exist
+- No assigned maintainer or team
+- Failing tests that nobody fixes
+- Dependencies with known vulnerabilities that nobody updates
+- Documentation that references systems that no longer exist
+
+**Response:** Either assign an owner and maintain it properly, or deprecate it with a concrete migration plan. Zombie code cannot stay in limbo — it either gets investment or removal.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| &quot;It still works, why remove it?&quot; | Working code that nobody maintains accumulates security debt and complexity. Maintenance cost grows silently. |
+| &quot;Someone might need it later&quot; | If it&#39;s needed later, it can be rebuilt. Keeping unused code &quot;just in case&quot; costs more than rebuilding. |
+| &quot;The migration is too expensive&quot; | Compare migration cost to ongoing maintenance cost over 2-3 years. Migration is usually cheaper long-term. |
+| &quot;We&#39;ll deprecate it after we finish the new system&quot; | Deprecation planning starts at design time. By the time the new system is done, you&#39;ll have new priorities. Plan now. |
+| &quot;Users will migrate on their own&quot; | They won&#39;t. Provide tooling, documentation, and incentives — or do the migration yourself (the Churn Rule). |
+| &quot;We can maintain both systems indefinitely&quot; | Two systems doing the same thing is double the maintenance, testing, documentation, and onboarding cost. |
+| &quot;Just rename the column, it&#39;s one line&quot; | During the rollout, old and new code run together — one will query a column that no longer exists. Expand/contract, never rename in place. |
+| &quot;I&#39;ll add the column and drop the old one in the same migration&quot; | That couples a safe add to a destructive drop. Drops get their own deploy, after no code references the old shape. |
+| &quot;We&#39;ll write the rollback if we need it&quot; | A migration with no down path is a deploy you can&#39;t reverse. Write and run the `down` before merging. |
+
+## Red Flags
+
+- Deprecated systems with no replacement available
+- Deprecation announcements with no migration tooling or documentation
+- &quot;Soft&quot; deprecation that&#39;s been advisory for years with no progress
+- Zombie code with no owner and active consumers
+- New features added to a deprecated system (invest in the replacement instead)
+- Deprecation without measuring current usage
+- Removing code without verifying zero active consumers
+- A schema change and the code that depends on it shipped in the same deploy
+- A column renamed or dropped in place rather than via expand/contract
+- A migration merged with no tested down path, or a backfill that locks the table
+
+## Verification
+
+After completing a deprecation:
+
+- [ ] Replacement is production-proven and covers all critical use cases
+- [ ] Migration guide exists with concrete steps and examples
+- [ ] All active consumers have been migrated (verified by metrics/logs)
+- [ ] Old code, tests, documentation, and configuration are fully removed
+- [ ] No references to the deprecated system remain in the codebase
+- [ ] Deprecation notices are removed (they served their purpose)
+
+After a database schema migration:
+
+- [ ] The change ships in additive phases (expand → backfill → contract), not a single in-place edit
+- [ ] Old and new code are both valid against the schema at every deploy step
+- [ ] Each migration has a tested down path; backfills run in throttled batches
+- [ ] Destructive steps (drop/rename) ship in their own deploy after no code references the old shape
+</pre><details class="native-document" open><summary>Read resource instructions</summary><div class="prose native-content"><h5>Deprecation and Migration</h5>
+<h6>Overview</h6>
+<p>Code is a liability, not an asset. Every line of code has ongoing maintenance cost, bugs to fix, dependencies to update, security patches to apply, and new engineers to onboard. Deprecation is the discipline of removing code that no longer earns its keep, and migration is the process of moving users safely from the old to the new.</p>
+<p>Most engineering organizations are good at building things. Few are good at removing them. This skill addresses that gap.</p>
+<h6>When to Use</h6>
+<ul>
+<li>Replacing an old system, API, or library with a new one</li>
+<li>Sunsetting a feature that&#39;s no longer needed</li>
+<li>Consolidating duplicate implementations</li>
+<li>Removing dead code that nobody owns but everybody depends on</li>
+<li>Planning the lifecycle of a new system (deprecation planning starts at design time)</li>
+<li>Deciding whether to maintain a legacy system or invest in migration</li>
+</ul>
+<h6>Core Principles</h6>
+<h6>Code Is a Liability</h6>
+<p>Every line of code has ongoing cost: it needs tests, documentation, security patches, dependency updates, and mental overhead for anyone working nearby. The value of code is the functionality it provides, not the code itself. When the same functionality can be provided with less code, less complexity, or better abstractions, the old code should go.</p>
+<h6>Hyrum&#39;s Law Makes Removal Hard</h6>
+<p>With enough users, every observable behavior becomes depended on, including bugs, timing quirks, and undocumented side effects. This is why deprecation requires active migration, not just announcement. Users can&#39;t &quot;just switch&quot; when they depend on behaviors the replacement doesn&#39;t replicate.</p>
+<h6>Deprecation Planning Starts at Design Time</h6>
+<p>When building something new, ask: &quot;How would we remove this in 3 years?&quot; Systems designed with clean interfaces, feature flags, and minimal surface area are easier to deprecate than systems that leak implementation details everywhere.</p>
+<h6>The Deprecation Decision</h6>
+<p>Before deprecating anything, answer these questions:</p>
+<p><pre><code>1. Does this system still provide unique value?
+   → If yes, maintain it. If no, proceed.
+
+2. How many users/consumers depend on it?
+   → Quantify the migration scope.
+
+3. Does a replacement exist?
+   → If no, build the replacement first. Don&#39;t deprecate without an alternative.
+
+4. What&#39;s the migration cost for each consumer?
+   → If trivially automated, do it. If manual and high-effort, weigh against maintenance cost.
+
+5. What&#39;s the ongoing maintenance cost of NOT deprecating?
+   → Security risk, engineer time, opportunity cost of complexity.</code></pre></p>
+<h6>Compulsory vs Advisory Deprecation</h6>
+<table><thead><tr><th>Type</th><th>When to Use</th><th>Mechanism</th></tr></thead><tbody>
+<tr><td><strong>Advisory</strong></td><td>Migration is optional, old system is stable</td><td>Warnings, documentation, nudges. Users migrate on their own timeline.</td></tr>
+<tr><td><strong>Compulsory</strong></td><td>Old system has security issues, blocks progress, or maintenance cost is unsustainable</td><td>Hard deadline. Old system will be removed by date X. Provide migration tooling.</td></tr>
+</tbody></table>
+<p><strong>Default to advisory.</strong> Use compulsory only when the maintenance cost or risk justifies forcing migration. Compulsory deprecation requires providing migration tooling, documentation, and support, you can&#39;t just announce a deadline.</p>
+<h6>The Migration Process</h6>
+<h6>Step 1: Build the Replacement</h6>
+<p>Don&#39;t deprecate without a working alternative. The replacement must:</p>
+<ul>
+<li>Cover all critical use cases of the old system</li>
+<li>Have documentation and migration guides</li>
+<li>Be proven in production (not just &quot;theoretically better&quot;)</li>
+</ul>
+<h6>Step 2: Announce and Document</h6>
+<p><pre><code>## Deprecation Notice: OldService
+
+**Status:** Deprecated as of 2025-03-01
+**Replacement:** NewService (see migration guide below)
+**Removal date:** Advisory, no hard deadline yet
+**Reason:** OldService requires manual scaling and lacks observability.
+            NewService handles both automatically.
+
+### Migration Guide
+1. Replace `import { client } from &#39;old-service&#39;` with `import { client } from &#39;new-service&#39;`
+2. Update configuration (see examples below)
+3. Run the migration verification script: `npx migrate-check`</code></pre></p>
+<h6>Step 3: Migrate Incrementally</h6>
+<p>Migrate consumers one at a time, not all at once. For each consumer:</p>
+<p><pre><code>1. Identify all touchpoints with the deprecated system
+2. Update to use the replacement
+3. Verify behavior matches (tests, integration checks)
+4. Remove references to the old system
+5. Confirm no regressions</code></pre></p>
+<p><strong>The Churn Rule:</strong> If you own the infrastructure being deprecated, you are responsible for migrating your users, or providing backward-compatible updates that require no migration. Don&#39;t announce deprecation and leave users to figure it out.</p>
+<h6>Step 4: Remove the Old System</h6>
+<p>Only after all consumers have migrated:</p>
+<p><pre><code>1. Verify zero active usage (metrics, logs, dependency analysis)
+2. Remove the code
+3. Remove associated tests, documentation, and configuration
+4. Remove the deprecation notices
+5. Celebrate, removing code is an achievement</code></pre></p>
+<h6>Migration Patterns</h6>
+<h6>Strangler Pattern</h6>
+<p>Run old and new systems in parallel. Route traffic incrementally from old to new. When the old system handles 0% of traffic, remove it.</p>
+<p><pre><code>Phase 1: New system handles 0%, old handles 100%
+Phase 2: New system handles 10% (canary)
+Phase 3: New system handles 50%
+Phase 4: New system handles 100%, old system idle
+Phase 5: Remove old system</code></pre></p>
+<h6>Adapter Pattern</h6>
+<p>Create an adapter that translates calls from the old interface to the new implementation. Consumers keep using the old interface while you migrate the backend.</p>
+<p><pre><code>// Adapter: old interface, new implementation
+class LegacyTaskService implements OldTaskAPI {
+  constructor(private newService: NewTaskService) {}
+
+  // Old method signature, delegates to new implementation
+  getTask(id: number): OldTask {
+    const task = this.newService.findById(String(id));
+    return this.toOldFormat(task);
+  }
+}</code></pre></p>
+<h6>Feature Flag Migration</h6>
+<p>Use feature flags to switch consumers from old to new system one at a time:</p>
+<p><pre><code>function getTaskService(userId: string): TaskService {
+  if (featureFlags.isEnabled(&#39;new-task-service&#39;, { userId })) {
+    return new NewTaskService();
+  }
+  return new LegacyTaskService();
+}</code></pre></p>
+<h6>Database Schema Migrations (Expand/Contract)</h6>
+<p>A schema change is the riskiest migration because the data is the one thing you cannot roll back by reverting a deploy. The failure mode is coupling the schema change to the code change: rename a column in the same release that starts using the new name, and during the rollout window, when old and new code run at once, one of them is querying a column that doesn&#39;t exist. The fix is to <strong>never change a column in place</strong>. Migrate in additive phases so old and new code are both valid at every step.</p>
+<p><pre><code>EXPAND ──────────────→ MIGRATE ──────────────→ CONTRACT
+add the new column,    backfill existing rows,  once no code reads the
+nullable, alongside    dual-write old+new from  old column, drop it in
+the old one            the app                  a later, separate deploy</code></pre></p>
+<p><strong>Worked example, renaming <code>name</code> to <code>full_name</code>:</strong></p>
+<ol>
+<li><strong>Expand.</strong> Add <code>full_name</code> as nullable. Deploy. (Old code ignores it; nothing breaks.)</li>
+<li><strong>Dual-write.</strong> App writes both <code>name</code> and <code>full_name</code> on every insert/update. Deploy.</li>
+<li><strong>Backfill.</strong> Copy <code>name → full_name</code> for existing rows, in batches, so you don&#39;t lock the table.</li>
+<li><strong>Switch reads.</strong> Point the app at <code>full_name</code>, keep writing both. Deploy and bake.</li>
+<li><strong>Contract.</strong> Stop writing <code>name</code>, then, in a <em>separate, later</em> deploy, drop the column.</li>
+</ol>
+<p>Each step is independently deployable and reversible: if step 4 misbehaves, roll the code back and <code>full_name</code> is still being populated. Treat each phase as a thin vertical slice, see the <code>incremental-implementation</code> skill.</p>
+<p><strong>Rules:</strong></p>
+<ul>
+<li><strong>Additive first, destructive last and alone.</strong> Adds (new nullable column, new table, new index) are safe in any deploy; drops and renames get their own deploy <em>after</em> no code references the old shape.</li>
+<li><strong>Every migration has a tested down path.</strong> A migration you can&#39;t reverse is a deploy you can&#39;t roll back. Write and run the <code>down</code> before merging.</li>
+<li><strong>Backfill in batches, off the hot path.</strong> A single <code>UPDATE</code> over millions of rows locks the table; chunk it and throttle.</li>
+<li><strong>Build large indexes without blocking writes</strong> (e.g. Postgres <code>CREATE INDEX CONCURRENTLY</code>).</li>
+<li><strong>Decouple from code by feature flag</strong> when the cutover is risky, exactly as in the Feature Flag Migration pattern above.</li>
+</ul>
+<h6>Zombie Code</h6>
+<p>Zombie code is code that nobody owns but everybody depends on. It&#39;s not actively maintained, has no clear owner, and accumulates security vulnerabilities and compatibility issues. Signs:</p>
+<ul>
+<li>No commits in 6+ months but active consumers exist</li>
+<li>No assigned maintainer or team</li>
+<li>Failing tests that nobody fixes</li>
+<li>Dependencies with known vulnerabilities that nobody updates</li>
+<li>Documentation that references systems that no longer exist</li>
+</ul>
+<p><strong>Response:</strong> Either assign an owner and maintain it properly, or deprecate it with a concrete migration plan. Zombie code cannot stay in limbo, it either gets investment or removal.</p>
+<h6>Common Rationalizations</h6>
+<table><thead><tr><th>Rationalization</th><th>Reality</th></tr></thead><tbody>
+<tr><td>&quot;It still works, why remove it?&quot;</td><td>Working code that nobody maintains accumulates security debt and complexity. Maintenance cost grows silently.</td></tr>
+<tr><td>&quot;Someone might need it later&quot;</td><td>If it&#39;s needed later, it can be rebuilt. Keeping unused code &quot;just in case&quot; costs more than rebuilding.</td></tr>
+<tr><td>&quot;The migration is too expensive&quot;</td><td>Compare migration cost to ongoing maintenance cost over 2-3 years. Migration is usually cheaper long-term.</td></tr>
+<tr><td>&quot;We&#39;ll deprecate it after we finish the new system&quot;</td><td>Deprecation planning starts at design time. By the time the new system is done, you&#39;ll have new priorities. Plan now.</td></tr>
+<tr><td>&quot;Users will migrate on their own&quot;</td><td>They won&#39;t. Provide tooling, documentation, and incentives, or do the migration yourself (the Churn Rule).</td></tr>
+<tr><td>&quot;We can maintain both systems indefinitely&quot;</td><td>Two systems doing the same thing is double the maintenance, testing, documentation, and onboarding cost.</td></tr>
+<tr><td>&quot;Just rename the column, it&#39;s one line&quot;</td><td>During the rollout, old and new code run together, one will query a column that no longer exists. Expand/contract, never rename in place.</td></tr>
+<tr><td>&quot;I&#39;ll add the column and drop the old one in the same migration&quot;</td><td>That couples a safe add to a destructive drop. Drops get their own deploy, after no code references the old shape.</td></tr>
+<tr><td>&quot;We&#39;ll write the rollback if we need it&quot;</td><td>A migration with no down path is a deploy you can&#39;t reverse. Write and run the <code>down</code> before merging.</td></tr>
+</tbody></table>
+<h6>Red Flags</h6>
+<ul>
+<li>Deprecated systems with no replacement available</li>
+<li>Deprecation announcements with no migration tooling or documentation</li>
+<li>&quot;Soft&quot; deprecation that&#39;s been advisory for years with no progress</li>
+<li>Zombie code with no owner and active consumers</li>
+<li>New features added to a deprecated system (invest in the replacement instead)</li>
+<li>Deprecation without measuring current usage</li>
+<li>Removing code without verifying zero active consumers</li>
+<li>A schema change and the code that depends on it shipped in the same deploy</li>
+<li>A column renamed or dropped in place rather than via expand/contract</li>
+<li>A migration merged with no tested down path, or a backfill that locks the table</li>
+</ul>
+<h6>Verification</h6>
+<p>After completing a deprecation:</p>
+<ul>
+<li>[ ] Replacement is production-proven and covers all critical use cases</li>
+<li>[ ] Migration guide exists with concrete steps and examples</li>
+<li>[ ] All active consumers have been migrated (verified by metrics/logs)</li>
+<li>[ ] Old code, tests, documentation, and configuration are fully removed</li>
+<li>[ ] No references to the deprecated system remain in the codebase</li>
+<li>[ ] Deprecation notices are removed (they served their purpose)</li>
+</ul>
+<p>After a database schema migration:</p>
+<ul>
+<li>[ ] The change ships in additive phases (expand → backfill → contract), not a single in-place edit</li>
+<li>[ ] Old and new code are both valid against the schema at every deploy step</li>
+<li>[ ] Each migration has a tested down path; backfills run in throttled batches</li>
+<li>[ ] Destructive steps (drop/rename) ship in their own deploy after no code references the old shape</li>
+</ul></div></details>
+
+<div class="related-section"><h2>Useful alongside this</h2><p>Related by collection, topic, or format.</p><div class="related-list"><article class="shelf-card"><a href="../../../skills/abrahamferga-scrum-skills/audit-backlog-ado/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>audit backlog ado</h3><p>Audits the Azure DevOps product backlog for hygiene, story quality, and refinement readiness, identifying items that are too large, missing acceptance criteria, stale, unestimated, or out of priority order</p><div class="shelf-card-meta">abrahamFerga/scrum-skills<span>MIT</span></div></a></article><article class="shelf-card"><a href="../../../skills/abrahamferga-scrum-skills/audit-sprint-ado/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>audit sprint ado</h3><p>Audits a completed or in-progress Azure DevOps sprint against Scrum and ADO best practices, checks Sprint Goal presence, work item hygiene, state transitions, field completeness, capacity tracking, and Definition of Done compliance</p><div class="shelf-card-meta">abrahamFerga/scrum-skills<span>MIT</span></div></a></article><article class="shelf-card"><a href="../../../skills/abrahamferga-scrum-skills/audit-sprint-jira/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>audit sprint jira</h3><p>Audits a completed or in-progress Jira sprint against Scrum and Jira best practices, checks Sprint Goal presence, issue hygiene, workflow transitions, field completeness, story point coverage, and sub-task consistency</p><div class="shelf-card-meta">abrahamFerga/scrum-skills<span>MIT</span></div></a></article></div></div></div>
+<aside class="resource-facts"><h2>Source notes</h2><dl><div><dt>Author / source</dt><dd><a href="https://github.com/addyosmani/agent-skills" rel="noopener">Addy Osmani ↗</a></dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Catalog status</dt><dd>stable</dd></div><div><dt>Resource ID</dt><dd><code>addyosmani/deprecation-and-migration</code></dd></div><div><dt>Native path</dt><dd><code>skills/addyosmani/deprecation-and-migration/SKILL.md</code></dd></div><div><dt>Recorded static scan</dt><dd>0 findings across 1 files in the recorded scan</dd></div></dl><p class="section-note">A static scan does not certify runtime safety or task quality.</p><a class="product-text-link" href="../../../security.json">Read scan evidence ↗</a><a class="product-text-link" href="../../../about/index.html">Understand the checks →</a><a class="product-text-link" href="https://github.com/addyosmani/agent-skills" rel="noopener">View upstream ↗</a></aside></div></section></main>
+<footer class="product-footer"><div class="wrap"><div class="footer-library-top"><a class="wordmark" href="../../../index.html"><span class="brand-square" aria-hidden="true"></span>aidentity.</a><p>A useful resource for your next task.</p><a href="../../../setup/index.html">Find a setup →</a></div><div class="footer-product-bottom"><p>© 2026 Aidentity contributors. Resources retain their upstream licenses.</p><div><a href="../../../catalog.json">Catalog JSON</a><a href="../../../collections.json">Collections JSON</a><a href="../../../llms.txt">llms.txt</a><a href="../../../sources/index.html">Source credits</a></div></div></div></footer>
+<script src="../../../assets/app.js?v=mx3bjujj" defer></script><script src="../../../assets/product.js?v=mx3bjujj" defer></script>
+</body></html>

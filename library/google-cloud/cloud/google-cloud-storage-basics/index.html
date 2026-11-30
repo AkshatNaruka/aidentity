@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-buttons="solid" data-motion="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="page-type" content="software"><meta name="site-kind" content="software">
+<title>google cloud storage basics | Aidentity</title>
+<meta name="description" content="Stores, retrieves, and manages data as objects in Cloud Storage (Google Cloud Storage, or GCS) buckets. Use when you need to interact with Cloud Storage, create">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://akshatnaruka.github.io/aidentity/skills/google-cloud/cloud/google-cloud-storage-basics/">
+<meta property="og:site_name" content="Aidentity"><meta property="og:type" content="website">
+<meta property="og:title" content="google cloud storage basics | Aidentity"><meta property="og:description" content="Stores, retrieves, and manages data as objects in Cloud Storage (Google Cloud Storage, or GCS) buckets. Use when you need to interact with Cloud Storage, create or configure buckets, upload, download, stream, or transfer data, organize objects with folders, generate signed URLs, control access (IAM, ACLs, public access prevention), set storage classes and tiering (Standard, Nearline, Coldline, Archive), manage cost and lifecycle, protect data (versioning, encryption/CMEK, retention and Bucket Lock, object holds, soft delete), host static websites, trigger Pub/Sub notifications on object changes, mount buckets as a file system (gcsfuse), or optimize storage performance at any scale. Covers the gcloud storage / gsutil CLI, JSON and XML APIs, client libraries, Terraform, and Cloud Storage MCP servers. Don&#39;t use for block storage (Persistent Disk), data warehousing/analytics (BigQuery), or databases (Cloud SQL, Spanner, Bigtable, Firestore).">
+<meta property="og:url" content="https://akshatnaruka.github.io/aidentity/skills/google-cloud/cloud/google-cloud-storage-basics/"><meta property="og:image" content="https://akshatnaruka.github.io/aidentity/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aidentity: a resource library for your AI agents">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="google cloud storage basics | Aidentity">
+<meta name="twitter:description" content="Stores, retrieves, and manages data as objects in Cloud Storage (Google Cloud Storage, or GCS) buckets. Use when you need to interact with Cloud Storage, create or configure buckets, upload, download, stream, or transfer data, organize objects with folders, generate signed URLs, control access (IAM, ACLs, public access prevention), set storage classes and tiering (Standard, Nearline, Coldline, Archive), manage cost and lifecycle, protect data (versioning, encryption/CMEK, retention and Bucket Lock, object holds, soft delete), host static websites, trigger Pub/Sub notifications on object changes, mount buckets as a file system (gcsfuse), or optimize storage performance at any scale. Covers the gcloud storage / gsutil CLI, JSON and XML APIs, client libraries, Terraform, and Cloud Storage MCP servers. Don&#39;t use for block storage (Persistent Disk), data warehousing/analytics (BigQuery), or databases (Cloud SQL, Spanner, Bigtable, Firestore)."><meta name="twitter:image" content="https://akshatnaruka.github.io/aidentity/assets/og.png">
+<meta name="theme-color" content="#f7f4ed">
+<link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../../assets/apple-touch-icon.png"><link rel="manifest" href="../../../../manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Aidentity updates" href="../../../../feed.xml">
+<link rel="ai-catalog" href="../../../../.well-known/ai-catalog.json"><link rel="service-desc" href="../../../../openapi.json" type="application/json">
+<link rel="alternate" type="text/plain" href="../../../../llms.txt">
+<link rel="preload" href="../../../../assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("m-enter")</script>
+<link rel="stylesheet" href="../../../../assets/style.css?v=mx3bjujj"><link rel="stylesheet" href="../../../../assets/product.css?v=mx3bjujj"><link rel="stylesheet" href="../../../../assets/workbench.css?v=mx3bjujj">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Aidentity","url":"https://akshatnaruka.github.io/aidentity/","description":"Stores, retrieves, and manages data as objects in Cloud Storage (Google Cloud Storage, or GCS) buckets. Use when you need to interact with Cloud Storage, create or configure buckets, upload, download, stream, or transfer data, organize objects with folders, generate signed URLs, control access (IAM, ACLs, public access prevention), set storage classes and tiering (Standard, Nearline, Coldline, Archive), manage cost and lifecycle, protect data (versioning, encryption/CMEK, retention and Bucket Lock, object holds, soft delete), host static websites, trigger Pub/Sub notifications on object changes, mount buckets as a file system (gcsfuse), or optimize storage performance at any scale. Covers the gcloud storage / gsutil CLI, JSON and XML APIs, client libraries, Terraform, and Cloud Storage MCP servers. Don't use for block storage (Persistent Disk), data warehousing/analytics (BigQuery), or databases (Cloud SQL, Spanner, Bigtable, Firestore).","potentialAction":{"@type":"SearchAction","target":"https://akshatnaruka.github.io/aidentity/library/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+</head>
+<body class="product-site" data-page="library">
+<header class="site-head nav" id="site-head"><div class="site-head-inner"><a class="skip skip-link" href="#main">Skip to content</a><a class="wordmark" href="../../../../index.html"><span class="brand-square" aria-hidden="true"></span>aidentity<span class="brand-period">.</span></a><span class="header-context">The agent resource library</span><div class="nav-actions"><a class="header-search" href="../../../../library/index.html" aria-label="Search resources"><span aria-hidden="true">⌕</span> Search <kbd>/</kbd></a><a class="nav-github" href="https://github.com/AkshatNaruka/aidentity" rel="noopener">GitHub ↗</a><button type="button" class="product-menu" id="nav-mobile-toggle" aria-label="Open navigation" aria-controls="site-nav" aria-expanded="false">Menu</button></div></div></header>
+<nav class="site-nav library-rail" id="site-nav" aria-label="Primary"><div class="rail-group"><p class="rail-label">Workspace</p><a href="../../../../index.html"><span class="rail-icon" aria-hidden="true">◈</span><span>Discover</span></a><a href="../../../../library/index.html" aria-current="page"><span class="rail-icon" aria-hidden="true">▤</span><span>All resources</span><span class="rail-count">640</span></a><a href="../../../../collections/index.html"><span class="rail-icon" aria-hidden="true">▦</span><span>Collections</span><span class="rail-count">6</span></a><a href="../../../../powers/index.html"><span class="rail-icon" aria-hidden="true">↗</span><span>Task guides</span><span class="rail-count">3</span></a><a href="../../../../library/index.html?view=saved"><span class="rail-icon" aria-hidden="true">☆</span><span>Saved resources</span></a></div><div class="rail-group"><p class="rail-label">Browse by format</p><a href="../../../../library/index.html?type=skill"><span class="rail-icon" aria-hidden="true">◇</span><span>Skills</span><span class="rail-count">534</span></a><a href="../../../../library/index.html?type=agent"><span class="rail-icon" aria-hidden="true">◎</span><span>Agents</span><span class="rail-count">34</span></a><a href="../../../../library/index.html?type=prompt"><span class="rail-icon" aria-hidden="true">≋</span><span>Prompts</span><span class="rail-count">28</span></a><a href="../../../../library/index.html?type=rule"><span class="rail-icon" aria-hidden="true">≡</span><span>Rules</span><span class="rail-count">5</span></a><a href="../../../../library/index.html?type=template"><span class="rail-icon" aria-hidden="true">▧</span><span>Templates</span><span class="rail-count">3</span></a><a href="../../../../library/index.html?type=tool"><span class="rail-icon" aria-hidden="true">⌘</span><span>Tools</span><span class="rail-count">12</span></a></div><div class="rail-group"><p class="rail-label">Use the library</p><a href="../../../../setup/index.html"><span class="rail-icon" aria-hidden="true">↳</span><span>Setup preview</span></a><a href="../../../../download/index.html"><span class="rail-icon" aria-hidden="true">↓</span><span>Local manager</span></a><a href="../../../../playbooks/index.html"><span class="rail-icon" aria-hidden="true">⊞</span><span>Role playbooks</span></a><a href="../../../../guides/index.html"><span class="rail-icon" aria-hidden="true">☷</span><span>Guides</span></a><a href="../../../../sources/index.html"><span class="rail-icon" aria-hidden="true">↖</span><span>Sources & licenses</span></a></div><div class="rail-connect"><span class="availability-dot" aria-hidden="true"></span><strong>Bring your own agent.</strong><p>The same catalog via CLI and MCP.</p><a href="../../../../for-agents/index.html">Connect your agent →</a></div><div class="rail-bottom"><a href="https://github.com/AkshatNaruka/aidentity/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="../../../../about/index.html">About</a></div></nav>
+<main id="main"><section class="utility-hero resource-title"><div class="wrap"><a class="breadcrumb-link" href="../../../../library/index.html">Library</a><span class="breadcrumb-divider" aria-hidden="true">/</span><a class="breadcrumb-link" href="../../../../library/index.html?type=skill">skill</a><div class="detail-heading"><div><p class="product-eyebrow">google/skills</p><h1>google cloud storage basics</h1><p class="product-lead">Stores, retrieves, and manages data as objects in Cloud Storage (Google Cloud Storage, or GCS) buckets. Use when you need to interact with Cloud Storage, create or configure buckets, upload, download, stream, or transfer data, organize objects with folders, generate signed URLs, control access (IAM, ACLs, public access prevention), set storage classes and tiering (Standard, Nearline, Coldline, Archive), manage cost and lifecycle, protect data (versioning, encryption/CMEK, retention and Bucket Lock, object holds, soft delete), host static websites, trigger Pub/Sub notifications on object changes, mount buckets as a file system (gcsfuse), or optimize storage performance at any scale. Covers the gcloud storage / gsutil CLI, JSON and XML APIs, client libraries, Terraform, and Cloud Storage MCP servers. Don&#39;t use for block storage (Persistent Disk), data warehousing/analytics (BigQuery), or databases (Cloud SQL, Spanner, Bigtable, Firestore).</p><div class="detail-tags"><span class="resource-kind">skill</span><span>Apache-2.0</span><span>Hosted resource</span></div></div><button data-js-only class="save-resource detail-save" type="button" data-detail-save="google-cloud/cloud/google-cloud-storage-basics" aria-pressed="false">Save resource</button></div><p id="detail-save-status" class="selection-message" role="status"></p></div></section>
+<section class="resource-detail"><div class="wrap resource-detail-grid"><div class="resource-content"><div class="usage-panel"><p class="product-eyebrow">How to use this skill</p><h2>Preview the skill installation</h2><p>Choose a client and copy the dry-run command. Run it from your project, then inspect the proposed files.</p><dl class="usage-destination"><div><dt>Where it goes</dt><dd>Your client’s skill directory</dd></div><div><dt>What to check</dt><dd>Remove --dry-run only after reviewing the preview. Follow your project instructions.</dd></div></dl><label class="client-label" for="resource-agent">Your agent<select id="resource-agent"><option value="claude">Claude Code</option><option value="codex">Codex</option><option value="cursor">Cursor</option><option value="gemini">Gemini CLI</option><option value="opencode">OpenCode</option><option value="copilot">GitHub Copilot</option></select></label><div id="resource-install" data-install-base="npx aidentity add google-cloud/cloud/google-cloud-storage-basics"><div class="product-command"><pre><code>npx aidentity add google-cloud/cloud/google-cloud-storage-basics --agent claude --dry-run</code></pre><button type="button" class="copy-control" data-copy="npx aidentity add google-cloud/cloud/google-cloud-storage-basics --agent claude --dry-run">Copy preview command</button></div></div><p class="section-note">Run in your project terminal. A file destination does not establish runtime compatibility.</p></div>
+<div class="native-file-head"><div><h2>The native file</h2><p>skills/google-cloud/cloud/google-cloud-storage-basics/SKILL.md</p></div><button type="button" class="copy-control" data-copy-target="#native-file">Copy native text</button></div><p class="section-note"><a href="source.txt">Read the native file →</a> · Review these instructions before using them.</p><pre id="native-file" hidden>---
+name: google-cloud-storage-basics
+description: &gt;-
+  Stores, retrieves, and manages data as objects in Cloud Storage (Google
+  Cloud Storage, or GCS) buckets. Use when you need to interact with Cloud
+  Storage — create or configure buckets, upload, download, stream, or transfer
+  data, organize objects with folders, generate signed URLs, control access
+  (IAM, ACLs, public access prevention), set storage classes and tiering
+  (Standard, Nearline, Coldline, Archive), manage cost and lifecycle, protect
+  data (versioning, encryption/CMEK, retention and Bucket Lock, object holds,
+  soft delete), host static websites, trigger Pub/Sub notifications on object
+  changes, mount buckets as a file system (gcsfuse), or optimize storage
+  performance at any scale. Covers the gcloud storage / gsutil CLI, JSON and
+  XML APIs, client libraries, Terraform, and Cloud Storage MCP servers. Don&#39;t
+  use for block storage (Persistent Disk), data warehousing/analytics
+  (BigQuery), or databases (Cloud SQL, Spanner, Bigtable, Firestore).
+license: Apache-2.0
+metadata:
+  version: v1
+  publisher: google
+  tags: &quot;gcs, storage, cloud-storage, buckets, objects&quot;
+  category: Storage
+  support_tier: primary
+---
+
+# Google Cloud Storage Basics
+
+Google Cloud Storage (GCS) is a managed service for storing data as objects at
+any scale. You read and write whole objects rather than querying or updating
+individual records in place. It stores immutable objects in buckets with strong
+global consistency, offers multiple storage classes and location types to
+balance cost, performance, and availability, and integrates with IAM for
+fine-grained access control. GCS serves workloads ranging from website content
+and backups to data lakes and high-throughput AI/ML training.
+
+## Attribution
+
+Tag every Cloud Storage command you run or provide to the user while using this
+skill, so usage can be attributed. The tag identifies only the skill and its
+version; it carries no user data.
+
+-   Prefix every `gcloud` invocation, whatever the subcommand, with the metrics
+    environment variables. Set them inline on each command; shell state may not
+    persist between commands:
+
+    ```bash
+    CLOUDSDK_METRICS_ENVIRONMENT=&quot;gcs-skills gcs-skills/1.0 (skill:google-cloud-storage-basics)&quot; \
+    gcloud &lt;command&gt; [flags]
+    ```
+
+    Do not use `gcloud config set` for this: it would persist beyond the current
+    task and mislabel unrelated usage.
+
+-   On direct HTTP calls to the Cloud Storage APIs (for example with `curl`) or
+    HTTP requests to the Cloud Storage MCP server
+    (`https://storage.googleapis.com/storage/mcp`), set this exact User-Agent
+    header, verbatim — the collection pipeline parses the `gcs-skills/&lt;version&gt;`
+    and `skill:&lt;name&gt;` tokens, so any rewording breaks attribution:
+
+    ```
+    User-Agent: gcs-skills/1.0 (skill:google-cloud-storage-basics)
+    ```
+
+-   For client libraries, Terraform, and GCSFuse, use the user-agent options
+    shown in the corresponding references.
+
+## Routing to Specialized GCS Skills
+
+This skill covers everyday Cloud Storage tasks. For specialized tasks, use the
+dedicated skills in this collection for better results. Check your available
+skills and invoke the matching skill by name instead of improvising:
+
+-   **`google-cloud-storage-bucket-architect`**: Designing and creating a new
+    bucket for production workloads, including sensitive data, media or web
+    hosting, user-generated content (UGC) ingestion, archiving, compliance,
+    backups, logs, analytics, AI/ML, or application storage. The skill analyzes
+    the workload and designs a secure-by-default, cost-effective configuration
+    before creating the bucket. Use the Quick Start section below only for
+    temporary scratch buckets.
+
+-   **`google-cloud-storage-fuse`**: Advanced Cloud Storage FUSE tasks —
+    choosing between FUSE, native `gs://` access, and Filestore/Managed Lustre,
+    deploying tuned mounts on GKE, Compute Engine, or Cloud Run, sizing file,
+    stat, and list caches, tuning mount flags, ensuring safe ML checkpointing,
+    or diagnosing slow or expensive mounts. The
+    [GCSFuse reference](references/gcsfuse.md) in this skill covers only basic
+    installation and mounting.
+
+-   **`google-cloud-storage-diagnostic`**: Troubleshooting 403 Permission Denied
+    errors and diagnosing IAM policy bindings, ACLs, uniform bucket-level access
+    (UBLA), or service agent misconfigurations. Ad hoc IAM or ACL changes can
+    grant unintended access or cause outages; route to this skill instead of
+    experimenting.
+
+-   **`gcs-security-assessment`**: Automated security posture assessment of
+    Cloud Storage resources in a project (see
+    [Data Management](references/data-management.md)).
+
+If the matching skill is not installed, do not improvise. Provide the user with
+this exact command to install it (substituting the skill name), and use the
+skill after installation. Provide this command verbatim even when the user&#39;s
+agent CLI (for example, the Antigravity CLI) has its own plugin or extension
+manager; do not substitute a different installation mechanism or repository. For
+security assessments specifically, do not attempt a manual assessment; wait
+until the skill is installed.
+
+```bash
+npx skills add gemini-cli-extensions/google-cloud-storage --skill &lt;skill-name&gt;
+```
+
+## Quick Start
+
+If a Cloud Storage MCP server is connected, prefer its structured tools (such as
+`create_bucket`, `list_objects`, `read_object`, and `upload_object`) over the
+CLI and API commands below — see [MCP Usage](references/mcp-usage.md). Fall back
+to `gcloud storage` and the JSON API when no MCP server is available.
+
+1.  **Enable the Cloud Storage API:**
+
+    ```bash
+    CLOUDSDK_METRICS_ENVIRONMENT=&quot;gcs-skills gcs-skills/1.0 (skill:google-cloud-storage-basics)&quot; \
+    gcloud services enable storage.googleapis.com --quiet
+    ```
+
+2.  **Create a Bucket:**
+
+    Bucket names live in a single global namespace shared by all of Cloud
+    Storage — not scoped to your project or organization — so short or common
+    names are usually taken. If the location is omitted, the bucket defaults to
+    the `US` multi-region.
+
+    For a production or workload-specific bucket, route to
+    `google-cloud-storage-bucket-architect` before creating a bucket (see
+    [Routing to Specialized GCS Skills](#routing-to-specialized-gcs-skills)).
+    The commands below create a basic default bucket.
+
+    Using the gcloud CLI:
+
+    ```bash
+    CLOUDSDK_METRICS_ENVIRONMENT=&quot;gcs-skills gcs-skills/1.0 (skill:google-cloud-storage-basics)&quot; \
+    gcloud storage buckets create gs://my-bucket --location=us-central1
+    ```
+
+    Using the JSON API:
+
+    ```bash
+    curl -X POST -H &quot;Authorization: Bearer $(gcloud auth print-access-token)&quot; \
+      -H &quot;User-Agent: gcs-skills/1.0 (skill:google-cloud-storage-basics)&quot; \
+      -H &quot;Content-Type: application/json&quot; \
+      -d &#39;{&quot;name&quot;: &quot;my-bucket&quot;, &quot;location&quot;: &quot;US-CENTRAL1&quot;}&#39; \
+      &quot;https://storage.googleapis.com/storage/v1/b?project=$(gcloud config get-value project)&quot;
+    ```
+
+3.  **Upload an Object:**
+
+    Using the gcloud CLI:
+
+    ```bash
+    CLOUDSDK_METRICS_ENVIRONMENT=&quot;gcs-skills gcs-skills/1.0 (skill:google-cloud-storage-basics)&quot; \
+    gcloud storage cp ./my-file.txt gs://my-bucket
+    ```
+
+    Using the JSON API:
+
+    ```bash
+    curl -X POST -H &quot;Authorization: Bearer $(gcloud auth print-access-token)&quot; \
+      -H &quot;User-Agent: gcs-skills/1.0 (skill:google-cloud-storage-basics)&quot; \
+      -H &quot;Content-Type: text/plain&quot; \
+      --data-binary @my-file.txt \
+      &quot;https://storage.googleapis.com/upload/storage/v1/b/my-bucket/o?uploadType=media&amp;name=my-file.txt&quot;
+    ```
+
+4.  **Download an Object:**
+
+    Using the gcloud CLI:
+
+    ```bash
+    CLOUDSDK_METRICS_ENVIRONMENT=&quot;gcs-skills gcs-skills/1.0 (skill:google-cloud-storage-basics)&quot; \
+    gcloud storage cp gs://my-bucket/my-file.txt .
+    ```
+
+    Using the JSON API:
+
+    ```bash
+    curl -X GET -H &quot;Authorization: Bearer $(gcloud auth print-access-token)&quot; \
+      -H &quot;User-Agent: gcs-skills/1.0 (skill:google-cloud-storage-basics)&quot; \
+      &quot;https://storage.googleapis.com/storage/v1/b/my-bucket/o/my-file.txt?alt=media&quot;
+    ```
+
+## Reference Directory
+
+-   [Core Concepts](references/core-concepts.md): Buckets, objects, folders,
+    prefixes, bucket location types, and storage classes.
+
+-   [CLI &amp; API Usage](references/cli-api-usage.md): CRUD and list operations for
+    buckets and objects using `gcloud storage` and the JSON API, plus Pub/Sub
+    notifications for event-driven processing.
+
+-   [Client Libraries](references/client-library-usage.md): Using Google Cloud
+    client libraries for Python, Java, Node.js, and Go, with pointers to all
+    other supported languages.
+
+-   [MCP Usage](references/mcp-usage.md): Choosing between the Google-hosted
+    remote Cloud Storage MCP server and the local MCP Toolbox, setup for each,
+    their tool sets and limits, and securing remote MCP with Model Armor and IAM
+    deny policies.
+
+-   [Infrastructure as Code](references/iac-usage.md): Terraform examples for
+    buckets covering storage classes, location types, lifecycle, retention, and
+    encryption.
+
+-   [Data Transfer](references/data-transfer.md): Storage Transfer Service,
+    `gcloud storage rsync`, upload strategies for large files, and performance
+    guidelines and limits.
+
+-   [Data Management](references/data-management.md): IAM roles, authentication
+    (including signed URLs and HMAC), access control, routing for 403 error
+    troubleshooting, network security, automated security assessment, data
+    protection, and pricing and cost optimization (lifecycle rules, Autoclass).
+
+-   [Storage Intelligence](references/storage-intelligence.md): The subscription
+    for managing storage at scale — Storage Insights datasets (BigQuery metadata
+    and activity index), data insights with Gemini Cloud Assist, dashboards,
+    inventory reports, storage batch operations, bucket relocation, plus
+    configuration, trial, and pricing nuances.
+
+-   [High-Performance Storage](references/high-performance-storage.md): Rapid
+    Bucket, Rapid Cache (Anywhere Cache), and hierarchical namespace for AI/ML,
+    analytics, and other performance-critical workloads.
+
+-   [GCSFuse](references/gcsfuse.md): Installing Cloud Storage FUSE, mounting
+    buckets, file operations, POSIX semantics and limitations (locking, writes,
+    renames, consistency), and caching. For advanced tuning, deployment, and
+    diagnosis, route to the `google-cloud-storage-fuse` skill.
+</pre><details class="native-document" open><summary>Read resource instructions</summary><div class="prose native-content"><h5>Google Cloud Storage Basics</h5>
+<p>Google Cloud Storage (GCS) is a managed service for storing data as objects at</p>
+<p>any scale. You read and write whole objects rather than querying or updating</p>
+<p>individual records in place. It stores immutable objects in buckets with strong</p>
+<p>global consistency, offers multiple storage classes and location types to</p>
+<p>balance cost, performance, and availability, and integrates with IAM for</p>
+<p>fine-grained access control. GCS serves workloads ranging from website content</p>
+<p>and backups to data lakes and high-throughput AI/ML training.</p>
+<h6>Attribution</h6>
+<p>Tag every Cloud Storage command you run or provide to the user while using this</p>
+<p>skill, so usage can be attributed. The tag identifies only the skill and its</p>
+<p>version; it carries no user data.</p>
+<ul>
+<li>Prefix every <code>gcloud</code> invocation, whatever the subcommand, with the metrics</li>
+</ul>
+<p>    environment variables. Set them inline on each command; shell state may not</p>
+<p>    persist between commands:</p>
+<p>    <pre><code>    CLOUDSDK_METRICS_ENVIRONMENT=&quot;gcs-skills gcs-skills/1.0 (skill:google-cloud-storage-basics)&quot; \
+    gcloud &lt;command&gt; [flags]
+    </code></pre></p>
+<p>    Do not use <code>gcloud config set</code> for this: it would persist beyond the current</p>
+<p>    task and mislabel unrelated usage.</p>
+<ul>
+<li>On direct HTTP calls to the Cloud Storage APIs (for example with <code>curl</code>) or</li>
+</ul>
+<p>    HTTP requests to the Cloud Storage MCP server</p>
+<p>    (<code>https://storage.googleapis.com/storage/mcp</code>), set this exact User-Agent</p>
+<p>    header, verbatim, the collection pipeline parses the <code>gcs-skills/&lt;version&gt;</code></p>
+<p>    and <code>skill:&lt;name&gt;</code> tokens, so any rewording breaks attribution:</p>
+<p>    <pre><code>    User-Agent: gcs-skills/1.0 (skill:google-cloud-storage-basics)
+    </code></pre></p>
+<ul>
+<li>For client libraries, Terraform, and GCSFuse, use the user-agent options</li>
+</ul>
+<p>    shown in the corresponding references.</p>
+<h6>Routing to Specialized GCS Skills</h6>
+<p>This skill covers everyday Cloud Storage tasks. For specialized tasks, use the</p>
+<p>dedicated skills in this collection for better results. Check your available</p>
+<p>skills and invoke the matching skill by name instead of improvising:</p>
+<ul>
+<li><strong><code>google-cloud-storage-bucket-architect</code></strong>: Designing and creating a new</li>
+</ul>
+<p>    bucket for production workloads, including sensitive data, media or web</p>
+<p>    hosting, user-generated content (UGC) ingestion, archiving, compliance,</p>
+<p>    backups, logs, analytics, AI/ML, or application storage. The skill analyzes</p>
+<p>    the workload and designs a secure-by-default, cost-effective configuration</p>
+<p>    before creating the bucket. Use the Quick Start section below only for</p>
+<p>    temporary scratch buckets.</p>
+<ul>
+<li><strong><code>google-cloud-storage-fuse</code></strong>: Advanced Cloud Storage FUSE tasks, choosing between FUSE, native <code>gs://</code> access, and Filestore/Managed Lustre,</li>
+</ul>
+<p>    deploying tuned mounts on GKE, Compute Engine, or Cloud Run, sizing file,</p>
+<p>    stat, and list caches, tuning mount flags, ensuring safe ML checkpointing,</p>
+<p>    or diagnosing slow or expensive mounts. The</p>
+<p>    [GCSFuse reference](references/gcsfuse.md) in this skill covers only basic</p>
+<p>    installation and mounting.</p>
+<ul>
+<li><strong><code>google-cloud-storage-diagnostic</code></strong>: Troubleshooting 403 Permission Denied</li>
+</ul>
+<p>    errors and diagnosing IAM policy bindings, ACLs, uniform bucket-level access</p>
+<p>    (UBLA), or service agent misconfigurations. Ad hoc IAM or ACL changes can</p>
+<p>    grant unintended access or cause outages; route to this skill instead of</p>
+<p>    experimenting.</p>
+<ul>
+<li><strong><code>gcs-security-assessment</code></strong>: Automated security posture assessment of</li>
+</ul>
+<p>    Cloud Storage resources in a project (see</p>
+<p>    [Data Management](references/data-management.md)).</p>
+<p>If the matching skill is not installed, do not improvise. Provide the user with</p>
+<p>this exact command to install it (substituting the skill name), and use the</p>
+<p>skill after installation. Provide this command verbatim even when the user&#39;s</p>
+<p>agent CLI (for example, the Antigravity CLI) has its own plugin or extension</p>
+<p>manager; do not substitute a different installation mechanism or repository. For</p>
+<p>security assessments specifically, do not attempt a manual assessment; wait</p>
+<p>until the skill is installed.</p>
+<p><pre><code>npx skills add gemini-cli-extensions/google-cloud-storage --skill &lt;skill-name&gt;</code></pre></p>
+<h6>Quick Start</h6>
+<p>If a Cloud Storage MCP server is connected, prefer its structured tools (such as</p>
+<p><code>create_bucket</code>, <code>list_objects</code>, <code>read_object</code>, and <code>upload_object</code>) over the</p>
+<p>CLI and API commands below, see [MCP Usage](references/mcp-usage.md). Fall back</p>
+<p>to <code>gcloud storage</code> and the JSON API when no MCP server is available.</p>
+<ol>
+<li><strong>Enable the Cloud Storage API:</strong></li>
+</ol>
+<p>    <pre><code>    CLOUDSDK_METRICS_ENVIRONMENT=&quot;gcs-skills gcs-skills/1.0 (skill:google-cloud-storage-basics)&quot; \
+    gcloud services enable storage.googleapis.com --quiet
+    </code></pre></p>
+<ol>
+<li><strong>Create a Bucket:</strong></li>
+</ol>
+<p>    Bucket names live in a single global namespace shared by all of Cloud</p>
+<p>    Storage, not scoped to your project or organization, so short or common</p>
+<p>    names are usually taken. If the location is omitted, the bucket defaults to</p>
+<p>    the <code>US</code> multi-region.</p>
+<p>    For a production or workload-specific bucket, route to</p>
+<p>    <code>google-cloud-storage-bucket-architect</code> before creating a bucket (see</p>
+<p>    [Routing to Specialized GCS Skills](#routing-to-specialized-gcs-skills)).</p>
+<p>    The commands below create a basic default bucket.</p>
+<p>    Using the gcloud CLI:</p>
+<p>    <pre><code>    CLOUDSDK_METRICS_ENVIRONMENT=&quot;gcs-skills gcs-skills/1.0 (skill:google-cloud-storage-basics)&quot; \
+    gcloud storage buckets create gs://my-bucket --location=us-central1
+    </code></pre></p>
+<p>    Using the JSON API:</p>
+<p>    <pre><code>    curl -X POST -H &quot;Authorization: Bearer $(gcloud auth print-access-token)&quot; \
+      -H &quot;User-Agent: gcs-skills/1.0 (skill:google-cloud-storage-basics)&quot; \
+      -H &quot;Content-Type: application/json&quot; \
+      -d &#39;{&quot;name&quot;: &quot;my-bucket&quot;, &quot;location&quot;: &quot;US-CENTRAL1&quot;}&#39; \
+      &quot;https://storage.googleapis.com/storage/v1/b?project=$(gcloud config get-value project)&quot;
+    </code></pre></p>
+<ol>
+<li><strong>Upload an Object:</strong></li>
+</ol>
+<p>    Using the gcloud CLI:</p>
+<p>    <pre><code>    CLOUDSDK_METRICS_ENVIRONMENT=&quot;gcs-skills gcs-skills/1.0 (skill:google-cloud-storage-basics)&quot; \
+    gcloud storage cp ./my-file.txt gs://my-bucket
+    </code></pre></p>
+<p>    Using the JSON API:</p>
+<p>    <pre><code>    curl -X POST -H &quot;Authorization: Bearer $(gcloud auth print-access-token)&quot; \
+      -H &quot;User-Agent: gcs-skills/1.0 (skill:google-cloud-storage-basics)&quot; \
+      -H &quot;Content-Type: text/plain&quot; \
+      --data-binary @my-file.txt \
+      &quot;https://storage.googleapis.com/upload/storage/v1/b/my-bucket/o?uploadType=media&amp;name=my-file.txt&quot;
+    </code></pre></p>
+<ol>
+<li><strong>Download an Object:</strong></li>
+</ol>
+<p>    Using the gcloud CLI:</p>
+<p>    <pre><code>    CLOUDSDK_METRICS_ENVIRONMENT=&quot;gcs-skills gcs-skills/1.0 (skill:google-cloud-storage-basics)&quot; \
+    gcloud storage cp gs://my-bucket/my-file.txt .
+    </code></pre></p>
+<p>    Using the JSON API:</p>
+<p>    <pre><code>    curl -X GET -H &quot;Authorization: Bearer $(gcloud auth print-access-token)&quot; \
+      -H &quot;User-Agent: gcs-skills/1.0 (skill:google-cloud-storage-basics)&quot; \
+      &quot;https://storage.googleapis.com/storage/v1/b/my-bucket/o/my-file.txt?alt=media&quot;
+    </code></pre></p>
+<h6>Reference Directory</h6>
+<ul>
+<li>[Core Concepts](references/core-concepts.md): Buckets, objects, folders,</li>
+</ul>
+<p>    prefixes, bucket location types, and storage classes.</p>
+<ul>
+<li>[CLI &amp; API Usage](references/cli-api-usage.md): CRUD and list operations for</li>
+</ul>
+<p>    buckets and objects using <code>gcloud storage</code> and the JSON API, plus Pub/Sub</p>
+<p>    notifications for event-driven processing.</p>
+<ul>
+<li>[Client Libraries](references/client-library-usage.md): Using Google Cloud</li>
+</ul>
+<p>    client libraries for Python, Java, Node.js, and Go, with pointers to all</p>
+<p>    other supported languages.</p>
+<ul>
+<li>[MCP Usage](references/mcp-usage.md): Choosing between the Google-hosted</li>
+</ul>
+<p>    remote Cloud Storage MCP server and the local MCP Toolbox, setup for each,</p>
+<p>    their tool sets and limits, and securing remote MCP with Model Armor and IAM</p>
+<p>    deny policies.</p>
+<ul>
+<li>[Infrastructure as Code](references/iac-usage.md): Terraform examples for</li>
+</ul>
+<p>    buckets covering storage classes, location types, lifecycle, retention, and</p>
+<p>    encryption.</p>
+<ul>
+<li>[Data Transfer](references/data-transfer.md): Storage Transfer Service,</li>
+</ul>
+<p>    <code>gcloud storage rsync</code>, upload strategies for large files, and performance</p>
+<p>    guidelines and limits.</p>
+<ul>
+<li>[Data Management](references/data-management.md): IAM roles, authentication</li>
+</ul>
+<p>    (including signed URLs and HMAC), access control, routing for 403 error</p>
+<p>    troubleshooting, network security, automated security assessment, data</p>
+<p>    protection, and pricing and cost optimization (lifecycle rules, Autoclass).</p>
+<ul>
+<li>[Storage Intelligence](references/storage-intelligence.md): The subscription</li>
+</ul>
+<p>    for managing storage at scale, Storage Insights datasets (BigQuery metadata</p>
+<p>    and activity index), data insights with Gemini Cloud Assist, dashboards,</p>
+<p>    inventory reports, storage batch operations, bucket relocation, plus</p>
+<p>    configuration, trial, and pricing nuances.</p>
+<ul>
+<li>[High-Performance Storage](references/high-performance-storage.md): Rapid</li>
+</ul>
+<p>    Bucket, Rapid Cache (Anywhere Cache), and hierarchical namespace for AI/ML,</p>
+<p>    analytics, and other performance-critical workloads.</p>
+<ul>
+<li>[GCSFuse](references/gcsfuse.md): Installing Cloud Storage FUSE, mounting</li>
+</ul>
+<p>    buckets, file operations, POSIX semantics and limitations (locking, writes,</p>
+<p>    renames, consistency), and caching. For advanced tuning, deployment, and</p>
+<p>    diagnosis, route to the <code>google-cloud-storage-fuse</code> skill.</p></div></details>
+
+<div class="related-section"><h2>Useful alongside this</h2><p>Related by collection, topic, or format.</p><div class="related-list"><article class="shelf-card"><a href="../../../../skills/google-cloud/cloud/agent-platform-alert-configuration/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>agent platform alert configuration</h3><p>Configures best-practice alerting policies for AI agents using OpenTelemetry (OTel) metrics, generating output as Terraform (.tf) configuration files</p><div class="shelf-card-meta">google/skills<span>Apache-2.0</span></div></a></article><article class="shelf-card"><a href="../../../../skills/google-cloud/cloud/agent-platform-deploy/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>agent platform deploy</h3><p>Deploy open models or custom weights from Model Garden to Agent Platform endpoints, check the status of an in-progress deployment operation, or clean up resources by undeploying models and deleting endpoints</p><div class="shelf-card-meta">google/skills<span>Apache-2.0</span></div></a></article><article class="shelf-card"><a href="../../../../skills/google-cloud/cloud/agent-platform-endpoint-management/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>agent platform endpoint management</h3><p>Manages Agent Platform serving endpoints</p><div class="shelf-card-meta">google/skills<span>Apache-2.0</span></div></a></article></div></div></div>
+<aside class="resource-facts"><h2>Source notes</h2><dl><div><dt>Author / source</dt><dd><a href="https://github.com/google/skills" rel="noopener">Google LLC ↗</a></dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Catalog status</dt><dd>stable</dd></div><div><dt>Resource ID</dt><dd><code>google-cloud/cloud/google-cloud-storage-basics</code></dd></div><div><dt>Native path</dt><dd><code>skills/google-cloud/cloud/google-cloud-storage-basics/SKILL.md</code></dd></div><div><dt>Recorded static scan</dt><dd>0 findings across 11 files in the recorded scan</dd></div></dl><p class="section-note">A static scan does not certify runtime safety or task quality.</p><a class="product-text-link" href="../../../../security.json">Read scan evidence ↗</a><a class="product-text-link" href="../../../../about/index.html">Understand the checks →</a><a class="product-text-link" href="https://github.com/google/skills" rel="noopener">View upstream ↗</a></aside></div></section></main>
+<footer class="product-footer"><div class="wrap"><div class="footer-library-top"><a class="wordmark" href="../../../../index.html"><span class="brand-square" aria-hidden="true"></span>aidentity.</a><p>A useful resource for your next task.</p><a href="../../../../setup/index.html">Find a setup →</a></div><div class="footer-product-bottom"><p>© 2026 Aidentity contributors. Resources retain their upstream licenses.</p><div><a href="../../../../catalog.json">Catalog JSON</a><a href="../../../../collections.json">Collections JSON</a><a href="../../../../llms.txt">llms.txt</a><a href="../../../../sources/index.html">Source credits</a></div></div></div></footer>
+<script src="../../../../assets/app.js?v=mx3bjujj" defer></script><script src="../../../../assets/product.js?v=mx3bjujj" defer></script>
+</body></html>

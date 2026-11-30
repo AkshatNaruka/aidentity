@@ -4,12 +4,12 @@ title: "Journalist AI Agent Setup Playbook (Individual & Enterprise)"
 description: "Reporting, data journalism, editorial workflow and source verification. Verified skills, rules, subagents, and safety hooks for Claude Code, Cursor, Codex, and Gemini CLI."
 resource: https://akshatnaruka.github.io/aidentity/playbooks/journalist/
 tags: [journalist, media, docs, research, playbook, agent-setup]
-timestamp: 2026-11-27
+timestamp: 2026-11-30
 ---
 
 # Journalist AI Agent Setup Playbook (Individual & Enterprise)
 
-**Definition:** The **Journalist AI Agent Playbook** configures any coding agent (Claude Code, Cursor, Codex, Gemini CLI, OpenCode, or GitHub Copilot) for reporting, data journalism, editorial workflow and source verification. It installs 10 SHA-256 security-verified skills in the Individual profile and 14 skills plus 4 runtime guardrails in the Enterprise profile.
+**Definition:** The **Journalist AI Agent Playbook** provides a role-based resource setup for Claude Code, Cursor, Codex, Gemini CLI, OpenCode, or GitHub Copilot for reporting, data journalism, editorial workflow and source verification. It proposes 10 skills in the Individual profile and 14 skills in the Enterprise profile. Recorded static scans and file digests are evidence, not runtime protection. Native rules, agent definitions, and hooks differ by client.
 
 ## Quick Commands
 

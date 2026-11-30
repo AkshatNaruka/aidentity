@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-buttons="solid" data-motion="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="page-type" content="software"><meta name="site-kind" content="software">
+<title>gke cluster creation | Aidentity</title>
+<meta name="description" content="Plans and executes GKE cluster creation, provisioning, and production readiness audits using pre-defined templates (Autopilot, Standard Regional, GPU/AI Inferen">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://akshatnaruka.github.io/aidentity/skills/google-cloud/cloud/gke-cluster-creation/">
+<meta property="og:site_name" content="Aidentity"><meta property="og:type" content="website">
+<meta property="og:title" content="gke cluster creation | Aidentity"><meta property="og:description" content="Plans and executes GKE cluster creation, provisioning, and production readiness audits using pre-defined templates (Autopilot, Standard Regional, GPU/AI Inference, AI Hypercompute). Use when creating GKE clusters, provisioning GKE environments, selecting cluster modes, or auditing GKE clusters. Don&#39;t use for application onboarding or deployment configuration (use gke-app-onboarding instead).">
+<meta property="og:url" content="https://akshatnaruka.github.io/aidentity/skills/google-cloud/cloud/gke-cluster-creation/"><meta property="og:image" content="https://akshatnaruka.github.io/aidentity/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aidentity: a resource library for your AI agents">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="gke cluster creation | Aidentity">
+<meta name="twitter:description" content="Plans and executes GKE cluster creation, provisioning, and production readiness audits using pre-defined templates (Autopilot, Standard Regional, GPU/AI Inference, AI Hypercompute). Use when creating GKE clusters, provisioning GKE environments, selecting cluster modes, or auditing GKE clusters. Don&#39;t use for application onboarding or deployment configuration (use gke-app-onboarding instead)."><meta name="twitter:image" content="https://akshatnaruka.github.io/aidentity/assets/og.png">
+<meta name="theme-color" content="#f7f4ed">
+<link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../../assets/apple-touch-icon.png"><link rel="manifest" href="../../../../manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Aidentity updates" href="../../../../feed.xml">
+<link rel="ai-catalog" href="../../../../.well-known/ai-catalog.json"><link rel="service-desc" href="../../../../openapi.json" type="application/json">
+<link rel="alternate" type="text/plain" href="../../../../llms.txt">
+<link rel="preload" href="../../../../assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("m-enter")</script>
+<link rel="stylesheet" href="../../../../assets/style.css?v=mx3bjujj"><link rel="stylesheet" href="../../../../assets/product.css?v=mx3bjujj"><link rel="stylesheet" href="../../../../assets/workbench.css?v=mx3bjujj">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Aidentity","url":"https://akshatnaruka.github.io/aidentity/","description":"Plans and executes GKE cluster creation, provisioning, and production readiness audits using pre-defined templates (Autopilot, Standard Regional, GPU/AI Inference, AI Hypercompute). Use when creating GKE clusters, provisioning GKE environments, selecting cluster modes, or auditing GKE clusters. Don't use for application onboarding or deployment configuration (use gke-app-onboarding instead).","potentialAction":{"@type":"SearchAction","target":"https://akshatnaruka.github.io/aidentity/library/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+</head>
+<body class="product-site" data-page="library">
+<header class="site-head nav" id="site-head"><div class="site-head-inner"><a class="skip skip-link" href="#main">Skip to content</a><a class="wordmark" href="../../../../index.html"><span class="brand-square" aria-hidden="true"></span>aidentity<span class="brand-period">.</span></a><span class="header-context">The agent resource library</span><div class="nav-actions"><a class="header-search" href="../../../../library/index.html" aria-label="Search resources"><span aria-hidden="true">⌕</span> Search <kbd>/</kbd></a><a class="nav-github" href="https://github.com/AkshatNaruka/aidentity" rel="noopener">GitHub ↗</a><button type="button" class="product-menu" id="nav-mobile-toggle" aria-label="Open navigation" aria-controls="site-nav" aria-expanded="false">Menu</button></div></div></header>
+<nav class="site-nav library-rail" id="site-nav" aria-label="Primary"><div class="rail-group"><p class="rail-label">Workspace</p><a href="../../../../index.html"><span class="rail-icon" aria-hidden="true">◈</span><span>Discover</span></a><a href="../../../../library/index.html" aria-current="page"><span class="rail-icon" aria-hidden="true">▤</span><span>All resources</span><span class="rail-count">640</span></a><a href="../../../../collections/index.html"><span class="rail-icon" aria-hidden="true">▦</span><span>Collections</span><span class="rail-count">6</span></a><a href="../../../../powers/index.html"><span class="rail-icon" aria-hidden="true">↗</span><span>Task guides</span><span class="rail-count">3</span></a><a href="../../../../library/index.html?view=saved"><span class="rail-icon" aria-hidden="true">☆</span><span>Saved resources</span></a></div><div class="rail-group"><p class="rail-label">Browse by format</p><a href="../../../../library/index.html?type=skill"><span class="rail-icon" aria-hidden="true">◇</span><span>Skills</span><span class="rail-count">534</span></a><a href="../../../../library/index.html?type=agent"><span class="rail-icon" aria-hidden="true">◎</span><span>Agents</span><span class="rail-count">34</span></a><a href="../../../../library/index.html?type=prompt"><span class="rail-icon" aria-hidden="true">≋</span><span>Prompts</span><span class="rail-count">28</span></a><a href="../../../../library/index.html?type=rule"><span class="rail-icon" aria-hidden="true">≡</span><span>Rules</span><span class="rail-count">5</span></a><a href="../../../../library/index.html?type=template"><span class="rail-icon" aria-hidden="true">▧</span><span>Templates</span><span class="rail-count">3</span></a><a href="../../../../library/index.html?type=tool"><span class="rail-icon" aria-hidden="true">⌘</span><span>Tools</span><span class="rail-count">12</span></a></div><div class="rail-group"><p class="rail-label">Use the library</p><a href="../../../../setup/index.html"><span class="rail-icon" aria-hidden="true">↳</span><span>Setup preview</span></a><a href="../../../../download/index.html"><span class="rail-icon" aria-hidden="true">↓</span><span>Local manager</span></a><a href="../../../../playbooks/index.html"><span class="rail-icon" aria-hidden="true">⊞</span><span>Role playbooks</span></a><a href="../../../../guides/index.html"><span class="rail-icon" aria-hidden="true">☷</span><span>Guides</span></a><a href="../../../../sources/index.html"><span class="rail-icon" aria-hidden="true">↖</span><span>Sources & licenses</span></a></div><div class="rail-connect"><span class="availability-dot" aria-hidden="true"></span><strong>Bring your own agent.</strong><p>The same catalog via CLI and MCP.</p><a href="../../../../for-agents/index.html">Connect your agent →</a></div><div class="rail-bottom"><a href="https://github.com/AkshatNaruka/aidentity/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="../../../../about/index.html">About</a></div></nav>
+<main id="main"><section class="utility-hero resource-title"><div class="wrap"><a class="breadcrumb-link" href="../../../../library/index.html">Library</a><span class="breadcrumb-divider" aria-hidden="true">/</span><a class="breadcrumb-link" href="../../../../library/index.html?type=skill">skill</a><div class="detail-heading"><div><p class="product-eyebrow">google/skills</p><h1>gke cluster creation</h1><p class="product-lead">Plans and executes GKE cluster creation, provisioning, and production readiness audits using pre-defined templates (Autopilot, Standard Regional, GPU/AI Inference, AI Hypercompute). Use when creating GKE clusters, provisioning GKE environments, selecting cluster modes, or auditing GKE clusters. Don&#39;t use for application onboarding or deployment configuration (use gke-app-onboarding instead).</p><div class="detail-tags"><span class="resource-kind">skill</span><span>Apache-2.0</span><span>Hosted resource</span></div></div><button data-js-only class="save-resource detail-save" type="button" data-detail-save="google-cloud/cloud/gke-cluster-creation" aria-pressed="false">Save resource</button></div><p id="detail-save-status" class="selection-message" role="status"></p></div></section>
+<section class="resource-detail"><div class="wrap resource-detail-grid"><div class="resource-content"><div class="usage-panel"><p class="product-eyebrow">How to use this skill</p><h2>Preview the skill installation</h2><p>Choose a client and copy the dry-run command. Run it from your project, then inspect the proposed files.</p><dl class="usage-destination"><div><dt>Where it goes</dt><dd>Your client’s skill directory</dd></div><div><dt>What to check</dt><dd>Remove --dry-run only after reviewing the preview. Follow your project instructions.</dd></div></dl><label class="client-label" for="resource-agent">Your agent<select id="resource-agent"><option value="claude">Claude Code</option><option value="codex">Codex</option><option value="cursor">Cursor</option><option value="gemini">Gemini CLI</option><option value="opencode">OpenCode</option><option value="copilot">GitHub Copilot</option></select></label><div id="resource-install" data-install-base="npx aidentity add google-cloud/cloud/gke-cluster-creation"><div class="product-command"><pre><code>npx aidentity add google-cloud/cloud/gke-cluster-creation --agent claude --dry-run</code></pre><button type="button" class="copy-control" data-copy="npx aidentity add google-cloud/cloud/gke-cluster-creation --agent claude --dry-run">Copy preview command</button></div></div><p class="section-note">Run in your project terminal. A file destination does not establish runtime compatibility.</p></div>
+<div class="native-file-head"><div><h2>The native file</h2><p>skills/google-cloud/cloud/gke-cluster-creation/SKILL.md</p></div><button type="button" class="copy-control" data-copy-target="#native-file">Copy native text</button></div><p class="section-note"><a href="source.txt">Read the native file →</a> · Review these instructions before using them.</p><pre id="native-file" hidden>---
+name: gke-cluster-creation
+description: &gt;-
+  Plans and executes GKE cluster creation, provisioning, and production
+  readiness audits using pre-defined templates (Autopilot, Standard Regional,
+  GPU/AI Inference, AI Hypercompute). Use when creating GKE clusters,
+  provisioning GKE environments, selecting cluster modes, or auditing GKE
+  clusters. Don&#39;t use for application onboarding or deployment configuration
+  (use gke-app-onboarding instead).
+metadata:
+  category: Containers
+---
+
+# GKE Cluster Creation
+
+This reference guides creating Google Kubernetes Engine (GKE) clusters by
+providing a set of best-practice templates and guiding through mode selection
+and customization. The **golden path Autopilot** configuration is the default
+for all new clusters.
+
+&gt; **MCP Tools:** `list_clusters`, `create_cluster`, `get_cluster`,
+&gt; `list_operations`, `get_operation`
+
+## Workflow
+
+1.  **Discover context**: Use `list_clusters` to see existing clusters. Use
+    `gcloud config get-value project` if project unknown.
+2.  **Gather inputs**: `project_id`, `location` (region or zone),
+    `cluster_name`, environment type. If missing essential details, ask the user
+    before taking action.
+3.  **Select mode &amp; explain trade-offs**: If the user hasn&#39;t specified a
+    template or mode, present the available templates (e.g., Autopilot, Standard
+    Regional, GPU Inference, AI Hypercompute) and explain key trade-offs (Cost
+    vs. Availability, Autopilot vs. Standard node management).
+4.  **Configure networking**: auto-create subnet (default) or bring-your-own.
+5.  **Review golden path settings**: present the default configuration block
+    (`gcloud` command or `create_cluster` JSON payload) and confirm with the
+    user before creation.
+6.  **Create**: Use MCP `create_cluster` tool or `gcloud` CLI.
+7.  **Track**: Use `get_operation` to monitor creation progress.
+8.  **Verify**: Use `get_cluster` with `readMask=&quot;*&quot;` to confirm golden path
+    settings applied.
+
+## Mode Selection
+
+| Criteria           | Autopilot (Golden Path)   | Standard                  |
+| ------------------ | ------------------------- | ------------------------- |
+| Node management    | Google-managed            | Self-managed              |
+| Pricing            | Pay per pod resource      | Pay per node (VM)         |
+:                    : request                   :                           :
+| Node customization | Via ComputeClasses        | Full control              |
+| DaemonSets         | Allowed (with             | Full control              |
+:                    : restrictions)             :                           :
+| GPU/TPU            | Supported via             | Supported via node pools  |
+:                    : ComputeClasses            :                           :
+| Best for           | Most production workloads | Kernel tuning, custom OS, |
+:                    :                           : privileged workloads      :
+
+&gt; **Rule**: Default to Autopilot unless the customer has a specific requirement
+&gt; that Autopilot cannot satisfy.
+
+## Best Practices
+
+When guiding the user or generating configurations, adhere to these GKE best
+practices:
+
+### Security &amp; Networking
+
+1.  **Private Clusters**: Default to private clusters (`enablePrivateNodes:
+    true`) with a private control plane and restricted public endpoints
+    (`enable-master-authorized-networks`) to minimize attack surface.
+2.  **VPC-Native Networking**: Use VPC-native clusters (`useIpAliases: true` /
+    `--enable-ip-alias`) to enable alias IP ranges and pod-level firewall rules.
+3.  **Workload Identity**: Prefer Workload Identity (`workloadPool:
+    &lt;PROJECT_ID&gt;.svc.id.goog`) for securely granting GKE workloads access to
+    Google Cloud services instead of static service account keys.
+4.  **Shielded GKE Nodes**: Enable Shielded GKE Nodes
+    (`--enable-shielded-nodes`, `--enable-secure-boot`) against rootkits and
+    bootkits.
+5.  **Least Privilege (RBAC)**: Institute strict Role-Based Access Control
+    limits (`scoped-rbs-bindings`).
+
+### Cost Optimization
+
+1.  **Autoscaling**: Enable Cluster Autoscaler and Horizontal/Vertical Pod
+    Autoscaler (`--enable-autoscaling`, `--enable-vertical-pod-autoscaling`) to
+    adjust resources based on demand.
+2.  **Right-Sizing &amp; Spot VMs**: Choose appropriate machine types and node
+    counts. Consider Spot VMs (`--spot`) for fault-tolerant, non-critical batch
+    or inference workloads.
+
+### High Availability &amp; Reliability
+
+1.  **Regional Clusters**: Use Regional Clusters for production environments to
+    ensure control plane replication across multiple zones (`--region` instead
+    of `--zone`). *Note: Standard regional creates nodes across 3 zones by
+    default.*
+2.  **Pod Disruption Budgets**: Recommend setting Pod Disruption Budgets for
+    application stability during node maintenance.
+3.  **Release Channels**: Subscribe to a release channel (`REGULAR` or `STABLE`)
+    for automated, safer cluster upgrades.
+
+## Templates
+
+### 1. Golden Path Autopilot (Production)
+
+This is the default. All settings match
+`../gke-golden-path/assets/golden-path-autopilot.yaml`.
+
+**Via gcloud:**
+
+```bash
+gcloud container clusters create-auto &lt;CLUSTER_NAME&gt; \
+  --region &lt;REGION&gt; \
+  --project &lt;PROJECT_ID&gt; \
+  --release-channel regular \
+  --enable-private-nodes \
+  --enable-master-authorized-networks \
+  --enable-dns-access \
+  --enable-secret-manager \
+  --secret-manager-rotation-interval=120s \
+  --scoped-rbs-bindings \
+  --monitoring=SYSTEM,API_SERVER,SCHEDULER,CONTROLLER_MANAGER,STORAGE,POD,DEPLOYMENT,STATEFULSET,DAEMONSET,HPA,CADVISOR,KUBELET,DCGM \
+  --quiet
+```
+
+**Via MCP (`create_cluster`):**
+
+```json
+{
+  &quot;parent&quot;: &quot;projects/&lt;PROJECT_ID&gt;/locations/&lt;REGION&gt;&quot;,
+  &quot;cluster&quot;: {
+    &quot;name&quot;: &quot;&lt;CLUSTER_NAME&gt;&quot;,
+    &quot;autopilot&quot;: { &quot;enabled&quot;: true },
+    &quot;privateClusterConfig&quot;: { &quot;enablePrivateNodes&quot;: true },
+    &quot;masterAuthorizedNetworksConfig&quot;: {
+      &quot;privateEndpointEnforcementEnabled&quot;: true
+    },
+    &quot;releaseChannel&quot;: { &quot;channel&quot;: &quot;REGULAR&quot; },
+    &quot;secretManagerConfig&quot;: {
+      &quot;enabled&quot;: true,
+      &quot;rotationConfig&quot;: { &quot;enabled&quot;: true, &quot;rotationInterval&quot;: &quot;120s&quot; }
+    },
+    &quot;rbacBindingConfig&quot;: {
+      &quot;enableInsecureBindingSystemAuthenticated&quot;: false,
+      &quot;enableInsecureBindingSystemUnauthenticated&quot;: false
+    }
+  }
+}
+```
+
+### 2. Autopilot Dev/Test
+
+Relaxes some golden path defaults for cost savings and easier access in
+non-production.
+
+**Via gcloud:**
+
+```bash
+gcloud container clusters create-auto &lt;CLUSTER_NAME&gt; \
+  --region &lt;REGION&gt; \
+  --project &lt;PROJECT_ID&gt; \
+  --release-channel rapid \
+  --quiet
+```
+
+**Via MCP (`create_cluster`):**
+
+```json
+{
+  &quot;parent&quot;: &quot;projects/&lt;PROJECT_ID&gt;/locations/&lt;REGION&gt;&quot;,
+  &quot;cluster&quot;: {
+    &quot;name&quot;: &quot;&lt;CLUSTER_NAME&gt;&quot;,
+    &quot;autopilot&quot;: { &quot;enabled&quot;: true },
+    &quot;releaseChannel&quot;: { &quot;channel&quot;: &quot;RAPID&quot; }
+  }
+}
+```
+
+&gt; **Warning**: This does not apply golden path security hardening. Suitable for
+&gt; dev/test only.
+
+### 3. Standard Regional (High Availability / Custom Requirements)
+
+Best when Autopilot cannot be used (e.g., custom kernel tuning, specific node OS
+requirements). Creates 3 nodes across zones by default.
+
+**Via gcloud:**
+
+```bash
+gcloud container clusters create &lt;CLUSTER_NAME&gt; \
+  --region &lt;REGION&gt; \
+  --project &lt;PROJECT_ID&gt; \
+  --num-nodes 3 \
+  --machine-type e2-standard-4 \
+  --disk-type pd-balanced \
+  --enable-autoscaling --min-nodes 1 --max-nodes 10 \
+  --enable-shielded-nodes --enable-secure-boot \
+  --workload-pool=&lt;PROJECT_ID&gt;.svc.id.goog \
+  --enable-private-nodes \
+  --enable-master-authorized-networks \
+  --enable-vertical-pod-autoscaling \
+  --enable-dataplane-v2 \
+  --release-channel regular \
+  --quiet
+```
+
+**Via MCP (`create_cluster`):**
+
+```json
+{
+  &quot;parent&quot;: &quot;projects/&lt;PROJECT_ID&gt;/locations/&lt;REGION&gt;&quot;,
+  &quot;cluster&quot;: {
+    &quot;name&quot;: &quot;&lt;CLUSTER_NAME&gt;&quot;,
+    &quot;initialNodeCount&quot;: 3,
+    &quot;nodeConfig&quot;: {
+      &quot;machineType&quot;: &quot;e2-standard-4&quot;,
+      &quot;diskType&quot;: &quot;pd-balanced&quot;,
+      &quot;diskSizeGb&quot;: 100,
+      &quot;oauthScopes&quot;: [&quot;https://www.googleapis.com/auth/cloud-platform&quot;],
+      &quot;shieldedInstanceConfig&quot;: {
+        &quot;enableSecureBoot&quot;: true,
+        &quot;enableIntegrityMonitoring&quot;: true
+      },
+      &quot;workloadMetadataConfig&quot;: {
+        &quot;mode&quot;: &quot;GKE_METADATA&quot;
+      }
+    },
+    &quot;privateClusterConfig&quot;: { &quot;enablePrivateNodes&quot;: true },
+    &quot;releaseChannel&quot;: { &quot;channel&quot;: &quot;REGULAR&quot; },
+    &quot;workloadIdentityConfig&quot;: {
+      &quot;workloadPool&quot;: &quot;&lt;PROJECT_ID&gt;.svc.id.goog&quot;
+    }
+  }
+}
+```
+
+### 4. GPU Inference &amp; AI Workloads (L4 / ComputeClass)
+
+Best for: AI/ML Inference, small model serving. Can be provisioned via
+Autopilot + ComputeClass or via Standard node pool with `g2-standard-4`
+(`nvidia-l4`). *Note: Requires `g2-standard-4` quota.*
+
+**Autopilot ComputeClass / GIQ approach:**
+
+```bash
+# 1. Create golden path cluster (same as template 1)
+gcloud container clusters create-auto &lt;CLUSTER_NAME&gt; \
+  --region &lt;REGION&gt; --project &lt;PROJECT_ID&gt; \
+  --enable-private-nodes --enable-master-authorized-networks \
+  --enable-dns-access --enable-secret-manager --scoped-rbs-bindings \
+  --quiet
+
+# 2. Apply GPU ComputeClass (see gke-compute-classes.md)
+kubectl apply -f gpu-compute-class.yaml
+
+# 3. Or use GIQ for inference (see gke-inference.md)
+gcloud container ai profiles manifests create \
+  --model=gemma-2-9b-it --model-server=vllm --accelerator-type=nvidia-l4 --quiet &gt; inference.yaml
+kubectl apply -f inference.yaml
+```
+
+**Standard Node Pool approach via MCP (`create_cluster`):**
+
+```json
+{
+  &quot;parent&quot;: &quot;projects/&lt;PROJECT_ID&gt;/locations/&lt;REGION&gt;&quot;,
+  &quot;cluster&quot;: {
+    &quot;name&quot;: &quot;&lt;CLUSTER_NAME&gt;&quot;,
+    &quot;initialNodeCount&quot;: 1,
+    &quot;nodeConfig&quot;: {
+      &quot;machineType&quot;: &quot;g2-standard-4&quot;,
+      &quot;accelerators&quot;: [
+        {
+          &quot;acceleratorCount&quot;: &quot;1&quot;,
+          &quot;acceleratorType&quot;: &quot;nvidia-l4&quot;
+        }
+      ],
+      &quot;diskSizeGb&quot;: 100,
+      &quot;oauthScopes&quot;: [&quot;https://www.googleapis.com/auth/cloud-platform&quot;]
+    }
+  }
+}
+```
+
+### 5. AI Hypercompute (A3 HighGPU / Large Model Serving)
+
+Best for: Large-scale LLM / AI model training and hypercompute inference. *Note:
+High hourly cost and strict quota requirements (`a3-highgpu-8g` /
+`nvidia-h100-80gb-hbm3`).*
+
+**Via gcloud:**
+
+```bash
+gcloud container clusters create &lt;CLUSTER_NAME&gt; \
+  --region &lt;REGION&gt; \
+  --project &lt;PROJECT_ID&gt; \
+  --num-nodes 1 \
+  --machine-type a3-highgpu-8g \
+  --accelerator type=nvidia-h100-80gb-hbm3,count=8 \
+  --disk-size 200 \
+  --scopes https://www.googleapis.com/auth/cloud-platform \
+  --workload-pool=&lt;PROJECT_ID&gt;.svc.id.goog \
+  --release-channel regular \
+  --quiet
+```
+
+**Via MCP (`create_cluster`):**
+
+```json
+{
+  &quot;parent&quot;: &quot;projects/&lt;PROJECT_ID&gt;/locations/&lt;REGION&gt;&quot;,
+  &quot;cluster&quot;: {
+    &quot;name&quot;: &quot;&lt;CLUSTER_NAME&gt;&quot;,
+    &quot;initialNodeCount&quot;: 1,
+    &quot;nodeConfig&quot;: {
+      &quot;machineType&quot;: &quot;a3-highgpu-8g&quot;,
+      &quot;accelerators&quot;: [
+        {
+          &quot;acceleratorCount&quot;: &quot;8&quot;,
+          &quot;acceleratorType&quot;: &quot;nvidia-h100-80gb-hbm3&quot;
+        }
+      ],
+      &quot;diskSizeGb&quot;: 200,
+      &quot;oauthScopes&quot;: [&quot;https://www.googleapis.com/auth/cloud-platform&quot;]
+    }
+  }
+}
+```
+
+## Instructions
+
+-   **ALWAYS** ask for `project_id` if not in context.
+-   **ALWAYS** ask for `region` (or location).
+-   **ALWAYS** ask for a unique `cluster_name`.
+-   **DEFAULT** to golden path Autopilot unless customer specifies otherwise or
+    has custom node/kernel/hypercompute requirements.
+-   **ALWAYS WARN** when deviating to GKE Standard, highlighting that it
+    deviates from the golden path and explaining the added
+    operational/management overhead (manually managing node pools, upgrades, and
+    autoscaling).
+-   **EXPLAIN TRADE-OFFS** when presenting templates or mode choices to the user
+    if they haven&#39;t specified one (e.g., Autopilot vs Standard, Cost vs
+    Availability).
+-   **PRESENT THE CONFIGURATION** block (`gcloud` command or JSON payload) and
+    ask for confirmation before calling any creation tool.
+-   **WARN** about Day-0 decisions (networking, private nodes) that are hard to
+    change later.
+-   **WARN** explicitly about cost and quota requirements when the user selects
+    GPU (`g2-standard-4`, `a3-highgpu-8g`), TPU, or multi-region/regional
+    clusters (`--region` defaults to 3 zones).
+-   When using MCP `create_cluster`, the `cluster.name` parameter should be the
+    **short name** (e.g., `my-cluster`), not the full resource path
+    (`projects/&lt;PROJECT_ID&gt;/locations/&lt;REGION&gt;/clusters/&lt;CLUSTER_NAME&gt;`). The
+    `parent` parameter defines the scope
+    (`projects/&lt;PROJECT_ID&gt;/locations/&lt;REGION&gt;`).
+</pre><details class="native-document" open><summary>Read resource instructions</summary><div class="prose native-content"><h5>GKE Cluster Creation</h5>
+<p>This reference guides creating Google Kubernetes Engine (GKE) clusters by</p>
+<p>providing a set of best-practice templates and guiding through mode selection</p>
+<p>and customization. The <strong>golden path Autopilot</strong> configuration is the default</p>
+<p>for all new clusters.</p>
+<p>&gt; <strong>MCP Tools:</strong> <code>list_clusters</code>, <code>create_cluster</code>, <code>get_cluster</code>,</p>
+<p>&gt; <code>list_operations</code>, <code>get_operation</code></p>
+<h6>Workflow</h6>
+<ol>
+<li><strong>Discover context</strong>: Use <code>list_clusters</code> to see existing clusters. Use</li>
+</ol>
+<p>    <code>gcloud config get-value project</code> if project unknown.</p>
+<ol>
+<li><strong>Gather inputs</strong>: <code>project_id</code>, <code>location</code> (region or zone),</li>
+</ol>
+<p>    <code>cluster_name</code>, environment type. If missing essential details, ask the user</p>
+<p>    before taking action.</p>
+<ol>
+<li><strong>Select mode &amp; explain trade-offs</strong>: If the user hasn&#39;t specified a</li>
+</ol>
+<p>    template or mode, present the available templates (e.g., Autopilot, Standard</p>
+<p>    Regional, GPU Inference, AI Hypercompute) and explain key trade-offs (Cost</p>
+<p>    vs. Availability, Autopilot vs. Standard node management).</p>
+<ol>
+<li><strong>Configure networking</strong>: auto-create subnet (default) or bring-your-own.</li>
+<li><strong>Review golden path settings</strong>: present the default configuration block</li>
+</ol>
+<p>    (<code>gcloud</code> command or <code>create_cluster</code> JSON payload) and confirm with the</p>
+<p>    user before creation.</p>
+<ol>
+<li><strong>Create</strong>: Use MCP <code>create_cluster</code> tool or <code>gcloud</code> CLI.</li>
+<li><strong>Track</strong>: Use <code>get_operation</code> to monitor creation progress.</li>
+<li><strong>Verify</strong>: Use <code>get_cluster</code> with <code>readMask=&quot;*&quot;</code> to confirm golden path</li>
+</ol>
+<p>    settings applied.</p>
+<h6>Mode Selection</h6>
+<table><thead><tr><th>Criteria</th><th>Autopilot (Golden Path)</th><th>Standard</th></tr></thead><tbody>
+<tr><td>Node management</td><td>Google-managed</td><td>Self-managed</td></tr>
+<tr><td>Pricing</td><td>Pay per pod resource</td><td>Pay per node (VM)</td></tr>
+</tbody></table>
+<p>:                    : request                   :                           :</p>
+<table><thead><tr><th>Node customization</th><th>Via ComputeClasses</th><th>Full control</th></tr></thead><tbody>
+<tr><td>DaemonSets</td><td>Allowed (with</td><td>Full control</td></tr>
+</tbody></table>
+<p>:                    : restrictions)             :                           :</p>
+<table><thead><tr><th>GPU/TPU</th><th>Supported via</th><th>Supported via node pools</th></tr></thead><tbody>
+</tbody></table>
+<p>:                    : ComputeClasses            :                           :</p>
+<table><thead><tr><th>Best for</th><th>Most production workloads</th><th>Kernel tuning, custom OS,</th></tr></thead><tbody>
+</tbody></table>
+<p>:                    :                           : privileged workloads      :</p>
+<p>&gt; <strong>Rule</strong>: Default to Autopilot unless the customer has a specific requirement</p>
+<p>&gt; that Autopilot cannot satisfy.</p>
+<h6>Best Practices</h6>
+<p>When guiding the user or generating configurations, adhere to these GKE best</p>
+<p>practices:</p>
+<h6>Security &amp; Networking</h6>
+<ol>
+<li><strong>Private Clusters</strong>: Default to private clusters (`enablePrivateNodes:</li>
+</ol>
+<p>    true`) with a private control plane and restricted public endpoints</p>
+<p>    (<code>enable-master-authorized-networks</code>) to minimize attack surface.</p>
+<ol>
+<li><strong>VPC-Native Networking</strong>: Use VPC-native clusters (<code>useIpAliases: true</code> /</li>
+</ol>
+<p>    <code>--enable-ip-alias</code>) to enable alias IP ranges and pod-level firewall rules.</p>
+<ol>
+<li><strong>Workload Identity</strong>: Prefer Workload Identity (`workloadPool:</li>
+</ol>
+<p>    &lt;PROJECT_ID&gt;.svc.id.goog`) for securely granting GKE workloads access to</p>
+<p>    Google Cloud services instead of static service account keys.</p>
+<ol>
+<li><strong>Shielded GKE Nodes</strong>: Enable Shielded GKE Nodes</li>
+</ol>
+<p>    (<code>--enable-shielded-nodes</code>, <code>--enable-secure-boot</code>) against rootkits and</p>
+<p>    bootkits.</p>
+<ol>
+<li><strong>Least Privilege (RBAC)</strong>: Institute strict Role-Based Access Control</li>
+</ol>
+<p>    limits (<code>scoped-rbs-bindings</code>).</p>
+<h6>Cost Optimization</h6>
+<ol>
+<li><strong>Autoscaling</strong>: Enable Cluster Autoscaler and Horizontal/Vertical Pod</li>
+</ol>
+<p>    Autoscaler (<code>--enable-autoscaling</code>, <code>--enable-vertical-pod-autoscaling</code>) to</p>
+<p>    adjust resources based on demand.</p>
+<ol>
+<li><strong>Right-Sizing &amp; Spot VMs</strong>: Choose appropriate machine types and node</li>
+</ol>
+<p>    counts. Consider Spot VMs (<code>--spot</code>) for fault-tolerant, non-critical batch</p>
+<p>    or inference workloads.</p>
+<h6>High Availability &amp; Reliability</h6>
+<ol>
+<li><strong>Regional Clusters</strong>: Use Regional Clusters for production environments to</li>
+</ol>
+<p>    ensure control plane replication across multiple zones (<code>--region</code> instead</p>
+<p>    of <code>--zone</code>). *Note: Standard regional creates nodes across 3 zones by</p>
+<p>    default.*</p>
+<ol>
+<li><strong>Pod Disruption Budgets</strong>: Recommend setting Pod Disruption Budgets for</li>
+</ol>
+<p>    application stability during node maintenance.</p>
+<ol>
+<li><strong>Release Channels</strong>: Subscribe to a release channel (<code>REGULAR</code> or <code>STABLE</code>)</li>
+</ol>
+<p>    for automated, safer cluster upgrades.</p>
+<h6>Templates</h6>
+<h6>1. Golden Path Autopilot (Production)</h6>
+<p>This is the default. All settings match</p>
+<p><code>../gke-golden-path/assets/golden-path-autopilot.yaml</code>.</p>
+<p><strong>Via gcloud:</strong></p>
+<p><pre><code>gcloud container clusters create-auto &lt;CLUSTER_NAME&gt; \
+  --region &lt;REGION&gt; \
+  --project &lt;PROJECT_ID&gt; \
+  --release-channel regular \
+  --enable-private-nodes \
+  --enable-master-authorized-networks \
+  --enable-dns-access \
+  --enable-secret-manager \
+  --secret-manager-rotation-interval=120s \
+  --scoped-rbs-bindings \
+  --monitoring=SYSTEM,API_SERVER,SCHEDULER,CONTROLLER_MANAGER,STORAGE,POD,DEPLOYMENT,STATEFULSET,DAEMONSET,HPA,CADVISOR,KUBELET,DCGM \
+  --quiet</code></pre></p>
+<p><strong>Via MCP (<code>create_cluster</code>):</strong></p>
+<p><pre><code>{
+  &quot;parent&quot;: &quot;projects/&lt;PROJECT_ID&gt;/locations/&lt;REGION&gt;&quot;,
+  &quot;cluster&quot;: {
+    &quot;name&quot;: &quot;&lt;CLUSTER_NAME&gt;&quot;,
+    &quot;autopilot&quot;: { &quot;enabled&quot;: true },
+    &quot;privateClusterConfig&quot;: { &quot;enablePrivateNodes&quot;: true },
+    &quot;masterAuthorizedNetworksConfig&quot;: {
+      &quot;privateEndpointEnforcementEnabled&quot;: true
+    },
+    &quot;releaseChannel&quot;: { &quot;channel&quot;: &quot;REGULAR&quot; },
+    &quot;secretManagerConfig&quot;: {
+      &quot;enabled&quot;: true,
+      &quot;rotationConfig&quot;: { &quot;enabled&quot;: true, &quot;rotationInterval&quot;: &quot;120s&quot; }
+    },
+    &quot;rbacBindingConfig&quot;: {
+      &quot;enableInsecureBindingSystemAuthenticated&quot;: false,
+      &quot;enableInsecureBindingSystemUnauthenticated&quot;: false
+    }
+  }
+}</code></pre></p>
+<h6>2. Autopilot Dev/Test</h6>
+<p>Relaxes some golden path defaults for cost savings and easier access in</p>
+<p>non-production.</p>
+<p><strong>Via gcloud:</strong></p>
+<p><pre><code>gcloud container clusters create-auto &lt;CLUSTER_NAME&gt; \
+  --region &lt;REGION&gt; \
+  --project &lt;PROJECT_ID&gt; \
+  --release-channel rapid \
+  --quiet</code></pre></p>
+<p><strong>Via MCP (<code>create_cluster</code>):</strong></p>
+<p><pre><code>{
+  &quot;parent&quot;: &quot;projects/&lt;PROJECT_ID&gt;/locations/&lt;REGION&gt;&quot;,
+  &quot;cluster&quot;: {
+    &quot;name&quot;: &quot;&lt;CLUSTER_NAME&gt;&quot;,
+    &quot;autopilot&quot;: { &quot;enabled&quot;: true },
+    &quot;releaseChannel&quot;: { &quot;channel&quot;: &quot;RAPID&quot; }
+  }
+}</code></pre></p>
+<p>&gt; <strong>Warning</strong>: This does not apply golden path security hardening. Suitable for</p>
+<p>&gt; dev/test only.</p>
+<h6>3. Standard Regional (High Availability / Custom Requirements)</h6>
+<p>Best when Autopilot cannot be used (e.g., custom kernel tuning, specific node OS</p>
+<p>requirements). Creates 3 nodes across zones by default.</p>
+<p><strong>Via gcloud:</strong></p>
+<p><pre><code>gcloud container clusters create &lt;CLUSTER_NAME&gt; \
+  --region &lt;REGION&gt; \
+  --project &lt;PROJECT_ID&gt; \
+  --num-nodes 3 \
+  --machine-type e2-standard-4 \
+  --disk-type pd-balanced \
+  --enable-autoscaling --min-nodes 1 --max-nodes 10 \
+  --enable-shielded-nodes --enable-secure-boot \
+  --workload-pool=&lt;PROJECT_ID&gt;.svc.id.goog \
+  --enable-private-nodes \
+  --enable-master-authorized-networks \
+  --enable-vertical-pod-autoscaling \
+  --enable-dataplane-v2 \
+  --release-channel regular \
+  --quiet</code></pre></p>
+<p><strong>Via MCP (<code>create_cluster</code>):</strong></p>
+<p><pre><code>{
+  &quot;parent&quot;: &quot;projects/&lt;PROJECT_ID&gt;/locations/&lt;REGION&gt;&quot;,
+  &quot;cluster&quot;: {
+    &quot;name&quot;: &quot;&lt;CLUSTER_NAME&gt;&quot;,
+    &quot;initialNodeCount&quot;: 3,
+    &quot;nodeConfig&quot;: {
+      &quot;machineType&quot;: &quot;e2-standard-4&quot;,
+      &quot;diskType&quot;: &quot;pd-balanced&quot;,
+      &quot;diskSizeGb&quot;: 100,
+      &quot;oauthScopes&quot;: [&quot;https://www.googleapis.com/auth/cloud-platform&quot;],
+      &quot;shieldedInstanceConfig&quot;: {
+        &quot;enableSecureBoot&quot;: true,
+        &quot;enableIntegrityMonitoring&quot;: true
+      },
+      &quot;workloadMetadataConfig&quot;: {
+        &quot;mode&quot;: &quot;GKE_METADATA&quot;
+      }
+    },
+    &quot;privateClusterConfig&quot;: { &quot;enablePrivateNodes&quot;: true },
+    &quot;releaseChannel&quot;: { &quot;channel&quot;: &quot;REGULAR&quot; },
+    &quot;workloadIdentityConfig&quot;: {
+      &quot;workloadPool&quot;: &quot;&lt;PROJECT_ID&gt;.svc.id.goog&quot;
+    }
+  }
+}</code></pre></p>
+<h6>4. GPU Inference &amp; AI Workloads (L4 / ComputeClass)</h6>
+<p>Best for: AI/ML Inference, small model serving. Can be provisioned via</p>
+<p>Autopilot + ComputeClass or via Standard node pool with <code>g2-standard-4</code></p>
+<p>(<code>nvidia-l4</code>). <em>Note: Requires <code>g2-standard-4</code> quota.</em></p>
+<p><strong>Autopilot ComputeClass / GIQ approach:</strong></p>
+<p><pre><code># 1. Create golden path cluster (same as template 1)
+gcloud container clusters create-auto &lt;CLUSTER_NAME&gt; \
+  --region &lt;REGION&gt; --project &lt;PROJECT_ID&gt; \
+  --enable-private-nodes --enable-master-authorized-networks \
+  --enable-dns-access --enable-secret-manager --scoped-rbs-bindings \
+  --quiet
+
+# 2. Apply GPU ComputeClass (see gke-compute-classes.md)
+kubectl apply -f gpu-compute-class.yaml
+
+# 3. Or use GIQ for inference (see gke-inference.md)
+gcloud container ai profiles manifests create \
+  --model=gemma-2-9b-it --model-server=vllm --accelerator-type=nvidia-l4 --quiet &gt; inference.yaml
+kubectl apply -f inference.yaml</code></pre></p>
+<p><strong>Standard Node Pool approach via MCP (<code>create_cluster</code>):</strong></p>
+<p><pre><code>{
+  &quot;parent&quot;: &quot;projects/&lt;PROJECT_ID&gt;/locations/&lt;REGION&gt;&quot;,
+  &quot;cluster&quot;: {
+    &quot;name&quot;: &quot;&lt;CLUSTER_NAME&gt;&quot;,
+    &quot;initialNodeCount&quot;: 1,
+    &quot;nodeConfig&quot;: {
+      &quot;machineType&quot;: &quot;g2-standard-4&quot;,
+      &quot;accelerators&quot;: [
+        {
+          &quot;acceleratorCount&quot;: &quot;1&quot;,
+          &quot;acceleratorType&quot;: &quot;nvidia-l4&quot;
+        }
+      ],
+      &quot;diskSizeGb&quot;: 100,
+      &quot;oauthScopes&quot;: [&quot;https://www.googleapis.com/auth/cloud-platform&quot;]
+    }
+  }
+}</code></pre></p>
+<h6>5. AI Hypercompute (A3 HighGPU / Large Model Serving)</h6>
+<p>Best for: Large-scale LLM / AI model training and hypercompute inference. *Note:</p>
+<p>High hourly cost and strict quota requirements (<code>a3-highgpu-8g</code> /</p>
+<p><code>nvidia-h100-80gb-hbm3</code>).*</p>
+<p><strong>Via gcloud:</strong></p>
+<p><pre><code>gcloud container clusters create &lt;CLUSTER_NAME&gt; \
+  --region &lt;REGION&gt; \
+  --project &lt;PROJECT_ID&gt; \
+  --num-nodes 1 \
+  --machine-type a3-highgpu-8g \
+  --accelerator type=nvidia-h100-80gb-hbm3,count=8 \
+  --disk-size 200 \
+  --scopes https://www.googleapis.com/auth/cloud-platform \
+  --workload-pool=&lt;PROJECT_ID&gt;.svc.id.goog \
+  --release-channel regular \
+  --quiet</code></pre></p>
+<p><strong>Via MCP (<code>create_cluster</code>):</strong></p>
+<p><pre><code>{
+  &quot;parent&quot;: &quot;projects/&lt;PROJECT_ID&gt;/locations/&lt;REGION&gt;&quot;,
+  &quot;cluster&quot;: {
+    &quot;name&quot;: &quot;&lt;CLUSTER_NAME&gt;&quot;,
+    &quot;initialNodeCount&quot;: 1,
+    &quot;nodeConfig&quot;: {
+      &quot;machineType&quot;: &quot;a3-highgpu-8g&quot;,
+      &quot;accelerators&quot;: [
+        {
+          &quot;acceleratorCount&quot;: &quot;8&quot;,
+          &quot;acceleratorType&quot;: &quot;nvidia-h100-80gb-hbm3&quot;
+        }
+      ],
+      &quot;diskSizeGb&quot;: 200,
+      &quot;oauthScopes&quot;: [&quot;https://www.googleapis.com/auth/cloud-platform&quot;]
+    }
+  }
+}</code></pre></p>
+<h6>Instructions</h6>
+<ul>
+<li><strong>ALWAYS</strong> ask for <code>project_id</code> if not in context.</li>
+<li><strong>ALWAYS</strong> ask for <code>region</code> (or location).</li>
+<li><strong>ALWAYS</strong> ask for a unique <code>cluster_name</code>.</li>
+<li><strong>DEFAULT</strong> to golden path Autopilot unless customer specifies otherwise or</li>
+</ul>
+<p>    has custom node/kernel/hypercompute requirements.</p>
+<ul>
+<li><strong>ALWAYS WARN</strong> when deviating to GKE Standard, highlighting that it</li>
+</ul>
+<p>    deviates from the golden path and explaining the added</p>
+<p>    operational/management overhead (manually managing node pools, upgrades, and</p>
+<p>    autoscaling).</p>
+<ul>
+<li><strong>EXPLAIN TRADE-OFFS</strong> when presenting templates or mode choices to the user</li>
+</ul>
+<p>    if they haven&#39;t specified one (e.g., Autopilot vs Standard, Cost vs</p>
+<p>    Availability).</p>
+<ul>
+<li><strong>PRESENT THE CONFIGURATION</strong> block (<code>gcloud</code> command or JSON payload) and</li>
+</ul>
+<p>    ask for confirmation before calling any creation tool.</p>
+<ul>
+<li><strong>WARN</strong> about Day-0 decisions (networking, private nodes) that are hard to</li>
+</ul>
+<p>    change later.</p>
+<ul>
+<li><strong>WARN</strong> explicitly about cost and quota requirements when the user selects</li>
+</ul>
+<p>    GPU (<code>g2-standard-4</code>, <code>a3-highgpu-8g</code>), TPU, or multi-region/regional</p>
+<p>    clusters (<code>--region</code> defaults to 3 zones).</p>
+<ul>
+<li>When using MCP <code>create_cluster</code>, the <code>cluster.name</code> parameter should be the</li>
+</ul>
+<p>    <strong>short name</strong> (e.g., <code>my-cluster</code>), not the full resource path</p>
+<p>    (<code>projects/&lt;PROJECT_ID&gt;/locations/&lt;REGION&gt;/clusters/&lt;CLUSTER_NAME&gt;</code>). The</p>
+<p>    <code>parent</code> parameter defines the scope</p>
+<p>    (<code>projects/&lt;PROJECT_ID&gt;/locations/&lt;REGION&gt;</code>).</p></div></details>
+
+<div class="related-section"><h2>Useful alongside this</h2><p>Related by collection, topic, or format.</p><div class="related-list"><article class="shelf-card"><a href="../../../../skills/google-cloud/cloud/agent-platform-alert-configuration/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>agent platform alert configuration</h3><p>Configures best-practice alerting policies for AI agents using OpenTelemetry (OTel) metrics, generating output as Terraform (.tf) configuration files</p><div class="shelf-card-meta">google/skills<span>Apache-2.0</span></div></a></article><article class="shelf-card"><a href="../../../../skills/google-cloud/cloud/agent-platform-deploy/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>agent platform deploy</h3><p>Deploy open models or custom weights from Model Garden to Agent Platform endpoints, check the status of an in-progress deployment operation, or clean up resources by undeploying models and deleting endpoints</p><div class="shelf-card-meta">google/skills<span>Apache-2.0</span></div></a></article><article class="shelf-card"><a href="../../../../skills/google-cloud/cloud/agent-platform-endpoint-management/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>agent platform endpoint management</h3><p>Manages Agent Platform serving endpoints</p><div class="shelf-card-meta">google/skills<span>Apache-2.0</span></div></a></article></div></div></div>
+<aside class="resource-facts"><h2>Source notes</h2><dl><div><dt>Author / source</dt><dd><a href="https://github.com/google/skills" rel="noopener">Google LLC ↗</a></dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Catalog status</dt><dd>stable</dd></div><div><dt>Resource ID</dt><dd><code>google-cloud/cloud/gke-cluster-creation</code></dd></div><div><dt>Native path</dt><dd><code>skills/google-cloud/cloud/gke-cluster-creation/SKILL.md</code></dd></div><div><dt>Recorded static scan</dt><dd>0 findings across 1 files in the recorded scan</dd></div></dl><p class="section-note">A static scan does not certify runtime safety or task quality.</p><a class="product-text-link" href="../../../../security.json">Read scan evidence ↗</a><a class="product-text-link" href="../../../../about/index.html">Understand the checks →</a><a class="product-text-link" href="https://github.com/google/skills" rel="noopener">View upstream ↗</a></aside></div></section></main>
+<footer class="product-footer"><div class="wrap"><div class="footer-library-top"><a class="wordmark" href="../../../../index.html"><span class="brand-square" aria-hidden="true"></span>aidentity.</a><p>A useful resource for your next task.</p><a href="../../../../setup/index.html">Find a setup →</a></div><div class="footer-product-bottom"><p>© 2026 Aidentity contributors. Resources retain their upstream licenses.</p><div><a href="../../../../catalog.json">Catalog JSON</a><a href="../../../../collections.json">Collections JSON</a><a href="../../../../llms.txt">llms.txt</a><a href="../../../../sources/index.html">Source credits</a></div></div></div></footer>
+<script src="../../../../assets/app.js?v=mx3bjujj" defer></script><script src="../../../../assets/product.js?v=mx3bjujj" defer></script>
+</body></html>

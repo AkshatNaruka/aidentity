@@ -4,12 +4,12 @@ title: "Software engineer AI Agent Setup Playbook (Individual & Enterprise)"
 description: "Day-to-day coding: planning, implementation, review, tests, debugging. Verified skills, rules, subagents, and safety hooks for Claude Code, Cursor, Codex, and Gemini CLI."
 resource: https://akshatnaruka.github.io/aidentity/playbooks/software-engineer/
 tags: [software-engineer, engineering, code-review, testing, debugging, git, playbook, agent-setup]
-timestamp: 2026-11-27
+timestamp: 2026-11-30
 ---
 
 # Software engineer AI Agent Setup Playbook (Individual & Enterprise)
 
-**Definition:** The **Software engineer AI Agent Playbook** configures any coding agent (Claude Code, Cursor, Codex, Gemini CLI, OpenCode, or GitHub Copilot) for day-to-day coding: planning, implementation, review, tests, debugging. It installs 14 SHA-256 security-verified skills in the Individual profile and 16 skills plus 4 runtime guardrails in the Enterprise profile.
+**Definition:** The **Software engineer AI Agent Playbook** provides a role-based resource setup for Claude Code, Cursor, Codex, Gemini CLI, OpenCode, or GitHub Copilot for day-to-day coding: planning, implementation, review, tests, debugging. It proposes 14 skills in the Individual profile and 16 skills in the Enterprise profile. Recorded static scans and file digests are evidence, not runtime protection. Native rules, agent definitions, and hooks differ by client.
 
 ## Quick Commands
 

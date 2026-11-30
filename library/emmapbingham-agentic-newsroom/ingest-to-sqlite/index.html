@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-buttons="solid" data-motion="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="page-type" content="software"><meta name="site-kind" content="software">
+<title>ingest to sqlite | Aidentity</title>
+<meta name="description" content="Turns a messy structured dataset (JSON, JSONL, XML, CSV, or nested API dumps) into a normalized, queryable, auditable SQLite database. Encodes a verifiable-inge">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://akshatnaruka.github.io/aidentity/skills/emmapbingham-agentic-newsroom/ingest-to-sqlite/">
+<meta property="og:site_name" content="Aidentity"><meta property="og:type" content="website">
+<meta property="og:title" content="ingest to sqlite | Aidentity"><meta property="og:description" content="Turns a messy structured dataset (JSON, JSONL, XML, CSV, or nested API dumps) into a normalized, queryable, auditable SQLite database. Encodes a verifiable-ingestion methodology, preserve the source&#39;s own IDs as keys, store money and numbers both raw and parsed, fold controlled vocabularies into reference tables, add FTS5 for free text, stamp every fact row with a source key or URL, make rebuilds source-scoped and idempotent, and validate by reconciling row counts and foreign keys against the raw source. Use when building a database or ETL pipeline from raw data files, designing a SQLite schema, normalizing nested data, or making query results traceable for journalism, research, or analytics. Includes a generic database verifier.">
+<meta property="og:url" content="https://akshatnaruka.github.io/aidentity/skills/emmapbingham-agentic-newsroom/ingest-to-sqlite/"><meta property="og:image" content="https://akshatnaruka.github.io/aidentity/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aidentity: a resource library for your AI agents">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ingest to sqlite | Aidentity">
+<meta name="twitter:description" content="Turns a messy structured dataset (JSON, JSONL, XML, CSV, or nested API dumps) into a normalized, queryable, auditable SQLite database. Encodes a verifiable-ingestion methodology, preserve the source&#39;s own IDs as keys, store money and numbers both raw and parsed, fold controlled vocabularies into reference tables, add FTS5 for free text, stamp every fact row with a source key or URL, make rebuilds source-scoped and idempotent, and validate by reconciling row counts and foreign keys against the raw source. Use when building a database or ETL pipeline from raw data files, designing a SQLite schema, normalizing nested data, or making query results traceable for journalism, research, or analytics. Includes a generic database verifier."><meta name="twitter:image" content="https://akshatnaruka.github.io/aidentity/assets/og.png">
+<meta name="theme-color" content="#f7f4ed">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png"><link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Aidentity updates" href="../../../feed.xml">
+<link rel="ai-catalog" href="../../../.well-known/ai-catalog.json"><link rel="service-desc" href="../../../openapi.json" type="application/json">
+<link rel="alternate" type="text/plain" href="../../../llms.txt">
+<link rel="preload" href="../../../assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("m-enter")</script>
+<link rel="stylesheet" href="../../../assets/style.css?v=mx3bjujj"><link rel="stylesheet" href="../../../assets/product.css?v=mx3bjujj"><link rel="stylesheet" href="../../../assets/workbench.css?v=mx3bjujj">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Aidentity","url":"https://akshatnaruka.github.io/aidentity/","description":"Turns a messy structured dataset (JSON, JSONL, XML, CSV, or nested API dumps) into a normalized, queryable, auditable SQLite database. Encodes a verifiable-ingestion methodology, preserve the source's own IDs as keys, store money and numbers both raw and parsed, fold controlled vocabularies into reference tables, add FTS5 for free text, stamp every fact row with a source key or URL, make rebuilds source-scoped and idempotent, and validate by reconciling row counts and foreign keys against the raw source. Use when building a database or ETL pipeline from raw data files, designing a SQLite schema, normalizing nested data, or making query results traceable for journalism, research, or analytics. Includes a generic database verifier.","potentialAction":{"@type":"SearchAction","target":"https://akshatnaruka.github.io/aidentity/library/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+</head>
+<body class="product-site" data-page="library">
+<header class="site-head nav" id="site-head"><div class="site-head-inner"><a class="skip skip-link" href="#main">Skip to content</a><a class="wordmark" href="../../../index.html"><span class="brand-square" aria-hidden="true"></span>aidentity<span class="brand-period">.</span></a><span class="header-context">The agent resource library</span><div class="nav-actions"><a class="header-search" href="../../../library/index.html" aria-label="Search resources"><span aria-hidden="true">⌕</span> Search <kbd>/</kbd></a><a class="nav-github" href="https://github.com/AkshatNaruka/aidentity" rel="noopener">GitHub ↗</a><button type="button" class="product-menu" id="nav-mobile-toggle" aria-label="Open navigation" aria-controls="site-nav" aria-expanded="false">Menu</button></div></div></header>
+<nav class="site-nav library-rail" id="site-nav" aria-label="Primary"><div class="rail-group"><p class="rail-label">Workspace</p><a href="../../../index.html"><span class="rail-icon" aria-hidden="true">◈</span><span>Discover</span></a><a href="../../../library/index.html" aria-current="page"><span class="rail-icon" aria-hidden="true">▤</span><span>All resources</span><span class="rail-count">640</span></a><a href="../../../collections/index.html"><span class="rail-icon" aria-hidden="true">▦</span><span>Collections</span><span class="rail-count">6</span></a><a href="../../../powers/index.html"><span class="rail-icon" aria-hidden="true">↗</span><span>Task guides</span><span class="rail-count">3</span></a><a href="../../../library/index.html?view=saved"><span class="rail-icon" aria-hidden="true">☆</span><span>Saved resources</span></a></div><div class="rail-group"><p class="rail-label">Browse by format</p><a href="../../../library/index.html?type=skill"><span class="rail-icon" aria-hidden="true">◇</span><span>Skills</span><span class="rail-count">534</span></a><a href="../../../library/index.html?type=agent"><span class="rail-icon" aria-hidden="true">◎</span><span>Agents</span><span class="rail-count">34</span></a><a href="../../../library/index.html?type=prompt"><span class="rail-icon" aria-hidden="true">≋</span><span>Prompts</span><span class="rail-count">28</span></a><a href="../../../library/index.html?type=rule"><span class="rail-icon" aria-hidden="true">≡</span><span>Rules</span><span class="rail-count">5</span></a><a href="../../../library/index.html?type=template"><span class="rail-icon" aria-hidden="true">▧</span><span>Templates</span><span class="rail-count">3</span></a><a href="../../../library/index.html?type=tool"><span class="rail-icon" aria-hidden="true">⌘</span><span>Tools</span><span class="rail-count">12</span></a></div><div class="rail-group"><p class="rail-label">Use the library</p><a href="../../../setup/index.html"><span class="rail-icon" aria-hidden="true">↳</span><span>Setup preview</span></a><a href="../../../download/index.html"><span class="rail-icon" aria-hidden="true">↓</span><span>Local manager</span></a><a href="../../../playbooks/index.html"><span class="rail-icon" aria-hidden="true">⊞</span><span>Role playbooks</span></a><a href="../../../guides/index.html"><span class="rail-icon" aria-hidden="true">☷</span><span>Guides</span></a><a href="../../../sources/index.html"><span class="rail-icon" aria-hidden="true">↖</span><span>Sources & licenses</span></a></div><div class="rail-connect"><span class="availability-dot" aria-hidden="true"></span><strong>Bring your own agent.</strong><p>The same catalog via CLI and MCP.</p><a href="../../../for-agents/index.html">Connect your agent →</a></div><div class="rail-bottom"><a href="https://github.com/AkshatNaruka/aidentity/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="../../../about/index.html">About</a></div></nav>
+<main id="main"><section class="utility-hero resource-title"><div class="wrap"><a class="breadcrumb-link" href="../../../library/index.html">Library</a><span class="breadcrumb-divider" aria-hidden="true">/</span><a class="breadcrumb-link" href="../../../library/index.html?type=skill">skill</a><div class="detail-heading"><div><p class="product-eyebrow">emmapbingham/agentic-newsroom</p><h1>ingest to sqlite</h1><p class="product-lead">Turns a messy structured dataset (JSON, JSONL, XML, CSV, or nested API dumps) into a normalized, queryable, auditable SQLite database. Encodes a verifiable-ingestion methodology, preserve the source&#39;s own IDs as keys, store money and numbers both raw and parsed, fold controlled vocabularies into reference tables, add FTS5 for free text, stamp every fact row with a source key or URL, make rebuilds source-scoped and idempotent, and validate by reconciling row counts and foreign keys against the raw source. Use when building a database or ETL pipeline from raw data files, designing a SQLite schema, normalizing nested data, or making query results traceable for journalism, research, or analytics. Includes a generic database verifier.</p><div class="detail-tags"><span class="resource-kind">skill</span><span>MIT</span><span>Hosted resource</span></div></div><button data-js-only class="save-resource detail-save" type="button" data-detail-save="emmapbingham-agentic-newsroom/ingest-to-sqlite" aria-pressed="false">Save resource</button></div><p id="detail-save-status" class="selection-message" role="status"></p></div></section>
+<section class="resource-detail"><div class="wrap resource-detail-grid"><div class="resource-content"><div class="usage-panel"><p class="product-eyebrow">How to use this skill</p><h2>Preview the skill installation</h2><p>Choose a client and copy the dry-run command. Run it from your project, then inspect the proposed files.</p><dl class="usage-destination"><div><dt>Where it goes</dt><dd>Your client’s skill directory</dd></div><div><dt>What to check</dt><dd>Remove --dry-run only after reviewing the preview. Follow your project instructions.</dd></div></dl><label class="client-label" for="resource-agent">Your agent<select id="resource-agent"><option value="claude">Claude Code</option><option value="codex">Codex</option><option value="cursor">Cursor</option><option value="gemini">Gemini CLI</option><option value="opencode">OpenCode</option><option value="copilot">GitHub Copilot</option></select></label><div id="resource-install" data-install-base="npx aidentity add emmapbingham-agentic-newsroom/ingest-to-sqlite"><div class="product-command"><pre><code>npx aidentity add emmapbingham-agentic-newsroom/ingest-to-sqlite --agent claude --dry-run</code></pre><button type="button" class="copy-control" data-copy="npx aidentity add emmapbingham-agentic-newsroom/ingest-to-sqlite --agent claude --dry-run">Copy preview command</button></div></div><p class="section-note">Run in your project terminal. A file destination does not establish runtime compatibility.</p></div>
+<div class="native-file-head"><div><h2>The native file</h2><p>skills/emmapbingham-agentic-newsroom/ingest-to-sqlite/SKILL.md</p></div><button type="button" class="copy-control" data-copy-target="#native-file">Copy native text</button></div><p class="section-note"><a href="source.txt">Read the native file →</a> · Review these instructions before using them.</p><pre id="native-file" hidden>---
+name: ingest-to-sqlite
+description: Turns a messy structured dataset (JSON, JSONL, XML, CSV, or nested API dumps) into a normalized, queryable, auditable SQLite database. Encodes a verifiable-ingestion methodology — preserve the source&#39;s own IDs as keys, store money and numbers both raw and parsed, fold controlled vocabularies into reference tables, add FTS5 for free text, stamp every fact row with a source key or URL, make rebuilds source-scoped and idempotent, and validate by reconciling row counts and foreign keys against the raw source. Use when building a database or ETL pipeline from raw data files, designing a SQLite schema, normalizing nested data, or making query results traceable for journalism, research, or analytics. Includes a generic database verifier.
+license: MIT
+---
+
+# Ingest to SQLite (verifiably)
+
+A repeatable way to turn raw data files into a SQLite database you can trust:
+cheap to query, normalized, and auditable — every row traceable back to its
+source record. Optimized for the case where downstream claims must be defended
+(journalism, research, compliance).
+
+**Profile first.** Don&#39;t design a schema blind — run the `profile-dataset` skill
+to learn the keys, fan-out, and sparsity, then come back here.
+
+## The methodology
+
+1. **Preserve the source&#39;s own IDs.** If the data already has stable ids
+   (`registrant.id`, a UUID, a filing number), make them your primary/foreign
+   keys. Never fuzzy-match what is already keyed. Only build a crosswalk for the
+   fields that genuinely lack ids.
+2. **One fact per row.** Flatten nested arrays into child tables with a foreign
+   key back to the parent (M:N → a link table). Keep a `seq` for array order.
+3. **Store money/numbers twice:** the raw string exactly as filed (auditable)
+   and a parsed numeric column (`*_amt`). Aggregate on the parsed column, quote
+   the raw one.
+4. **Controlled vocabularies → reference tables** (`ref_*`) with foreign keys.
+   Codes/enums become small lookup tables shared across sources.
+5. **Free text → FTS5.** Add a full-text index for any body/description field
+   you&#39;ll search. Map the FTS rowid to your surrogate key.
+6. **Stamp provenance on every fact row** — the `filing_uuid` / `url` /
+   `source_file` that lets any value resolve to the public record.
+7. **Source-scoped, idempotent rebuilds.** Split the schema into a shared part
+   (`CREATE ... IF NOT EXISTS` for `ref_*` + an `ingest_log` with a `source`
+   column) and a per-source part (`DROP`+`CREATE` only that source&#39;s tables).
+   Re-running one source never touches the others. No whole-file wipes.
+8. **Validate by reconciliation, not vibes.** After loading, assert the row
+   count equals the distinct-record count from the raw source, and that there
+   are zero orphan foreign keys. See &quot;Verify&quot; below.
+9. **Log what you dropped.** Exact-duplicate source records, unparseable files,
+   rows missing a key — count them and print the totals. Silent loss reads as
+   &quot;complete&quot; when it isn&#39;t. (Recover where you can: e.g. sanitize bad input and
+   retry before giving up on a record.)
+
+Concrete SQL/DDL for each pattern is in [reference/patterns.md](reference/patterns.md).
+
+## Build hygiene
+
+- Bulk load with `PRAGMA journal_mode=OFF; synchronous=OFF; foreign_keys=OFF`,
+  then turn foreign keys back ON and run the checks. (A rebuildable artifact
+  doesn&#39;t need crash safety mid-build.)
+- Dedupe dimensions in memory on their id; write them once at the end.
+- `executemany` with batched lists; commit per file.
+
+## Verify
+
+```bash
+python scripts/check_db.py path/to.db \
+  --expect main_table=&lt;raw_count&gt; other_table=&lt;raw_count&gt;
+```
+
+Runs `quick_check` + `foreign_key_check`, prints every table&#39;s row count, and
+reconciles the `--expect` counts against numbers you computed from the raw
+source. Exits non-zero if anything fails — wire it into the build.
+
+## Worked examples
+
+The project this skill came from — the agentic-newsroom repo
+(https://github.com/emmapbingham/agentic-newsroom) — ingests three very
+different sources with exactly this methodology. Read them as templates; they
+are not bundled with the skill:
+- nested JSON with clean ids → `scripts/ingest_senate.py` + `scripts/schema_senate.sql`
+- ~409k XML files, no UUIDs, bad chars recovered → `scripts/ingest_house.py`
+- flat JSONL + FTS + derived roster → `scripts/ingest_press.py`
+
+Stdlib only. License: MIT.
+</pre><details class="native-document" open><summary>Read resource instructions</summary><div class="prose native-content"><h5>Ingest to SQLite (verifiably)</h5>
+<p>A repeatable way to turn raw data files into a SQLite database you can trust:</p>
+<p>cheap to query, normalized, and auditable, every row traceable back to its</p>
+<p>source record. Optimized for the case where downstream claims must be defended</p>
+<p>(journalism, research, compliance).</p>
+<p><strong>Profile first.</strong> Don&#39;t design a schema blind, run the <code>profile-dataset</code> skill</p>
+<p>to learn the keys, fan-out, and sparsity, then come back here.</p>
+<h6>The methodology</h6>
+<ol>
+<li><strong>Preserve the source&#39;s own IDs.</strong> If the data already has stable ids</li>
+</ol>
+<p>   (<code>registrant.id</code>, a UUID, a filing number), make them your primary/foreign</p>
+<p>   keys. Never fuzzy-match what is already keyed. Only build a crosswalk for the</p>
+<p>   fields that genuinely lack ids.</p>
+<ol>
+<li><strong>One fact per row.</strong> Flatten nested arrays into child tables with a foreign</li>
+</ol>
+<p>   key back to the parent (M:N → a link table). Keep a <code>seq</code> for array order.</p>
+<ol>
+<li><strong>Store money/numbers twice:</strong> the raw string exactly as filed (auditable)</li>
+</ol>
+<p>   and a parsed numeric column (<code>*_amt</code>). Aggregate on the parsed column, quote</p>
+<p>   the raw one.</p>
+<ol>
+<li><strong>Controlled vocabularies → reference tables</strong> (<code>ref_*</code>) with foreign keys.</li>
+</ol>
+<p>   Codes/enums become small lookup tables shared across sources.</p>
+<ol>
+<li><strong>Free text → FTS5.</strong> Add a full-text index for any body/description field</li>
+</ol>
+<p>   you&#39;ll search. Map the FTS rowid to your surrogate key.</p>
+<ol>
+<li><strong>Stamp provenance on every fact row</strong>, the <code>filing_uuid</code> / <code>url</code> /</li>
+</ol>
+<p>   <code>source_file</code> that lets any value resolve to the public record.</p>
+<ol>
+<li><strong>Source-scoped, idempotent rebuilds.</strong> Split the schema into a shared part</li>
+</ol>
+<p>   (<code>CREATE ... IF NOT EXISTS</code> for <code>ref_*</code> + an <code>ingest_log</code> with a <code>source</code></p>
+<p>   column) and a per-source part (<code>DROP</code>+<code>CREATE</code> only that source&#39;s tables).</p>
+<p>   Re-running one source never touches the others. No whole-file wipes.</p>
+<ol>
+<li><strong>Validate by reconciliation, not vibes.</strong> After loading, assert the row</li>
+</ol>
+<p>   count equals the distinct-record count from the raw source, and that there</p>
+<p>   are zero orphan foreign keys. See &quot;Verify&quot; below.</p>
+<ol>
+<li><strong>Log what you dropped.</strong> Exact-duplicate source records, unparseable files,</li>
+</ol>
+<p>   rows missing a key, count them and print the totals. Silent loss reads as</p>
+<p>   &quot;complete&quot; when it isn&#39;t. (Recover where you can: e.g. sanitize bad input and</p>
+<p>   retry before giving up on a record.)</p>
+<p>Concrete SQL/DDL for each pattern is in [reference/patterns.md](reference/patterns.md).</p>
+<h6>Build hygiene</h6>
+<ul>
+<li>Bulk load with <code>PRAGMA journal_mode=OFF; synchronous=OFF; foreign_keys=OFF</code>,</li>
+</ul>
+<p>  then turn foreign keys back ON and run the checks. (A rebuildable artifact</p>
+<p>  doesn&#39;t need crash safety mid-build.)</p>
+<ul>
+<li>Dedupe dimensions in memory on their id; write them once at the end.</li>
+<li><code>executemany</code> with batched lists; commit per file.</li>
+</ul>
+<h6>Verify</h6>
+<p><pre><code>python scripts/check_db.py path/to.db \
+  --expect main_table=&lt;raw_count&gt; other_table=&lt;raw_count&gt;</code></pre></p>
+<p>Runs <code>quick_check</code> + <code>foreign_key_check</code>, prints every table&#39;s row count, and</p>
+<p>reconciles the <code>--expect</code> counts against numbers you computed from the raw</p>
+<p>source. Exits non-zero if anything fails, wire it into the build.</p>
+<h6>Worked examples</h6>
+<p>The project this skill came from, the agentic-newsroom repo</p>
+<p>(<a href="https://github.com/emmapbingham/agentic-newsroom" rel="noopener">https://github.com/emmapbingham/agentic-newsroom</a>), ingests three very</p>
+<p>different sources with exactly this methodology. Read them as templates; they</p>
+<p>are not bundled with the skill:</p>
+<ul>
+<li>nested JSON with clean ids → <code>scripts/ingest_senate.py</code> + <code>scripts/schema_senate.sql</code></li>
+<li>~409k XML files, no UUIDs, bad chars recovered → <code>scripts/ingest_house.py</code></li>
+<li>flat JSONL + FTS + derived roster → <code>scripts/ingest_press.py</code></li>
+</ul>
+<p>Stdlib only. License: MIT.</p></div></details>
+
+<div class="related-section"><h2>Useful alongside this</h2><p>Related by collection, topic, or format.</p><div class="related-list"><article class="shelf-card"><a href="../../../skills/emmapbingham-agentic-newsroom/fish-for-leads/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>fish for leads</h3><p>Operates the everyday, cheap go-fish loop over a data-journalism newsroom&#39;s sourced SQLite corpus, runs one live screen, gates candidates before they cost editor attention (template collapse, actor test, novelty-lite), surfaces survivors as leads, builds derived tables on demand, and promotes leads into cases</p><div class="shelf-card-meta">emmapbingham/agentic-newsroom<span>MIT</span></div></a></article><article class="shelf-card"><a href="../../../skills/emmapbingham-agentic-newsroom/sweep-for-screens/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>sweep for screens</h3><p>Runs the rare, expensive fleet sweep that expands a data-journalism newsroom&#39;s fishing capability over a sourced SQLite corpus, designs new deterministic SQL screens and proposes the derived tables they need, without generating leads directly</p><div class="shelf-card-meta">emmapbingham/agentic-newsroom<span>MIT</span></div></a></article><article class="shelf-card"><a href="../../../skills/emmapbingham-agentic-newsroom/track-investigation/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>track investigation</h3><p>Runs and tracks data-driven investigative-journalism cases across sessions over a SQLite corpus</p><div class="shelf-card-meta">emmapbingham/agentic-newsroom<span>MIT</span></div></a></article></div></div></div>
+<aside class="resource-facts"><h2>Source notes</h2><dl><div><dt>Author / source</dt><dd><a href="https://github.com/emmapbingham/agentic-newsroom" rel="noopener">emmapbingham ↗</a></dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Catalog status</dt><dd>stable</dd></div><div><dt>Resource ID</dt><dd><code>emmapbingham-agentic-newsroom/ingest-to-sqlite</code></dd></div><div><dt>Native path</dt><dd><code>skills/emmapbingham-agentic-newsroom/ingest-to-sqlite/SKILL.md</code></dd></div><div><dt>Recorded static scan</dt><dd>0 findings across 3 files in the recorded scan</dd></div></dl><p class="section-note">A static scan does not certify runtime safety or task quality.</p><a class="product-text-link" href="../../../security.json">Read scan evidence ↗</a><a class="product-text-link" href="../../../about/index.html">Understand the checks →</a><a class="product-text-link" href="https://github.com/emmapbingham/agentic-newsroom" rel="noopener">View upstream ↗</a></aside></div></section></main>
+<footer class="product-footer"><div class="wrap"><div class="footer-library-top"><a class="wordmark" href="../../../index.html"><span class="brand-square" aria-hidden="true"></span>aidentity.</a><p>A useful resource for your next task.</p><a href="../../../setup/index.html">Find a setup →</a></div><div class="footer-product-bottom"><p>© 2026 Aidentity contributors. Resources retain their upstream licenses.</p><div><a href="../../../catalog.json">Catalog JSON</a><a href="../../../collections.json">Collections JSON</a><a href="../../../llms.txt">llms.txt</a><a href="../../../sources/index.html">Source credits</a></div></div></div></footer>
+<script src="../../../assets/app.js?v=mx3bjujj" defer></script><script src="../../../assets/product.js?v=mx3bjujj" defer></script>
+</body></html>

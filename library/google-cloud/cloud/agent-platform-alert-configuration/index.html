@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-buttons="solid" data-motion="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="page-type" content="software"><meta name="site-kind" content="software">
+<title>agent platform alert configuration | Aidentity</title>
+<meta name="description" content="Configures best-practice alerting policies for AI agents using OpenTelemetry (OTel) metrics, generating output as Terraform (.tf) configuration files. Use when ">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://akshatnaruka.github.io/aidentity/skills/google-cloud/cloud/agent-platform-alert-configuration/">
+<meta property="og:site_name" content="Aidentity"><meta property="og:type" content="website">
+<meta property="og:title" content="agent platform alert configuration | Aidentity"><meta property="og:description" content="Configures best-practice alerting policies for AI agents using OpenTelemetry (OTel) metrics, generating output as Terraform (.tf) configuration files. Use when analyzing, writing, or deploying alerting policies to monitor agent latency, error rates, token usage, and quality metrics. Don&#39;t use for standard infrastructure monitoring unrelated to AI agents, or when the agent is not instrumented with OpenTelemetry (for Reliability, Cost, Safety, Security alerts). NOTE: Reliability, Cost, Safety, and Security alerts use generic OTel metrics and work across runtimes (such as Cloud Run, Vertex AI). Quality alerts rely on Vertex AI Online Monitors and are strictly bound to Vertex AI deployments.">
+<meta property="og:url" content="https://akshatnaruka.github.io/aidentity/skills/google-cloud/cloud/agent-platform-alert-configuration/"><meta property="og:image" content="https://akshatnaruka.github.io/aidentity/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aidentity: a resource library for your AI agents">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="agent platform alert configuration | Aidentity">
+<meta name="twitter:description" content="Configures best-practice alerting policies for AI agents using OpenTelemetry (OTel) metrics, generating output as Terraform (.tf) configuration files. Use when analyzing, writing, or deploying alerting policies to monitor agent latency, error rates, token usage, and quality metrics. Don&#39;t use for standard infrastructure monitoring unrelated to AI agents, or when the agent is not instrumented with OpenTelemetry (for Reliability, Cost, Safety, Security alerts). NOTE: Reliability, Cost, Safety, and Security alerts use generic OTel metrics and work across runtimes (such as Cloud Run, Vertex AI). Quality alerts rely on Vertex AI Online Monitors and are strictly bound to Vertex AI deployments."><meta name="twitter:image" content="https://akshatnaruka.github.io/aidentity/assets/og.png">
+<meta name="theme-color" content="#f7f4ed">
+<link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../../assets/apple-touch-icon.png"><link rel="manifest" href="../../../../manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Aidentity updates" href="../../../../feed.xml">
+<link rel="ai-catalog" href="../../../../.well-known/ai-catalog.json"><link rel="service-desc" href="../../../../openapi.json" type="application/json">
+<link rel="alternate" type="text/plain" href="../../../../llms.txt">
+<link rel="preload" href="../../../../assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("m-enter")</script>
+<link rel="stylesheet" href="../../../../assets/style.css?v=mx3bjujj"><link rel="stylesheet" href="../../../../assets/product.css?v=mx3bjujj"><link rel="stylesheet" href="../../../../assets/workbench.css?v=mx3bjujj">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Aidentity","url":"https://akshatnaruka.github.io/aidentity/","description":"Configures best-practice alerting policies for AI agents using OpenTelemetry (OTel) metrics, generating output as Terraform (.tf) configuration files. Use when analyzing, writing, or deploying alerting policies to monitor agent latency, error rates, token usage, and quality metrics. Don't use for standard infrastructure monitoring unrelated to AI agents, or when the agent is not instrumented with OpenTelemetry (for Reliability, Cost, Safety, Security alerts). NOTE: Reliability, Cost, Safety, and Security alerts use generic OTel metrics and work across runtimes (such as Cloud Run, Vertex AI). Quality alerts rely on Vertex AI Online Monitors and are strictly bound to Vertex AI deployments.","potentialAction":{"@type":"SearchAction","target":"https://akshatnaruka.github.io/aidentity/library/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+</head>
+<body class="product-site" data-page="library">
+<header class="site-head nav" id="site-head"><div class="site-head-inner"><a class="skip skip-link" href="#main">Skip to content</a><a class="wordmark" href="../../../../index.html"><span class="brand-square" aria-hidden="true"></span>aidentity<span class="brand-period">.</span></a><span class="header-context">The agent resource library</span><div class="nav-actions"><a class="header-search" href="../../../../library/index.html" aria-label="Search resources"><span aria-hidden="true">⌕</span> Search <kbd>/</kbd></a><a class="nav-github" href="https://github.com/AkshatNaruka/aidentity" rel="noopener">GitHub ↗</a><button type="button" class="product-menu" id="nav-mobile-toggle" aria-label="Open navigation" aria-controls="site-nav" aria-expanded="false">Menu</button></div></div></header>
+<nav class="site-nav library-rail" id="site-nav" aria-label="Primary"><div class="rail-group"><p class="rail-label">Workspace</p><a href="../../../../index.html"><span class="rail-icon" aria-hidden="true">◈</span><span>Discover</span></a><a href="../../../../library/index.html" aria-current="page"><span class="rail-icon" aria-hidden="true">▤</span><span>All resources</span><span class="rail-count">640</span></a><a href="../../../../collections/index.html"><span class="rail-icon" aria-hidden="true">▦</span><span>Collections</span><span class="rail-count">6</span></a><a href="../../../../powers/index.html"><span class="rail-icon" aria-hidden="true">↗</span><span>Task guides</span><span class="rail-count">3</span></a><a href="../../../../library/index.html?view=saved"><span class="rail-icon" aria-hidden="true">☆</span><span>Saved resources</span></a></div><div class="rail-group"><p class="rail-label">Browse by format</p><a href="../../../../library/index.html?type=skill"><span class="rail-icon" aria-hidden="true">◇</span><span>Skills</span><span class="rail-count">534</span></a><a href="../../../../library/index.html?type=agent"><span class="rail-icon" aria-hidden="true">◎</span><span>Agents</span><span class="rail-count">34</span></a><a href="../../../../library/index.html?type=prompt"><span class="rail-icon" aria-hidden="true">≋</span><span>Prompts</span><span class="rail-count">28</span></a><a href="../../../../library/index.html?type=rule"><span class="rail-icon" aria-hidden="true">≡</span><span>Rules</span><span class="rail-count">5</span></a><a href="../../../../library/index.html?type=template"><span class="rail-icon" aria-hidden="true">▧</span><span>Templates</span><span class="rail-count">3</span></a><a href="../../../../library/index.html?type=tool"><span class="rail-icon" aria-hidden="true">⌘</span><span>Tools</span><span class="rail-count">12</span></a></div><div class="rail-group"><p class="rail-label">Use the library</p><a href="../../../../setup/index.html"><span class="rail-icon" aria-hidden="true">↳</span><span>Setup preview</span></a><a href="../../../../download/index.html"><span class="rail-icon" aria-hidden="true">↓</span><span>Local manager</span></a><a href="../../../../playbooks/index.html"><span class="rail-icon" aria-hidden="true">⊞</span><span>Role playbooks</span></a><a href="../../../../guides/index.html"><span class="rail-icon" aria-hidden="true">☷</span><span>Guides</span></a><a href="../../../../sources/index.html"><span class="rail-icon" aria-hidden="true">↖</span><span>Sources & licenses</span></a></div><div class="rail-connect"><span class="availability-dot" aria-hidden="true"></span><strong>Bring your own agent.</strong><p>The same catalog via CLI and MCP.</p><a href="../../../../for-agents/index.html">Connect your agent →</a></div><div class="rail-bottom"><a href="https://github.com/AkshatNaruka/aidentity/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="../../../../about/index.html">About</a></div></nav>
+<main id="main"><section class="utility-hero resource-title"><div class="wrap"><a class="breadcrumb-link" href="../../../../library/index.html">Library</a><span class="breadcrumb-divider" aria-hidden="true">/</span><a class="breadcrumb-link" href="../../../../library/index.html?type=skill">skill</a><div class="detail-heading"><div><p class="product-eyebrow">google/skills</p><h1>agent platform alert configuration</h1><p class="product-lead">Configures best-practice alerting policies for AI agents using OpenTelemetry (OTel) metrics, generating output as Terraform (.tf) configuration files. Use when analyzing, writing, or deploying alerting policies to monitor agent latency, error rates, token usage, and quality metrics. Don&#39;t use for standard infrastructure monitoring unrelated to AI agents, or when the agent is not instrumented with OpenTelemetry (for Reliability, Cost, Safety, Security alerts). NOTE: Reliability, Cost, Safety, and Security alerts use generic OTel metrics and work across runtimes (such as Cloud Run, Vertex AI). Quality alerts rely on Vertex AI Online Monitors and are strictly bound to Vertex AI deployments.</p><div class="detail-tags"><span class="resource-kind">skill</span><span>Apache-2.0</span><span>Hosted resource</span></div></div><button data-js-only class="save-resource detail-save" type="button" data-detail-save="google-cloud/cloud/agent-platform-alert-configuration" aria-pressed="false">Save resource</button></div><p id="detail-save-status" class="selection-message" role="status"></p></div></section>
+<section class="resource-detail"><div class="wrap resource-detail-grid"><div class="resource-content"><div class="usage-panel"><p class="product-eyebrow">How to use this skill</p><h2>Preview the skill installation</h2><p>Choose a client and copy the dry-run command. Run it from your project, then inspect the proposed files.</p><dl class="usage-destination"><div><dt>Where it goes</dt><dd>Your client’s skill directory</dd></div><div><dt>What to check</dt><dd>Remove --dry-run only after reviewing the preview. Follow your project instructions.</dd></div></dl><label class="client-label" for="resource-agent">Your agent<select id="resource-agent"><option value="claude">Claude Code</option><option value="codex">Codex</option><option value="cursor">Cursor</option><option value="gemini">Gemini CLI</option><option value="opencode">OpenCode</option><option value="copilot">GitHub Copilot</option></select></label><div id="resource-install" data-install-base="npx aidentity add google-cloud/cloud/agent-platform-alert-configuration"><div class="product-command"><pre><code>npx aidentity add google-cloud/cloud/agent-platform-alert-configuration --agent claude --dry-run</code></pre><button type="button" class="copy-control" data-copy="npx aidentity add google-cloud/cloud/agent-platform-alert-configuration --agent claude --dry-run">Copy preview command</button></div></div><p class="section-note">Run in your project terminal. A file destination does not establish runtime compatibility.</p></div>
+<div class="native-file-head"><div><h2>The native file</h2><p>skills/google-cloud/cloud/agent-platform-alert-configuration/SKILL.md</p></div><button type="button" class="copy-control" data-copy-target="#native-file">Copy native text</button></div><p class="section-note"><a href="source.txt">Read the native file →</a> · Review these instructions before using them.</p><pre id="native-file" hidden>---
+name: agent-platform-alert-configuration
+metadata:
+  category: AiAndMachineLearning
+description: &gt;-
+  Configures best-practice alerting policies for AI agents using OpenTelemetry
+  (OTel) metrics, generating output as Terraform (.tf) configuration files.
+  Use when analyzing, writing, or deploying alerting policies
+  to monitor agent latency, error rates, token usage, and quality metrics.
+  Don&#39;t use for standard infrastructure monitoring unrelated to AI agents,
+  or when the agent is not instrumented with OpenTelemetry (for Reliability, Cost, Safety, Security alerts).
+  NOTE: Reliability, Cost, Safety, and Security alerts use generic OTel metrics
+  and work across runtimes (such as Cloud Run, Vertex AI). Quality alerts rely
+  on Vertex AI Online Monitors and are strictly bound to Vertex AI deployments.
+allowed-tools: terraform gcloud python
+---
+
+# Agent Platform Alert Configuration
+
+## Critical Steps
+
+### 1. Safety &amp; Confirmation Tiers (CRITICAL)
+
+Before executing any commands or writing configurations on behalf of the user,
+you MUST adhere to the following safety tiers based on the action requested:
+
+1.  **Tier R: Read-only (`check_telemetry.py` / `gather_agent_info.py`)**
+    *   **Rule**: No confirmation needed. You may execute these scripts
+        immediately to inspect telemetry status or gather agent configuration
+        details.
+2.  **Tier B: Billing &amp; Resource Creation (`create_online_monitor.py` /
+    provisioning)**
+    *   **Rule**: **Explicit User Confirmation Required**. These actions incur
+        additional billing charges and create cloud resources. The agent MUST
+        ALWAYS warn the user explicitly about the potential extra billing costs
+        of BOTH the Online Monitor (specifically mentioning **LLM evaluations**)
+        and Telemetry (specifically mentioning **Cloud Trace/Cloud Logging
+        export**). You MUST STOP and ask for explicit approval before proceeding
+        with provisioning or providing setup commands.
+
+### 2. Prerequisites &amp; Dependencies
+
+#### Agent Telemetry
+
+*   **Disclaimer**: For Reliability, Cost, Safety, and Security alerts to
+    function, the underlying agent MUST be instrumented to emit OpenTelemetry
+    (OTel) metrics. If the agent does not emit these metrics, the alerting
+    policies will have no data stream to evaluate.
+
+#### Python Environment
+
+Before executing any python script in this skill you MUST install the required
+dependencies in your environment. Run this command first:
+
+```bash
+pip install -r scripts/requirements.txt
+```
+
+### 3. Input Assumptions
+
+*   **Explicit Project Adherence**: You must ONLY configure alerts, query
+    telemetry, or interact with the Google Cloud Project(s) explicitly provided
+    by the user in the prompt. Do NOT assume or use other projects from your
+    environment or history unless the user explicitly directs you to do so.
+*   **Sequential File Transformations**: If the user explicitly asks to copy a
+    file and then modify it, you MUST perform these actions sequentially (copy
+    first, then modify) rather than writing the final content directly.
+
+### 4. Execution Steps
+
+1.  **Mandatory Prerequisite Execution Protocol (SEQUENTIAL)**: Before
+    generating or writing ANY configuration, you MUST execute these steps in
+    order:
+    1.  **Step 1: Streamlined Discovery (Mandatory)**: Run
+        `gather_agent_info.py` to automatically identify agent runtime, verify
+        telemetry, metric scopes, linked datasets, and more. This script covers
+        most of the manual verifications listed in subsequent steps.
+        *   Command: `python3 scripts/gather_agent_info.py --project-id
+            {project_id} --agent-name {agent_name}`
+        *   **Note**: If this script **fails**, returns **partial data**, or
+            doesn&#39;t produce everything you need, you MUST satisfy requirements
+            by running the manual fallback steps listed in Step 2 and then
+            perform Step 3 below. If Step 1 succeeds and provides all info,
+            **SKIP** to Step 3 (Pre-existing Policies Verification).
+    2.  **Step 2: Metric Scope Verification (Fallback)**: Run this ONLY if Step
+        1 failed to determine the metric scope.
+        *   **Action A (CLI)**: Run `gcloud beta monitoring metrics-scopes list
+            projects/{project_id}`. If a scoping project is returned, you MUST
+            deploy policies there.
+        *   **Action B (Code Scan)**: Search Terraform configurations for
+            `google_monitoring_monitored_project` resources to extract the
+            scoping project.
+        *   **Action C (Fallback)**: If ambiguous, ASK the user: &quot;Are you using
+            a multi-project Cloud Monitoring Metric Scope? If so, what is the
+            scoping project ID?&quot;
+    3.  **Step 3: Pre-existing Policies Verification**: Avoid duplicates.
+        *   **Action**: Scan the target directory to see if aggregated policies
+            already exist targeting the same metrics (grouped by
+            `reasoning_engine_id` or `gen_ai_agent_name`). Use
+            `scan_duplicates.py` to verify.
+2.  **Alert Policy Type Resource Files**: You MUST list and read files under
+    `references/` with names ending in `_alert_policies.md` to learn how to
+    configure alert policies based on type. By default you MUST configure all of
+    the following alert types UNLESS the user requests to generate explicit
+    alert policies and/or types. Follow their tables of content to help you find
+    the reference sections you need to read:
+
+    Alert Type      | Reference File
+    :-------------- | :-------------
+    **Reliability** | [reliability_alert_policies.md](references/reliability_alert_policies.md)
+    **Quality**     | [quality_alert_policies.md](references/quality_alert_policies.md)
+    **Cost**        | [cost_alert_policies.md](references/cost_alert_policies.md)
+    **Safety**      | [safety_alert_policies.md](references/safety_alert_policies.md)
+    **Security**    | [security_alert_policies.md](references/security_alert_policies.md)
+
+### 5. Outputs &amp; Formats
+
+*   **Always configure the supported alerting policies** for the target agent:
+    *   **For Reliability Monitoring**: You MUST configure exactly five alerting
+        policies:
+        1.  **Latency** (anomaly monitoring)
+        2.  **Error Rate - Fast Burn SLO** (1-Hour Window)
+        3.  **Error Rate - Slow Burn SLO** (3-Day Window)
+        4.  **Model Call Error Rate** (SQL-based Observability Analytics
+            Alerting)
+        5.  **Tool Call Error Rate** (SQL-based Observability Analytics
+            Alerting)
+    *   **For Quality Monitoring**: You MUST configure exactly three alerting
+        policies (Requires Vertex AI Online Monitors):
+        1.  **Final Response Quality**
+        2.  **Tool Use Quality**
+        3.  **Hallucination**
+    *   **For Cost Monitoring**: You MUST configure exactly one cost alerting
+        policy:
+        1.  **Rapid Token Burn Rate** (anomaly monitoring)
+    *   **For Safety Monitoring**: You MUST configure exactly one safety
+        alerting policy:
+        1.  **High Model Armor Safety Policy Trigger Rate** (SQL-based
+            Observability Analytics Alerting)
+    *   **For Security Monitoring**: You MUST configure exactly one security
+        alerting policy:
+        1.  **High IAM Permission Denied Trigger Rate** (SQL-based Observability
+            Analytics Alerting)
+*   **Terraform Only**: Write the generated observability configuration ONLY as
+    Terraform (`.tf`) files (such as `alerts.tf`, `variables.tf`).
+    -   You **ONLY** need to install Terraform if you&#39;re asked to deploy the
+        alerts AND there is no valid Terraform install. SQL-based alerting using
+        `condition_sql` requires the provider version **&gt;= 6.0.0** (or late 5.x
+        versions supporting the feature).
+    -   If you are **NOT** asked to deploy the alerts you do not need to install
+        terraform.
+*   **Dynamic Multi-Resource Alerting (No Single-Resource Pinning)**: You MUST
+    NOT hardcode specific agent IDs or resource name filters (for example,
+    `{gen_ai_agent_name=&quot;{agent_name}&quot;}` or
+    `metric.labels.agent_resource_name=&quot;{agent_name}&quot;`) in alerting conditions
+    unless explicitly requested (for example, &quot;ONLY for this agent&quot;). Merely mentioning
+    a specific agent name or ID in the request does NOT constitute an explicit
+    request to pin/filter; you MUST still default to dynamic grouping to cover
+    all agents. To cover all active agents in the project dynamically:
+
+    *Good Example (PromQL Grouping):*
+
+    ```promql
+    sum(rate(workload_googleapis_com:gen_ai_invoke_agent_duration_count{monitored_resource=&quot;generic_node&quot;}[5m])) by (gen_ai_agent_name)
+    ```
+
+    *Bad Example (PromQL Hardcoded Filter):*
+
+    ```promql
+    sum(rate(workload_googleapis_com:gen_ai_invoke_agent_duration_count{monitored_resource=&quot;generic_node&quot;, gen_ai_agent_name=&quot;support-bot&quot;}[5m]))
+    ```
+
+    *   **For Reliability Metrics using PromQL**: ALWAYS use grouping
+        aggregations. Group by `gen_ai_agent_name` (for example, `by
+        (gen_ai_agent_name)`). Avoid filtering to a single ID/Name unless
+        requested.
+    *   **For Quality Metrics using Standard Threshold Filters**: Omit the
+        `agent_resource_name` filter entirely. Configure the condition filter to
+        only target the monitored resource type
+        (`aiplatform.googleapis.com/OnlineEvaluator`) and metric type
+        (`aiplatform.googleapis.com/online_evaluator/scores`) globally for the
+        project.
+
+    *Good Example (SQL Grouping):*
+
+    ```sql
+    SELECT
+      JSON_VALUE(resource.attributes, &#39;$.&quot;cloud.resource_id&quot;&#39;) as agent_id,
+      ...
+    FROM ...
+    GROUP BY agent_id
+    ```
+
+    *Bad Example (SQL Hardcoded Filter):*
+
+    ```sql
+    SELECT ...
+    FROM ...
+    WHERE JSON_VALUE(resource.attributes, &#39;$.&quot;cloud.resource_id&quot;&#39;) = &#39;support-bot&#39;
+    ```
+
+    *   **For Downstream Calls using SQL**: Omit the `ENDS_WITH` filter
+        targeting a specific agent name. Instead, extract the agent identifier
+        (for example, `JSON_VALUE(resource.attributes, &#39;$.&quot;cloud.resource_id&quot;&#39;)`) and
+        add it to the `GROUP BY` clause alongside the model or tool name.
+*   **Directory Inference**: Prefer the path explicitly provided by the user (if
+    any). Otherwise, deploy configuration files to target Terraform or SRE
+    folders (such as `monitoring/`, `ops/`, `sre/`). Use tools to locate where
+    alert policies or state pointers exist in the project, rather than blindly
+    writing to the root.
+*   **Notification Channels**: By default, never configure any notification
+    channels without user input. If the user explicitly provides a notification
+    channel in their prompt, configure the alerts to use it. If no notification
+    channel is provided, you MUST explicitly ask the user in your final response
+    if they would like to configure notification channels. **This is a mandatory
+    question and you MUST NOT omit it from your response.** **IMPORTANT** Do NOT
+    make assumptions about notification channels. If you search the codebase for
+    a notification channel you must ALWAYS confirm with the user before using
+    it.
+*   **Plain English Response**: You MUST include a plain English explanation for
+    what the alerts do in your response. This must explain in plain English what
+    the alert measures, how the algorithm works, and what a trigger indicates.
+
+### 6. Output Verification
+
+*   **Background Task Cleanup**: You MUST verify the status of all background
+    tasks that you spawn. Before completing your execution and returning your
+    final response, you MUST terminate or kill any active or hanging background
+    tasks (using the `manage_task` tool with action `kill`).
+*   **Validate Configuration**: Run the **Config Linting** tool to make sure all
+    the output files are written with the correct grammar and structure. See
+    details about the tool in the `Tooling Scripts` section below.
+
+## Tooling Scripts
+
+Use the following scripts to discover agents, gather configuration details,
+resolve duplicates, and validate configs:
+
+1.  **Agent Information Gathering**: Streamlines discovery, environment auditing
+    (Metric Scopes, BQ Datasets, Notification Channels), table derivations (Log
+    &amp; Trace), and Online Evaluator verifications.
+    *   Command: `python3 scripts/gather_agent_info.py --project-id {project_id}
+        --agent-name {agent_name}`
+2.  **Duplicate Verification &amp; Merge**: Verifies pre-existing alerts in the
+    target folder to ensure changes are merged in-place rather than appended:
+    *   Command: `python3 scripts/scan_duplicates.py {target_tf_dir}
+        --engine-var &#39;${var.gen_ai_agent_name}&#39;`
+3.  **Config Linting**: Validates PromQL grammar, matching engine labels, and
+    HCL structure:
+    *   Command: `python3 scripts/lint_syntax.py {path_to_tf_file}`
+    *   **Self-Correction Loop**: If validation fails (exits non-zero or outputs
+        errors), you MUST read the command output, locate the line/file
+        containing the lint error, analyze the PromQL syntax or Terraform HCL
+        issue, apply adjustments in-place, and re-run the `lint_syntax.py`
+        validation. Repeat this loop until the validation script passes
+        successfully.
+
+## Gotchas &amp; Behavioral Corrections
+
+*   **Raw Error Boundaries**: Explain that raw error counts or absolute failed
+    request count boundaries do not scale under changing traffic throughput.
+    Recommend ratio-based error rate alerts instead.
+*   **Safe Threshold Modulation E2E Validation**: When verifying a dynamic
+    metric threshold policy end-to-end, do NOT attempt to force real platform
+    errors. Instead, deploy the alert policy with standard safe bounds (Z-score
+    multiplier &gt; 15), then temporarily update standard deviation Z-score limits
+    to a negative value (for example, &gt; -3) to trigger/verify the &quot;Firing&quot; state before
+    reverting. Always get confirmation before taking this action proactively.
+*   **Expected Script Failures**:
+    *   `scan_duplicates.py` exiting with code 1: Parse the JSON
+        output for duplicate resource targets. Perform in-place upgrade edits,
+        then re-check until it passes with 0.
+    *   **Avoid Redundant Discovery Calls**: If `gather_agent_info.py`
+        successfully returns the Trace or Log table names (or writes them to
+        variables file), do NOT redundantly call
+        `list_trace_scope_table_names.py` or `list_log_scope_table_names.py`.
+        These scripts are run internally by `gather_agent_info.py` and are
+        provided as external Fallbacks only.
+    *   **Script Execution Failures &amp; Self-Correction**: If the execution of
+        utility scripts (such as `gather_agent_info.py`, `check_telemetry.py`,
+        `create_online_monitor.py`, `analyze_traffic.py`,
+        `list_log_scope_table_names.py`, or `list_trace_scope_table_names.py`)
+        fails unexpectedly, you MUST read and inspect the stdout/stderr logs or
+        error output. Analyze the error message and attempt to dynamically
+        correct parameters and retry execution before escalating or
+        falling back to manual plans. Consult the relevant domain-specific
+        reference file for detailed troubleshooting steps for specific scripts.
+*   **Distribution Metric Aligner Constraint**: Standard `ALIGN_MEAN` cannot be
+    applied to `DELTA` distribution metrics like `online_evaluator/scores`. You
+    MUST use percentile-based aligners (like `ALIGN_PERCENTILE_50`) to reduce
+    the score distribution into a comparable numeric stream.
+*   **HCL Heredoc Interpolation**: When referencing Terraform variables inside
+    PromQL or SQL queries (which are defined as strings), you MUST use the
+    ${var.variable_name} syntax. Bare references like var.variable_name will
+    fail at deployment time.
+*   **Avoid Recursive Directory Operations**: You MUST NOT run recursive listing
+    or search commands (such as `ls -R`, `find .`, or raw recursive `grep`) from
+    the repository root if it contains a very large number of files, as this
+    will freeze your session. Always target specific subdirectories.
+
+## Supporting Links
+
+*   [Continuous evaluation with online monitors](https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/evaluate-online)
+*   [Agent Platform Quality Metrics](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/rubric-metric-details)
+*   [Google Cloud Alerting Policies Guide](https://docs.cloud.google.com/monitoring/alerts)
+*   [Google Cloud Monitoring PromQL Documentation](https://docs.cloud.google.com/monitoring/promql)
+</pre><details class="native-document" open><summary>Read resource instructions</summary><div class="prose native-content"><h5>Agent Platform Alert Configuration</h5>
+<h6>Critical Steps</h6>
+<h6>1. Safety &amp; Confirmation Tiers (CRITICAL)</h6>
+<p>Before executing any commands or writing configurations on behalf of the user,</p>
+<p>you MUST adhere to the following safety tiers based on the action requested:</p>
+<ol>
+<li><strong>Tier R: Read-only (<code>check_telemetry.py</code> / <code>gather_agent_info.py</code>)</strong></li>
+</ol>
+<ul>
+<li><strong>Rule</strong>: No confirmation needed. You may execute these scripts</li>
+</ul>
+<p>        immediately to inspect telemetry status or gather agent configuration</p>
+<p>        details.</p>
+<ol>
+<li>**Tier B: Billing &amp; Resource Creation (<code>create_online_monitor.py</code> /</li>
+</ol>
+<p>    provisioning)**</p>
+<ul>
+<li><strong>Rule</strong>: <strong>Explicit User Confirmation Required</strong>. These actions incur</li>
+</ul>
+<p>        additional billing charges and create cloud resources. The agent MUST</p>
+<p>        ALWAYS warn the user explicitly about the potential extra billing costs</p>
+<p>        of BOTH the Online Monitor (specifically mentioning <strong>LLM evaluations</strong>)</p>
+<p>        and Telemetry (specifically mentioning **Cloud Trace/Cloud Logging</p>
+<p>        export**). You MUST STOP and ask for explicit approval before proceeding</p>
+<p>        with provisioning or providing setup commands.</p>
+<h6>2. Prerequisites &amp; Dependencies</h6>
+<h6>Agent Telemetry</h6>
+<ul>
+<li><strong>Disclaimer</strong>: For Reliability, Cost, Safety, and Security alerts to</li>
+</ul>
+<p>    function, the underlying agent MUST be instrumented to emit OpenTelemetry</p>
+<p>    (OTel) metrics. If the agent does not emit these metrics, the alerting</p>
+<p>    policies will have no data stream to evaluate.</p>
+<h6>Python Environment</h6>
+<p>Before executing any python script in this skill you MUST install the required</p>
+<p>dependencies in your environment. Run this command first:</p>
+<p><pre><code>pip install -r scripts/requirements.txt</code></pre></p>
+<h6>3. Input Assumptions</h6>
+<ul>
+<li><strong>Explicit Project Adherence</strong>: You must ONLY configure alerts, query</li>
+</ul>
+<p>    telemetry, or interact with the Google Cloud Project(s) explicitly provided</p>
+<p>    by the user in the prompt. Do NOT assume or use other projects from your</p>
+<p>    environment or history unless the user explicitly directs you to do so.</p>
+<ul>
+<li><strong>Sequential File Transformations</strong>: If the user explicitly asks to copy a</li>
+</ul>
+<p>    file and then modify it, you MUST perform these actions sequentially (copy</p>
+<p>    first, then modify) rather than writing the final content directly.</p>
+<h6>4. Execution Steps</h6>
+<ol>
+<li><strong>Mandatory Prerequisite Execution Protocol (SEQUENTIAL)</strong>: Before</li>
+</ol>
+<p>    generating or writing ANY configuration, you MUST execute these steps in</p>
+<p>    order:</p>
+<ol>
+<li><strong>Step 1: Streamlined Discovery (Mandatory)</strong>: Run</li>
+</ol>
+<p>        <code>gather_agent_info.py</code> to automatically identify agent runtime, verify</p>
+<p>        telemetry, metric scopes, linked datasets, and more. This script covers</p>
+<p>        most of the manual verifications listed in subsequent steps.</p>
+<ul>
+<li>Command: `python3 scripts/gather_agent_info.py --project-id</li>
+</ul>
+<p>            {project_id} --agent-name {agent_name}`</p>
+<ul>
+<li><strong>Note</strong>: If this script <strong>fails</strong>, returns <strong>partial data</strong>, or</li>
+</ul>
+<p>            doesn&#39;t produce everything you need, you MUST satisfy requirements</p>
+<p>            by running the manual fallback steps listed in Step 2 and then</p>
+<p>            perform Step 3 below. If Step 1 succeeds and provides all info,</p>
+<p>            <strong>SKIP</strong> to Step 3 (Pre-existing Policies Verification).</p>
+<ol>
+<li><strong>Step 2: Metric Scope Verification (Fallback)</strong>: Run this ONLY if Step</li>
+</ol>
+<p>        1 failed to determine the metric scope.</p>
+<ul>
+<li><strong>Action A (CLI)</strong>: Run `gcloud beta monitoring metrics-scopes list</li>
+</ul>
+<p>            projects/{project_id}`. If a scoping project is returned, you MUST</p>
+<p>            deploy policies there.</p>
+<ul>
+<li><strong>Action B (Code Scan)</strong>: Search Terraform configurations for</li>
+</ul>
+<p>            <code>google_monitoring_monitored_project</code> resources to extract the</p>
+<p>            scoping project.</p>
+<ul>
+<li><strong>Action C (Fallback)</strong>: If ambiguous, ASK the user: &quot;Are you using</li>
+</ul>
+<p>            a multi-project Cloud Monitoring Metric Scope? If so, what is the</p>
+<p>            scoping project ID?&quot;</p>
+<ol>
+<li><strong>Step 3: Pre-existing Policies Verification</strong>: Avoid duplicates.</li>
+</ol>
+<ul>
+<li><strong>Action</strong>: Scan the target directory to see if aggregated policies</li>
+</ul>
+<p>            already exist targeting the same metrics (grouped by</p>
+<p>            <code>reasoning_engine_id</code> or <code>gen_ai_agent_name</code>). Use</p>
+<p>            <code>scan_duplicates.py</code> to verify.</p>
+<ol>
+<li><strong>Alert Policy Type Resource Files</strong>: You MUST list and read files under</li>
+</ol>
+<p>    <code>references/</code> with names ending in <code>_alert_policies.md</code> to learn how to</p>
+<p>    configure alert policies based on type. By default you MUST configure all of</p>
+<p>    the following alert types UNLESS the user requests to generate explicit</p>
+<p>    alert policies and/or types. Follow their tables of content to help you find</p>
+<p>    the reference sections you need to read:</p>
+<p>    Alert Type      | Reference File</p>
+<p>    :-------------- | :-------------</p>
+<p>    <strong>Reliability</strong> | [reliability_alert_policies.md](references/reliability_alert_policies.md)</p>
+<p>    <strong>Quality</strong>     | [quality_alert_policies.md](references/quality_alert_policies.md)</p>
+<p>    <strong>Cost</strong>        | [cost_alert_policies.md](references/cost_alert_policies.md)</p>
+<p>    <strong>Safety</strong>      | [safety_alert_policies.md](references/safety_alert_policies.md)</p>
+<p>    <strong>Security</strong>    | [security_alert_policies.md](references/security_alert_policies.md)</p>
+<h6>5. Outputs &amp; Formats</h6>
+<ul>
+<li><strong>Always configure the supported alerting policies</strong> for the target agent:</li>
+<li><strong>For Reliability Monitoring</strong>: You MUST configure exactly five alerting</li>
+</ul>
+<p>        policies:</p>
+<ol>
+<li><strong>Latency</strong> (anomaly monitoring)</li>
+<li><strong>Error Rate - Fast Burn SLO</strong> (1-Hour Window)</li>
+<li><strong>Error Rate - Slow Burn SLO</strong> (3-Day Window)</li>
+<li><strong>Model Call Error Rate</strong> (SQL-based Observability Analytics</li>
+</ol>
+<p>            Alerting)</p>
+<ol>
+<li><strong>Tool Call Error Rate</strong> (SQL-based Observability Analytics</li>
+</ol>
+<p>            Alerting)</p>
+<ul>
+<li><strong>For Quality Monitoring</strong>: You MUST configure exactly three alerting</li>
+</ul>
+<p>        policies (Requires Vertex AI Online Monitors):</p>
+<ol>
+<li><strong>Final Response Quality</strong></li>
+<li><strong>Tool Use Quality</strong></li>
+<li><strong>Hallucination</strong></li>
+</ol>
+<ul>
+<li><strong>For Cost Monitoring</strong>: You MUST configure exactly one cost alerting</li>
+</ul>
+<p>        policy:</p>
+<ol>
+<li><strong>Rapid Token Burn Rate</strong> (anomaly monitoring)</li>
+</ol>
+<ul>
+<li><strong>For Safety Monitoring</strong>: You MUST configure exactly one safety</li>
+</ul>
+<p>        alerting policy:</p>
+<ol>
+<li><strong>High Model Armor Safety Policy Trigger Rate</strong> (SQL-based</li>
+</ol>
+<p>            Observability Analytics Alerting)</p>
+<ul>
+<li><strong>For Security Monitoring</strong>: You MUST configure exactly one security</li>
+</ul>
+<p>        alerting policy:</p>
+<ol>
+<li><strong>High IAM Permission Denied Trigger Rate</strong> (SQL-based Observability</li>
+</ol>
+<p>            Analytics Alerting)</p>
+<ul>
+<li><strong>Terraform Only</strong>: Write the generated observability configuration ONLY as</li>
+</ul>
+<p>    Terraform (<code>.tf</code>) files (such as <code>alerts.tf</code>, <code>variables.tf</code>).</p>
+<ul>
+<li>You <strong>ONLY</strong> need to install Terraform if you&#39;re asked to deploy the</li>
+</ul>
+<p>        alerts AND there is no valid Terraform install. SQL-based alerting using</p>
+<p>        <code>condition_sql</code> requires the provider version <strong>&gt;= 6.0.0</strong> (or late 5.x</p>
+<p>        versions supporting the feature).</p>
+<ul>
+<li>If you are <strong>NOT</strong> asked to deploy the alerts you do not need to install</li>
+</ul>
+<p>        terraform.</p>
+<ul>
+<li><strong>Dynamic Multi-Resource Alerting (No Single-Resource Pinning)</strong>: You MUST</li>
+</ul>
+<p>    NOT hardcode specific agent IDs or resource name filters (for example,</p>
+<p>    <code>{gen_ai_agent_name=&quot;{agent_name}&quot;}</code> or</p>
+<p>    <code>metric.labels.agent_resource_name=&quot;{agent_name}&quot;</code>) in alerting conditions</p>
+<p>    unless explicitly requested (for example, &quot;ONLY for this agent&quot;). Merely mentioning</p>
+<p>    a specific agent name or ID in the request does NOT constitute an explicit</p>
+<p>    request to pin/filter; you MUST still default to dynamic grouping to cover</p>
+<p>    all agents. To cover all active agents in the project dynamically:</p>
+<p>    <em>Good Example (PromQL Grouping):</em></p>
+<p>    <pre><code>    sum(rate(workload_googleapis_com:gen_ai_invoke_agent_duration_count{monitored_resource=&quot;generic_node&quot;}[5m])) by (gen_ai_agent_name)
+    </code></pre></p>
+<p>    <em>Bad Example (PromQL Hardcoded Filter):</em></p>
+<p>    <pre><code>    sum(rate(workload_googleapis_com:gen_ai_invoke_agent_duration_count{monitored_resource=&quot;generic_node&quot;, gen_ai_agent_name=&quot;support-bot&quot;}[5m]))
+    </code></pre></p>
+<ul>
+<li><strong>For Reliability Metrics using PromQL</strong>: ALWAYS use grouping</li>
+</ul>
+<p>        aggregations. Group by <code>gen_ai_agent_name</code> (for example, `by</p>
+<p>        (gen_ai_agent_name)`). Avoid filtering to a single ID/Name unless</p>
+<p>        requested.</p>
+<ul>
+<li><strong>For Quality Metrics using Standard Threshold Filters</strong>: Omit the</li>
+</ul>
+<p>        <code>agent_resource_name</code> filter entirely. Configure the condition filter to</p>
+<p>        only target the monitored resource type</p>
+<p>        (<code>aiplatform.googleapis.com/OnlineEvaluator</code>) and metric type</p>
+<p>        (<code>aiplatform.googleapis.com/online_evaluator/scores</code>) globally for the</p>
+<p>        project.</p>
+<p>    <em>Good Example (SQL Grouping):</em></p>
+<p>    <pre><code>    SELECT
+      JSON_VALUE(resource.attributes, &#39;$.&quot;cloud.resource_id&quot;&#39;) as agent_id,
+      ...
+    FROM ...
+    GROUP BY agent_id
+    </code></pre></p>
+<p>    <em>Bad Example (SQL Hardcoded Filter):</em></p>
+<p>    <pre><code>    SELECT ...
+    FROM ...
+    WHERE JSON_VALUE(resource.attributes, &#39;$.&quot;cloud.resource_id&quot;&#39;) = &#39;support-bot&#39;
+    </code></pre></p>
+<ul>
+<li><strong>For Downstream Calls using SQL</strong>: Omit the <code>ENDS_WITH</code> filter</li>
+</ul>
+<p>        targeting a specific agent name. Instead, extract the agent identifier</p>
+<p>        (for example, <code>JSON_VALUE(resource.attributes, &#39;$.&quot;cloud.resource_id&quot;&#39;)</code>) and</p>
+<p>        add it to the <code>GROUP BY</code> clause alongside the model or tool name.</p>
+<ul>
+<li><strong>Directory Inference</strong>: Prefer the path explicitly provided by the user (if</li>
+</ul>
+<p>    any). Otherwise, deploy configuration files to target Terraform or SRE</p>
+<p>    folders (such as <code>monitoring/</code>, <code>ops/</code>, <code>sre/</code>). Use tools to locate where</p>
+<p>    alert policies or state pointers exist in the project, rather than blindly</p>
+<p>    writing to the root.</p>
+<ul>
+<li><strong>Notification Channels</strong>: By default, never configure any notification</li>
+</ul>
+<p>    channels without user input. If the user explicitly provides a notification</p>
+<p>    channel in their prompt, configure the alerts to use it. If no notification</p>
+<p>    channel is provided, you MUST explicitly ask the user in your final response</p>
+<p>    if they would like to configure notification channels. **This is a mandatory</p>
+<p>    question and you MUST NOT omit it from your response.<strong> </strong>IMPORTANT** Do NOT</p>
+<p>    make assumptions about notification channels. If you search the codebase for</p>
+<p>    a notification channel you must ALWAYS confirm with the user before using</p>
+<p>    it.</p>
+<ul>
+<li><strong>Plain English Response</strong>: You MUST include a plain English explanation for</li>
+</ul>
+<p>    what the alerts do in your response. This must explain in plain English what</p>
+<p>    the alert measures, how the algorithm works, and what a trigger indicates.</p>
+<h6>6. Output Verification</h6>
+<ul>
+<li><strong>Background Task Cleanup</strong>: You MUST verify the status of all background</li>
+</ul>
+<p>    tasks that you spawn. Before completing your execution and returning your</p>
+<p>    final response, you MUST terminate or kill any active or hanging background</p>
+<p>    tasks (using the <code>manage_task</code> tool with action <code>kill</code>).</p>
+<ul>
+<li><strong>Validate Configuration</strong>: Run the <strong>Config Linting</strong> tool to make sure all</li>
+</ul>
+<p>    the output files are written with the correct grammar and structure. See</p>
+<p>    details about the tool in the <code>Tooling Scripts</code> section below.</p>
+<h6>Tooling Scripts</h6>
+<p>Use the following scripts to discover agents, gather configuration details,</p>
+<p>resolve duplicates, and validate configs:</p>
+<ol>
+<li><strong>Agent Information Gathering</strong>: Streamlines discovery, environment auditing</li>
+</ol>
+<p>    (Metric Scopes, BQ Datasets, Notification Channels), table derivations (Log</p>
+<p>    &amp; Trace), and Online Evaluator verifications.</p>
+<ul>
+<li>Command: `python3 scripts/gather_agent_info.py --project-id {project_id}</li>
+</ul>
+<p>        --agent-name {agent_name}`</p>
+<ol>
+<li><strong>Duplicate Verification &amp; Merge</strong>: Verifies pre-existing alerts in the</li>
+</ol>
+<p>    target folder to ensure changes are merged in-place rather than appended:</p>
+<ul>
+<li>Command: `python3 scripts/scan_duplicates.py {target_tf_dir}</li>
+</ul>
+<p>        --engine-var &#39;${var.gen_ai_agent_name}&#39;`</p>
+<ol>
+<li><strong>Config Linting</strong>: Validates PromQL grammar, matching engine labels, and</li>
+</ol>
+<p>    HCL structure:</p>
+<ul>
+<li>Command: <code>python3 scripts/lint_syntax.py {path_to_tf_file}</code></li>
+<li><strong>Self-Correction Loop</strong>: If validation fails (exits non-zero or outputs</li>
+</ul>
+<p>        errors), you MUST read the command output, locate the line/file</p>
+<p>        containing the lint error, analyze the PromQL syntax or Terraform HCL</p>
+<p>        issue, apply adjustments in-place, and re-run the <code>lint_syntax.py</code></p>
+<p>        validation. Repeat this loop until the validation script passes</p>
+<p>        successfully.</p>
+<h6>Gotchas &amp; Behavioral Corrections</h6>
+<ul>
+<li><strong>Raw Error Boundaries</strong>: Explain that raw error counts or absolute failed</li>
+</ul>
+<p>    request count boundaries do not scale under changing traffic throughput.</p>
+<p>    Recommend ratio-based error rate alerts instead.</p>
+<ul>
+<li><strong>Safe Threshold Modulation E2E Validation</strong>: When verifying a dynamic</li>
+</ul>
+<p>    metric threshold policy end-to-end, do NOT attempt to force real platform</p>
+<p>    errors. Instead, deploy the alert policy with standard safe bounds (Z-score</p>
+<p>    multiplier &gt; 15), then temporarily update standard deviation Z-score limits</p>
+<p>    to a negative value (for example, &gt; -3) to trigger/verify the &quot;Firing&quot; state before</p>
+<p>    reverting. Always get confirmation before taking this action proactively.</p>
+<ul>
+<li><strong>Expected Script Failures</strong>:</li>
+<li><code>scan_duplicates.py</code> exiting with code 1: Parse the JSON</li>
+</ul>
+<p>        output for duplicate resource targets. Perform in-place upgrade edits,</p>
+<p>        then re-check until it passes with 0.</p>
+<ul>
+<li><strong>Avoid Redundant Discovery Calls</strong>: If <code>gather_agent_info.py</code></li>
+</ul>
+<p>        successfully returns the Trace or Log table names (or writes them to</p>
+<p>        variables file), do NOT redundantly call</p>
+<p>        <code>list_trace_scope_table_names.py</code> or <code>list_log_scope_table_names.py</code>.</p>
+<p>        These scripts are run internally by <code>gather_agent_info.py</code> and are</p>
+<p>        provided as external Fallbacks only.</p>
+<ul>
+<li><strong>Script Execution Failures &amp; Self-Correction</strong>: If the execution of</li>
+</ul>
+<p>        utility scripts (such as <code>gather_agent_info.py</code>, <code>check_telemetry.py</code>,</p>
+<p>        <code>create_online_monitor.py</code>, <code>analyze_traffic.py</code>,</p>
+<p>        <code>list_log_scope_table_names.py</code>, or <code>list_trace_scope_table_names.py</code>)</p>
+<p>        fails unexpectedly, you MUST read and inspect the stdout/stderr logs or</p>
+<p>        error output. Analyze the error message and attempt to dynamically</p>
+<p>        correct parameters and retry execution before escalating or</p>
+<p>        falling back to manual plans. Consult the relevant domain-specific</p>
+<p>        reference file for detailed troubleshooting steps for specific scripts.</p>
+<ul>
+<li><strong>Distribution Metric Aligner Constraint</strong>: Standard <code>ALIGN_MEAN</code> cannot be</li>
+</ul>
+<p>    applied to <code>DELTA</code> distribution metrics like <code>online_evaluator/scores</code>. You</p>
+<p>    MUST use percentile-based aligners (like <code>ALIGN_PERCENTILE_50</code>) to reduce</p>
+<p>    the score distribution into a comparable numeric stream.</p>
+<ul>
+<li><strong>HCL Heredoc Interpolation</strong>: When referencing Terraform variables inside</li>
+</ul>
+<p>    PromQL or SQL queries (which are defined as strings), you MUST use the</p>
+<p>    ${var.variable_name} syntax. Bare references like var.variable_name will</p>
+<p>    fail at deployment time.</p>
+<ul>
+<li><strong>Avoid Recursive Directory Operations</strong>: You MUST NOT run recursive listing</li>
+</ul>
+<p>    or search commands (such as <code>ls -R</code>, <code>find .</code>, or raw recursive <code>grep</code>) from</p>
+<p>    the repository root if it contains a very large number of files, as this</p>
+<p>    will freeze your session. Always target specific subdirectories.</p>
+<h6>Supporting Links</h6>
+<ul>
+<li><a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/evaluate-online" rel="noopener">Continuous evaluation with online monitors</a></li>
+<li><a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/rubric-metric-details" rel="noopener">Agent Platform Quality Metrics</a></li>
+<li><a href="https://docs.cloud.google.com/monitoring/alerts" rel="noopener">Google Cloud Alerting Policies Guide</a></li>
+<li><a href="https://docs.cloud.google.com/monitoring/promql" rel="noopener">Google Cloud Monitoring PromQL Documentation</a></li>
+</ul></div></details>
+
+<div class="related-section"><h2>Useful alongside this</h2><p>Related by collection, topic, or format.</p><div class="related-list"><article class="shelf-card"><a href="../../../../skills/google-cloud/cloud/agent-platform-deploy/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>agent platform deploy</h3><p>Deploy open models or custom weights from Model Garden to Agent Platform endpoints, check the status of an in-progress deployment operation, or clean up resources by undeploying models and deleting endpoints</p><div class="shelf-card-meta">google/skills<span>Apache-2.0</span></div></a></article><article class="shelf-card"><a href="../../../../skills/google-cloud/cloud/agent-platform-endpoint-management/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>agent platform endpoint management</h3><p>Manages Agent Platform serving endpoints</p><div class="shelf-card-meta">google/skills<span>Apache-2.0</span></div></a></article><article class="shelf-card"><a href="../../../../skills/google-cloud/cloud/agent-platform-eval-flywheel/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>agent platform eval flywheel</h3><p>Measures and improves the quality of AI models and agents on Google Cloud using the Eval Quality Flywheel methodology</p><div class="shelf-card-meta">google/skills<span>Apache-2.0</span></div></a></article></div></div></div>
+<aside class="resource-facts"><h2>Source notes</h2><dl><div><dt>Author / source</dt><dd><a href="https://github.com/google/skills" rel="noopener">Google LLC ↗</a></dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Catalog status</dt><dd>stable</dd></div><div><dt>Resource ID</dt><dd><code>google-cloud/cloud/agent-platform-alert-configuration</code></dd></div><div><dt>Native path</dt><dd><code>skills/google-cloud/cloud/agent-platform-alert-configuration/SKILL.md</code></dd></div><div><dt>Recorded static scan</dt><dd>0 findings across 28 files in the recorded scan</dd></div></dl><p class="section-note">A static scan does not certify runtime safety or task quality.</p><a class="product-text-link" href="../../../../security.json">Read scan evidence ↗</a><a class="product-text-link" href="../../../../about/index.html">Understand the checks →</a><a class="product-text-link" href="https://github.com/google/skills" rel="noopener">View upstream ↗</a></aside></div></section></main>
+<footer class="product-footer"><div class="wrap"><div class="footer-library-top"><a class="wordmark" href="../../../../index.html"><span class="brand-square" aria-hidden="true"></span>aidentity.</a><p>A useful resource for your next task.</p><a href="../../../../setup/index.html">Find a setup →</a></div><div class="footer-product-bottom"><p>© 2026 Aidentity contributors. Resources retain their upstream licenses.</p><div><a href="../../../../catalog.json">Catalog JSON</a><a href="../../../../collections.json">Collections JSON</a><a href="../../../../llms.txt">llms.txt</a><a href="../../../../sources/index.html">Source credits</a></div></div></div></footer>
+<script src="../../../../assets/app.js?v=mx3bjujj" defer></script><script src="../../../../assets/product.js?v=mx3bjujj" defer></script>
+</body></html>

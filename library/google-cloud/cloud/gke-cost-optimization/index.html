@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-buttons="solid" data-motion="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="page-type" content="software"><meta name="site-kind" content="software">
+<title>gke cost optimization | Aidentity</title>
+<meta name="description" content="Optimizes GKE costs, rightsizes workloads, and configures Spot VMs, CUDs, cost allocation, and resource quotas. Use when optimizing GKE cluster or workload cost">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://akshatnaruka.github.io/aidentity/skills/google-cloud/cloud/gke-cost-optimization/">
+<meta property="og:site_name" content="Aidentity"><meta property="og:type" content="website">
+<meta property="og:title" content="gke cost optimization | Aidentity"><meta property="og:description" content="Optimizes GKE costs, rightsizes workloads, and configures Spot VMs, CUDs, cost allocation, and resource quotas. Use when optimizing GKE cluster or workload costs, configuring GKE cost allocation or quotas, rightsizing CPU/memory requests, or selecting Spot VMs and machine types. Don&#39;t use for general compute class provisioning or GPU Selection (use gke-compute-classes instead).">
+<meta property="og:url" content="https://akshatnaruka.github.io/aidentity/skills/google-cloud/cloud/gke-cost-optimization/"><meta property="og:image" content="https://akshatnaruka.github.io/aidentity/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aidentity: a resource library for your AI agents">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="gke cost optimization | Aidentity">
+<meta name="twitter:description" content="Optimizes GKE costs, rightsizes workloads, and configures Spot VMs, CUDs, cost allocation, and resource quotas. Use when optimizing GKE cluster or workload costs, configuring GKE cost allocation or quotas, rightsizing CPU/memory requests, or selecting Spot VMs and machine types. Don&#39;t use for general compute class provisioning or GPU Selection (use gke-compute-classes instead)."><meta name="twitter:image" content="https://akshatnaruka.github.io/aidentity/assets/og.png">
+<meta name="theme-color" content="#f7f4ed">
+<link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../../assets/apple-touch-icon.png"><link rel="manifest" href="../../../../manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Aidentity updates" href="../../../../feed.xml">
+<link rel="ai-catalog" href="../../../../.well-known/ai-catalog.json"><link rel="service-desc" href="../../../../openapi.json" type="application/json">
+<link rel="alternate" type="text/plain" href="../../../../llms.txt">
+<link rel="preload" href="../../../../assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("m-enter")</script>
+<link rel="stylesheet" href="../../../../assets/style.css?v=mx3bjujj"><link rel="stylesheet" href="../../../../assets/product.css?v=mx3bjujj"><link rel="stylesheet" href="../../../../assets/workbench.css?v=mx3bjujj">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Aidentity","url":"https://akshatnaruka.github.io/aidentity/","description":"Optimizes GKE costs, rightsizes workloads, and configures Spot VMs, CUDs, cost allocation, and resource quotas. Use when optimizing GKE cluster or workload costs, configuring GKE cost allocation or quotas, rightsizing CPU/memory requests, or selecting Spot VMs and machine types. Don't use for general compute class provisioning or GPU Selection (use gke-compute-classes instead).","potentialAction":{"@type":"SearchAction","target":"https://akshatnaruka.github.io/aidentity/library/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+</head>
+<body class="product-site" data-page="library">
+<header class="site-head nav" id="site-head"><div class="site-head-inner"><a class="skip skip-link" href="#main">Skip to content</a><a class="wordmark" href="../../../../index.html"><span class="brand-square" aria-hidden="true"></span>aidentity<span class="brand-period">.</span></a><span class="header-context">The agent resource library</span><div class="nav-actions"><a class="header-search" href="../../../../library/index.html" aria-label="Search resources"><span aria-hidden="true">⌕</span> Search <kbd>/</kbd></a><a class="nav-github" href="https://github.com/AkshatNaruka/aidentity" rel="noopener">GitHub ↗</a><button type="button" class="product-menu" id="nav-mobile-toggle" aria-label="Open navigation" aria-controls="site-nav" aria-expanded="false">Menu</button></div></div></header>
+<nav class="site-nav library-rail" id="site-nav" aria-label="Primary"><div class="rail-group"><p class="rail-label">Workspace</p><a href="../../../../index.html"><span class="rail-icon" aria-hidden="true">◈</span><span>Discover</span></a><a href="../../../../library/index.html" aria-current="page"><span class="rail-icon" aria-hidden="true">▤</span><span>All resources</span><span class="rail-count">640</span></a><a href="../../../../collections/index.html"><span class="rail-icon" aria-hidden="true">▦</span><span>Collections</span><span class="rail-count">6</span></a><a href="../../../../powers/index.html"><span class="rail-icon" aria-hidden="true">↗</span><span>Task guides</span><span class="rail-count">3</span></a><a href="../../../../library/index.html?view=saved"><span class="rail-icon" aria-hidden="true">☆</span><span>Saved resources</span></a></div><div class="rail-group"><p class="rail-label">Browse by format</p><a href="../../../../library/index.html?type=skill"><span class="rail-icon" aria-hidden="true">◇</span><span>Skills</span><span class="rail-count">534</span></a><a href="../../../../library/index.html?type=agent"><span class="rail-icon" aria-hidden="true">◎</span><span>Agents</span><span class="rail-count">34</span></a><a href="../../../../library/index.html?type=prompt"><span class="rail-icon" aria-hidden="true">≋</span><span>Prompts</span><span class="rail-count">28</span></a><a href="../../../../library/index.html?type=rule"><span class="rail-icon" aria-hidden="true">≡</span><span>Rules</span><span class="rail-count">5</span></a><a href="../../../../library/index.html?type=template"><span class="rail-icon" aria-hidden="true">▧</span><span>Templates</span><span class="rail-count">3</span></a><a href="../../../../library/index.html?type=tool"><span class="rail-icon" aria-hidden="true">⌘</span><span>Tools</span><span class="rail-count">12</span></a></div><div class="rail-group"><p class="rail-label">Use the library</p><a href="../../../../setup/index.html"><span class="rail-icon" aria-hidden="true">↳</span><span>Setup preview</span></a><a href="../../../../download/index.html"><span class="rail-icon" aria-hidden="true">↓</span><span>Local manager</span></a><a href="../../../../playbooks/index.html"><span class="rail-icon" aria-hidden="true">⊞</span><span>Role playbooks</span></a><a href="../../../../guides/index.html"><span class="rail-icon" aria-hidden="true">☷</span><span>Guides</span></a><a href="../../../../sources/index.html"><span class="rail-icon" aria-hidden="true">↖</span><span>Sources & licenses</span></a></div><div class="rail-connect"><span class="availability-dot" aria-hidden="true"></span><strong>Bring your own agent.</strong><p>The same catalog via CLI and MCP.</p><a href="../../../../for-agents/index.html">Connect your agent →</a></div><div class="rail-bottom"><a href="https://github.com/AkshatNaruka/aidentity/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="../../../../about/index.html">About</a></div></nav>
+<main id="main"><section class="utility-hero resource-title"><div class="wrap"><a class="breadcrumb-link" href="../../../../library/index.html">Library</a><span class="breadcrumb-divider" aria-hidden="true">/</span><a class="breadcrumb-link" href="../../../../library/index.html?type=skill">skill</a><div class="detail-heading"><div><p class="product-eyebrow">google/skills</p><h1>gke cost optimization</h1><p class="product-lead">Optimizes GKE costs, rightsizes workloads, and configures Spot VMs, CUDs, cost allocation, and resource quotas. Use when optimizing GKE cluster or workload costs, configuring GKE cost allocation or quotas, rightsizing CPU/memory requests, or selecting Spot VMs and machine types. Don&#39;t use for general compute class provisioning or GPU Selection (use gke-compute-classes instead).</p><div class="detail-tags"><span class="resource-kind">skill</span><span>Apache-2.0</span><span>Hosted resource</span></div></div><button data-js-only class="save-resource detail-save" type="button" data-detail-save="google-cloud/cloud/gke-cost-optimization" aria-pressed="false">Save resource</button></div><p id="detail-save-status" class="selection-message" role="status"></p></div></section>
+<section class="resource-detail"><div class="wrap resource-detail-grid"><div class="resource-content"><div class="usage-panel"><p class="product-eyebrow">How to use this skill</p><h2>Preview the skill installation</h2><p>Choose a client and copy the dry-run command. Run it from your project, then inspect the proposed files.</p><dl class="usage-destination"><div><dt>Where it goes</dt><dd>Your client’s skill directory</dd></div><div><dt>What to check</dt><dd>Remove --dry-run only after reviewing the preview. Follow your project instructions.</dd></div></dl><label class="client-label" for="resource-agent">Your agent<select id="resource-agent"><option value="claude">Claude Code</option><option value="codex">Codex</option><option value="cursor">Cursor</option><option value="gemini">Gemini CLI</option><option value="opencode">OpenCode</option><option value="copilot">GitHub Copilot</option></select></label><div id="resource-install" data-install-base="npx aidentity add google-cloud/cloud/gke-cost-optimization"><div class="product-command"><pre><code>npx aidentity add google-cloud/cloud/gke-cost-optimization --agent claude --dry-run</code></pre><button type="button" class="copy-control" data-copy="npx aidentity add google-cloud/cloud/gke-cost-optimization --agent claude --dry-run">Copy preview command</button></div></div><p class="section-note">Run in your project terminal. A file destination does not establish runtime compatibility.</p></div>
+<div class="native-file-head"><div><h2>The native file</h2><p>skills/google-cloud/cloud/gke-cost-optimization/SKILL.md</p></div><button type="button" class="copy-control" data-copy-target="#native-file">Copy native text</button></div><p class="section-note"><a href="source.txt">Read the native file →</a> · Review these instructions before using them.</p><pre id="native-file" hidden>---
+name: gke-cost-optimization
+description: &gt;-
+  Optimizes GKE costs, rightsizes workloads, and configures Spot VMs, CUDs, cost
+  allocation, and resource quotas. Use when optimizing GKE cluster or workload
+  costs, configuring GKE cost allocation or quotas, rightsizing CPU/memory
+  requests, or selecting Spot VMs and machine types. Don&#39;t use for general
+  compute class provisioning or GPU Selection (use gke-compute-classes instead).
+metadata:
+  category: CloudObservabilityAndMonitoring
+---
+
+# GKE Cost Optimization
+
+This reference covers strategies and workflows for reducing Google Kubernetes
+Engine (GKE) costs while maintaining a secure and reliable posture.
+
+## Workflows &amp; Optimization Strategies
+
+### 1. Prerequisite: Cost Allocation &amp; Monitoring
+
+To enable GKE cost allocation (`--enable-cost-allocation`) for billing tracking
+across namespaces and labels, inspect live cluster utilization (`kubectl top`),
+or run historical cost breakdown queries in BigQuery (`bq`), use the
+**`gke-cost-analysis`** skill. Once tracking is active and waste is diagnosed,
+apply the optimization workflows below.
+
+### 2. Configure Resource Quotas
+
+Resource quotas restrict total resource consumption across tenants in
+multi-tenant clusters, preventing runaway costs. Template:
+[assets/resource-quota-example.yaml](assets/resource-quota-example.yaml)
+(set namespace + `hard` limits, then `kubectl apply -f`).
+
+### 3. Pod Rightsizing (VPA &amp; MPA)
+
+Adjust pod resource requests to match actual utilization. Over-provisioned
+requests are one of the largest sources of waste.
+
+-   **Use VPA in Recommendation Mode** (`updateMode: &quot;Off&quot;` — recommends
+    without evicting):
+
+```bash
+# 1. Deploy VPA in recommendation mode (template: assets/vpa-recommendation-mode.yaml)
+kubectl apply -f assets/vpa-recommendation-mode.yaml
+# 2. Wait 24+ hours for data collection, then read recommendations
+kubectl get vpa {deployment_name}-vpa -o jsonpath=&#39;{.status.recommendation}&#39;
+```
+
+-   **Optimization Rules:**
+
+Condition                     | Action                             | Savings
+----------------------------- | ---------------------------------- | -------
+CPU request &gt;5x P95 actual    | Reduce to `P95 * 1.2`              | High
+Memory request &gt;3x P95 actual | Reduce to `P95 * 1.2`              | High
+CPU request &gt;2x P95 actual    | Reduce to `P95 * 1.2`              | Medium
+No resource requests set      | Add requests (enables bin-packing) | Medium
+
+-   **Use MPA**: Reconcile HPA and VPA recommendations when scaling both
+    horizontally and vertically to avoid conflicting scale events.
+-   **Review Cost Recommendations**: Check Google Cloud Console (`Cost
+    Management` &gt; `GKE Cost Optimization`) for built-in rightsizing suggestions.
+
+### 4. Spot VMs via ComputeClasses &amp; NodeSelector
+
+Use Spot VMs for fault-tolerant workloads to achieve 60-90% cost reduction.
+
+#### 4.1 ComputeClass Configuration
+
+For a Spot-first ComputeClass with On-Demand fallback (priority ordering,
+`activeMigration`, machine family selection), use the **`gke-compute-classes`**
+skill — ComputeClass YAML generation and priority configuration are its domain,
+not this skill&#39;s.
+
+#### 4.2 Direct Workload Spot Selection (`nodeSelector`)
+
+For stateless or batch workloads in GKE Autopilot, target Spot capacity directly
+using `nodeSelector`:
+
+&gt; [!WARNING] **Preemption Warning**: Spot VMs are interruptible and can be
+&gt; preempted at any time with a 30-second notice. Workloads must be
+&gt; fault-tolerant and run with at least 2 replicas for high availability. Always
+&gt; explicitly warn users about this preemption risk when recommending Spot VMs.
+
+The exact Pod-level selector is:
+
+```yaml
+nodeSelector:
+  cloud.google.com/gke-spot: &quot;true&quot;
+```
+
+Full worked Deployment (replicas &gt;= 2, `terminationGracePeriodSeconds: 25`,
+`preStop` hook): [assets/spot-deployment-example.yaml](assets/spot-deployment-example.yaml).
+
+**Spot-Suitable Workloads:**
+
+Workload                          | Spot-Suitable?
+--------------------------------- | ---------------
+Batch / data processing           | Yes
+Dev / test environments           | Yes
+Stateless web/API (replicas &gt;= 2) | Yes (with PDBs)
+Jobs with checkpointing           | Yes
+Stateful workloads (databases)    | No
+Single-replica critical services  | No
+
+### 5. Machine Type Selection
+
+When choosing node shapes or configuring ComputeClasses:
+
+| Family        | Use Case                                          | Relative Cost |
+| ------------- | ------------------------------------------------- | ------------- |
+| e2            | General purpose, burstable                        | Lowest        |
+| t2a / t2d     | Scale-out (Arm/AMD), price-performance optimized  | Low           |
+| n4a           | Axion Arm-based, general-purpose price-performance | Low          |
+| n4 / n4d      | General purpose (Intel/AMD), flexible shapes      | Low-Medium    |
+| c4a           | Axion Arm-based, general-purpose, high efficiency | Medium        |
+| c3 / c4       | Compute-optimized (Intel)                         | Medium-High   |
+| c3d / c4d     | Compute-optimized (AMD), high throughput          | Medium-High   |
+| ek-standard   | Autopilot enhanced                                | Medium        |
+| m3 / x4       | Memory-optimized, SAP HANA, large databases       | High          |
+| g2 (L4 GPU)   | AI inference                                      | High          |
+| a3 (H100 GPU) | AI training                                       | Highest       |
+| a4 / a4x      | Ultra-scale AI (Blackwell GPUs)                   | Highest       |
+
+### 6. Committed Use Discounts (CUDs)
+
+For steady-state workloads with predictable baseline usage, purchase 1-year or
+3-year CUDs:
+
+-   **Resource-based CUDs** (committed to a machine family/region): roughly
+    high-30s% discount for 1-year, ~55% for 3-year (varies by machine family).
+-   **Flexible CUDs** (spend-based, portable across families/regions): lower
+    discounts (~28% 1-year, ~46% 3-year) in exchange for flexibility.
+-   **Autopilot:** Autopilot-specific CUDs were retired in January 2026 — new
+    commitments covering Autopilot usage are spend-based Compute Flexible CUDs
+    (existing Autopilot CUD commitments run out their term).
+-   Applied automatically to matching usage across the region.
+-   Purchase via Google Cloud Console &gt; Billing &gt; Committed use discounts.
+
+**Size the commitment to the steady-state baseline only.** A commitment bills for
+the full term whether or not you use it, so over-committing to peak usage
+converts a discount into waste. Measure the floor of actual usage over a
+representative period, commit to that, and cover everything above it with the
+elastic options already in this skill:
+
+-   **Baseline** (always running) → resource-based CUDs.
+-   **Variable / bursty** → autoscaling on on-demand capacity.
+-   **Interruption-tolerant** (batch, CI, stateless workers) → Spot VMs, which
+    stack with autoscaling and need no commitment.
+
+When recommending CUDs, state the split explicitly rather than implying the whole
+footprint should be committed.
+
+### 7. Cluster Management &amp; Multi-Tenancy
+
+-   **Idle dev clusters**: GKE has no stop/start operation, and the cluster
+    management fee accrues as long as the cluster exists. To cut idle costs,
+    scale node pools to zero (`gcloud container clusters resize {cluster_name}
+    --node-pool {pool_name} --num-nodes 0`) or delete and recreate the cluster
+    via IaC (Terraform/Config Connector).
+-   **Right-size node pools (Standard)**: Use Cluster Autoscaler with
+    appropriate min/max limits.
+-   **Cheap warm headroom instead of overprovisioned nodes**: Standby capacity
+    buffers (Preview, GKE 1.36.0-gke.2253000+) keep pre-initialized nodes
+    suspended — you pay only disk + IP instead of full node price, with ~30s
+    resume. See the **`gke-cluster-autoscaler`** skill.
+-   **Multi-tenant consolidation**: Share a single cluster across multiple
+    engineering teams instead of maintaining per-team clusters, using Namespaces
+    and ResourceQuotas to isolate workloads.
+
+## Cost &amp; Utilization Monitoring
+
+To inspect live node/pod utilization (`kubectl top nodes/pods`), view cluster
+cost budgets (`gcloud billing budgets list`), or query detailed billing reports
+in BigQuery (`bq query`), refer to the **`gke-cost-analysis`** skill.
+</pre><details class="native-document" open><summary>Read resource instructions</summary><div class="prose native-content"><h5>GKE Cost Optimization</h5>
+<p>This reference covers strategies and workflows for reducing Google Kubernetes</p>
+<p>Engine (GKE) costs while maintaining a secure and reliable posture.</p>
+<h6>Workflows &amp; Optimization Strategies</h6>
+<h6>1. Prerequisite: Cost Allocation &amp; Monitoring</h6>
+<p>To enable GKE cost allocation (<code>--enable-cost-allocation</code>) for billing tracking</p>
+<p>across namespaces and labels, inspect live cluster utilization (<code>kubectl top</code>),</p>
+<p>or run historical cost breakdown queries in BigQuery (<code>bq</code>), use the</p>
+<p><strong><code>gke-cost-analysis</code></strong> skill. Once tracking is active and waste is diagnosed,</p>
+<p>apply the optimization workflows below.</p>
+<h6>2. Configure Resource Quotas</h6>
+<p>Resource quotas restrict total resource consumption across tenants in</p>
+<p>multi-tenant clusters, preventing runaway costs. Template:</p>
+<p>[assets/resource-quota-example.yaml](assets/resource-quota-example.yaml)</p>
+<p>(set namespace + <code>hard</code> limits, then <code>kubectl apply -f</code>).</p>
+<h6>3. Pod Rightsizing (VPA &amp; MPA)</h6>
+<p>Adjust pod resource requests to match actual utilization. Over-provisioned</p>
+<p>requests are one of the largest sources of waste.</p>
+<ul>
+<li><strong>Use VPA in Recommendation Mode</strong> (<code>updateMode: &quot;Off&quot;</code>, recommends</li>
+</ul>
+<p>    without evicting):</p>
+<p><pre><code># 1. Deploy VPA in recommendation mode (template: assets/vpa-recommendation-mode.yaml)
+kubectl apply -f assets/vpa-recommendation-mode.yaml
+# 2. Wait 24+ hours for data collection, then read recommendations
+kubectl get vpa {deployment_name}-vpa -o jsonpath=&#39;{.status.recommendation}&#39;</code></pre></p>
+<ul>
+<li><strong>Optimization Rules:</strong></li>
+</ul>
+<p>Condition                     | Action                             | Savings</p>
+<p>----------------------------- | ---------------------------------- | -------</p>
+<p>CPU request &gt;5x P95 actual    | Reduce to <code>P95 * 1.2</code>              | High</p>
+<p>Memory request &gt;3x P95 actual | Reduce to <code>P95 * 1.2</code>              | High</p>
+<p>CPU request &gt;2x P95 actual    | Reduce to <code>P95 * 1.2</code>              | Medium</p>
+<p>No resource requests set      | Add requests (enables bin-packing) | Medium</p>
+<ul>
+<li><strong>Use MPA</strong>: Reconcile HPA and VPA recommendations when scaling both</li>
+</ul>
+<p>    horizontally and vertically to avoid conflicting scale events.</p>
+<ul>
+<li><strong>Review Cost Recommendations</strong>: Check Google Cloud Console (`Cost</li>
+</ul>
+<p>    Management<code> &gt; </code>GKE Cost Optimization`) for built-in rightsizing suggestions.</p>
+<h6>4. Spot VMs via ComputeClasses &amp; NodeSelector</h6>
+<p>Use Spot VMs for fault-tolerant workloads to achieve 60-90% cost reduction.</p>
+<h6>4.1 ComputeClass Configuration</h6>
+<p>For a Spot-first ComputeClass with On-Demand fallback (priority ordering,</p>
+<p><code>activeMigration</code>, machine family selection), use the <strong><code>gke-compute-classes</code></strong></p>
+<p>skill, ComputeClass YAML generation and priority configuration are its domain,</p>
+<p>not this skill&#39;s.</p>
+<h6>4.2 Direct Workload Spot Selection (<code>nodeSelector</code>)</h6>
+<p>For stateless or batch workloads in GKE Autopilot, target Spot capacity directly</p>
+<p>using <code>nodeSelector</code>:</p>
+<p>&gt; [!WARNING] <strong>Preemption Warning</strong>: Spot VMs are interruptible and can be</p>
+<p>&gt; preempted at any time with a 30-second notice. Workloads must be</p>
+<p>&gt; fault-tolerant and run with at least 2 replicas for high availability. Always</p>
+<p>&gt; explicitly warn users about this preemption risk when recommending Spot VMs.</p>
+<p>The exact Pod-level selector is:</p>
+<p><pre><code>nodeSelector:
+  cloud.google.com/gke-spot: &quot;true&quot;</code></pre></p>
+<p>Full worked Deployment (replicas &gt;= 2, <code>terminationGracePeriodSeconds: 25</code>,</p>
+<p><code>preStop</code> hook): [assets/spot-deployment-example.yaml](assets/spot-deployment-example.yaml).</p>
+<p><strong>Spot-Suitable Workloads:</strong></p>
+<p>Workload                          | Spot-Suitable?</p>
+<p>--------------------------------- | ---------------</p>
+<p>Batch / data processing           | Yes</p>
+<p>Dev / test environments           | Yes</p>
+<p>Stateless web/API (replicas &gt;= 2) | Yes (with PDBs)</p>
+<p>Jobs with checkpointing           | Yes</p>
+<p>Stateful workloads (databases)    | No</p>
+<p>Single-replica critical services  | No</p>
+<h6>5. Machine Type Selection</h6>
+<p>When choosing node shapes or configuring ComputeClasses:</p>
+<table><thead><tr><th>Family</th><th>Use Case</th><th>Relative Cost</th></tr></thead><tbody>
+<tr><td>e2</td><td>General purpose, burstable</td><td>Lowest</td></tr>
+<tr><td>t2a / t2d</td><td>Scale-out (Arm/AMD), price-performance optimized</td><td>Low</td></tr>
+<tr><td>n4a</td><td>Axion Arm-based, general-purpose price-performance</td><td>Low</td></tr>
+<tr><td>n4 / n4d</td><td>General purpose (Intel/AMD), flexible shapes</td><td>Low-Medium</td></tr>
+<tr><td>c4a</td><td>Axion Arm-based, general-purpose, high efficiency</td><td>Medium</td></tr>
+<tr><td>c3 / c4</td><td>Compute-optimized (Intel)</td><td>Medium-High</td></tr>
+<tr><td>c3d / c4d</td><td>Compute-optimized (AMD), high throughput</td><td>Medium-High</td></tr>
+<tr><td>ek-standard</td><td>Autopilot enhanced</td><td>Medium</td></tr>
+<tr><td>m3 / x4</td><td>Memory-optimized, SAP HANA, large databases</td><td>High</td></tr>
+<tr><td>g2 (L4 GPU)</td><td>AI inference</td><td>High</td></tr>
+<tr><td>a3 (H100 GPU)</td><td>AI training</td><td>Highest</td></tr>
+<tr><td>a4 / a4x</td><td>Ultra-scale AI (Blackwell GPUs)</td><td>Highest</td></tr>
+</tbody></table>
+<h6>6. Committed Use Discounts (CUDs)</h6>
+<p>For steady-state workloads with predictable baseline usage, purchase 1-year or</p>
+<p>3-year CUDs:</p>
+<ul>
+<li><strong>Resource-based CUDs</strong> (committed to a machine family/region): roughly</li>
+</ul>
+<p>    high-30s% discount for 1-year, ~55% for 3-year (varies by machine family).</p>
+<ul>
+<li><strong>Flexible CUDs</strong> (spend-based, portable across families/regions): lower</li>
+</ul>
+<p>    discounts (~28% 1-year, ~46% 3-year) in exchange for flexibility.</p>
+<ul>
+<li><strong>Autopilot:</strong> Autopilot-specific CUDs were retired in January 2026, new</li>
+</ul>
+<p>    commitments covering Autopilot usage are spend-based Compute Flexible CUDs</p>
+<p>    (existing Autopilot CUD commitments run out their term).</p>
+<ul>
+<li>Applied automatically to matching usage across the region.</li>
+<li>Purchase via Google Cloud Console &gt; Billing &gt; Committed use discounts.</li>
+</ul>
+<p><strong>Size the commitment to the steady-state baseline only.</strong> A commitment bills for</p>
+<p>the full term whether or not you use it, so over-committing to peak usage</p>
+<p>converts a discount into waste. Measure the floor of actual usage over a</p>
+<p>representative period, commit to that, and cover everything above it with the</p>
+<p>elastic options already in this skill:</p>
+<ul>
+<li><strong>Baseline</strong> (always running) → resource-based CUDs.</li>
+<li><strong>Variable / bursty</strong> → autoscaling on on-demand capacity.</li>
+<li><strong>Interruption-tolerant</strong> (batch, CI, stateless workers) → Spot VMs, which</li>
+</ul>
+<p>    stack with autoscaling and need no commitment.</p>
+<p>When recommending CUDs, state the split explicitly rather than implying the whole</p>
+<p>footprint should be committed.</p>
+<h6>7. Cluster Management &amp; Multi-Tenancy</h6>
+<ul>
+<li><strong>Idle dev clusters</strong>: GKE has no stop/start operation, and the cluster</li>
+</ul>
+<p>    management fee accrues as long as the cluster exists. To cut idle costs,</p>
+<p>    scale node pools to zero (`gcloud container clusters resize {cluster_name}</p>
+<p>    --node-pool {pool_name} --num-nodes 0`) or delete and recreate the cluster</p>
+<p>    via IaC (Terraform/Config Connector).</p>
+<ul>
+<li><strong>Right-size node pools (Standard)</strong>: Use Cluster Autoscaler with</li>
+</ul>
+<p>    appropriate min/max limits.</p>
+<ul>
+<li><strong>Cheap warm headroom instead of overprovisioned nodes</strong>: Standby capacity</li>
+</ul>
+<p>    buffers (Preview, GKE 1.36.0-gke.2253000+) keep pre-initialized nodes</p>
+<p>    suspended, you pay only disk + IP instead of full node price, with ~30s</p>
+<p>    resume. See the <strong><code>gke-cluster-autoscaler</code></strong> skill.</p>
+<ul>
+<li><strong>Multi-tenant consolidation</strong>: Share a single cluster across multiple</li>
+</ul>
+<p>    engineering teams instead of maintaining per-team clusters, using Namespaces</p>
+<p>    and ResourceQuotas to isolate workloads.</p>
+<h6>Cost &amp; Utilization Monitoring</h6>
+<p>To inspect live node/pod utilization (<code>kubectl top nodes/pods</code>), view cluster</p>
+<p>cost budgets (<code>gcloud billing budgets list</code>), or query detailed billing reports</p>
+<p>in BigQuery (<code>bq query</code>), refer to the <strong><code>gke-cost-analysis</code></strong> skill.</p></div></details>
+
+<div class="related-section"><h2>Useful alongside this</h2><p>Related by collection, topic, or format.</p><div class="related-list"><article class="shelf-card"><a href="../../../../skills/google-cloud/cloud/agent-platform-alert-configuration/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>agent platform alert configuration</h3><p>Configures best-practice alerting policies for AI agents using OpenTelemetry (OTel) metrics, generating output as Terraform (.tf) configuration files</p><div class="shelf-card-meta">google/skills<span>Apache-2.0</span></div></a></article><article class="shelf-card"><a href="../../../../skills/google-cloud/cloud/agent-platform-deploy/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>agent platform deploy</h3><p>Deploy open models or custom weights from Model Garden to Agent Platform endpoints, check the status of an in-progress deployment operation, or clean up resources by undeploying models and deleting endpoints</p><div class="shelf-card-meta">google/skills<span>Apache-2.0</span></div></a></article><article class="shelf-card"><a href="../../../../skills/google-cloud/cloud/agent-platform-endpoint-management/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>agent platform endpoint management</h3><p>Manages Agent Platform serving endpoints</p><div class="shelf-card-meta">google/skills<span>Apache-2.0</span></div></a></article></div></div></div>
+<aside class="resource-facts"><h2>Source notes</h2><dl><div><dt>Author / source</dt><dd><a href="https://github.com/google/skills" rel="noopener">Google LLC ↗</a></dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Catalog status</dt><dd>stable</dd></div><div><dt>Resource ID</dt><dd><code>google-cloud/cloud/gke-cost-optimization</code></dd></div><div><dt>Native path</dt><dd><code>skills/google-cloud/cloud/gke-cost-optimization/SKILL.md</code></dd></div><div><dt>Recorded static scan</dt><dd>0 findings across 4 files in the recorded scan</dd></div></dl><p class="section-note">A static scan does not certify runtime safety or task quality.</p><a class="product-text-link" href="../../../../security.json">Read scan evidence ↗</a><a class="product-text-link" href="../../../../about/index.html">Understand the checks →</a><a class="product-text-link" href="https://github.com/google/skills" rel="noopener">View upstream ↗</a></aside></div></section></main>
+<footer class="product-footer"><div class="wrap"><div class="footer-library-top"><a class="wordmark" href="../../../../index.html"><span class="brand-square" aria-hidden="true"></span>aidentity.</a><p>A useful resource for your next task.</p><a href="../../../../setup/index.html">Find a setup →</a></div><div class="footer-product-bottom"><p>© 2026 Aidentity contributors. Resources retain their upstream licenses.</p><div><a href="../../../../catalog.json">Catalog JSON</a><a href="../../../../collections.json">Collections JSON</a><a href="../../../../llms.txt">llms.txt</a><a href="../../../../sources/index.html">Source credits</a></div></div></div></footer>
+<script src="../../../../assets/app.js?v=mx3bjujj" defer></script><script src="../../../../assets/product.js?v=mx3bjujj" defer></script>
+</body></html>

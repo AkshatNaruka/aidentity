@@ -4,12 +4,12 @@ title: "Product designer AI Agent Setup Playbook (Individual & Enterprise)"
 description: "UI direction, design systems, frontend implementation, accessibility. Verified skills, rules, subagents, and safety hooks for Claude Code, Cursor, Codex, and Gemini CLI."
 resource: https://akshatnaruka.github.io/aidentity/playbooks/designer/
 tags: [designer, design, frontend, motion, playbook, agent-setup]
-timestamp: 2026-11-27
+timestamp: 2026-11-30
 ---
 
 # Product designer AI Agent Setup Playbook (Individual & Enterprise)
 
-**Definition:** The **Product designer AI Agent Playbook** configures any coding agent (Claude Code, Cursor, Codex, Gemini CLI, OpenCode, or GitHub Copilot) for ui direction, design systems, frontend implementation, accessibility. It installs 18 SHA-256 security-verified skills in the Individual profile and 22 skills plus 4 runtime guardrails in the Enterprise profile.
+**Definition:** The **Product designer AI Agent Playbook** provides a role-based resource setup for Claude Code, Cursor, Codex, Gemini CLI, OpenCode, or GitHub Copilot for ui direction, design systems, frontend implementation, accessibility. It proposes 18 skills in the Individual profile and 22 skills in the Enterprise profile. Recorded static scans and file digests are evidence, not runtime protection. Native rules, agent definitions, and hooks differ by client.
 
 ## Quick Commands
 

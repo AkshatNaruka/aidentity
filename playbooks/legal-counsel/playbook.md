@@ -4,12 +4,12 @@ title: "Legal counsel AI Agent Setup Playbook (Individual & Enterprise)"
 description: "Contract review, plain-language legal writing, compliance and policy. Verified skills, rules, subagents, and safety hooks for Claude Code, Cursor, Codex, and Gemini CLI."
 resource: https://akshatnaruka.github.io/aidentity/playbooks/legal-counsel/
 tags: [legal-counsel, legal, docs, playbook, agent-setup]
-timestamp: 2026-11-27
+timestamp: 2026-11-30
 ---
 
 # Legal counsel AI Agent Setup Playbook (Individual & Enterprise)
 
-**Definition:** The **Legal counsel AI Agent Playbook** configures any coding agent (Claude Code, Cursor, Codex, Gemini CLI, OpenCode, or GitHub Copilot) for contract review, plain-language legal writing, compliance and policy. It installs 9 SHA-256 security-verified skills in the Individual profile and 11 skills plus 4 runtime guardrails in the Enterprise profile.
+**Definition:** The **Legal counsel AI Agent Playbook** provides a role-based resource setup for Claude Code, Cursor, Codex, Gemini CLI, OpenCode, or GitHub Copilot for contract review, plain-language legal writing, compliance and policy. It proposes 9 skills in the Individual profile and 11 skills in the Enterprise profile. Recorded static scans and file digests are evidence, not runtime protection. Native rules, agent definitions, and hooks differ by client.
 
 ## Quick Commands
 

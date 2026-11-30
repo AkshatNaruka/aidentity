@@ -4,12 +4,12 @@ title: "Founder / Startup builder AI Agent Setup Playbook (Individual & Enterpri
 description: "End-to-end startup building: product specs, shipping MVPs, pricing, launch, AI SEO, and pitch decks. Verified skills, rules, subagents, and safety hooks for Claude Code, Cursor, Codex, and Gemini CLI."
 resource: https://akshatnaruka.github.io/aidentity/playbooks/founder/
 tags: [founder, planning, engineering, growth, seo, finance, playbook, agent-setup]
-timestamp: 2026-11-27
+timestamp: 2026-11-30
 ---
 
 # Founder / Startup builder AI Agent Setup Playbook (Individual & Enterprise)
 
-**Definition:** The **Founder / Startup builder AI Agent Playbook** configures any coding agent (Claude Code, Cursor, Codex, Gemini CLI, OpenCode, or GitHub Copilot) for end-to-end startup building: product specs, shipping mvps, pricing, launch, ai seo, and pitch decks. It installs 15 SHA-256 security-verified skills in the Individual profile and 18 skills plus 4 runtime guardrails in the Enterprise profile.
+**Definition:** The **Founder / Startup builder AI Agent Playbook** provides a role-based resource setup for Claude Code, Cursor, Codex, Gemini CLI, OpenCode, or GitHub Copilot for end-to-end startup building: product specs, shipping mvps, pricing, launch, ai seo, and pitch decks. It proposes 15 skills in the Individual profile and 18 skills in the Enterprise profile. Recorded static scans and file digests are evidence, not runtime protection. Native rules, agent definitions, and hooks differ by client.
 
 ## Quick Commands
 

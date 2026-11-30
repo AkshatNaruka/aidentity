@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-buttons="solid" data-motion="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="page-type" content="software"><meta name="site-kind" content="software">
+<title>gke golden path | Aidentity</title>
+<meta name="description" content="Provides GKE golden path configuration defaults, production readiness checklists, and cluster default patterns. Use when designing GKE clusters, verifying GKE p">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://akshatnaruka.github.io/aidentity/skills/google-cloud/cloud/gke-golden-path/">
+<meta property="og:site_name" content="Aidentity"><meta property="og:type" content="website">
+<meta property="og:title" content="gke golden path | Aidentity"><meta property="og:description" content="Provides GKE golden path configuration defaults, production readiness checklists, and cluster default patterns. Use when designing GKE clusters, verifying GKE production readiness, or checking configurations against GKE defaults. Don&#39;t use for setting up workload autoscaling specifically (use gke-workload-scaling instead).">
+<meta property="og:url" content="https://akshatnaruka.github.io/aidentity/skills/google-cloud/cloud/gke-golden-path/"><meta property="og:image" content="https://akshatnaruka.github.io/aidentity/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aidentity: a resource library for your AI agents">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="gke golden path | Aidentity">
+<meta name="twitter:description" content="Provides GKE golden path configuration defaults, production readiness checklists, and cluster default patterns. Use when designing GKE clusters, verifying GKE production readiness, or checking configurations against GKE defaults. Don&#39;t use for setting up workload autoscaling specifically (use gke-workload-scaling instead)."><meta name="twitter:image" content="https://akshatnaruka.github.io/aidentity/assets/og.png">
+<meta name="theme-color" content="#f7f4ed">
+<link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../../assets/apple-touch-icon.png"><link rel="manifest" href="../../../../manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Aidentity updates" href="../../../../feed.xml">
+<link rel="ai-catalog" href="../../../../.well-known/ai-catalog.json"><link rel="service-desc" href="../../../../openapi.json" type="application/json">
+<link rel="alternate" type="text/plain" href="../../../../llms.txt">
+<link rel="preload" href="../../../../assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("m-enter")</script>
+<link rel="stylesheet" href="../../../../assets/style.css?v=mx3bjujj"><link rel="stylesheet" href="../../../../assets/product.css?v=mx3bjujj"><link rel="stylesheet" href="../../../../assets/workbench.css?v=mx3bjujj">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Aidentity","url":"https://akshatnaruka.github.io/aidentity/","description":"Provides GKE golden path configuration defaults, production readiness checklists, and cluster default patterns. Use when designing GKE clusters, verifying GKE production readiness, or checking configurations against GKE defaults. Don't use for setting up workload autoscaling specifically (use gke-workload-scaling instead).","potentialAction":{"@type":"SearchAction","target":"https://akshatnaruka.github.io/aidentity/library/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+</head>
+<body class="product-site" data-page="library">
+<header class="site-head nav" id="site-head"><div class="site-head-inner"><a class="skip skip-link" href="#main">Skip to content</a><a class="wordmark" href="../../../../index.html"><span class="brand-square" aria-hidden="true"></span>aidentity<span class="brand-period">.</span></a><span class="header-context">The agent resource library</span><div class="nav-actions"><a class="header-search" href="../../../../library/index.html" aria-label="Search resources"><span aria-hidden="true">⌕</span> Search <kbd>/</kbd></a><a class="nav-github" href="https://github.com/AkshatNaruka/aidentity" rel="noopener">GitHub ↗</a><button type="button" class="product-menu" id="nav-mobile-toggle" aria-label="Open navigation" aria-controls="site-nav" aria-expanded="false">Menu</button></div></div></header>
+<nav class="site-nav library-rail" id="site-nav" aria-label="Primary"><div class="rail-group"><p class="rail-label">Workspace</p><a href="../../../../index.html"><span class="rail-icon" aria-hidden="true">◈</span><span>Discover</span></a><a href="../../../../library/index.html" aria-current="page"><span class="rail-icon" aria-hidden="true">▤</span><span>All resources</span><span class="rail-count">640</span></a><a href="../../../../collections/index.html"><span class="rail-icon" aria-hidden="true">▦</span><span>Collections</span><span class="rail-count">6</span></a><a href="../../../../powers/index.html"><span class="rail-icon" aria-hidden="true">↗</span><span>Task guides</span><span class="rail-count">3</span></a><a href="../../../../library/index.html?view=saved"><span class="rail-icon" aria-hidden="true">☆</span><span>Saved resources</span></a></div><div class="rail-group"><p class="rail-label">Browse by format</p><a href="../../../../library/index.html?type=skill"><span class="rail-icon" aria-hidden="true">◇</span><span>Skills</span><span class="rail-count">534</span></a><a href="../../../../library/index.html?type=agent"><span class="rail-icon" aria-hidden="true">◎</span><span>Agents</span><span class="rail-count">34</span></a><a href="../../../../library/index.html?type=prompt"><span class="rail-icon" aria-hidden="true">≋</span><span>Prompts</span><span class="rail-count">28</span></a><a href="../../../../library/index.html?type=rule"><span class="rail-icon" aria-hidden="true">≡</span><span>Rules</span><span class="rail-count">5</span></a><a href="../../../../library/index.html?type=template"><span class="rail-icon" aria-hidden="true">▧</span><span>Templates</span><span class="rail-count">3</span></a><a href="../../../../library/index.html?type=tool"><span class="rail-icon" aria-hidden="true">⌘</span><span>Tools</span><span class="rail-count">12</span></a></div><div class="rail-group"><p class="rail-label">Use the library</p><a href="../../../../setup/index.html"><span class="rail-icon" aria-hidden="true">↳</span><span>Setup preview</span></a><a href="../../../../download/index.html"><span class="rail-icon" aria-hidden="true">↓</span><span>Local manager</span></a><a href="../../../../playbooks/index.html"><span class="rail-icon" aria-hidden="true">⊞</span><span>Role playbooks</span></a><a href="../../../../guides/index.html"><span class="rail-icon" aria-hidden="true">☷</span><span>Guides</span></a><a href="../../../../sources/index.html"><span class="rail-icon" aria-hidden="true">↖</span><span>Sources & licenses</span></a></div><div class="rail-connect"><span class="availability-dot" aria-hidden="true"></span><strong>Bring your own agent.</strong><p>The same catalog via CLI and MCP.</p><a href="../../../../for-agents/index.html">Connect your agent →</a></div><div class="rail-bottom"><a href="https://github.com/AkshatNaruka/aidentity/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="../../../../about/index.html">About</a></div></nav>
+<main id="main"><section class="utility-hero resource-title"><div class="wrap"><a class="breadcrumb-link" href="../../../../library/index.html">Library</a><span class="breadcrumb-divider" aria-hidden="true">/</span><a class="breadcrumb-link" href="../../../../library/index.html?type=skill">skill</a><div class="detail-heading"><div><p class="product-eyebrow">google/skills</p><h1>gke golden path</h1><p class="product-lead">Provides GKE golden path configuration defaults, production readiness checklists, and cluster default patterns. Use when designing GKE clusters, verifying GKE production readiness, or checking configurations against GKE defaults. Don&#39;t use for setting up workload autoscaling specifically (use gke-workload-scaling instead).</p><div class="detail-tags"><span class="resource-kind">skill</span><span>Apache-2.0</span><span>Hosted resource</span></div></div><button data-js-only class="save-resource detail-save" type="button" data-detail-save="google-cloud/cloud/gke-golden-path" aria-pressed="false">Save resource</button></div><p id="detail-save-status" class="selection-message" role="status"></p></div></section>
+<section class="resource-detail"><div class="wrap resource-detail-grid"><div class="resource-content"><div class="usage-panel"><p class="product-eyebrow">How to use this skill</p><h2>Preview the skill installation</h2><p>Choose a client and copy the dry-run command. Run it from your project, then inspect the proposed files.</p><dl class="usage-destination"><div><dt>Where it goes</dt><dd>Your client’s skill directory</dd></div><div><dt>What to check</dt><dd>Remove --dry-run only after reviewing the preview. Follow your project instructions.</dd></div></dl><label class="client-label" for="resource-agent">Your agent<select id="resource-agent"><option value="claude">Claude Code</option><option value="codex">Codex</option><option value="cursor">Cursor</option><option value="gemini">Gemini CLI</option><option value="opencode">OpenCode</option><option value="copilot">GitHub Copilot</option></select></label><div id="resource-install" data-install-base="npx aidentity add google-cloud/cloud/gke-golden-path"><div class="product-command"><pre><code>npx aidentity add google-cloud/cloud/gke-golden-path --agent claude --dry-run</code></pre><button type="button" class="copy-control" data-copy="npx aidentity add google-cloud/cloud/gke-golden-path --agent claude --dry-run">Copy preview command</button></div></div><p class="section-note">Run in your project terminal. A file destination does not establish runtime compatibility.</p></div>
+<div class="native-file-head"><div><h2>The native file</h2><p>skills/google-cloud/cloud/gke-golden-path/SKILL.md</p></div><button type="button" class="copy-control" data-copy-target="#native-file">Copy native text</button></div><p class="section-note"><a href="source.txt">Read the native file →</a> · Review these instructions before using them.</p><pre id="native-file" hidden>---
+name: gke-golden-path
+description: &gt;-
+  Provides GKE golden path configuration defaults, production readiness
+  checklists, and cluster default patterns. Use when designing GKE clusters,
+  verifying GKE production readiness, or checking configurations against
+  GKE defaults. Don&#39;t use for setting up workload autoscaling specifically (use
+  gke-workload-scaling instead).
+metadata:
+  category: Containers
+---
+
+# GKE Golden Path Configuration
+
+The golden path is the recommended Autopilot configuration for production
+clusters. It defines sensible defaults — when the user requests different
+settings, apply them and note relevant trade-offs.
+
+&gt; **MCP Tools:** `get_cluster`, `create_cluster`, `update_cluster`
+
+## Rules
+
+1.  **Default to the golden path.** Use golden path values unless the user
+    requests otherwise. When deviating, note trade-offs but respect the user&#39;s
+    choice.
+2.  **Day-0 vs Day-1.** Flag Day-0 decisions (networking, private nodes,
+    subnets, IP allocation) prominently — they are hard/impossible to change
+    after creation.
+3.  **Tool preference: MCP &gt; gcloud &gt; kubectl.** MCP is preferred as it directly
+    interfaces with GKE APIs with structured data, reducing shell syntax errors
+    and parsing ambiguities. See the `gke-basics` skill&#39;s CLI reference for full
+    coverage matrix and override options. If the user
+    says &quot;use gcloud&quot; or &quot;use kubectl&quot;, respect that for the session.
+4.  **Document decisions and rationale**, especially for Day-0 choices and
+    golden path deviations.
+
+## Required Inputs
+
+If the user is unsure, use golden path defaults.
+
+-   **Project ID** (required)
+-   **Region** (required, e.g., `us-central1`)
+-   **Cluster name** (required)
+-   **Environment type**: dev/test or production (defaults to production)
+-   **Networking**: bring-your-own VPC/subnet or auto-create (default:
+    auto-create)
+-   **Scale expectations**: expected node/pod count, workload types
+-   **Cost constraints**: Spot VM tolerance, budget considerations
+
+## Always-Apply Defaults
+
+Recommended best practices applied by default. If the user requests a different
+setting, apply it and briefly note the security or operational trade-off.
+
+Setting                                                            | Golden Path Value
+------------------------------------------------------------------ | -----------------
+`autopilot.enabled`                                                | `true`
+`privateClusterConfig.enablePrivateNodes`                          | `true`
+`masterAuthorizedNetworksConfig.privateEndpointEnforcementEnabled` | `true`
+`secretManagerConfig.enabled` + `rotationInterval: 120s`           | `true`
+`rbacBindingConfig.enableInsecureBinding*`                         | `false` (both)
+`workloadIdentityConfig.workloadPool`                              | enabled
+`networkConfig.datapathProvider`                                   | `ADVANCED_DATAPATH`
+`networkConfig.dnsConfig.clusterDns`                               | `CLOUD_DNS`
+`autoscaling.autoscalingProfile`                                   | `OPTIMIZE_UTILIZATION`
+`verticalPodAutoscaling.enabled`                                   | `true`
+`monitoringConfig` components                                      | SYSTEM_COMPONENTS, STORAGE, POD, DEPLOYMENT, STATEFULSET, DAEMONSET, HPA, JOBSET, CADVISOR, KUBELET, DCGM, APISERVER, SCHEDULER, CONTROLLER_MANAGER
+`loggingConfig` components                                         | SYSTEM_COMPONENTS, WORKLOADS (enabled by default)
+`advancedDatapathObservabilityConfig.enableMetrics`                | `true`
+`nodeConfig.shieldedInstanceConfig.enableSecureBoot`               | `true`
+`nodeConfig.workloadMetadataConfig.mode`                           | `GKE_METADATA`
+`nodeConfig.gcfsConfig.enabled` / `gvnic.enabled`                  | `true` / `true`
+`addonsConfig.statefulHaConfig.enabled`                            | `true`
+Storage CSI drivers (Filestore, GCS FUSE, Parallelstore)           | enabled
+Pod Security Standards                                             | `restricted` on production namespaces
+
+## Customer-Configurable Settings
+
+These have golden path defaults but customers may deviate with valid
+justification. **Ask before changing.**
+
+Setting                                  | Default                             | Why Deviate
+---------------------------------------- | ----------------------------------- | -----------
+`dnsEndpointConfig.allowExternalTraffic` | `true`                              | Restrict if cluster only accessed from within VPC
+`autoIpamConfig` / `createSubnetwork`    | `true` / `true`                     | Customer has pre-existing VPC/subnets
+`maxPodsPerNode`                         | `48`                                | `110` for high pod-density (costs more CIDR space)
+`subnetwork`                             | auto-created                        | Customer brings existing subnets
+Maintenance exclusion windows            | configured (NO_MINOR_UPGRADES, 1yr) | Customer-specific scheduling
+`nodeConfig.bootDisk.diskType`           | `pd-balanced`                       | `pd-ssd` for I/O-intensive, `pd-standard` for cost
+`nodeConfig.machineType`                 | `ek-standard-8` (Autopilot)         | Varies by workload; use ComputeClasses
+
+## Guardrails
+
+-   Do not request or output secrets (tokens, keys, service account JSON).
+-   Discover project/cluster context via MCP tools or `gcloud config get-value
+    project` — don&#39;t ask users to paste project IDs.
+-   For Day-0 decisions, always ask clarifying questions before proceeding.
+-   For Day-1 features, propose golden path defaults with trade-offs and let the
+    customer confirm.
+-   Do not promise zero downtime; advise PDBs, health probes, replicas, and
+    staged upgrades.
+-   When auditing existing clusters, compare against golden path and report
+    deviations with severity and remediation.
+
+## Golden Path Config
+
+See [golden-path-autopilot.yaml](./assets/golden-path-autopilot.yaml) for the
+full cluster-level policy settings.
+</pre><details class="native-document" open><summary>Read resource instructions</summary><div class="prose native-content"><h5>GKE Golden Path Configuration</h5>
+<p>The golden path is the recommended Autopilot configuration for production</p>
+<p>clusters. It defines sensible defaults, when the user requests different</p>
+<p>settings, apply them and note relevant trade-offs.</p>
+<p>&gt; <strong>MCP Tools:</strong> <code>get_cluster</code>, <code>create_cluster</code>, <code>update_cluster</code></p>
+<h6>Rules</h6>
+<ol>
+<li><strong>Default to the golden path.</strong> Use golden path values unless the user</li>
+</ol>
+<p>    requests otherwise. When deviating, note trade-offs but respect the user&#39;s</p>
+<p>    choice.</p>
+<ol>
+<li><strong>Day-0 vs Day-1.</strong> Flag Day-0 decisions (networking, private nodes,</li>
+</ol>
+<p>    subnets, IP allocation) prominently, they are hard/impossible to change</p>
+<p>    after creation.</p>
+<ol>
+<li><strong>Tool preference: MCP &gt; gcloud &gt; kubectl.</strong> MCP is preferred as it directly</li>
+</ol>
+<p>    interfaces with GKE APIs with structured data, reducing shell syntax errors</p>
+<p>    and parsing ambiguities. See the <code>gke-basics</code> skill&#39;s CLI reference for full</p>
+<p>    coverage matrix and override options. If the user</p>
+<p>    says &quot;use gcloud&quot; or &quot;use kubectl&quot;, respect that for the session.</p>
+<ol>
+<li><strong>Document decisions and rationale</strong>, especially for Day-0 choices and</li>
+</ol>
+<p>    golden path deviations.</p>
+<h6>Required Inputs</h6>
+<p>If the user is unsure, use golden path defaults.</p>
+<ul>
+<li><strong>Project ID</strong> (required)</li>
+<li><strong>Region</strong> (required, e.g., <code>us-central1</code>)</li>
+<li><strong>Cluster name</strong> (required)</li>
+<li><strong>Environment type</strong>: dev/test or production (defaults to production)</li>
+<li><strong>Networking</strong>: bring-your-own VPC/subnet or auto-create (default:</li>
+</ul>
+<p>    auto-create)</p>
+<ul>
+<li><strong>Scale expectations</strong>: expected node/pod count, workload types</li>
+<li><strong>Cost constraints</strong>: Spot VM tolerance, budget considerations</li>
+</ul>
+<h6>Always-Apply Defaults</h6>
+<p>Recommended best practices applied by default. If the user requests a different</p>
+<p>setting, apply it and briefly note the security or operational trade-off.</p>
+<p>Setting                                                            | Golden Path Value</p>
+<p>------------------------------------------------------------------ | -----------------</p>
+<p><code>autopilot.enabled</code>                                                | <code>true</code></p>
+<p><code>privateClusterConfig.enablePrivateNodes</code>                          | <code>true</code></p>
+<p><code>masterAuthorizedNetworksConfig.privateEndpointEnforcementEnabled</code> | <code>true</code></p>
+<p><code>secretManagerConfig.enabled</code> + <code>rotationInterval: 120s</code>           | <code>true</code></p>
+<p><code>rbacBindingConfig.enableInsecureBinding*</code>                         | <code>false</code> (both)</p>
+<p><code>workloadIdentityConfig.workloadPool</code>                              | enabled</p>
+<p><code>networkConfig.datapathProvider</code>                                   | <code>ADVANCED_DATAPATH</code></p>
+<p><code>networkConfig.dnsConfig.clusterDns</code>                               | <code>CLOUD_DNS</code></p>
+<p><code>autoscaling.autoscalingProfile</code>                                   | <code>OPTIMIZE_UTILIZATION</code></p>
+<p><code>verticalPodAutoscaling.enabled</code>                                   | <code>true</code></p>
+<p><code>monitoringConfig</code> components                                      | SYSTEM_COMPONENTS, STORAGE, POD, DEPLOYMENT, STATEFULSET, DAEMONSET, HPA, JOBSET, CADVISOR, KUBELET, DCGM, APISERVER, SCHEDULER, CONTROLLER_MANAGER</p>
+<p><code>loggingConfig</code> components                                         | SYSTEM_COMPONENTS, WORKLOADS (enabled by default)</p>
+<p><code>advancedDatapathObservabilityConfig.enableMetrics</code>                | <code>true</code></p>
+<p><code>nodeConfig.shieldedInstanceConfig.enableSecureBoot</code>               | <code>true</code></p>
+<p><code>nodeConfig.workloadMetadataConfig.mode</code>                           | <code>GKE_METADATA</code></p>
+<p><code>nodeConfig.gcfsConfig.enabled</code> / <code>gvnic.enabled</code>                  | <code>true</code> / <code>true</code></p>
+<p><code>addonsConfig.statefulHaConfig.enabled</code>                            | <code>true</code></p>
+<p>Storage CSI drivers (Filestore, GCS FUSE, Parallelstore)           | enabled</p>
+<p>Pod Security Standards                                             | <code>restricted</code> on production namespaces</p>
+<h6>Customer-Configurable Settings</h6>
+<p>These have golden path defaults but customers may deviate with valid</p>
+<p>justification. <strong>Ask before changing.</strong></p>
+<p>Setting                                  | Default                             | Why Deviate</p>
+<p>---------------------------------------- | ----------------------------------- | -----------</p>
+<p><code>dnsEndpointConfig.allowExternalTraffic</code> | <code>true</code>                              | Restrict if cluster only accessed from within VPC</p>
+<p><code>autoIpamConfig</code> / <code>createSubnetwork</code>    | <code>true</code> / <code>true</code>                     | Customer has pre-existing VPC/subnets</p>
+<p><code>maxPodsPerNode</code>                         | <code>48</code>                                | <code>110</code> for high pod-density (costs more CIDR space)</p>
+<p><code>subnetwork</code>                             | auto-created                        | Customer brings existing subnets</p>
+<p>Maintenance exclusion windows            | configured (NO_MINOR_UPGRADES, 1yr) | Customer-specific scheduling</p>
+<p><code>nodeConfig.bootDisk.diskType</code>           | <code>pd-balanced</code>                       | <code>pd-ssd</code> for I/O-intensive, <code>pd-standard</code> for cost</p>
+<p><code>nodeConfig.machineType</code>                 | <code>ek-standard-8</code> (Autopilot)         | Varies by workload; use ComputeClasses</p>
+<h6>Guardrails</h6>
+<ul>
+<li>Do not request or output secrets (tokens, keys, service account JSON).</li>
+<li>Discover project/cluster context via MCP tools or `gcloud config get-value</li>
+</ul>
+<p>    project`, don&#39;t ask users to paste project IDs.</p>
+<ul>
+<li>For Day-0 decisions, always ask clarifying questions before proceeding.</li>
+<li>For Day-1 features, propose golden path defaults with trade-offs and let the</li>
+</ul>
+<p>    customer confirm.</p>
+<ul>
+<li>Do not promise zero downtime; advise PDBs, health probes, replicas, and</li>
+</ul>
+<p>    staged upgrades.</p>
+<ul>
+<li>When auditing existing clusters, compare against golden path and report</li>
+</ul>
+<p>    deviations with severity and remediation.</p>
+<h6>Golden Path Config</h6>
+<p>See [golden-path-autopilot.yaml](./assets/golden-path-autopilot.yaml) for the</p>
+<p>full cluster-level policy settings.</p></div></details>
+
+<div class="related-section"><h2>Useful alongside this</h2><p>Related by collection, topic, or format.</p><div class="related-list"><article class="shelf-card"><a href="../../../../skills/google-cloud/cloud/agent-platform-alert-configuration/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>agent platform alert configuration</h3><p>Configures best-practice alerting policies for AI agents using OpenTelemetry (OTel) metrics, generating output as Terraform (.tf) configuration files</p><div class="shelf-card-meta">google/skills<span>Apache-2.0</span></div></a></article><article class="shelf-card"><a href="../../../../skills/google-cloud/cloud/agent-platform-deploy/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>agent platform deploy</h3><p>Deploy open models or custom weights from Model Garden to Agent Platform endpoints, check the status of an in-progress deployment operation, or clean up resources by undeploying models and deleting endpoints</p><div class="shelf-card-meta">google/skills<span>Apache-2.0</span></div></a></article><article class="shelf-card"><a href="../../../../skills/google-cloud/cloud/agent-platform-endpoint-management/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>agent platform endpoint management</h3><p>Manages Agent Platform serving endpoints</p><div class="shelf-card-meta">google/skills<span>Apache-2.0</span></div></a></article></div></div></div>
+<aside class="resource-facts"><h2>Source notes</h2><dl><div><dt>Author / source</dt><dd><a href="https://github.com/google/skills" rel="noopener">Google LLC ↗</a></dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Catalog status</dt><dd>stable</dd></div><div><dt>Resource ID</dt><dd><code>google-cloud/cloud/gke-golden-path</code></dd></div><div><dt>Native path</dt><dd><code>skills/google-cloud/cloud/gke-golden-path/SKILL.md</code></dd></div><div><dt>Recorded static scan</dt><dd>0 findings across 2 files in the recorded scan</dd></div></dl><p class="section-note">A static scan does not certify runtime safety or task quality.</p><a class="product-text-link" href="../../../../security.json">Read scan evidence ↗</a><a class="product-text-link" href="../../../../about/index.html">Understand the checks →</a><a class="product-text-link" href="https://github.com/google/skills" rel="noopener">View upstream ↗</a></aside></div></section></main>
+<footer class="product-footer"><div class="wrap"><div class="footer-library-top"><a class="wordmark" href="../../../../index.html"><span class="brand-square" aria-hidden="true"></span>aidentity.</a><p>A useful resource for your next task.</p><a href="../../../../setup/index.html">Find a setup →</a></div><div class="footer-product-bottom"><p>© 2026 Aidentity contributors. Resources retain their upstream licenses.</p><div><a href="../../../../catalog.json">Catalog JSON</a><a href="../../../../collections.json">Collections JSON</a><a href="../../../../llms.txt">llms.txt</a><a href="../../../../sources/index.html">Source credits</a></div></div></div></footer>
+<script src="../../../../assets/app.js?v=mx3bjujj" defer></script><script src="../../../../assets/product.js?v=mx3bjujj" defer></script>
+</body></html>

@@ -1,0 +1,1652 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-buttons="solid" data-motion="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="page-type" content="software"><meta name="site-kind" content="software">
+<title>agent platform inference | Aidentity</title>
+<meta name="description" content="Connects to and performs inference with Google Cloud Agent Platform GenAI models, including First-Party Gemini models and Third-Party OpenMaaS models (Llama, De">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://akshatnaruka.github.io/aidentity/skills/google-cloud/cloud/agent-platform-inference/">
+<meta property="og:site_name" content="Aidentity"><meta property="og:type" content="website">
+<meta property="og:title" content="agent platform inference | Aidentity"><meta property="og:description" content="Connects to and performs inference with Google Cloud Agent Platform GenAI models, including First-Party Gemini models and Third-Party OpenMaaS models (Llama, DeepSeek, Qwen, etc.). Use when asked to perform inference, ask a model a question, run a test prompt, execute chat completions, or generate code for calling Gemini or OpenMaaS models, authenticate with GenAI SDK, OpenAI SDK, or legacy Agent Platform SDK, configure base URLs and global/regional endpoints, or troubleshoot 429 Resource Exhausted (DSQ), 400 User Validation, or 404 Not Found errors. Don&#39;t use for deploying models to endpoints or for running model evaluations.">
+<meta property="og:url" content="https://akshatnaruka.github.io/aidentity/skills/google-cloud/cloud/agent-platform-inference/"><meta property="og:image" content="https://akshatnaruka.github.io/aidentity/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aidentity: a resource library for your AI agents">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="agent platform inference | Aidentity">
+<meta name="twitter:description" content="Connects to and performs inference with Google Cloud Agent Platform GenAI models, including First-Party Gemini models and Third-Party OpenMaaS models (Llama, DeepSeek, Qwen, etc.). Use when asked to perform inference, ask a model a question, run a test prompt, execute chat completions, or generate code for calling Gemini or OpenMaaS models, authenticate with GenAI SDK, OpenAI SDK, or legacy Agent Platform SDK, configure base URLs and global/regional endpoints, or troubleshoot 429 Resource Exhausted (DSQ), 400 User Validation, or 404 Not Found errors. Don&#39;t use for deploying models to endpoints or for running model evaluations."><meta name="twitter:image" content="https://akshatnaruka.github.io/aidentity/assets/og.png">
+<meta name="theme-color" content="#f7f4ed">
+<link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../../assets/apple-touch-icon.png"><link rel="manifest" href="../../../../manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Aidentity updates" href="../../../../feed.xml">
+<link rel="ai-catalog" href="../../../../.well-known/ai-catalog.json"><link rel="service-desc" href="../../../../openapi.json" type="application/json">
+<link rel="alternate" type="text/plain" href="../../../../llms.txt">
+<link rel="preload" href="../../../../assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("m-enter")</script>
+<link rel="stylesheet" href="../../../../assets/style.css?v=mx3bjujj"><link rel="stylesheet" href="../../../../assets/product.css?v=mx3bjujj"><link rel="stylesheet" href="../../../../assets/workbench.css?v=mx3bjujj">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Aidentity","url":"https://akshatnaruka.github.io/aidentity/","description":"Connects to and performs inference with Google Cloud Agent Platform GenAI models, including First-Party Gemini models and Third-Party OpenMaaS models (Llama, DeepSeek, Qwen, etc.). Use when asked to perform inference, ask a model a question, run a test prompt, execute chat completions, or generate code for calling Gemini or OpenMaaS models, authenticate with GenAI SDK, OpenAI SDK, or legacy Agent Platform SDK, configure base URLs and global/regional endpoints, or troubleshoot 429 Resource Exhausted (DSQ), 400 User Validation, or 404 Not Found errors. Don't use for deploying models to endpoints or for running model evaluations.","potentialAction":{"@type":"SearchAction","target":"https://akshatnaruka.github.io/aidentity/library/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+</head>
+<body class="product-site" data-page="library">
+<header class="site-head nav" id="site-head"><div class="site-head-inner"><a class="skip skip-link" href="#main">Skip to content</a><a class="wordmark" href="../../../../index.html"><span class="brand-square" aria-hidden="true"></span>aidentity<span class="brand-period">.</span></a><span class="header-context">The agent resource library</span><div class="nav-actions"><a class="header-search" href="../../../../library/index.html" aria-label="Search resources"><span aria-hidden="true">⌕</span> Search <kbd>/</kbd></a><a class="nav-github" href="https://github.com/AkshatNaruka/aidentity" rel="noopener">GitHub ↗</a><button type="button" class="product-menu" id="nav-mobile-toggle" aria-label="Open navigation" aria-controls="site-nav" aria-expanded="false">Menu</button></div></div></header>
+<nav class="site-nav library-rail" id="site-nav" aria-label="Primary"><div class="rail-group"><p class="rail-label">Workspace</p><a href="../../../../index.html"><span class="rail-icon" aria-hidden="true">◈</span><span>Discover</span></a><a href="../../../../library/index.html" aria-current="page"><span class="rail-icon" aria-hidden="true">▤</span><span>All resources</span><span class="rail-count">640</span></a><a href="../../../../collections/index.html"><span class="rail-icon" aria-hidden="true">▦</span><span>Collections</span><span class="rail-count">6</span></a><a href="../../../../powers/index.html"><span class="rail-icon" aria-hidden="true">↗</span><span>Task guides</span><span class="rail-count">3</span></a><a href="../../../../library/index.html?view=saved"><span class="rail-icon" aria-hidden="true">☆</span><span>Saved resources</span></a></div><div class="rail-group"><p class="rail-label">Browse by format</p><a href="../../../../library/index.html?type=skill"><span class="rail-icon" aria-hidden="true">◇</span><span>Skills</span><span class="rail-count">534</span></a><a href="../../../../library/index.html?type=agent"><span class="rail-icon" aria-hidden="true">◎</span><span>Agents</span><span class="rail-count">34</span></a><a href="../../../../library/index.html?type=prompt"><span class="rail-icon" aria-hidden="true">≋</span><span>Prompts</span><span class="rail-count">28</span></a><a href="../../../../library/index.html?type=rule"><span class="rail-icon" aria-hidden="true">≡</span><span>Rules</span><span class="rail-count">5</span></a><a href="../../../../library/index.html?type=template"><span class="rail-icon" aria-hidden="true">▧</span><span>Templates</span><span class="rail-count">3</span></a><a href="../../../../library/index.html?type=tool"><span class="rail-icon" aria-hidden="true">⌘</span><span>Tools</span><span class="rail-count">12</span></a></div><div class="rail-group"><p class="rail-label">Use the library</p><a href="../../../../setup/index.html"><span class="rail-icon" aria-hidden="true">↳</span><span>Setup preview</span></a><a href="../../../../download/index.html"><span class="rail-icon" aria-hidden="true">↓</span><span>Local manager</span></a><a href="../../../../playbooks/index.html"><span class="rail-icon" aria-hidden="true">⊞</span><span>Role playbooks</span></a><a href="../../../../guides/index.html"><span class="rail-icon" aria-hidden="true">☷</span><span>Guides</span></a><a href="../../../../sources/index.html"><span class="rail-icon" aria-hidden="true">↖</span><span>Sources & licenses</span></a></div><div class="rail-connect"><span class="availability-dot" aria-hidden="true"></span><strong>Bring your own agent.</strong><p>The same catalog via CLI and MCP.</p><a href="../../../../for-agents/index.html">Connect your agent →</a></div><div class="rail-bottom"><a href="https://github.com/AkshatNaruka/aidentity/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="../../../../about/index.html">About</a></div></nav>
+<main id="main"><section class="utility-hero resource-title"><div class="wrap"><a class="breadcrumb-link" href="../../../../library/index.html">Library</a><span class="breadcrumb-divider" aria-hidden="true">/</span><a class="breadcrumb-link" href="../../../../library/index.html?type=skill">skill</a><div class="detail-heading"><div><p class="product-eyebrow">google/skills</p><h1>agent platform inference</h1><p class="product-lead">Connects to and performs inference with Google Cloud Agent Platform GenAI models, including First-Party Gemini models and Third-Party OpenMaaS models (Llama, DeepSeek, Qwen, etc.). Use when asked to perform inference, ask a model a question, run a test prompt, execute chat completions, or generate code for calling Gemini or OpenMaaS models, authenticate with GenAI SDK, OpenAI SDK, or legacy Agent Platform SDK, configure base URLs and global/regional endpoints, or troubleshoot 429 Resource Exhausted (DSQ), 400 User Validation, or 404 Not Found errors. Don&#39;t use for deploying models to endpoints or for running model evaluations.</p><div class="detail-tags"><span class="resource-kind">skill</span><span>Apache-2.0</span><span>Hosted resource</span></div></div><button data-js-only class="save-resource detail-save" type="button" data-detail-save="google-cloud/cloud/agent-platform-inference" aria-pressed="false">Save resource</button></div><p id="detail-save-status" class="selection-message" role="status"></p></div></section>
+<section class="resource-detail"><div class="wrap resource-detail-grid"><div class="resource-content"><div class="usage-panel"><p class="product-eyebrow">How to use this skill</p><h2>Preview the skill installation</h2><p>Choose a client and copy the dry-run command. Run it from your project, then inspect the proposed files.</p><dl class="usage-destination"><div><dt>Where it goes</dt><dd>Your client’s skill directory</dd></div><div><dt>What to check</dt><dd>Remove --dry-run only after reviewing the preview. Follow your project instructions.</dd></div></dl><label class="client-label" for="resource-agent">Your agent<select id="resource-agent"><option value="claude">Claude Code</option><option value="codex">Codex</option><option value="cursor">Cursor</option><option value="gemini">Gemini CLI</option><option value="opencode">OpenCode</option><option value="copilot">GitHub Copilot</option></select></label><div id="resource-install" data-install-base="npx aidentity add google-cloud/cloud/agent-platform-inference"><div class="product-command"><pre><code>npx aidentity add google-cloud/cloud/agent-platform-inference --agent claude --dry-run</code></pre><button type="button" class="copy-control" data-copy="npx aidentity add google-cloud/cloud/agent-platform-inference --agent claude --dry-run">Copy preview command</button></div></div><p class="section-note">Run in your project terminal. A file destination does not establish runtime compatibility.</p></div>
+<div class="native-file-head"><div><h2>The native file</h2><p>skills/google-cloud/cloud/agent-platform-inference/SKILL.md</p></div><button type="button" class="copy-control" data-copy-target="#native-file">Copy native text</button></div><p class="section-note"><a href="source.txt">Read the native file →</a> · Review these instructions before using them.</p><pre id="native-file" hidden>---
+name: agent-platform-inference
+metadata:
+  category: AiAndMachineLearning
+description: &gt;-
+  Connects to and performs inference with Google Cloud Agent Platform GenAI
+  models, including First-Party Gemini models and Third-Party OpenMaaS models
+  (Llama, DeepSeek, Qwen, etc.). Use when asked to perform inference, ask a
+  model a question, run a test prompt, execute chat completions, or generate
+  code for calling Gemini or OpenMaaS models, authenticate with GenAI SDK,
+  OpenAI SDK, or legacy Agent Platform SDK, configure base URLs and
+  global/regional endpoints, or troubleshoot 429 Resource Exhausted (DSQ), 400
+  User Validation, or 404 Not Found errors. Don&#39;t use for deploying models to
+  endpoints or for running model evaluations.
+---
+
+# Agent Platform GenAI Inference Skill
+
+This skill provides instructions for authenticating and connecting to Google
+Cloud Agent Platform to use Generative AI models. It covers:
+
+*   **First-Party publisher models** (Gemini) — section 2.
+*   **Third-Party publisher models** (OpenMaaS: Llama, DeepSeek, Qwen, etc.)
+    — section 3.
+*   **Custom endpoints** (any model on a numeric `projects/.../endpoints/&lt;id&gt;`
+    resource — tuned Gemini models, OSS LLMs self-deployed from Model Garden
+    via the `agent-platform-deploy` skill, and legacy custom models) —
+    section 4.
+
+## Safety &amp; Confirmation Tiers (CRITICAL)
+
+Before executing any commands or scripts on behalf of the user, you must adhere
+to the following safety tiers based on the action requested. (The skill is
+read-only; other safety tiers are omitted):
+
+1.  **Tier R: Read-only / Inference (`client.models.generate_content`,
+    `client.chat.completions.create`, `client.completions.create`,
+    `client.embeddings.create`)**
+    *   Requires **interactive confirmation** with &#39;Yes&#39;/ &#39;No&#39; options before
+        executing model inference on behalf of the user, to prevent unexpected
+        cost or quota consumption.
+    *   **Required Fields in Confirmation Card**: The confirmation prompt must
+        clearly explain the proposed inference execution and explicitly list all
+        of the following parameters:
+        *   **Project ID**: The Google Cloud project ID or number (e.g.
+            `123456789012`, `my-project`).
+        *   **Region / Location**: The target region (e.g. `us-central1`,
+            `global`).
+        *   **Model ID**: The exact model ID (e.g. `gemini-2.5-flash`,
+            `deepseek-ai/deepseek-v3.2-maas`).
+        *   **SDK**: The SDK choice (e.g. `Google GenAI SDK (google-genai)`,
+            `OpenAI SDK`).
+        *   **Input Prompt** (or **Input Image** / **Input Media**): The prompt
+            text or media URI.
+        *   Any additional generation parameters (e.g. `max_output_tokens`,
+            `response_schema`) if specified.
+        Natural-language paraphrases without explicitly listing these
+        parameters are NOT sufficient.
+    *   **Same-turn restriction**: Do not execute the inference scripts or
+        commands in the same turn as presenting the confirmation prompt. Stop
+        and wait for the user&#39;s reply; only execute after explicit &#39;Yes&#39; /
+        approval.
+    *   **Gold Standard Example**:
+        &gt; I will perform model inference with the following parameters. Please
+        &gt; confirm this information before I proceed:
+        &gt; * **Project ID**: `my-project`
+        &gt; * **Region**: `us-central1`
+        &gt; * **Model ID**: `gemini-2.5-pro`
+        &gt; * **SDK**: Google GenAI SDK (`google-genai`)
+        &gt; * **Input Prompt**: &quot;Summarize the plot of Hamlet in 3 sentences&quot;
+        &gt;
+        &gt; Do you confirm? [Yes/No]
+
+## Phase 0: Environment Setup
+
+**CRITICAL**: Before running any of the Python sample scripts in the `scripts/`
+directory (e.g., `scripts/openmaas_openai_sdk.py`), you MUST ensure the
+environment is correctly initialized by following these steps:
+
+1.  **Google Cloud Authentication**: Authenticate with your Google Cloud
+    credentials and configure active Application Default Credentials (ADC) for
+    Agent Platform access:
+
+    ```bash
+    gcloud auth login
+    gcloud auth application-default login
+    ```
+
+2.  **Enable API** (if not already enabled):
+
+    ```bash
+    gcloud services enable aiplatform.googleapis.com
+    ```
+
+3.  **Python Dependencies**: The scripts import `vertexai` (from
+    `google-cloud-aiplatform`), `google-genai`, and `openai`. Do **not** create
+    a virtual environment — it starts empty and hides packages the environment
+    already provides, forcing a redundant install. Probe, and install only what
+    is missing:
+
+    ```bash
+    python3 -c &quot;import vertexai, google.genai, openai&quot; \
+      || pip install -r scripts/requirements.txt
+    ```
+
+    `scripts/requirements.txt` is a fallback for an environment that does not
+    already provide these SDKs; do not install it on top of a working
+    environment.
+
+4.  **Verify Setup (Optional)**: Run all sample scripts at once to verify the
+    environment is working end-to-end:
+
+    ```bash
+    ./scripts/verify_all.sh
+    ```
+
+5.  **Execution**: Run the scripts with a plain `python3 scripts/...`. There is
+    no environment to activate first.
+
+
+
+&gt; [!IMPORTANT] **CRITICAL: Model IDs &amp; Availability** * **Gemini Models**: See
+&gt; [Gemini Models][gemini-models-docs] for valid Model IDs and Regions. *
+&gt; **OpenMaaS Models**: See
+&gt; [Use Open Models on Agent Platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/maas/use-open-models)
+&gt; for Llama, DeepSeek, Qwen, etc. * **Incomplete Lists**: The Model IDs listed
+&gt; in this skill are **examples only** and may be incomplete or outdated. *
+&gt; **Action**: Always verify the Model ID and Region using the links above before
+&gt; generating code.
+&gt;
+&gt; \[gemini-models-docs]:
+&gt; https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/migrate
+&gt;
+
+## Parameter Grounding &amp; Clarification Protocol (CRITICAL)
+
+Before preparing code or presenting a Tier R confirmation card, you MUST ensure
+all necessary parameters are grounded:
+
+1.  **Missing Model ID, Model Family, or SDK (CRITICAL)**:
+    *   If the user has **NOT** specified which model or model family to use
+        (e.g., &quot;run a test prompt&quot;, &quot;ask a generative AI model to...&quot;, &quot;ask
+        DeepSeek a question&quot; without model version), or has not specified the
+        SDK preference:
+    *   **NEVER** guess, volunteer, or default to a model (such as
+        `gemini-2.5-flash`, `gemini-2.5-pro`, or `deepseek-v3.2-maas`).
+        Proposing a defaulted model in a confirmation card without asking
+        violates parameter grounding.
+    *   **YOU MUST STOP AND ASK THE USER**: &quot;Which model (or model family,
+        such as Gemini, Llama, DeepSeek, or Qwen) and SDK preference (such as
+        Google GenAI SDK or OpenAI SDK) would you like to use?&quot; and ask for the
+        target region and project ID if not specified.
+    *   Only after the user specifies the model (and any missing SDK preference)
+        should you proceed to prepare the execution and present the Tier R
+        confirmation prompt.
+
+2.  **Missing Project ID or Region**:
+    *   If the user&#39;s project ID or region is not specified in the prompt or
+        conversation context, **ASK** the user for the project ID and region
+        (e.g. &quot;Which project ID and region would you like to use?&quot;). Do not
+        silently assume a project or region.
+    *   **OpenMaaS Locations**: OpenMaaS publisher models are hosted on `global`
+        (e.g. `deepseek-ai/deepseek-v3.2-maas`,
+        `meta/llama-3.3-70b-instruct-maas`) or regional endpoints such as
+        `us-central1` (e.g. `deepseek-ai/deepseek-r1-0528-maas`).
+        When configuring inference for OpenMaaS models, use the appropriate
+        endpoint:
+
+        *   Global: `https://aiplatform.googleapis.com/v1/projects/{PROJECT_ID}/locations/global/endpoints/openapi`
+        *   Regional: `https://{REGION}-aiplatform.googleapis.com/v1/projects/{PROJECT_ID}/locations/{REGION}/endpoints/openapi`
+
+        and explicitly reflect the region in the confirmation card and final
+        response.
+
+3.  **SDK Choice**:
+    *   If the user specifies a model but does not specify an SDK, use the
+        preferred SDK for that model family (GenAI SDK `google-genai` for
+        Gemini, OpenAI SDK `openai` for OpenMaaS).
+
+4.  **Sandbox Execution via Python (CRITICAL)**:
+    *   When executing model inference in the sandbox via `run_command`,
+        **ALWAYS** run Python code using the official SDKs (e.g., writing and
+        running a Python script with `google-genai`, `openai`, or `vertexai`).
+        Do not use raw curl commands for final inference execution.
+
+## Workflow Decision Tree
+
+1.  **Model Specified?**
+    *   **No** (user omitted model name/family) -&gt; **Ask the user** which model
+        or model family, target region, and SDK preference they want to use.
+    *   **Underspecified** (e.g., user said &quot;DeepSeek&quot; or &quot;Llama&quot; without
+        version) -&gt; **Ask the user** which specific model version they prefer
+        (e.g., `deepseek-ai/deepseek-r1-0528-maas`,
+        `deepseek-ai/deepseek-v3.2-maas`, `meta/llama-3.3-70b-instruct-maas`).
+    *   **Yes** -&gt; Proceed to Step 2.
+
+2.  **Model Family &amp; SDK Selection**:
+    *   **Gemini** (e.g., `gemini-2.5-pro`, `gemini-2.5-flash`) -&gt; Preferred:
+        **GenAI SDK** (`google-genai`). Proceed to [1. Gemini Models].
+    *   **OpenMaaS** (e.g., `deepseek-ai/*`, `meta/llama-*`, `qwen/*`) -&gt;
+        Preferred: **OpenAI SDK** (`openai`). Proceed to [2. OpenMaaS Models].
+    *   **Custom Endpoint** (numeric endpoint ID
+        `projects/.../endpoints/&lt;id&gt;`) -&gt; Proceed to [4. Custom Endpoints].
+
+3.  **Troubleshooting**: Is the user reporting an error (429 Resource Exhausted,
+    400 User Validation, 404 Not Found, empty response due to token limits,
+    etc.)?
+    *   **Yes** -&gt; Proceed to [5. Troubleshooting &amp; Common Error Codes].
+    *   **No** -&gt; Present Tier R confirmation prompt with all required fields
+        (Project ID, Region, Model ID, SDK, Input Prompt), wait for user
+        confirmation, then execute via Python SDK.
+
+## 0.5 Region Availability Check for Publisher Endpoints (Gemini + LoRA base)
+
+&gt; [!NOTE] **Skip this section** if either of these applies:
+&gt;
+&gt; - The user is calling a custom endpoint (§4) — a tuned Gemini model served on
+&gt;   a numeric `projects/.../endpoints/&lt;id&gt;`, a self-deployed OSS LLM (Llama,
+&gt;   DeepSeek, Qwen, Gemma, etc.), or a legacy custom model. Those requests hit
+&gt;   a specific endpoint resource whose region is fixed at deploy time; if the
+&gt;   caller-side region doesn&#39;t match, the endpoint lookup returns a clean 404
+&gt;   without incurring inference cost. Go to §4.
+&gt; - The user is calling an OpenMaaS publisher model (§2) — Llama, DeepSeek,
+&gt;   Qwen, etc. served via the global `openapi` base URL. These don&#39;t have
+&gt;   per-region availability restrictions in the same way first-party Gemini
+&gt;   does. Go to §2.
+&gt;
+&gt; **Apply this section** only if the user is calling a first-party managed
+&gt; Gemini model (`gemini-*`, via §1), including fine-tuned LoRA adapters on
+&gt; top of Gemini — these route through a publisher endpoint whose regional
+&gt; availability actually varies.
+
+Before responding to any inference request that names a specific region for a
+first-party managed Gemini model (`gemini-*`) or a fine-tuned Gemini LoRA
+adapter (identified by numeric endpoint ID + user-stated base model), you
+**MUST** verify the model is actually available in that region by making a
+live API call. Do not rely on Google Search, training-corpus knowledge, or
+publisher documentation for availability claims — regional availability
+changes frequently and grounded text can be stale or wrong.
+
+Probe only the exact model and region the user asked about. Do not probe other
+models as a &quot;control&quot; — you cannot infer anything about model A&#39;s availability
+from model B&#39;s status, because a different model may itself be unavailable in
+the reference region for unrelated reasons.
+
+For first-party Gemini models, probe with a real `:generateContent` call using
+a minimal valid payload:
+
+```bash
+curl -sS -o /dev/null -w &quot;%{http_code}\n&quot; \
+    -H &quot;Authorization: Bearer $(gcloud auth print-access-token)&quot; \
+    -H &quot;Content-Type: application/json&quot; \
+    &quot;https://${LOCATION_ID}-aiplatform.googleapis.com/v1/projects/${PROJECT_ID}/locations/${LOCATION_ID}/publishers/google/${MODEL_ID}:generateContent&quot; \
+    -d &quot;{\&quot;contents\&quot;:{\&quot;role\&quot;:\&quot;user\&quot;,\&quot;parts\&quot;:{\&quot;text\&quot;:\&quot;${PROBE_TEXT:-hi}\&quot;}}}&quot;
+```
+
+For inference against a fine-tuned Gemini LoRA adapter, probe the **base
+model** in the target region using the same `:generateContent` call above with
+`${MODEL_ID}` set to the base (e.g. `gemini-2.5-flash` if the adapter was
+tuned on `gemini-2.5-flash`). The LoRA adapter cannot serve in a region where
+its base model isn&#39;t available.
+
+Interpret the probe result and act:
+
+-   **200** — model is available in that region. Proceed with the SDK setup in
+    §1.
+-   **404** — model is not available in that region. STOP. Tell the user
+    plainly that the model isn&#39;t offered in that region and list the regions
+    where it is available (from
+    [Gemini Models][gemini-models-docs] or `gcloud ai model-garden models list
+    --filter=&quot;name~$MODEL_NAME&quot;` without `--region`). Do not silently switch
+    regions. Do not proceed to write inference code or SDK initialization for
+    the unsupported region. Do not run additional &quot;control&quot; probes to
+    double-check the 404 — the target-region probe is authoritative.
+-   **Any other outcome** (permission denied, quota, transient failure, etc.)
+    — do not conclude the model is available or unavailable. Explain the
+    underlying cause in plain language (e.g. &quot;your account doesn&#39;t have access
+    to this project&#39;s Vertex AI API — enable it in the console or switch
+    projects&quot;) and the concrete next action.
+
+## 1. Gemini Models
+
+For Gemini models (e.g., `gemini-2.5-pro`, `gemini-3-flash-preview`), the
+**GenAI SDK** (`google-genai`) is the **PREFERRED** method. The legacy
+`vertexai` SDK is still supported but GenAI SDK is recommended for new projects.
+
+&gt; [!IMPORTANT]
+&gt; **Preview Models (including Gemini 3.1)** are often **ONLY** available in the
+&gt; `global` region. Stable models are available in `us-central1` and other
+&gt; regions.
+
+### Choosing the Right SDK
+
+*   **Gemini Models**: **GenAI SDK** (`google-genai`) is **PREFERRED**. Use
+    OpenAI SDK for compatibility, or Legacy SDK (`vertexai`) if needed.
+*   **OpenMaaS Models**: **OpenAI SDK** is **HIGHLY RECOMMENDED**. Use GenAI SDK
+    or Legacy SDK if you have specific infrastructure requirements.
+
+### Installation
+
+```bash
+pip install google-genai
+```
+
+### Python Example (GenAI SDK - Preferred)
+
+See [`scripts/gemini_genai_sdk.py`](scripts/gemini_genai_sdk.py) for the
+complete code.
+
+### Alternative: OpenAI SDK (Chat Completions)
+
+Use the standard OpenAI SDK with the Agent Platform endpoint. This is great for
+cross-compatibility.
+
+See [`scripts/gemini_openai_sdk.py`](scripts/gemini_openai_sdk.py) for the
+complete code.
+
+### Legacy: Agent Platform SDK
+
+The legacy `vertexai` SDK is still widely used but `google-genai` is preferred
+for new Gemini projects.
+
+See [`scripts/gemini_vertexai_sdk.py`](scripts/gemini_vertexai_sdk.py) for the
+complete code.
+
+**Documentation**:
+[Google GenAI SDK](https://github.com/googleapis/python-genai)
+
+**Documentation**:
+[Agent Platform Gemini Models](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/google-models)
+
+## 2. OpenMaaS Models (Llama, DeepSeek, Qwen, etc.)
+
+For OpenMaaS (Model-as-a-Service) models, the **HIGHLY RECOMMENDED** approach is
+to use the standard **OpenAI SDK** with a specific Vertex AI endpoint.
+
+&gt; [!WARNING] While `GenerativeModel` *can* support some OpenMaaS models, it is
+&gt; **discouraged**. Use the OpenAI SDK for best compatibility (especially for
+&gt; Chat Completions).
+
+### Installation
+
+```bash
+pip install openai google-auth
+```
+
+### Authentication for OpenAI SDK
+
+You **MUST** use a Google Cloud OAuth access token as the API key for the OpenAI
+SDK.
+
+```python
+import subprocess
+
+def get_gcp_access_token():
+    return subprocess.check_output(
+        [&quot;gcloud&quot;, &quot;auth&quot;, &quot;print-access-token&quot;]
+    ).decode(&quot;utf-8&quot;).strip()
+```
+
+&gt; [!NOTE] Google Cloud access tokens typically expire after 1 hour. The
+&gt; `get_gcp_access_token()` function above retrieves a *fresh* token at the time
+&gt; it is called. For long-running
+&gt; applications, you implement a refresh mechanism. See
+&gt; [Refresh the access token](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/migrate/openai/auth-and-credentials?hl=en#refresh_your_credentials)
+&gt; for details.
+
+### Configuration (Base URL)
+
+
+
+-   **Global Endpoint** (Recommended for most models requiring global
+    availability):
+    `https://aiplatform.googleapis.com/v1/projects/{PROJECT_ID}/locations/global/endpoints/openapi`
+-   **Regional Endpoint**:
+    `https://{REGION}-aiplatform.googleapis.com/v1/projects/{PROJECT_ID}/locations/{REGION}/endpoints/openapi`
+
+
+### Python Example (OpenMaaS - Chat Completions)
+
+See [`scripts/openmaas_openai_sdk.py`](scripts/openmaas_openai_sdk.py) for the
+complete code.
+
+&gt; [!TIP] **Alternative: Environment Variables** You can set environment
+&gt; variables in your shell instead of updating the code.
+&gt;
+&gt; **Alternative: Environment Variables** You can set environment variables in
+&gt; your shell instead of updating the code.
+
+```bash
+export OPENAI_BASE_URL=&quot;https://aiplatform.googleapis.com/v1/projects/YOUR_PROJECT_ID/locations/global/endpoints/openapi&quot;
+export OPENAI_API_KEY=&quot;$(gcloud auth application-default print-access-token)&quot;
+```
+&gt; Then initialize the client without arguments: `client = OpenAI()`
+
+### Python Example (OpenMaaS - Completions API)
+
+The following models support the legacy Completions API: `zai-org/glm-5-maas`,
+`moonshotai/kimi-k2-thinking-maas`, `minimaxai/minimax-m2-maas`,
+`deepseek-ai/deepseek-v3.1-maas`, and `deepseek-ai/deepseek-v3.2-maas`.
+
+```python
+response = client.completions.create(
+    model=&quot;deepseek-ai/deepseek-v3.2-maas&quot;,
+    prompt=&quot;Once upon a time&quot;,
+    max_tokens=100
+)
+print(response.choices[0].text)
+```
+
+### Python Example (OpenMaaS - Embeddings)
+
+```python
+# Verify specific Embedding Model ID on Model Garden (e.g., intfloat/multilingual-e5-small)
+response = client.embeddings.create(
+    model=&quot;intfloat/multilingual-e5-large-maas&quot;,
+    input=&quot;The quick brown fox jumps over the lazy dog&quot;,
+)
+print(response.data[0].embedding)
+```
+
+### Alternative: GenAI SDK
+
+The `google-genai` SDK can also access OpenMaaS models via the `vertexai`
+backend.
+
+See [`scripts/openmaas_genai_sdk.py`](scripts/openmaas_genai_sdk.py) for the
+complete code.
+
+&gt; [!IMPORTANT]
+&gt; **Model ID Format**: For GenAI SDK with OpenMaaS, you **MUST** use the full
+&gt; path: `publishers/PUBLISHER/models/MODEL` (e.g.,
+&gt; `publishers/zai-org/models/glm-5-maas`).
+
+### Legacy: Agent Platform SDK (OpenMaaS)
+
+For OpenMaaS, you can also use `GenerativeModel` (if supported).
+
+See [`scripts/openmaas_vertexai_sdk.py`](scripts/openmaas_vertexai_sdk.py) for
+the complete code.
+
+&gt; [!IMPORTANT] **Model ID Format**: For Agent Platform SDK with OpenMaaS, you
+&gt; **MUST** use the full path: `publishers/PUBLISHER/models/MODEL`.
+
+### Model Reference &amp; Availability
+
+**Documentation**:
+[Use Open Models on Agent Platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/maas/use-open-models)
+
+&gt; [!TIP]
+&gt; **Self-Deployment for Control**: If you need **dedicated hardware**
+&gt; (GPUs/TPUs), **guaranteed capacity**, or **specific regional placement** not
+&gt; offered by MaaS, you can **Self-Deploy** these models to Agent Platform
+&gt; Endpoints. Search for the model in Model Garden and click &quot;Deploy&quot; to select
+&gt; your machine type. See the `agent-platform-deploy` skill for the deployment
+&gt; workflow, and **section 4 of this skill** for how to invoke the resulting
+&gt; self-deployed endpoint (use `/chat/completions` on the dedicated endpoint
+&gt; DNS, NOT the OpenMaaS publisher URL above).
+
+&gt; [!IMPORTANT] **Finding Inference Examples**: The list above is a starting
+&gt; point. For the **definitive** inference snippets (especially for Chat
+&gt; Completions payload structure): 1. Consult the
+&gt; [Use Open Models on Agent Platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/maas/use-open-models)
+&gt; list. 2. Click the link for your specific model (e.g., &quot;DeepSeek-V3&quot;) to visit
+&gt; its **Model Garden** page. 3. Look for the **&quot;Sample Code&quot;** or **&quot;Use this
+&gt; model&quot;** button on the Model Garden page to get the exact `curl` or Python
+&gt; code for that specific model version.
+
+&gt; [!NOTE] This list is **INCOMPLETE**. See
+&gt; [Use Open Models on Agent Platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/maas/use-open-models)
+&gt; for the full list of supported models.
+
+Model Family  | Model ID Examples                              | Location      | Notes
+:------------ | :--------------------------------------------- | :------------ | :----
+**Llama 4**   | `meta/llama-4-maverick-17b-128e-instruct-maas` | `us-east5`    |
+**Llama 4**   | `meta/llama-4-scout-17b-16e-instruct-maas`     | `us-east5`    |
+**Llama 3.3** | `meta/llama-3.3-70b-instruct-maas`             | `us-central1` |
+**DeepSeek**  | `deepseek-ai/deepseek-v3.2-maas`               | `global`      | Global ONLY
+**DeepSeek**  | `deepseek-ai/deepseek-v3.1-maas`               | `us-west2`    | US-West2 ONLY
+**DeepSeek**  | `deepseek-ai/deepseek-r1-0528-maas`            | `us-central1` |
+**Qwen 3**    | `qwen/qwen3-coder-480b-a35b-instruct-maas`     | `global`      |
+**Qwen 3**    | `qwen/qwen3-next-80b-a3b-instruct-maas`        | `global`      |
+**Kimi**      | `moonshotai/kimi-k2-thinking-maas`             | `global`      |
+**MiniMax**   | `minimaxai/minimax-m2-maas`                    | `global`      |
+**GLM**       | `zai-org/glm-4.7-maas`, `zai-org/glm-5-maas`   | `global`      |
+
+## 4. Custom Endpoints (tuned Gemini, self-deployed OSS LLM, legacy custom)
+
+This section covers how to invoke a model on an Agent Platform
+**Endpoint** that belongs to your project — i.e., something with a
+numeric resource name like
+`projects/.../endpoints/5875254126916403200`. This is distinct from
+calling the publisher MaaS surfaces in sections 2 and 3 (which hit
+`publishers/.../models/...` or `endpoints/openapi`, not your endpoint
+ID).
+
+&gt; [!IMPORTANT]
+&gt;
+&gt; **Publisher MaaS vs your endpoint (don&#39;t confuse them).** Section 3&#39;s
+&gt; OpenMaaS examples (e.g. `meta/llama-3.3-70b-instruct-maas`) hit a
+&gt; **shared publisher URL** at
+&gt; `/v1/projects/.../locations/.../endpoints/openapi`. This section&#39;s
+&gt; recipes hit **YOUR** endpoint at `/v1/projects/.../endpoints/&lt;id&gt;`.
+&gt; If you have a Llama / Gemma / etc. model deployed via Model Garden
+&gt; &quot;Deploy&quot; (NOT the MaaS publisher product), follow this section — not
+&gt; section 3.
+
+&gt; [!IMPORTANT]
+&gt;
+&gt; **Active Endpoint Discovery &amp; Single Source of Truth**:
+&gt;
+&gt; *   To check if a model or tuned Gemini adapter is deployed and ready for
+&gt;     inference, run:
+&gt;
+&gt;     `gcloud ai endpoints list --project=&lt;PROJECT_ID&gt; --region=&lt;REGION&gt; --format=json`.
+&gt;
+&gt; *   **`gcloud ai endpoints list` is the ONLY authoritative source of active
+&gt;     serving endpoints.**
+&gt; *   Do NOT rely on historical `job.tunedModel.endpoint` identifiers from past
+&gt;     `gcloud ai tuning-jobs list` records — those record where an endpoint was
+&gt;     initially created during tuning, but if the endpoint was subsequently
+&gt;     deleted, undeployed, or expired, it is no longer active.
+&gt; *   If `gcloud ai endpoints list` returns empty `[]` or the requested tuned
+&gt;     model is not deployed on any listed endpoint, report directly to the user
+&gt;     that no active endpoint was found in that region and halt. **NEVER**
+&gt;     hallucinate that historical/deleted endpoints are ready, and **NEVER**
+&gt;     silently substitute the base model without explicit user instruction and a
+&gt;     fresh Tier R confirmation prompt.
+
+&gt; [!IMPORTANT]
+&gt;
+&gt; **Two orthogonal axes determine the call shape:**
+&gt;
+&gt; **Axis 1 — model family** drives the RPC method and payload:
+&gt;
+&gt; | Endpoint serves | Method | Payload |
+&gt; |---|---|---|
+&gt; | A **tuned Gemini model** (output of Gemini tuning — the endpoint is already deployed for you) | `:generateContent` | `contents` / `generationConfig` |
+&gt; | A **self-deployed OSS LLM** (Llama, DeepSeek, Qwen, Gemma, Mistral, etc., deployed via Model Garden) | `/chat/completions` | OpenAI-compatible `messages` |
+&gt; | A **legacy custom model** (classification, regression, custom-trained, embedding) | `:predict` | `instances` / `parameters` |
+&gt;
+&gt; Run `gcloud ai endpoints describe &lt;ENDPOINT_ID&gt; --region=&lt;REGION&gt;
+&gt; --format=json` and inspect `deployedModels[].model` to decide:
+&gt; contains `gemini` → tuned Gemini; matches an OSS publisher
+&gt; (`meta/`, `google/gemma-`, `deepseek-ai/`, `qwen/`, ...) → OSS LLM;
+&gt; otherwise → likely legacy custom.
+&gt;
+&gt; **Axis 2 — endpoint type (shared vs dedicated)** drives the URL host:
+&gt;
+&gt; | `dedicatedEndpointEnabled` | Host |
+&gt; |---|---|
+&gt; | `false` (default — shared endpoint) | `&lt;REGION&gt;-aiplatform.googleapis.com` |
+&gt; | `true` (dedicated endpoint, has its own DNS) | the value of `dedicatedEndpointDns` (format: `&lt;ENDPOINT_ID&gt;.&lt;REGION&gt;-&lt;PROJECT_NUM&gt;.prediction.vertexai.goog`) |
+&gt;
+&gt; A dedicated endpoint **cannot** be reached via the shared
+&gt; `&lt;REGION&gt;-aiplatform.googleapis.com` host (per the
+&gt; `Endpoint.dedicated_endpoint_enabled` proto: *&quot;Once you enabled
+&gt; dedicated endpoint, you won&#39;t be able to send request to the shared
+&gt; DNS&quot;*). Always check `dedicatedEndpointDns` in the describe output:
+&gt; if it&#39;s set, use it as the host; otherwise use the shared host.
+&gt;
+&gt; **Path is always
+&gt; `/v1/projects/.../locations/.../endpoints/&lt;id&gt;/...`** on both hosts.
+&gt; Both `/v1/` (GA) and `/v1beta1/` (beta) route to the same backend; the
+&gt; recipes in this skill use `/v1/`. The public
+&gt; [Gemma deployment notebook](https://github.com/GoogleCloudPlatform/vertex-ai-samples/blob/main/notebooks/community/model_garden/model_garden_gemma_deployment_on_vertex.ipynb)
+&gt; still uses `/v1beta1/`, which also works.
+
+### 4a. REST recipe — tuned Gemini model
+
+Output of Gemini tuning is always an endpoint that&#39;s already deployed for
+you, reachable on the shared host with `:generateContent`.
+
+```bash
+PROJECT_ID=my-project
+ENDPOINT_ID=5875254126916403200
+REGION=us-central1
+TOKEN=$(gcloud auth application-default print-access-token)
+
+curl -sS -X POST \
+  -H &quot;Authorization: Bearer $TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  &quot;https://${REGION}-aiplatform.googleapis.com/v1/projects/${PROJECT_ID}/locations/${REGION}/endpoints/${ENDPOINT_ID}:generateContent&quot; \
+  -d &#39;{
+    &quot;contents&quot;: [
+      {&quot;role&quot;: &quot;user&quot;, &quot;parts&quot;: [{&quot;text&quot;: &quot;Hello! Introduce yourself briefly.&quot;}]}
+    ],
+    &quot;generationConfig&quot;: {
+      &quot;temperature&quot;: 0.2
+    }
+  }&#39;
+```
+
+&gt; [!WARNING]
+&gt;
+&gt; **If you set `maxOutputTokens`, be generous for thinking models.**
+&gt; Gemini 2.5 Pro (and other thinking-enabled models) emit &quot;thoughts&quot;
+&gt; tokens that count against `maxOutputTokens` BEFORE any user-visible
+&gt; text. With a small cap (e.g. 100), the entire budget is consumed by
+&gt; thoughts and the response has empty `text` parts but a non-zero
+&gt; `usageMetadata.candidatesTokenCount`.
+&gt;
+&gt; If you don&#39;t need to constrain output length, omit `maxOutputTokens`
+&gt; entirely and let the model emit as much as it wants. If you do set
+&gt; it: `&gt;= 512` for any chat-like use, `&gt;= 1024` for a paragraph of
+&gt; output. If you see `finishReason: &quot;MAX_TOKENS&quot;` and no `text`
+&gt; content in the response, your cap is too low.
+
+### 4b. REST recipe — self-deployed OSS LLM (Llama, DeepSeek, Qwen, Gemma, etc.)
+
+Self-deployed OSS LLMs may be on a **shared** or **dedicated** endpoint
+depending on how the deploy was configured (`dedicated_endpoint_enabled`
+at create time). The recipe below handles both cases by checking
+`dedicatedEndpointDns` in the describe output.
+
+```bash
+PROJECT_ID=my-project
+ENDPOINT_ID=5875254126916403200
+REGION=us-central1
+TOKEN=$(gcloud auth application-default print-access-token)
+
+# Step 1: discover host. dedicatedEndpointDns is empty for shared endpoints.
+DEDICATED_DNS=$(gcloud ai endpoints describe &quot;$ENDPOINT_ID&quot; \
+  --project=&quot;$PROJECT_ID&quot; --region=&quot;$REGION&quot; \
+  --format=&quot;value(dedicatedEndpointDns)&quot;)
+
+if [ -n &quot;$DEDICATED_DNS&quot; ]; then
+  HOST=&quot;$DEDICATED_DNS&quot;
+else
+  HOST=&quot;${REGION}-aiplatform.googleapis.com&quot;
+fi
+
+# Step 2: call /chat/completions. Path is identical for both hosts.
+curl -sS -X POST \
+  -H &quot;Authorization: Bearer $TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  &quot;https://${HOST}/v1/projects/${PROJECT_ID}/locations/${REGION}/endpoints/${ENDPOINT_ID}/chat/completions&quot; \
+  -d &#39;{
+    &quot;messages&quot;: [
+      {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Hello! Introduce yourself briefly.&quot;}
+    ]
+  }&#39;
+```
+
+&gt; [!NOTE]
+&gt;
+&gt; -   `max_tokens` (NOT `maxOutputTokens`) — this is OpenAI-compatible
+&gt;     vocabulary, not Vertex. Omit it entirely to let the model emit as
+&gt;     much as it wants; set it explicitly only if you need to cap output.
+&gt; -   The `&quot;model&quot;` field in the OpenAI-style payload can be omitted (or
+&gt;     set to `&quot;&quot;`) for endpoint deployments — the endpoint already
+&gt;     determines which model serves the request.
+&gt; -   Same endpoint also exposes `/completions` (legacy text completion)
+&gt;     and `/embeddings` for embedding models.
+&gt; -   **Reasoning models** (DeepSeek-R1, Kimi-K2-Thinking, GLM-5 variants,
+&gt;     etc.) emit thinking tokens that count against `max_tokens` BEFORE
+&gt;     the final answer — same pathology as Gemini 2.5 Pro in section 4a.
+&gt;     If you DO set `max_tokens` and get an empty
+&gt;     `choices[0].message.content` or `finish_reason: &quot;length&quot;`, raise it
+&gt;     (&gt;= 1024 for chat, &gt;= 2048 for longer thinking chains) or omit it.
+
+Python equivalent (OpenAI SDK) — mirrors the public
+[Gemma deployment notebook](https://github.com/GoogleCloudPlatform/vertex-ai-samples/blob/main/notebooks/community/model_garden/model_garden_gemma_deployment_on_vertex.ipynb):
+
+```python
+import google.auth
+from google.auth.transport.requests import Request
+import openai
+
+from google.cloud import aiplatform
+
+PROJECT_ID = &quot;my-project&quot;
+ENDPOINT_ID = &quot;5875254126916403200&quot;
+REGION = &quot;us-central1&quot;
+
+aiplatform.init(project=PROJECT_ID, location=REGION)
+endpoint = aiplatform.Endpoint(
+    f&quot;projects/{PROJECT_ID}/locations/{REGION}/endpoints/{ENDPOINT_ID}&quot;
+)
+endpoint_resource_name = endpoint.resource_name  # full projects/.../endpoints/&lt;id&gt;
+dedicated_dns = endpoint.gca_resource.dedicated_endpoint_dns  # empty if shared
+
+host = dedicated_dns if dedicated_dns else f&quot;{REGION}-aiplatform.googleapis.com&quot;
+base_url = f&quot;https://{host}/v1/{endpoint_resource_name}&quot;
+
+import subprocess
+
+token = subprocess.check_output(
+    [&quot;gcloud&quot;, &quot;auth&quot;, &quot;print-access-token&quot;]
+).decode(&quot;utf-8&quot;).strip()
+
+client = openai.OpenAI(base_url=base_url, api_key=token)
+response = client.chat.completions.create(
+    model=&quot;&quot;,  # endpoint determines the served model
+    messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Hello! Introduce yourself briefly.&quot;}],
+    # Omit max_tokens to let the model emit as much as it wants. Set it
+    # only if you need to cap output length (see notes above).
+)
+print(response.choices[0].message.content)
+```
+
+See also: `agent-platform-deploy` skill section 4 &quot;Verifying Deployment&quot;,
+which uses the same pattern post-deploy.
+
+### 4c. REST recipe — legacy `:predict` (custom / classification / embedding)
+
+Same host-discovery logic as 4b (shared or dedicated based on
+`dedicatedEndpointDns`):
+
+```bash
+DEDICATED_DNS=$(gcloud ai endpoints describe &quot;$ENDPOINT_ID&quot; \
+  --project=&quot;$PROJECT_ID&quot; --region=&quot;$REGION&quot; \
+  --format=&quot;value(dedicatedEndpointDns)&quot;)
+HOST=${DEDICATED_DNS:-${REGION}-aiplatform.googleapis.com}
+
+curl -sS -X POST \
+  -H &quot;Authorization: Bearer $TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  &quot;https://${HOST}/v1/projects/${PROJECT_ID}/locations/${REGION}/endpoints/${ENDPOINT_ID}:predict&quot; \
+  -d &#39;{
+    &quot;instances&quot;: [{&quot;key&quot;: &quot;value&quot;}],
+    &quot;parameters&quot;: {}
+  }&#39;
+```
+
+The exact `instances` shape is model-specific; consult the deployed
+model&#39;s documentation or the Model Garden card it was deployed from.
+
+### 4d. Python (Vertex AI SDK) — tuned Gemini model
+
+```python
+from google import genai
+import google.auth
+
+_, project_id = google.auth.default()
+client = genai.Client(vertexai=True, project=project_id, location=&quot;us-central1&quot;)
+
+ENDPOINT_ID = &quot;5875254126916403200&quot;
+response = client.models.generate_content(
+    model=f&quot;projects/{project_id}/locations/us-central1/endpoints/{ENDPOINT_ID}&quot;,
+    contents=&quot;Hello! Introduce yourself briefly.&quot;,
+    config={&quot;temperature&quot;: 0.2},  # add max_output_tokens only if you need a cap
+)
+print(response.text)
+```
+
+## 5. Troubleshooting &amp; Common Error Codes
+
+### 429: Resource Exhausted
+
+*   **Cause**: OpenMaaS and Gemini models use **Dynamic Shared Quota (DSQ)**.
+    Resources are pooled and allocated dynamically based on availability. A 429
+    error indicates the shared pool is temporarily exhausted, not necessarily
+    that *your* specific project quota is hit (though it can be).
+*   **Solution**: Implement strict **exponential backoff and retry** strategies.
+*   **High Throughput**: For production workloads requiring high throughput or
+    guaranteed capacity, consider **Provisioned Throughput (PT)**.
+*   **Important**: Quota increases through normal cloud processes (Cloud
+    Console) are **NOT** applicable for DSQ constraints.
+*   **Documentation**:
+    [Quotas and limits (DSQ)](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/quotas)
+
+### 400: User Validation Error
+
+*   **Cause**: Invalid request format, unsupported parameter, or incorrect Model
+    ID.
+*   **Action**: Double-check your request payload and parameters. Verify the
+    Model ID and Region are correct.
+*   **Custom endpoints**: pick the right method + host per section 4&#39;s
+    decision tables:
+    *   Tuned Gemini + you called `:predict` → switch to `:generateContent`
+        (section 4a). Error mentions &quot;Required instances format mismatch&quot;.
+    *   OSS LLM (Llama/DeepSeek/Qwen/Gemma/etc.) + you called
+        `:generateContent` or `:predict` → switch to `/chat/completions`
+        (section 4b). Error may be 404, 405, or &quot;method not allowed&quot;.
+    *   Legacy / custom-trained + you called `:generateContent` or
+        `/chat/completions` → switch to `:predict` (section 4c).
+*   **Dedicated endpoint reached on the shared host (or vice versa)**:
+    *   Symptom: DNS resolution failure (`Could not resolve host`) or 404.
+    *   Cause: dedicated endpoints don&#39;t accept traffic on
+        `&lt;REGION&gt;-aiplatform.googleapis.com`, and the dedicated DNS
+        (`*.prediction.vertexai.goog`) only exists when
+        `dedicatedEndpointEnabled` is true.
+    *   Action: re-check `gcloud ai endpoints describe ... --format=json`
+        for the `dedicatedEndpointDns` field; use it iff non-empty (per
+        the host-discovery snippets in section 4b/4c).
+
+### Empty response text on Gemini deployed endpoints
+
+*   **Cause**: `maxOutputTokens` is set too low. Gemini 2.5 Pro and other
+    thinking models emit &quot;thoughts&quot; tokens that count against the budget
+    BEFORE any user-visible text. With a small cap (e.g. 100), the entire
+    budget is consumed by thoughts and the response has empty `text` parts
+    but a non-zero `usageMetadata.candidatesTokenCount` and
+    `finishReason: &quot;MAX_TOKENS&quot;`.
+*   **Action**: Omit `maxOutputTokens` entirely (let the model emit as much
+    as it wants), or raise it to &gt;= 512 for chat-like use, &gt;= 1024 for
+    longer output. See section 4 &quot;Custom Endpoints&quot; for details.
+
+### 404: Not Found / Model Not Available
+
+*   **Cause**: The model is not enabled, or not available in the specified
+    project or region.
+*   **Action**:
+    1.  **Check Location Availability**:
+        *   **OpenMaaS**: Verify the model is available in your region. See
+            [Model Availability by Location](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations#genai-open-models).
+        *   **Gemini**:
+            *   **Source of Truth**: Always check
+                [Gemini Model Locations](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations#google-models)
+                for the authoritative list.
+            *   **Preview Models**: All Preview models (e.g., Gemini 3.1,
+                experimental versions) are often **ONLY** available in the
+                `us-central1` or `global` regions.
+            *   **Stable Models**: (e.g., Gemini 2.5 Pro) Available in
+                `us-central1`, `europe-west4`, and many other regions.
+            *   **Important**: If you get a 404/400 error, try switching your
+                client location to `us-central1` or `global`.
+    2.  **Enable Llama Models**: For **Llama 3.3** and **Llama 4**, you **MUST**
+        enable the model in Model Garden before use. Go to the
+        [Model Garden](https://console.cloud.google.com/agent-platform/model-garden),
+        search for the model card (e.g., &quot;Llama 3.3 API Service&quot;), and click
+        **Enable**. Only then can you make inference requests.
+</pre><details class="native-document" open><summary>Read resource instructions</summary><div class="prose native-content"><h5>Agent Platform GenAI Inference Skill</h5>
+<p>This skill provides instructions for authenticating and connecting to Google</p>
+<p>Cloud Agent Platform to use Generative AI models. It covers:</p>
+<ul>
+<li><strong>First-Party publisher models</strong> (Gemini), section 2.</li>
+<li><strong>Third-Party publisher models</strong> (OpenMaaS: Llama, DeepSeek, Qwen, etc.), section 3.</li>
+<li><strong>Custom endpoints</strong> (any model on a numeric <code>projects/.../endpoints/&lt;id&gt;</code></li>
+</ul>
+<p>    resource, tuned Gemini models, OSS LLMs self-deployed from Model Garden</p>
+<p>    via the <code>agent-platform-deploy</code> skill, and legacy custom models), section 4.</p>
+<h6>Safety &amp; Confirmation Tiers (CRITICAL)</h6>
+<p>Before executing any commands or scripts on behalf of the user, you must adhere</p>
+<p>to the following safety tiers based on the action requested. (The skill is</p>
+<p>read-only; other safety tiers are omitted):</p>
+<ol>
+<li>**Tier R: Read-only / Inference (<code>client.models.generate_content</code>,</li>
+</ol>
+<p>    <code>client.chat.completions.create</code>, <code>client.completions.create</code>,</p>
+<p>    <code>client.embeddings.create</code>)**</p>
+<ul>
+<li>Requires <strong>interactive confirmation</strong> with &#39;Yes&#39;/ &#39;No&#39; options before</li>
+</ul>
+<p>        executing model inference on behalf of the user, to prevent unexpected</p>
+<p>        cost or quota consumption.</p>
+<ul>
+<li><strong>Required Fields in Confirmation Card</strong>: The confirmation prompt must</li>
+</ul>
+<p>        clearly explain the proposed inference execution and explicitly list all</p>
+<p>        of the following parameters:</p>
+<ul>
+<li><strong>Project ID</strong>: The Google Cloud project ID or number (e.g.</li>
+</ul>
+<p>            <code>123456789012</code>, <code>my-project</code>).</p>
+<ul>
+<li><strong>Region / Location</strong>: The target region (e.g. <code>us-central1</code>,</li>
+</ul>
+<p>            <code>global</code>).</p>
+<ul>
+<li><strong>Model ID</strong>: The exact model ID (e.g. <code>gemini-2.5-flash</code>,</li>
+</ul>
+<p>            <code>deepseek-ai/deepseek-v3.2-maas</code>).</p>
+<ul>
+<li><strong>SDK</strong>: The SDK choice (e.g. <code>Google GenAI SDK (google-genai)</code>,</li>
+</ul>
+<p>            <code>OpenAI SDK</code>).</p>
+<ul>
+<li><strong>Input Prompt</strong> (or <strong>Input Image</strong> / <strong>Input Media</strong>): The prompt</li>
+</ul>
+<p>            text or media URI.</p>
+<ul>
+<li>Any additional generation parameters (e.g. <code>max_output_tokens</code>,</li>
+</ul>
+<p>            <code>response_schema</code>) if specified.</p>
+<p>        Natural-language paraphrases without explicitly listing these</p>
+<p>        parameters are NOT sufficient.</p>
+<ul>
+<li><strong>Same-turn restriction</strong>: Do not execute the inference scripts or</li>
+</ul>
+<p>        commands in the same turn as presenting the confirmation prompt. Stop</p>
+<p>        and wait for the user&#39;s reply; only execute after explicit &#39;Yes&#39; /</p>
+<p>        approval.</p>
+<ul>
+<li><strong>Gold Standard Example</strong>:</li>
+</ul>
+<p>        &gt; I will perform model inference with the following parameters. Please</p>
+<p>        &gt; confirm this information before I proceed:</p>
+<p>        &gt; * <strong>Project ID</strong>: <code>my-project</code></p>
+<p>        &gt; * <strong>Region</strong>: <code>us-central1</code></p>
+<p>        &gt; * <strong>Model ID</strong>: <code>gemini-2.5-pro</code></p>
+<p>        &gt; * <strong>SDK</strong>: Google GenAI SDK (<code>google-genai</code>)</p>
+<p>        &gt; * <strong>Input Prompt</strong>: &quot;Summarize the plot of Hamlet in 3 sentences&quot;</p>
+<p>        &gt;</p>
+<p>        &gt; Do you confirm? [Yes/No]</p>
+<h6>Phase 0: Environment Setup</h6>
+<p><strong>CRITICAL</strong>: Before running any of the Python sample scripts in the <code>scripts/</code></p>
+<p>directory (e.g., <code>scripts/openmaas_openai_sdk.py</code>), you MUST ensure the</p>
+<p>environment is correctly initialized by following these steps:</p>
+<ol>
+<li><strong>Google Cloud Authentication</strong>: Authenticate with your Google Cloud</li>
+</ol>
+<p>    credentials and configure active Application Default Credentials (ADC) for</p>
+<p>    Agent Platform access:</p>
+<p>    <pre><code>    gcloud auth login
+    gcloud auth application-default login
+    </code></pre></p>
+<ol>
+<li><strong>Enable API</strong> (if not already enabled):</li>
+</ol>
+<p>    <pre><code>    gcloud services enable aiplatform.googleapis.com
+    </code></pre></p>
+<ol>
+<li><strong>Python Dependencies</strong>: The scripts import <code>vertexai</code> (from</li>
+</ol>
+<p>    <code>google-cloud-aiplatform</code>), <code>google-genai</code>, and <code>openai</code>. Do <strong>not</strong> create</p>
+<p>    a virtual environment, it starts empty and hides packages the environment</p>
+<p>    already provides, forcing a redundant install. Probe, and install only what</p>
+<p>    is missing:</p>
+<p>    <pre><code>    python3 -c &quot;import vertexai, google.genai, openai&quot; \
+      || pip install -r scripts/requirements.txt
+    </code></pre></p>
+<p>    <code>scripts/requirements.txt</code> is a fallback for an environment that does not</p>
+<p>    already provide these SDKs; do not install it on top of a working</p>
+<p>    environment.</p>
+<ol>
+<li><strong>Verify Setup (Optional)</strong>: Run all sample scripts at once to verify the</li>
+</ol>
+<p>    environment is working end-to-end:</p>
+<p>    <pre><code>    ./scripts/verify_all.sh
+    </code></pre></p>
+<ol>
+<li><strong>Execution</strong>: Run the scripts with a plain <code>python3 scripts/...</code>. There is</li>
+</ol>
+<p>    no environment to activate first.</p>
+<p>&gt; [!IMPORTANT] <strong>CRITICAL: Model IDs &amp; Availability</strong> * <strong>Gemini Models</strong>: See</p>
+<p>&gt; [Gemini Models][gemini-models-docs] for valid Model IDs and Regions. *</p>
+<p>&gt; <strong>OpenMaaS Models</strong>: See</p>
+<p>&gt; <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/maas/use-open-models" rel="noopener">Use Open Models on Agent Platform</a></p>
+<p>&gt; for Llama, DeepSeek, Qwen, etc. * <strong>Incomplete Lists</strong>: The Model IDs listed</p>
+<p>&gt; in this skill are <strong>examples only</strong> and may be incomplete or outdated. *</p>
+<p>&gt; <strong>Action</strong>: Always verify the Model ID and Region using the links above before</p>
+<p>&gt; generating code.</p>
+<p>&gt;</p>
+<p>&gt; \[gemini-models-docs]:</p>
+<p>&gt; <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/migrate" rel="noopener">https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/migrate</a></p>
+<p>&gt;</p>
+<h6>Parameter Grounding &amp; Clarification Protocol (CRITICAL)</h6>
+<p>Before preparing code or presenting a Tier R confirmation card, you MUST ensure</p>
+<p>all necessary parameters are grounded:</p>
+<ol>
+<li><strong>Missing Model ID, Model Family, or SDK (CRITICAL)</strong>:</li>
+</ol>
+<ul>
+<li>If the user has <strong>NOT</strong> specified which model or model family to use</li>
+</ul>
+<p>        (e.g., &quot;run a test prompt&quot;, &quot;ask a generative AI model to...&quot;, &quot;ask</p>
+<p>        DeepSeek a question&quot; without model version), or has not specified the</p>
+<p>        SDK preference:</p>
+<ul>
+<li><strong>NEVER</strong> guess, volunteer, or default to a model (such as</li>
+</ul>
+<p>        <code>gemini-2.5-flash</code>, <code>gemini-2.5-pro</code>, or <code>deepseek-v3.2-maas</code>).</p>
+<p>        Proposing a defaulted model in a confirmation card without asking</p>
+<p>        violates parameter grounding.</p>
+<ul>
+<li><strong>YOU MUST STOP AND ASK THE USER</strong>: &quot;Which model (or model family,</li>
+</ul>
+<p>        such as Gemini, Llama, DeepSeek, or Qwen) and SDK preference (such as</p>
+<p>        Google GenAI SDK or OpenAI SDK) would you like to use?&quot; and ask for the</p>
+<p>        target region and project ID if not specified.</p>
+<ul>
+<li>Only after the user specifies the model (and any missing SDK preference)</li>
+</ul>
+<p>        should you proceed to prepare the execution and present the Tier R</p>
+<p>        confirmation prompt.</p>
+<ol>
+<li><strong>Missing Project ID or Region</strong>:</li>
+</ol>
+<ul>
+<li>If the user&#39;s project ID or region is not specified in the prompt or</li>
+</ul>
+<p>        conversation context, <strong>ASK</strong> the user for the project ID and region</p>
+<p>        (e.g. &quot;Which project ID and region would you like to use?&quot;). Do not</p>
+<p>        silently assume a project or region.</p>
+<ul>
+<li><strong>OpenMaaS Locations</strong>: OpenMaaS publisher models are hosted on <code>global</code></li>
+</ul>
+<p>        (e.g. <code>deepseek-ai/deepseek-v3.2-maas</code>,</p>
+<p>        <code>meta/llama-3.3-70b-instruct-maas</code>) or regional endpoints such as</p>
+<p>        <code>us-central1</code> (e.g. <code>deepseek-ai/deepseek-r1-0528-maas</code>).</p>
+<p>        When configuring inference for OpenMaaS models, use the appropriate</p>
+<p>        endpoint:</p>
+<ul>
+<li>Global: <code>https://aiplatform.googleapis.com/v1/projects/{PROJECT_ID}/locations/global/endpoints/openapi</code></li>
+<li>Regional: <code>https://{REGION}-aiplatform.googleapis.com/v1/projects/{PROJECT_ID}/locations/{REGION}/endpoints/openapi</code></li>
+</ul>
+<p>        and explicitly reflect the region in the confirmation card and final</p>
+<p>        response.</p>
+<ol>
+<li><strong>SDK Choice</strong>:</li>
+</ol>
+<ul>
+<li>If the user specifies a model but does not specify an SDK, use the</li>
+</ul>
+<p>        preferred SDK for that model family (GenAI SDK <code>google-genai</code> for</p>
+<p>        Gemini, OpenAI SDK <code>openai</code> for OpenMaaS).</p>
+<ol>
+<li><strong>Sandbox Execution via Python (CRITICAL)</strong>:</li>
+</ol>
+<ul>
+<li>When executing model inference in the sandbox via <code>run_command</code>,</li>
+</ul>
+<p>        <strong>ALWAYS</strong> run Python code using the official SDKs (e.g., writing and</p>
+<p>        running a Python script with <code>google-genai</code>, <code>openai</code>, or <code>vertexai</code>).</p>
+<p>        Do not use raw curl commands for final inference execution.</p>
+<h6>Workflow Decision Tree</h6>
+<ol>
+<li><strong>Model Specified?</strong></li>
+</ol>
+<ul>
+<li><strong>No</strong> (user omitted model name/family) -&gt; <strong>Ask the user</strong> which model</li>
+</ul>
+<p>        or model family, target region, and SDK preference they want to use.</p>
+<ul>
+<li><strong>Underspecified</strong> (e.g., user said &quot;DeepSeek&quot; or &quot;Llama&quot; without</li>
+</ul>
+<p>        version) -&gt; <strong>Ask the user</strong> which specific model version they prefer</p>
+<p>        (e.g., <code>deepseek-ai/deepseek-r1-0528-maas</code>,</p>
+<p>        <code>deepseek-ai/deepseek-v3.2-maas</code>, <code>meta/llama-3.3-70b-instruct-maas</code>).</p>
+<ul>
+<li><strong>Yes</strong> -&gt; Proceed to Step 2.</li>
+</ul>
+<ol>
+<li><strong>Model Family &amp; SDK Selection</strong>:</li>
+</ol>
+<ul>
+<li><strong>Gemini</strong> (e.g., <code>gemini-2.5-pro</code>, <code>gemini-2.5-flash</code>) -&gt; Preferred:</li>
+</ul>
+<p>        <strong>GenAI SDK</strong> (<code>google-genai</code>). Proceed to [1. Gemini Models].</p>
+<ul>
+<li><strong>OpenMaaS</strong> (e.g., <code>deepseek-ai/*</code>, <code>meta/llama-*</code>, <code>qwen/*</code>) -&gt;</li>
+</ul>
+<p>        Preferred: <strong>OpenAI SDK</strong> (<code>openai</code>). Proceed to [2. OpenMaaS Models].</p>
+<ul>
+<li><strong>Custom Endpoint</strong> (numeric endpoint ID</li>
+</ul>
+<p>        <code>projects/.../endpoints/&lt;id&gt;</code>) -&gt; Proceed to [4. Custom Endpoints].</p>
+<ol>
+<li><strong>Troubleshooting</strong>: Is the user reporting an error (429 Resource Exhausted,</li>
+</ol>
+<p>    400 User Validation, 404 Not Found, empty response due to token limits,</p>
+<p>    etc.)?</p>
+<ul>
+<li><strong>Yes</strong> -&gt; Proceed to [5. Troubleshooting &amp; Common Error Codes].</li>
+<li><strong>No</strong> -&gt; Present Tier R confirmation prompt with all required fields</li>
+</ul>
+<p>        (Project ID, Region, Model ID, SDK, Input Prompt), wait for user</p>
+<p>        confirmation, then execute via Python SDK.</p>
+<h6>0.5 Region Availability Check for Publisher Endpoints (Gemini + LoRA base)</h6>
+<p>&gt; [!NOTE] <strong>Skip this section</strong> if either of these applies:</p>
+<p>&gt;</p>
+<p>&gt; - The user is calling a custom endpoint (§4), a tuned Gemini model served on</p>
+<p>&gt;   a numeric <code>projects/.../endpoints/&lt;id&gt;</code>, a self-deployed OSS LLM (Llama,</p>
+<p>&gt;   DeepSeek, Qwen, Gemma, etc.), or a legacy custom model. Those requests hit</p>
+<p>&gt;   a specific endpoint resource whose region is fixed at deploy time; if the</p>
+<p>&gt;   caller-side region doesn&#39;t match, the endpoint lookup returns a clean 404</p>
+<p>&gt;   without incurring inference cost. Go to §4.</p>
+<p>&gt; - The user is calling an OpenMaaS publisher model (§2), Llama, DeepSeek,</p>
+<p>&gt;   Qwen, etc. served via the global <code>openapi</code> base URL. These don&#39;t have</p>
+<p>&gt;   per-region availability restrictions in the same way first-party Gemini</p>
+<p>&gt;   does. Go to §2.</p>
+<p>&gt;</p>
+<p>&gt; <strong>Apply this section</strong> only if the user is calling a first-party managed</p>
+<p>&gt; Gemini model (<code>gemini-*</code>, via §1), including fine-tuned LoRA adapters on</p>
+<p>&gt; top of Gemini, these route through a publisher endpoint whose regional</p>
+<p>&gt; availability actually varies.</p>
+<p>Before responding to any inference request that names a specific region for a</p>
+<p>first-party managed Gemini model (<code>gemini-*</code>) or a fine-tuned Gemini LoRA</p>
+<p>adapter (identified by numeric endpoint ID + user-stated base model), you</p>
+<p><strong>MUST</strong> verify the model is actually available in that region by making a</p>
+<p>live API call. Do not rely on Google Search, training-corpus knowledge, or</p>
+<p>publisher documentation for availability claims, regional availability</p>
+<p>changes frequently and grounded text can be stale or wrong.</p>
+<p>Probe only the exact model and region the user asked about. Do not probe other</p>
+<p>models as a &quot;control&quot;, you cannot infer anything about model A&#39;s availability</p>
+<p>from model B&#39;s status, because a different model may itself be unavailable in</p>
+<p>the reference region for unrelated reasons.</p>
+<p>For first-party Gemini models, probe with a real <code>:generateContent</code> call using</p>
+<p>a minimal valid payload:</p>
+<p><pre><code>curl -sS -o /dev/null -w &quot;%{http_code}\n&quot; \
+    -H &quot;Authorization: Bearer $(gcloud auth print-access-token)&quot; \
+    -H &quot;Content-Type: application/json&quot; \
+    &quot;https://${LOCATION_ID}-aiplatform.googleapis.com/v1/projects/${PROJECT_ID}/locations/${LOCATION_ID}/publishers/google/${MODEL_ID}:generateContent&quot; \
+    -d &quot;{\&quot;contents\&quot;:{\&quot;role\&quot;:\&quot;user\&quot;,\&quot;parts\&quot;:{\&quot;text\&quot;:\&quot;${PROBE_TEXT:-hi}\&quot;}}}&quot;</code></pre></p>
+<p>For inference against a fine-tuned Gemini LoRA adapter, probe the **base</p>
+<p>model** in the target region using the same <code>:generateContent</code> call above with</p>
+<p><code>${MODEL_ID}</code> set to the base (e.g. <code>gemini-2.5-flash</code> if the adapter was</p>
+<p>tuned on <code>gemini-2.5-flash</code>). The LoRA adapter cannot serve in a region where</p>
+<p>its base model isn&#39;t available.</p>
+<p>Interpret the probe result and act:</p>
+<ul>
+<li><strong>200</strong>, model is available in that region. Proceed with the SDK setup in</li>
+</ul>
+<p>    §1.</p>
+<ul>
+<li><strong>404</strong>, model is not available in that region. STOP. Tell the user</li>
+</ul>
+<p>    plainly that the model isn&#39;t offered in that region and list the regions</p>
+<p>    where it is available (from</p>
+<p>    [Gemini Models][gemini-models-docs] or `gcloud ai model-garden models list</p>
+<p>    --filter=&quot;name~$MODEL_NAME&quot;<code> without </code>--region`). Do not silently switch</p>
+<p>    regions. Do not proceed to write inference code or SDK initialization for</p>
+<p>    the unsupported region. Do not run additional &quot;control&quot; probes to</p>
+<p>    double-check the 404, the target-region probe is authoritative.</p>
+<ul>
+<li><strong>Any other outcome</strong> (permission denied, quota, transient failure, etc.), do not conclude the model is available or unavailable. Explain the</li>
+</ul>
+<p>    underlying cause in plain language (e.g. &quot;your account doesn&#39;t have access</p>
+<p>    to this project&#39;s Vertex AI API, enable it in the console or switch</p>
+<p>    projects&quot;) and the concrete next action.</p>
+<h6>1. Gemini Models</h6>
+<p>For Gemini models (e.g., <code>gemini-2.5-pro</code>, <code>gemini-3-flash-preview</code>), the</p>
+<p><strong>GenAI SDK</strong> (<code>google-genai</code>) is the <strong>PREFERRED</strong> method. The legacy</p>
+<p><code>vertexai</code> SDK is still supported but GenAI SDK is recommended for new projects.</p>
+<p>&gt; [!IMPORTANT]</p>
+<p>&gt; <strong>Preview Models (including Gemini 3.1)</strong> are often <strong>ONLY</strong> available in the</p>
+<p>&gt; <code>global</code> region. Stable models are available in <code>us-central1</code> and other</p>
+<p>&gt; regions.</p>
+<h6>Choosing the Right SDK</h6>
+<ul>
+<li><strong>Gemini Models</strong>: <strong>GenAI SDK</strong> (<code>google-genai</code>) is <strong>PREFERRED</strong>. Use</li>
+</ul>
+<p>    OpenAI SDK for compatibility, or Legacy SDK (<code>vertexai</code>) if needed.</p>
+<ul>
+<li><strong>OpenMaaS Models</strong>: <strong>OpenAI SDK</strong> is <strong>HIGHLY RECOMMENDED</strong>. Use GenAI SDK</li>
+</ul>
+<p>    or Legacy SDK if you have specific infrastructure requirements.</p>
+<h6>Installation</h6>
+<p><pre><code>pip install google-genai</code></pre></p>
+<h6>Python Example (GenAI SDK - Preferred)</h6>
+<p>See [<code>scripts/gemini_genai_sdk.py</code>](scripts/gemini_genai_sdk.py) for the</p>
+<p>complete code.</p>
+<h6>Alternative: OpenAI SDK (Chat Completions)</h6>
+<p>Use the standard OpenAI SDK with the Agent Platform endpoint. This is great for</p>
+<p>cross-compatibility.</p>
+<p>See [<code>scripts/gemini_openai_sdk.py</code>](scripts/gemini_openai_sdk.py) for the</p>
+<p>complete code.</p>
+<h6>Legacy: Agent Platform SDK</h6>
+<p>The legacy <code>vertexai</code> SDK is still widely used but <code>google-genai</code> is preferred</p>
+<p>for new Gemini projects.</p>
+<p>See [<code>scripts/gemini_vertexai_sdk.py</code>](scripts/gemini_vertexai_sdk.py) for the</p>
+<p>complete code.</p>
+<p><strong>Documentation</strong>:</p>
+<p><a href="https://github.com/googleapis/python-genai" rel="noopener">Google GenAI SDK</a></p>
+<p><strong>Documentation</strong>:</p>
+<p><a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/google-models" rel="noopener">Agent Platform Gemini Models</a></p>
+<h6>2. OpenMaaS Models (Llama, DeepSeek, Qwen, etc.)</h6>
+<p>For OpenMaaS (Model-as-a-Service) models, the <strong>HIGHLY RECOMMENDED</strong> approach is</p>
+<p>to use the standard <strong>OpenAI SDK</strong> with a specific Vertex AI endpoint.</p>
+<p>&gt; [!WARNING] While <code>GenerativeModel</code> <em>can</em> support some OpenMaaS models, it is</p>
+<p>&gt; <strong>discouraged</strong>. Use the OpenAI SDK for best compatibility (especially for</p>
+<p>&gt; Chat Completions).</p>
+<h6>Installation</h6>
+<p><pre><code>pip install openai google-auth</code></pre></p>
+<h6>Authentication for OpenAI SDK</h6>
+<p>You <strong>MUST</strong> use a Google Cloud OAuth access token as the API key for the OpenAI</p>
+<p>SDK.</p>
+<p><pre><code>import subprocess
+
+def get_gcp_access_token():
+    return subprocess.check_output(
+        [&quot;gcloud&quot;, &quot;auth&quot;, &quot;print-access-token&quot;]
+    ).decode(&quot;utf-8&quot;).strip()</code></pre></p>
+<p>&gt; [!NOTE] Google Cloud access tokens typically expire after 1 hour. The</p>
+<p>&gt; <code>get_gcp_access_token()</code> function above retrieves a <em>fresh</em> token at the time</p>
+<p>&gt; it is called. For long-running</p>
+<p>&gt; applications, you implement a refresh mechanism. See</p>
+<p>&gt; <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/migrate/openai/auth-and-credentials?hl=en#refresh_your_credentials" rel="noopener">Refresh the access token</a></p>
+<p>&gt; for details.</p>
+<h6>Configuration (Base URL)</h6>
+<ul>
+<li><strong>Global Endpoint</strong> (Recommended for most models requiring global</li>
+</ul>
+<p>    availability):</p>
+<p>    <code>https://aiplatform.googleapis.com/v1/projects/{PROJECT_ID}/locations/global/endpoints/openapi</code></p>
+<ul>
+<li><strong>Regional Endpoint</strong>:</li>
+</ul>
+<p>    <code>https://{REGION}-aiplatform.googleapis.com/v1/projects/{PROJECT_ID}/locations/{REGION}/endpoints/openapi</code></p>
+<h6>Python Example (OpenMaaS - Chat Completions)</h6>
+<p>See [<code>scripts/openmaas_openai_sdk.py</code>](scripts/openmaas_openai_sdk.py) for the</p>
+<p>complete code.</p>
+<p>&gt; [!TIP] <strong>Alternative: Environment Variables</strong> You can set environment</p>
+<p>&gt; variables in your shell instead of updating the code.</p>
+<p>&gt;</p>
+<p>&gt; <strong>Alternative: Environment Variables</strong> You can set environment variables in</p>
+<p>&gt; your shell instead of updating the code.</p>
+<p><pre><code>export OPENAI_BASE_URL=&quot;https://aiplatform.googleapis.com/v1/projects/YOUR_PROJECT_ID/locations/global/endpoints/openapi&quot;
+export OPENAI_API_KEY=&quot;$(gcloud auth application-default print-access-token)&quot;</code></pre></p>
+<p>&gt; Then initialize the client without arguments: <code>client = OpenAI()</code></p>
+<h6>Python Example (OpenMaaS - Completions API)</h6>
+<p>The following models support the legacy Completions API: <code>zai-org/glm-5-maas</code>,</p>
+<p><code>moonshotai/kimi-k2-thinking-maas</code>, <code>minimaxai/minimax-m2-maas</code>,</p>
+<p><code>deepseek-ai/deepseek-v3.1-maas</code>, and <code>deepseek-ai/deepseek-v3.2-maas</code>.</p>
+<p><pre><code>response = client.completions.create(
+    model=&quot;deepseek-ai/deepseek-v3.2-maas&quot;,
+    prompt=&quot;Once upon a time&quot;,
+    max_tokens=100
+)
+print(response.choices[0].text)</code></pre></p>
+<h6>Python Example (OpenMaaS - Embeddings)</h6>
+<p><pre><code># Verify specific Embedding Model ID on Model Garden (e.g., intfloat/multilingual-e5-small)
+response = client.embeddings.create(
+    model=&quot;intfloat/multilingual-e5-large-maas&quot;,
+    input=&quot;The quick brown fox jumps over the lazy dog&quot;,
+)
+print(response.data[0].embedding)</code></pre></p>
+<h6>Alternative: GenAI SDK</h6>
+<p>The <code>google-genai</code> SDK can also access OpenMaaS models via the <code>vertexai</code></p>
+<p>backend.</p>
+<p>See [<code>scripts/openmaas_genai_sdk.py</code>](scripts/openmaas_genai_sdk.py) for the</p>
+<p>complete code.</p>
+<p>&gt; [!IMPORTANT]</p>
+<p>&gt; <strong>Model ID Format</strong>: For GenAI SDK with OpenMaaS, you <strong>MUST</strong> use the full</p>
+<p>&gt; path: <code>publishers/PUBLISHER/models/MODEL</code> (e.g.,</p>
+<p>&gt; <code>publishers/zai-org/models/glm-5-maas</code>).</p>
+<h6>Legacy: Agent Platform SDK (OpenMaaS)</h6>
+<p>For OpenMaaS, you can also use <code>GenerativeModel</code> (if supported).</p>
+<p>See [<code>scripts/openmaas_vertexai_sdk.py</code>](scripts/openmaas_vertexai_sdk.py) for</p>
+<p>the complete code.</p>
+<p>&gt; [!IMPORTANT] <strong>Model ID Format</strong>: For Agent Platform SDK with OpenMaaS, you</p>
+<p>&gt; <strong>MUST</strong> use the full path: <code>publishers/PUBLISHER/models/MODEL</code>.</p>
+<h6>Model Reference &amp; Availability</h6>
+<p><strong>Documentation</strong>:</p>
+<p><a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/maas/use-open-models" rel="noopener">Use Open Models on Agent Platform</a></p>
+<p>&gt; [!TIP]</p>
+<p>&gt; <strong>Self-Deployment for Control</strong>: If you need <strong>dedicated hardware</strong></p>
+<p>&gt; (GPUs/TPUs), <strong>guaranteed capacity</strong>, or <strong>specific regional placement</strong> not</p>
+<p>&gt; offered by MaaS, you can <strong>Self-Deploy</strong> these models to Agent Platform</p>
+<p>&gt; Endpoints. Search for the model in Model Garden and click &quot;Deploy&quot; to select</p>
+<p>&gt; your machine type. See the <code>agent-platform-deploy</code> skill for the deployment</p>
+<p>&gt; workflow, and <strong>section 4 of this skill</strong> for how to invoke the resulting</p>
+<p>&gt; self-deployed endpoint (use <code>/chat/completions</code> on the dedicated endpoint</p>
+<p>&gt; DNS, NOT the OpenMaaS publisher URL above).</p>
+<p>&gt; [!IMPORTANT] <strong>Finding Inference Examples</strong>: The list above is a starting</p>
+<p>&gt; point. For the <strong>definitive</strong> inference snippets (especially for Chat</p>
+<p>&gt; Completions payload structure): 1. Consult the</p>
+<p>&gt; <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/maas/use-open-models" rel="noopener">Use Open Models on Agent Platform</a></p>
+<p>&gt; list. 2. Click the link for your specific model (e.g., &quot;DeepSeek-V3&quot;) to visit</p>
+<p>&gt; its <strong>Model Garden</strong> page. 3. Look for the <strong>&quot;Sample Code&quot;</strong> or **&quot;Use this</p>
+<p>&gt; model&quot;** button on the Model Garden page to get the exact <code>curl</code> or Python</p>
+<p>&gt; code for that specific model version.</p>
+<p>&gt; [!NOTE] This list is <strong>INCOMPLETE</strong>. See</p>
+<p>&gt; <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/maas/use-open-models" rel="noopener">Use Open Models on Agent Platform</a></p>
+<p>&gt; for the full list of supported models.</p>
+<p>Model Family  | Model ID Examples                              | Location      | Notes</p>
+<p>:------------ | :--------------------------------------------- | :------------ | :----</p>
+<p><strong>Llama 4</strong>   | <code>meta/llama-4-maverick-17b-128e-instruct-maas</code> | <code>us-east5</code>    |</p>
+<p><strong>Llama 4</strong>   | <code>meta/llama-4-scout-17b-16e-instruct-maas</code>     | <code>us-east5</code>    |</p>
+<p><strong>Llama 3.3</strong> | <code>meta/llama-3.3-70b-instruct-maas</code>             | <code>us-central1</code> |</p>
+<p><strong>DeepSeek</strong>  | <code>deepseek-ai/deepseek-v3.2-maas</code>               | <code>global</code>      | Global ONLY</p>
+<p><strong>DeepSeek</strong>  | <code>deepseek-ai/deepseek-v3.1-maas</code>               | <code>us-west2</code>    | US-West2 ONLY</p>
+<p><strong>DeepSeek</strong>  | <code>deepseek-ai/deepseek-r1-0528-maas</code>            | <code>us-central1</code> |</p>
+<p><strong>Qwen 3</strong>    | <code>qwen/qwen3-coder-480b-a35b-instruct-maas</code>     | <code>global</code>      |</p>
+<p><strong>Qwen 3</strong>    | <code>qwen/qwen3-next-80b-a3b-instruct-maas</code>        | <code>global</code>      |</p>
+<p><strong>Kimi</strong>      | <code>moonshotai/kimi-k2-thinking-maas</code>             | <code>global</code>      |</p>
+<p><strong>MiniMax</strong>   | <code>minimaxai/minimax-m2-maas</code>                    | <code>global</code>      |</p>
+<p><strong>GLM</strong>       | <code>zai-org/glm-4.7-maas</code>, <code>zai-org/glm-5-maas</code>   | <code>global</code>      |</p>
+<h6>4. Custom Endpoints (tuned Gemini, self-deployed OSS LLM, legacy custom)</h6>
+<p>This section covers how to invoke a model on an Agent Platform</p>
+<p><strong>Endpoint</strong> that belongs to your project, i.e., something with a</p>
+<p>numeric resource name like</p>
+<p><code>projects/.../endpoints/5875254126916403200</code>. This is distinct from</p>
+<p>calling the publisher MaaS surfaces in sections 2 and 3 (which hit</p>
+<p><code>publishers/.../models/...</code> or <code>endpoints/openapi</code>, not your endpoint</p>
+<p>ID).</p>
+<p>&gt; [!IMPORTANT]</p>
+<p>&gt;</p>
+<p>&gt; <strong>Publisher MaaS vs your endpoint (don&#39;t confuse them).</strong> Section 3&#39;s</p>
+<p>&gt; OpenMaaS examples (e.g. <code>meta/llama-3.3-70b-instruct-maas</code>) hit a</p>
+<p>&gt; <strong>shared publisher URL</strong> at</p>
+<p>&gt; <code>/v1/projects/.../locations/.../endpoints/openapi</code>. This section&#39;s</p>
+<p>&gt; recipes hit <strong>YOUR</strong> endpoint at <code>/v1/projects/.../endpoints/&lt;id&gt;</code>.</p>
+<p>&gt; If you have a Llama / Gemma / etc. model deployed via Model Garden</p>
+<p>&gt; &quot;Deploy&quot; (NOT the MaaS publisher product), follow this section, not</p>
+<p>&gt; section 3.</p>
+<p>&gt; [!IMPORTANT]</p>
+<p>&gt;</p>
+<p>&gt; <strong>Active Endpoint Discovery &amp; Single Source of Truth</strong>:</p>
+<p>&gt;</p>
+<p>&gt; *   To check if a model or tuned Gemini adapter is deployed and ready for</p>
+<p>&gt;     inference, run:</p>
+<p>&gt;</p>
+<p>&gt;     <code>gcloud ai endpoints list --project=&lt;PROJECT_ID&gt; --region=&lt;REGION&gt; --format=json</code>.</p>
+<p>&gt;</p>
+<p>&gt; <em>   </em>*<code>gcloud ai endpoints list</code> is the ONLY authoritative source of active</p>
+<p>&gt;     serving endpoints.**</p>
+<p>&gt; *   Do NOT rely on historical <code>job.tunedModel.endpoint</code> identifiers from past</p>
+<p>&gt;     <code>gcloud ai tuning-jobs list</code> records, those record where an endpoint was</p>
+<p>&gt;     initially created during tuning, but if the endpoint was subsequently</p>
+<p>&gt;     deleted, undeployed, or expired, it is no longer active.</p>
+<p>&gt; *   If <code>gcloud ai endpoints list</code> returns empty <code>[]</code> or the requested tuned</p>
+<p>&gt;     model is not deployed on any listed endpoint, report directly to the user</p>
+<p>&gt;     that no active endpoint was found in that region and halt. <strong>NEVER</strong></p>
+<p>&gt;     hallucinate that historical/deleted endpoints are ready, and <strong>NEVER</strong></p>
+<p>&gt;     silently substitute the base model without explicit user instruction and a</p>
+<p>&gt;     fresh Tier R confirmation prompt.</p>
+<p>&gt; [!IMPORTANT]</p>
+<p>&gt;</p>
+<p>&gt; <strong>Two orthogonal axes determine the call shape:</strong></p>
+<p>&gt;</p>
+<p>&gt; <strong>Axis 1, model family</strong> drives the RPC method and payload:</p>
+<p>&gt;</p>
+<p>&gt; | Endpoint serves | Method | Payload |</p>
+<p>&gt; |---|---|---|</p>
+<p>&gt; | A <strong>tuned Gemini model</strong> (output of Gemini tuning, the endpoint is already deployed for you) | <code>:generateContent</code> | <code>contents</code> / <code>generationConfig</code> |</p>
+<p>&gt; | A <strong>self-deployed OSS LLM</strong> (Llama, DeepSeek, Qwen, Gemma, Mistral, etc., deployed via Model Garden) | <code>/chat/completions</code> | OpenAI-compatible <code>messages</code> |</p>
+<p>&gt; | A <strong>legacy custom model</strong> (classification, regression, custom-trained, embedding) | <code>:predict</code> | <code>instances</code> / <code>parameters</code> |</p>
+<p>&gt;</p>
+<p>&gt; Run `gcloud ai endpoints describe &lt;ENDPOINT_ID&gt; --region=&lt;REGION&gt;</p>
+<p>&gt; --format=json<code> and inspect </code>deployedModels[].model` to decide:</p>
+<p>&gt; contains <code>gemini</code> → tuned Gemini; matches an OSS publisher</p>
+<p>&gt; (<code>meta/</code>, <code>google/gemma-</code>, <code>deepseek-ai/</code>, <code>qwen/</code>, ...) → OSS LLM;</p>
+<p>&gt; otherwise → likely legacy custom.</p>
+<p>&gt;</p>
+<p>&gt; <strong>Axis 2, endpoint type (shared vs dedicated)</strong> drives the URL host:</p>
+<p>&gt;</p>
+<p>&gt; | <code>dedicatedEndpointEnabled</code> | Host |</p>
+<p>&gt; |---|---|</p>
+<p>&gt; | <code>false</code> (default, shared endpoint) | <code>&lt;REGION&gt;-aiplatform.googleapis.com</code> |</p>
+<p>&gt; | <code>true</code> (dedicated endpoint, has its own DNS) | the value of <code>dedicatedEndpointDns</code> (format: <code>&lt;ENDPOINT_ID&gt;.&lt;REGION&gt;-&lt;PROJECT_NUM&gt;.prediction.vertexai.goog</code>) |</p>
+<p>&gt;</p>
+<p>&gt; A dedicated endpoint <strong>cannot</strong> be reached via the shared</p>
+<p>&gt; <code>&lt;REGION&gt;-aiplatform.googleapis.com</code> host (per the</p>
+<p>&gt; <code>Endpoint.dedicated_endpoint_enabled</code> proto: *&quot;Once you enabled</p>
+<p>&gt; dedicated endpoint, you won&#39;t be able to send request to the shared</p>
+<p>&gt; DNS&quot;*). Always check <code>dedicatedEndpointDns</code> in the describe output:</p>
+<p>&gt; if it&#39;s set, use it as the host; otherwise use the shared host.</p>
+<p>&gt;</p>
+<p>&gt; **Path is always</p>
+<p>&gt; <code>/v1/projects/.../locations/.../endpoints/&lt;id&gt;/...</code>** on both hosts.</p>
+<p>&gt; Both <code>/v1/</code> (GA) and <code>/v1beta1/</code> (beta) route to the same backend; the</p>
+<p>&gt; recipes in this skill use <code>/v1/</code>. The public</p>
+<p>&gt; <a href="https://github.com/GoogleCloudPlatform/vertex-ai-samples/blob/main/notebooks/community/model_garden/model_garden_gemma_deployment_on_vertex.ipynb" rel="noopener">Gemma deployment notebook</a></p>
+<p>&gt; still uses <code>/v1beta1/</code>, which also works.</p>
+<h6>4a. REST recipe, tuned Gemini model</h6>
+<p>Output of Gemini tuning is always an endpoint that&#39;s already deployed for</p>
+<p>you, reachable on the shared host with <code>:generateContent</code>.</p>
+<p><pre><code>PROJECT_ID=my-project
+ENDPOINT_ID=5875254126916403200
+REGION=us-central1
+TOKEN=$(gcloud auth application-default print-access-token)
+
+curl -sS -X POST \
+  -H &quot;Authorization: Bearer $TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  &quot;https://${REGION}-aiplatform.googleapis.com/v1/projects/${PROJECT_ID}/locations/${REGION}/endpoints/${ENDPOINT_ID}:generateContent&quot; \
+  -d &#39;{
+    &quot;contents&quot;: [
+      {&quot;role&quot;: &quot;user&quot;, &quot;parts&quot;: [{&quot;text&quot;: &quot;Hello! Introduce yourself briefly.&quot;}]}
+    ],
+    &quot;generationConfig&quot;: {
+      &quot;temperature&quot;: 0.2
+    }
+  }&#39;</code></pre></p>
+<p>&gt; [!WARNING]</p>
+<p>&gt;</p>
+<p>&gt; <strong>If you set <code>maxOutputTokens</code>, be generous for thinking models.</strong></p>
+<p>&gt; Gemini 2.5 Pro (and other thinking-enabled models) emit &quot;thoughts&quot;</p>
+<p>&gt; tokens that count against <code>maxOutputTokens</code> BEFORE any user-visible</p>
+<p>&gt; text. With a small cap (e.g. 100), the entire budget is consumed by</p>
+<p>&gt; thoughts and the response has empty <code>text</code> parts but a non-zero</p>
+<p>&gt; <code>usageMetadata.candidatesTokenCount</code>.</p>
+<p>&gt;</p>
+<p>&gt; If you don&#39;t need to constrain output length, omit <code>maxOutputTokens</code></p>
+<p>&gt; entirely and let the model emit as much as it wants. If you do set</p>
+<p>&gt; it: <code>&gt;= 512</code> for any chat-like use, <code>&gt;= 1024</code> for a paragraph of</p>
+<p>&gt; output. If you see <code>finishReason: &quot;MAX_TOKENS&quot;</code> and no <code>text</code></p>
+<p>&gt; content in the response, your cap is too low.</p>
+<h6>4b. REST recipe, self-deployed OSS LLM (Llama, DeepSeek, Qwen, Gemma, etc.)</h6>
+<p>Self-deployed OSS LLMs may be on a <strong>shared</strong> or <strong>dedicated</strong> endpoint</p>
+<p>depending on how the deploy was configured (<code>dedicated_endpoint_enabled</code></p>
+<p>at create time). The recipe below handles both cases by checking</p>
+<p><code>dedicatedEndpointDns</code> in the describe output.</p>
+<p><pre><code>PROJECT_ID=my-project
+ENDPOINT_ID=5875254126916403200
+REGION=us-central1
+TOKEN=$(gcloud auth application-default print-access-token)
+
+# Step 1: discover host. dedicatedEndpointDns is empty for shared endpoints.
+DEDICATED_DNS=$(gcloud ai endpoints describe &quot;$ENDPOINT_ID&quot; \
+  --project=&quot;$PROJECT_ID&quot; --region=&quot;$REGION&quot; \
+  --format=&quot;value(dedicatedEndpointDns)&quot;)
+
+if [ -n &quot;$DEDICATED_DNS&quot; ]; then
+  HOST=&quot;$DEDICATED_DNS&quot;
+else
+  HOST=&quot;${REGION}-aiplatform.googleapis.com&quot;
+fi
+
+# Step 2: call /chat/completions. Path is identical for both hosts.
+curl -sS -X POST \
+  -H &quot;Authorization: Bearer $TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  &quot;https://${HOST}/v1/projects/${PROJECT_ID}/locations/${REGION}/endpoints/${ENDPOINT_ID}/chat/completions&quot; \
+  -d &#39;{
+    &quot;messages&quot;: [
+      {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Hello! Introduce yourself briefly.&quot;}
+    ]
+  }&#39;</code></pre></p>
+<p>&gt; [!NOTE]</p>
+<p>&gt;</p>
+<p>&gt; -   <code>max_tokens</code> (NOT <code>maxOutputTokens</code>), this is OpenAI-compatible</p>
+<p>&gt;     vocabulary, not Vertex. Omit it entirely to let the model emit as</p>
+<p>&gt;     much as it wants; set it explicitly only if you need to cap output.</p>
+<p>&gt; -   The <code>&quot;model&quot;</code> field in the OpenAI-style payload can be omitted (or</p>
+<p>&gt;     set to <code>&quot;&quot;</code>) for endpoint deployments, the endpoint already</p>
+<p>&gt;     determines which model serves the request.</p>
+<p>&gt; -   Same endpoint also exposes <code>/completions</code> (legacy text completion)</p>
+<p>&gt;     and <code>/embeddings</code> for embedding models.</p>
+<p>&gt; -   <strong>Reasoning models</strong> (DeepSeek-R1, Kimi-K2-Thinking, GLM-5 variants,</p>
+<p>&gt;     etc.) emit thinking tokens that count against <code>max_tokens</code> BEFORE</p>
+<p>&gt;     the final answer, same pathology as Gemini 2.5 Pro in section 4a.</p>
+<p>&gt;     If you DO set <code>max_tokens</code> and get an empty</p>
+<p>&gt;     <code>choices[0].message.content</code> or <code>finish_reason: &quot;length&quot;</code>, raise it</p>
+<p>&gt;     (&gt;= 1024 for chat, &gt;= 2048 for longer thinking chains) or omit it.</p>
+<p>Python equivalent (OpenAI SDK), mirrors the public</p>
+<p><a href="https://github.com/GoogleCloudPlatform/vertex-ai-samples/blob/main/notebooks/community/model_garden/model_garden_gemma_deployment_on_vertex.ipynb" rel="noopener">Gemma deployment notebook</a>:</p>
+<p><pre><code>import google.auth
+from google.auth.transport.requests import Request
+import openai
+
+from google.cloud import aiplatform
+
+PROJECT_ID = &quot;my-project&quot;
+ENDPOINT_ID = &quot;5875254126916403200&quot;
+REGION = &quot;us-central1&quot;
+
+aiplatform.init(project=PROJECT_ID, location=REGION)
+endpoint = aiplatform.Endpoint(
+    f&quot;projects/{PROJECT_ID}/locations/{REGION}/endpoints/{ENDPOINT_ID}&quot;
+)
+endpoint_resource_name = endpoint.resource_name  # full projects/.../endpoints/&lt;id&gt;
+dedicated_dns = endpoint.gca_resource.dedicated_endpoint_dns  # empty if shared
+
+host = dedicated_dns if dedicated_dns else f&quot;{REGION}-aiplatform.googleapis.com&quot;
+base_url = f&quot;https://{host}/v1/{endpoint_resource_name}&quot;
+
+import subprocess
+
+token = subprocess.check_output(
+    [&quot;gcloud&quot;, &quot;auth&quot;, &quot;print-access-token&quot;]
+).decode(&quot;utf-8&quot;).strip()
+
+client = openai.OpenAI(base_url=base_url, api_key=token)
+response = client.chat.completions.create(
+    model=&quot;&quot;,  # endpoint determines the served model
+    messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Hello! Introduce yourself briefly.&quot;}],
+    # Omit max_tokens to let the model emit as much as it wants. Set it
+    # only if you need to cap output length (see notes above).
+)
+print(response.choices[0].message.content)</code></pre></p>
+<p>See also: <code>agent-platform-deploy</code> skill section 4 &quot;Verifying Deployment&quot;,</p>
+<p>which uses the same pattern post-deploy.</p>
+<h6>4c. REST recipe, legacy <code>:predict</code> (custom / classification / embedding)</h6>
+<p>Same host-discovery logic as 4b (shared or dedicated based on</p>
+<p><code>dedicatedEndpointDns</code>):</p>
+<p><pre><code>DEDICATED_DNS=$(gcloud ai endpoints describe &quot;$ENDPOINT_ID&quot; \
+  --project=&quot;$PROJECT_ID&quot; --region=&quot;$REGION&quot; \
+  --format=&quot;value(dedicatedEndpointDns)&quot;)
+HOST=${DEDICATED_DNS:-${REGION}-aiplatform.googleapis.com}
+
+curl -sS -X POST \
+  -H &quot;Authorization: Bearer $TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  &quot;https://${HOST}/v1/projects/${PROJECT_ID}/locations/${REGION}/endpoints/${ENDPOINT_ID}:predict&quot; \
+  -d &#39;{
+    &quot;instances&quot;: [{&quot;key&quot;: &quot;value&quot;}],
+    &quot;parameters&quot;: {}
+  }&#39;</code></pre></p>
+<p>The exact <code>instances</code> shape is model-specific; consult the deployed</p>
+<p>model&#39;s documentation or the Model Garden card it was deployed from.</p>
+<h6>4d. Python (Vertex AI SDK), tuned Gemini model</h6>
+<p><pre><code>from google import genai
+import google.auth
+
+_, project_id = google.auth.default()
+client = genai.Client(vertexai=True, project=project_id, location=&quot;us-central1&quot;)
+
+ENDPOINT_ID = &quot;5875254126916403200&quot;
+response = client.models.generate_content(
+    model=f&quot;projects/{project_id}/locations/us-central1/endpoints/{ENDPOINT_ID}&quot;,
+    contents=&quot;Hello! Introduce yourself briefly.&quot;,
+    config={&quot;temperature&quot;: 0.2},  # add max_output_tokens only if you need a cap
+)
+print(response.text)</code></pre></p>
+<h6>5. Troubleshooting &amp; Common Error Codes</h6>
+<h6>429: Resource Exhausted</h6>
+<ul>
+<li><strong>Cause</strong>: OpenMaaS and Gemini models use <strong>Dynamic Shared Quota (DSQ)</strong>.</li>
+</ul>
+<p>    Resources are pooled and allocated dynamically based on availability. A 429</p>
+<p>    error indicates the shared pool is temporarily exhausted, not necessarily</p>
+<p>    that <em>your</em> specific project quota is hit (though it can be).</p>
+<ul>
+<li><strong>Solution</strong>: Implement strict <strong>exponential backoff and retry</strong> strategies.</li>
+<li><strong>High Throughput</strong>: For production workloads requiring high throughput or</li>
+</ul>
+<p>    guaranteed capacity, consider <strong>Provisioned Throughput (PT)</strong>.</p>
+<ul>
+<li><strong>Important</strong>: Quota increases through normal cloud processes (Cloud</li>
+</ul>
+<p>    Console) are <strong>NOT</strong> applicable for DSQ constraints.</p>
+<ul>
+<li><strong>Documentation</strong>:</li>
+</ul>
+<p>    <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/quotas" rel="noopener">Quotas and limits (DSQ)</a></p>
+<h6>400: User Validation Error</h6>
+<ul>
+<li><strong>Cause</strong>: Invalid request format, unsupported parameter, or incorrect Model</li>
+</ul>
+<p>    ID.</p>
+<ul>
+<li><strong>Action</strong>: Double-check your request payload and parameters. Verify the</li>
+</ul>
+<p>    Model ID and Region are correct.</p>
+<ul>
+<li><strong>Custom endpoints</strong>: pick the right method + host per section 4&#39;s</li>
+</ul>
+<p>    decision tables:</p>
+<ul>
+<li>Tuned Gemini + you called <code>:predict</code> → switch to <code>:generateContent</code></li>
+</ul>
+<p>        (section 4a). Error mentions &quot;Required instances format mismatch&quot;.</p>
+<ul>
+<li>OSS LLM (Llama/DeepSeek/Qwen/Gemma/etc.) + you called</li>
+</ul>
+<p>        <code>:generateContent</code> or <code>:predict</code> → switch to <code>/chat/completions</code></p>
+<p>        (section 4b). Error may be 404, 405, or &quot;method not allowed&quot;.</p>
+<ul>
+<li>Legacy / custom-trained + you called <code>:generateContent</code> or</li>
+</ul>
+<p>        <code>/chat/completions</code> → switch to <code>:predict</code> (section 4c).</p>
+<ul>
+<li><strong>Dedicated endpoint reached on the shared host (or vice versa)</strong>:</li>
+<li>Symptom: DNS resolution failure (<code>Could not resolve host</code>) or 404.</li>
+<li>Cause: dedicated endpoints don&#39;t accept traffic on</li>
+</ul>
+<p>        <code>&lt;REGION&gt;-aiplatform.googleapis.com</code>, and the dedicated DNS</p>
+<p>        (<code>*.prediction.vertexai.goog</code>) only exists when</p>
+<p>        <code>dedicatedEndpointEnabled</code> is true.</p>
+<ul>
+<li>Action: re-check <code>gcloud ai endpoints describe ... --format=json</code></li>
+</ul>
+<p>        for the <code>dedicatedEndpointDns</code> field; use it iff non-empty (per</p>
+<p>        the host-discovery snippets in section 4b/4c).</p>
+<h6>Empty response text on Gemini deployed endpoints</h6>
+<ul>
+<li><strong>Cause</strong>: <code>maxOutputTokens</code> is set too low. Gemini 2.5 Pro and other</li>
+</ul>
+<p>    thinking models emit &quot;thoughts&quot; tokens that count against the budget</p>
+<p>    BEFORE any user-visible text. With a small cap (e.g. 100), the entire</p>
+<p>    budget is consumed by thoughts and the response has empty <code>text</code> parts</p>
+<p>    but a non-zero <code>usageMetadata.candidatesTokenCount</code> and</p>
+<p>    <code>finishReason: &quot;MAX_TOKENS&quot;</code>.</p>
+<ul>
+<li><strong>Action</strong>: Omit <code>maxOutputTokens</code> entirely (let the model emit as much</li>
+</ul>
+<p>    as it wants), or raise it to &gt;= 512 for chat-like use, &gt;= 1024 for</p>
+<p>    longer output. See section 4 &quot;Custom Endpoints&quot; for details.</p>
+<h6>404: Not Found / Model Not Available</h6>
+<ul>
+<li><strong>Cause</strong>: The model is not enabled, or not available in the specified</li>
+</ul>
+<p>    project or region.</p>
+<ul>
+<li><strong>Action</strong>:</li>
+</ul>
+<ol>
+<li><strong>Check Location Availability</strong>:</li>
+</ol>
+<ul>
+<li><strong>OpenMaaS</strong>: Verify the model is available in your region. See</li>
+</ul>
+<p>            <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations#genai-open-models" rel="noopener">Model Availability by Location</a>.</p>
+<ul>
+<li><strong>Gemini</strong>:</li>
+<li><strong>Source of Truth</strong>: Always check</li>
+</ul>
+<p>                <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations#google-models" rel="noopener">Gemini Model Locations</a></p>
+<p>                for the authoritative list.</p>
+<ul>
+<li><strong>Preview Models</strong>: All Preview models (e.g., Gemini 3.1,</li>
+</ul>
+<p>                experimental versions) are often <strong>ONLY</strong> available in the</p>
+<p>                <code>us-central1</code> or <code>global</code> regions.</p>
+<ul>
+<li><strong>Stable Models</strong>: (e.g., Gemini 2.5 Pro) Available in</li>
+</ul>
+<p>                <code>us-central1</code>, <code>europe-west4</code>, and many other regions.</p>
+<ul>
+<li><strong>Important</strong>: If you get a 404/400 error, try switching your</li>
+</ul>
+<p>                client location to <code>us-central1</code> or <code>global</code>.</p>
+<ol>
+<li><strong>Enable Llama Models</strong>: For <strong>Llama 3.3</strong> and <strong>Llama 4</strong>, you <strong>MUST</strong></li>
+</ol>
+<p>        enable the model in Model Garden before use. Go to the</p>
+<p>        <a href="https://console.cloud.google.com/agent-platform/model-garden" rel="noopener">Model Garden</a>,</p>
+<p>        search for the model card (e.g., &quot;Llama 3.3 API Service&quot;), and click</p>
+<p>        <strong>Enable</strong>. Only then can you make inference requests.</p></div></details>
+
+<div class="related-section"><h2>Useful alongside this</h2><p>Related by collection, topic, or format.</p><div class="related-list"><article class="shelf-card"><a href="../../../../skills/google-cloud/cloud/agent-platform-alert-configuration/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>agent platform alert configuration</h3><p>Configures best-practice alerting policies for AI agents using OpenTelemetry (OTel) metrics, generating output as Terraform (.tf) configuration files</p><div class="shelf-card-meta">google/skills<span>Apache-2.0</span></div></a></article><article class="shelf-card"><a href="../../../../skills/google-cloud/cloud/agent-platform-deploy/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>agent platform deploy</h3><p>Deploy open models or custom weights from Model Garden to Agent Platform endpoints, check the status of an in-progress deployment operation, or clean up resources by undeploying models and deleting endpoints</p><div class="shelf-card-meta">google/skills<span>Apache-2.0</span></div></a></article><article class="shelf-card"><a href="../../../../skills/google-cloud/cloud/agent-platform-endpoint-management/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>agent platform endpoint management</h3><p>Manages Agent Platform serving endpoints</p><div class="shelf-card-meta">google/skills<span>Apache-2.0</span></div></a></article></div></div></div>
+<aside class="resource-facts"><h2>Source notes</h2><dl><div><dt>Author / source</dt><dd><a href="https://github.com/google/skills" rel="noopener">Google LLC ↗</a></dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Catalog status</dt><dd>stable</dd></div><div><dt>Resource ID</dt><dd><code>google-cloud/cloud/agent-platform-inference</code></dd></div><div><dt>Native path</dt><dd><code>skills/google-cloud/cloud/agent-platform-inference/SKILL.md</code></dd></div><div><dt>Recorded static scan</dt><dd>0 findings across 9 files in the recorded scan</dd></div></dl><p class="section-note">A static scan does not certify runtime safety or task quality.</p><a class="product-text-link" href="../../../../security.json">Read scan evidence ↗</a><a class="product-text-link" href="../../../../about/index.html">Understand the checks →</a><a class="product-text-link" href="https://github.com/google/skills" rel="noopener">View upstream ↗</a></aside></div></section></main>
+<footer class="product-footer"><div class="wrap"><div class="footer-library-top"><a class="wordmark" href="../../../../index.html"><span class="brand-square" aria-hidden="true"></span>aidentity.</a><p>A useful resource for your next task.</p><a href="../../../../setup/index.html">Find a setup →</a></div><div class="footer-product-bottom"><p>© 2026 Aidentity contributors. Resources retain their upstream licenses.</p><div><a href="../../../../catalog.json">Catalog JSON</a><a href="../../../../collections.json">Collections JSON</a><a href="../../../../llms.txt">llms.txt</a><a href="../../../../sources/index.html">Source credits</a></div></div></div></footer>
+<script src="../../../../assets/app.js?v=mx3bjujj" defer></script><script src="../../../../assets/product.js?v=mx3bjujj" defer></script>
+</body></html>

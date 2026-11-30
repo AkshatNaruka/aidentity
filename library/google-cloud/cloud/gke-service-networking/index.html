@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-buttons="solid" data-motion="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="page-type" content="software"><meta name="site-kind" content="software">
+<title>gke service networking | Aidentity</title>
+<meta name="description" content="Configures GKE edge networking, traffic routing, load balancing, and private service endpoints. Use when configuring Gateway API manifests, standard Ingress, Cl">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://akshatnaruka.github.io/aidentity/skills/google-cloud/cloud/gke-service-networking/">
+<meta property="og:site_name" content="Aidentity"><meta property="og:type" content="website">
+<meta property="og:title" content="gke service networking | Aidentity"><meta property="og:description" content="Configures GKE edge networking, traffic routing, load balancing, and private service endpoints. Use when configuring Gateway API manifests, standard Ingress, Cloud Armor WAF security policies, Container-Native Load Balancing (NEGs), Private Service Connect (PSC), or Google-managed SSL certificates on GKE. Don&#39;t use for core cluster IP planning, Dataplane V2 network policies, or node NAT egress (use gke-networking instead).">
+<meta property="og:url" content="https://akshatnaruka.github.io/aidentity/skills/google-cloud/cloud/gke-service-networking/"><meta property="og:image" content="https://akshatnaruka.github.io/aidentity/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aidentity: a resource library for your AI agents">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="gke service networking | Aidentity">
+<meta name="twitter:description" content="Configures GKE edge networking, traffic routing, load balancing, and private service endpoints. Use when configuring Gateway API manifests, standard Ingress, Cloud Armor WAF security policies, Container-Native Load Balancing (NEGs), Private Service Connect (PSC), or Google-managed SSL certificates on GKE. Don&#39;t use for core cluster IP planning, Dataplane V2 network policies, or node NAT egress (use gke-networking instead)."><meta name="twitter:image" content="https://akshatnaruka.github.io/aidentity/assets/og.png">
+<meta name="theme-color" content="#f7f4ed">
+<link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../../assets/apple-touch-icon.png"><link rel="manifest" href="../../../../manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Aidentity updates" href="../../../../feed.xml">
+<link rel="ai-catalog" href="../../../../.well-known/ai-catalog.json"><link rel="service-desc" href="../../../../openapi.json" type="application/json">
+<link rel="alternate" type="text/plain" href="../../../../llms.txt">
+<link rel="preload" href="../../../../assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("m-enter")</script>
+<link rel="stylesheet" href="../../../../assets/style.css?v=mx3bjujj"><link rel="stylesheet" href="../../../../assets/product.css?v=mx3bjujj"><link rel="stylesheet" href="../../../../assets/workbench.css?v=mx3bjujj">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Aidentity","url":"https://akshatnaruka.github.io/aidentity/","description":"Configures GKE edge networking, traffic routing, load balancing, and private service endpoints. Use when configuring Gateway API manifests, standard Ingress, Cloud Armor WAF security policies, Container-Native Load Balancing (NEGs), Private Service Connect (PSC), or Google-managed SSL certificates on GKE. Don't use for core cluster IP planning, Dataplane V2 network policies, or node NAT egress (use gke-networking instead).","potentialAction":{"@type":"SearchAction","target":"https://akshatnaruka.github.io/aidentity/library/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+</head>
+<body class="product-site" data-page="library">
+<header class="site-head nav" id="site-head"><div class="site-head-inner"><a class="skip skip-link" href="#main">Skip to content</a><a class="wordmark" href="../../../../index.html"><span class="brand-square" aria-hidden="true"></span>aidentity<span class="brand-period">.</span></a><span class="header-context">The agent resource library</span><div class="nav-actions"><a class="header-search" href="../../../../library/index.html" aria-label="Search resources"><span aria-hidden="true">⌕</span> Search <kbd>/</kbd></a><a class="nav-github" href="https://github.com/AkshatNaruka/aidentity" rel="noopener">GitHub ↗</a><button type="button" class="product-menu" id="nav-mobile-toggle" aria-label="Open navigation" aria-controls="site-nav" aria-expanded="false">Menu</button></div></div></header>
+<nav class="site-nav library-rail" id="site-nav" aria-label="Primary"><div class="rail-group"><p class="rail-label">Workspace</p><a href="../../../../index.html"><span class="rail-icon" aria-hidden="true">◈</span><span>Discover</span></a><a href="../../../../library/index.html" aria-current="page"><span class="rail-icon" aria-hidden="true">▤</span><span>All resources</span><span class="rail-count">640</span></a><a href="../../../../collections/index.html"><span class="rail-icon" aria-hidden="true">▦</span><span>Collections</span><span class="rail-count">6</span></a><a href="../../../../powers/index.html"><span class="rail-icon" aria-hidden="true">↗</span><span>Task guides</span><span class="rail-count">3</span></a><a href="../../../../library/index.html?view=saved"><span class="rail-icon" aria-hidden="true">☆</span><span>Saved resources</span></a></div><div class="rail-group"><p class="rail-label">Browse by format</p><a href="../../../../library/index.html?type=skill"><span class="rail-icon" aria-hidden="true">◇</span><span>Skills</span><span class="rail-count">534</span></a><a href="../../../../library/index.html?type=agent"><span class="rail-icon" aria-hidden="true">◎</span><span>Agents</span><span class="rail-count">34</span></a><a href="../../../../library/index.html?type=prompt"><span class="rail-icon" aria-hidden="true">≋</span><span>Prompts</span><span class="rail-count">28</span></a><a href="../../../../library/index.html?type=rule"><span class="rail-icon" aria-hidden="true">≡</span><span>Rules</span><span class="rail-count">5</span></a><a href="../../../../library/index.html?type=template"><span class="rail-icon" aria-hidden="true">▧</span><span>Templates</span><span class="rail-count">3</span></a><a href="../../../../library/index.html?type=tool"><span class="rail-icon" aria-hidden="true">⌘</span><span>Tools</span><span class="rail-count">12</span></a></div><div class="rail-group"><p class="rail-label">Use the library</p><a href="../../../../setup/index.html"><span class="rail-icon" aria-hidden="true">↳</span><span>Setup preview</span></a><a href="../../../../download/index.html"><span class="rail-icon" aria-hidden="true">↓</span><span>Local manager</span></a><a href="../../../../playbooks/index.html"><span class="rail-icon" aria-hidden="true">⊞</span><span>Role playbooks</span></a><a href="../../../../guides/index.html"><span class="rail-icon" aria-hidden="true">☷</span><span>Guides</span></a><a href="../../../../sources/index.html"><span class="rail-icon" aria-hidden="true">↖</span><span>Sources & licenses</span></a></div><div class="rail-connect"><span class="availability-dot" aria-hidden="true"></span><strong>Bring your own agent.</strong><p>The same catalog via CLI and MCP.</p><a href="../../../../for-agents/index.html">Connect your agent →</a></div><div class="rail-bottom"><a href="https://github.com/AkshatNaruka/aidentity/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="../../../../about/index.html">About</a></div></nav>
+<main id="main"><section class="utility-hero resource-title"><div class="wrap"><a class="breadcrumb-link" href="../../../../library/index.html">Library</a><span class="breadcrumb-divider" aria-hidden="true">/</span><a class="breadcrumb-link" href="../../../../library/index.html?type=skill">skill</a><div class="detail-heading"><div><p class="product-eyebrow">google/skills</p><h1>gke service networking</h1><p class="product-lead">Configures GKE edge networking, traffic routing, load balancing, and private service endpoints. Use when configuring Gateway API manifests, standard Ingress, Cloud Armor WAF security policies, Container-Native Load Balancing (NEGs), Private Service Connect (PSC), or Google-managed SSL certificates on GKE. Don&#39;t use for core cluster IP planning, Dataplane V2 network policies, or node NAT egress (use gke-networking instead).</p><div class="detail-tags"><span class="resource-kind">skill</span><span>Apache-2.0</span><span>Hosted resource</span></div></div><button data-js-only class="save-resource detail-save" type="button" data-detail-save="google-cloud/cloud/gke-service-networking" aria-pressed="false">Save resource</button></div><p id="detail-save-status" class="selection-message" role="status"></p></div></section>
+<section class="resource-detail"><div class="wrap resource-detail-grid"><div class="resource-content"><div class="usage-panel"><p class="product-eyebrow">How to use this skill</p><h2>Preview the skill installation</h2><p>Choose a client and copy the dry-run command. Run it from your project, then inspect the proposed files.</p><dl class="usage-destination"><div><dt>Where it goes</dt><dd>Your client’s skill directory</dd></div><div><dt>What to check</dt><dd>Remove --dry-run only after reviewing the preview. Follow your project instructions.</dd></div></dl><label class="client-label" for="resource-agent">Your agent<select id="resource-agent"><option value="claude">Claude Code</option><option value="codex">Codex</option><option value="cursor">Cursor</option><option value="gemini">Gemini CLI</option><option value="opencode">OpenCode</option><option value="copilot">GitHub Copilot</option></select></label><div id="resource-install" data-install-base="npx aidentity add google-cloud/cloud/gke-service-networking"><div class="product-command"><pre><code>npx aidentity add google-cloud/cloud/gke-service-networking --agent claude --dry-run</code></pre><button type="button" class="copy-control" data-copy="npx aidentity add google-cloud/cloud/gke-service-networking --agent claude --dry-run">Copy preview command</button></div></div><p class="section-note">Run in your project terminal. A file destination does not establish runtime compatibility.</p></div>
+<div class="native-file-head"><div><h2>The native file</h2><p>skills/google-cloud/cloud/gke-service-networking/SKILL.md</p></div><button type="button" class="copy-control" data-copy-target="#native-file">Copy native text</button></div><p class="section-note"><a href="source.txt">Read the native file →</a> · Review these instructions before using them.</p><pre id="native-file" hidden>---
+name: gke-service-networking
+description: &gt;-
+  Configures GKE edge networking, traffic routing, load balancing, and private
+  service endpoints. Use when configuring Gateway API manifests, standard
+  Ingress, Cloud Armor WAF security policies, Container-Native Load Balancing
+  (NEGs), Private Service Connect (PSC), or Google-managed SSL certificates on
+  GKE. Don&#39;t use for core cluster IP planning, Dataplane V2 network policies, or
+  node NAT egress (use gke-networking instead).
+metadata:
+  category: Networking
+---
+
+# GKE Service Networking Skill
+
+This skill provides workflows for exposing applications running on GKE securely
+to the internet or internal networks.
+
+Deployable manifest templates live in `assets/` — edit the `# Replace ...`
+placeholders before applying.
+
+## Workflows
+
+### 1. Configure Gateway API (Recommended)
+
+The Gateway API is the modern way to manage routing in Kubernetes.
+
+**Prerequisites**: Gateway API must be enabled on the cluster (enabled by
+default on new clusters running GKE 1.26+; on older supported versions enable it
+with `--gateway-api=standard`).
+
+**Templates:**
+
+-   `assets/gateway.yaml` — external Gateway using the
+    `gke-l7-global-external-managed` GatewayClass with an HTTP listener.
+-   `assets/httproute.yaml` — HTTPRoute attaching to the Gateway via
+    `parentRefs` and routing a path prefix to a Service `backendRef`.
+-   `assets/httproute-traffic-split.yaml` — HTTPRoute demonstrating weighted
+    traffic splitting (e.g. 90/10) for canary deployments across backend
+    services.
+
+```bash
+kubectl apply -f assets/gateway.yaml
+kubectl apply -f assets/httproute.yaml
+```
+
+**Traffic Splitting (Canary Deployments):**
+
+HTTPRoute supports weighted traffic splitting across multiple backend Services
+for canary rollouts:
+
+```yaml
+spec:
+  rules:
+    - backendRefs:
+        - name: app-v1
+          port: 80
+          weight: 90
+        - name: app-v2
+          port: 80
+          weight: 10
+```
+
+### 2. Configure Standard GKE Ingress
+
+Use standard Ingress for simpler use cases or legacy setups.
+
+**Template:** `assets/ingress.yaml` — GCE Ingress (`kubernetes.io/ingress.class:
+&quot;gce&quot;` annotation) routing to a Service.
+
+### 3. Secure with Cloud Armor
+
+Cloud Armor provides WAF and DDoS protection.
+
+1.  Create a Security Policy in Cloud Armor:
+
+    ```bash
+    gcloud compute security-policies create {security_policy_name} \
+      --description &quot;WAF policy for {app_name}&quot;
+
+    # Example rule: block an abusive IP range
+    gcloud compute security-policies rules create 1000 \
+      --security-policy {security_policy_name} \
+      --action deny-403 \
+      --src-ip-ranges &quot;203.0.113.0/24&quot; \
+      --description &quot;Block abusive range&quot;
+    ```
+
+2.  Reference it in a `BackendConfig`: `assets/backendconfig.yaml` (sets
+    `spec.securityPolicy.name`).
+
+3.  Associate the `BackendConfig` with your `Service` via annotations:
+
+    ```yaml
+    # In your Kubernetes Service manifest metadata.annotations:
+    cloud.google.com/backend-config: &#39;{&quot;default&quot;: &quot;{backend_config_name}&quot;}&#39;
+    # Or for specific port mappings:
+    cloud.google.com/backend-config: &#39;{&quot;ports&quot;: {&quot;80&quot;: &quot;{backend_config_name}&quot;}}&#39;
+    ```
+
+### 4. Configure Google-Managed SSL Certificates
+
+Automatically provision and renew SSL certificates.
+
+**Legacy Ingress approach:** apply `assets/managed-certificate.yaml` (a
+`ManagedCertificate` listing your domains), then reference it in the Ingress
+annotations:
+
+```yaml
+networking.gke.io/managed-certificates: {certificate_name}
+```
+
+**Gateway API approach:** for standard Certificate Manager integration, create a
+`CertificateMap` and reference it in the Gateway metadata annotations using the
+exact annotation `networking.gke.io/certmap` (spelled without any hyphens in
+`certmap`):
+
+```yaml
+metadata:
+  annotations:
+    networking.gke.io/certmap: {certificate_map_name}
+```
+
+&gt; [!IMPORTANT] The annotation key is strictly `networking.gke.io/certmap` (do
+&gt; not use `cert-map` or `certificate-map`).
+
+Alternatively, reference a Kubernetes Secret in the HTTPS listener&#39;s
+`tls.certificateRefs`. Both variants are in `assets/gateway-https.yaml`.
+
+### 5. Enable Container-Native Load Balancing (Recommended)
+
+Container-native load balancing allows load balancers to target Kubernetes Pods
+directly, rather than targeting nodes. This improves latency and distribution.
+
+**Prerequisites**: Cluster must be VPC-native.
+
+**How it works**: the `cloud.google.com/neg` annotation on a Service triggers
+creation of a NEG that mirrors the Pod IPs. GKE often adds it for you — but not
+always, and knowing which case you are in is the whole point.
+
+```yaml
+# In your Kubernetes Service manifest metadata.annotations:
+cloud.google.com/neg: &#39;{&quot;ingress&quot;: true}&#39;
+```
+
+**When the annotation is automatic** (do not add it by hand):
+
+-   **Internal Ingress** — container-native load balancing is *always* used, not
+    optional. Internal Ingress always uses `GCE_VM_IP_PORT` NEGs and requires a
+    VPC-native cluster.
+-   **External Ingress**, but only when all four hold: the cluster is
+    VPC-native, is not on Shared VPC, does not use GKE Network Policy, and has
+    the `HttpLoadBalancing` add-on enabled (on by default — do not disable it).
+    GKE then annotates Services automatically.
+
+**When you must add it explicitly**:
+
+-   **Standalone NEGs** — you manage the load balancer yourself instead of
+    letting Ingress own it. Required if the LB must be configured outside GKE,
+    since Ingress overwrites managed load balancer settings on sync or upgrade.
+    You become responsible for every part of the load balancer.
+-   **Any external-Ingress cluster failing one of the four conditions above** —
+    Shared VPC, GKE Network Policy, or non-VPC-native. Enable per Service.
+-   **Legacy configurations** — some older external Ingress objects created on
+    VPC-native clusters still use instance group backends.
+
+**Not supported / no NEG fallback**:
+
+-   Windows Server node pools.
+-   Routes-based (non-VPC-native) clusters with external Ingress — the Ingress
+    controller falls back to unmanaged instance groups spanning all nodes.
+
+&gt; **Scale consequence**: without NEGs a cluster is capped at 1,000 nodes, and
+&gt; non-NEG Services behind Ingress stop functioning correctly beyond that. With
+&gt; NEGs there is no GKE node limit.
+
+### 6. Configure Private Service Connect (PSC)
+
+Private Service Connect allows you to expose services in one VPC to consumers in
+another VPC securely, without VPC peering.
+
+**Prerequisite**: The backing Service must be an internal passthrough Network
+Load Balancer — i.e. `type: LoadBalancer` with the
+`networking.gke.io/load-balancer-type: &quot;Internal&quot;` annotation. The
+`ServiceAttachment` requires this; a ClusterIP or external LoadBalancer Service
+will not work.
+
+**Steps:**
+
+1.  Create an internal LoadBalancer Service for your workload.
+2.  Create a `ServiceAttachment` referencing that Service:
+    `assets/service-attachment.yaml` (sets `connectionPreference`, the PSC NAT
+    subnet, and the Service `resourceRef`).
+3.  Share the `ServiceAttachment` URI with consumers to create a PSC endpoint in
+    their VPC.
+
+### 7. Topology Aware Routing (Cost &amp; Latency Optimization)
+
+To minimize cross-zone data transfer costs and network latency, configure
+Kubernetes Services with Topology Aware Routing. This routes traffic to Pods in
+the same zone as the originating client:
+
+```yaml
+# In your Kubernetes Service manifest metadata.annotations:
+service.kubernetes.io/topology-mode: auto
+```
+
+## Gotchas
+
+1.  **Certificate Manager API must be enabled** for the
+    `networking.gke.io/certmap` annotation to work (`gcloud services enable
+    certificatemanager.googleapis.com`); without it the Gateway fails to
+    provision the certificate map.
+2.  **Regional Gateway classes need a proxy-only subnet**: classes like
+    `gke-l7-regional-external-managed` and `gke-l7-rilb` require a subnet with
+    `--purpose=REGIONAL_MANAGED_PROXY` in the region; the Gateway stays
+    unprogrammed without it.
+3.  **ManagedCertificate provisioning depends on DNS**: the certificate stays in
+    `Provisioning` until the domain&#39;s A/AAAA records point at the load balancer
+    IP, and can take 15-60 minutes after DNS is correct.
+</pre><details class="native-document" open><summary>Read resource instructions</summary><div class="prose native-content"><h5>GKE Service Networking Skill</h5>
+<p>This skill provides workflows for exposing applications running on GKE securely</p>
+<p>to the internet or internal networks.</p>
+<p>Deployable manifest templates live in <code>assets/</code>, edit the <code># Replace ...</code></p>
+<p>placeholders before applying.</p>
+<h6>Workflows</h6>
+<h6>1. Configure Gateway API (Recommended)</h6>
+<p>The Gateway API is the modern way to manage routing in Kubernetes.</p>
+<p><strong>Prerequisites</strong>: Gateway API must be enabled on the cluster (enabled by</p>
+<p>default on new clusters running GKE 1.26+; on older supported versions enable it</p>
+<p>with <code>--gateway-api=standard</code>).</p>
+<p><strong>Templates:</strong></p>
+<ul>
+<li><code>assets/gateway.yaml</code>, external Gateway using the</li>
+</ul>
+<p>    <code>gke-l7-global-external-managed</code> GatewayClass with an HTTP listener.</p>
+<ul>
+<li><code>assets/httproute.yaml</code>, HTTPRoute attaching to the Gateway via</li>
+</ul>
+<p>    <code>parentRefs</code> and routing a path prefix to a Service <code>backendRef</code>.</p>
+<ul>
+<li><code>assets/httproute-traffic-split.yaml</code>, HTTPRoute demonstrating weighted</li>
+</ul>
+<p>    traffic splitting (e.g. 90/10) for canary deployments across backend</p>
+<p>    services.</p>
+<p><pre><code>kubectl apply -f assets/gateway.yaml
+kubectl apply -f assets/httproute.yaml</code></pre></p>
+<p><strong>Traffic Splitting (Canary Deployments):</strong></p>
+<p>HTTPRoute supports weighted traffic splitting across multiple backend Services</p>
+<p>for canary rollouts:</p>
+<p><pre><code>spec:
+  rules:
+    - backendRefs:
+        - name: app-v1
+          port: 80
+          weight: 90
+        - name: app-v2
+          port: 80
+          weight: 10</code></pre></p>
+<h6>2. Configure Standard GKE Ingress</h6>
+<p>Use standard Ingress for simpler use cases or legacy setups.</p>
+<p><strong>Template:</strong> <code>assets/ingress.yaml</code>, GCE Ingress (`kubernetes.io/ingress.class:</p>
+<p>&quot;gce&quot;` annotation) routing to a Service.</p>
+<h6>3. Secure with Cloud Armor</h6>
+<p>Cloud Armor provides WAF and DDoS protection.</p>
+<ol>
+<li>Create a Security Policy in Cloud Armor:</li>
+</ol>
+<p>    <pre><code>    gcloud compute security-policies create {security_policy_name} \
+      --description &quot;WAF policy for {app_name}&quot;
+
+    # Example rule: block an abusive IP range
+    gcloud compute security-policies rules create 1000 \
+      --security-policy {security_policy_name} \
+      --action deny-403 \
+      --src-ip-ranges &quot;203.0.113.0/24&quot; \
+      --description &quot;Block abusive range&quot;
+    </code></pre></p>
+<ol>
+<li>Reference it in a <code>BackendConfig</code>: <code>assets/backendconfig.yaml</code> (sets</li>
+</ol>
+<p>    <code>spec.securityPolicy.name</code>).</p>
+<ol>
+<li>Associate the <code>BackendConfig</code> with your <code>Service</code> via annotations:</li>
+</ol>
+<p>    <pre><code>    # In your Kubernetes Service manifest metadata.annotations:
+    cloud.google.com/backend-config: &#39;{&quot;default&quot;: &quot;{backend_config_name}&quot;}&#39;
+    # Or for specific port mappings:
+    cloud.google.com/backend-config: &#39;{&quot;ports&quot;: {&quot;80&quot;: &quot;{backend_config_name}&quot;}}&#39;
+    </code></pre></p>
+<h6>4. Configure Google-Managed SSL Certificates</h6>
+<p>Automatically provision and renew SSL certificates.</p>
+<p><strong>Legacy Ingress approach:</strong> apply <code>assets/managed-certificate.yaml</code> (a</p>
+<p><code>ManagedCertificate</code> listing your domains), then reference it in the Ingress</p>
+<p>annotations:</p>
+<p><pre><code>networking.gke.io/managed-certificates: {certificate_name}</code></pre></p>
+<p><strong>Gateway API approach:</strong> for standard Certificate Manager integration, create a</p>
+<p><code>CertificateMap</code> and reference it in the Gateway metadata annotations using the</p>
+<p>exact annotation <code>networking.gke.io/certmap</code> (spelled without any hyphens in</p>
+<p><code>certmap</code>):</p>
+<p><pre><code>metadata:
+  annotations:
+    networking.gke.io/certmap: {certificate_map_name}</code></pre></p>
+<p>&gt; [!IMPORTANT] The annotation key is strictly <code>networking.gke.io/certmap</code> (do</p>
+<p>&gt; not use <code>cert-map</code> or <code>certificate-map</code>).</p>
+<p>Alternatively, reference a Kubernetes Secret in the HTTPS listener&#39;s</p>
+<p><code>tls.certificateRefs</code>. Both variants are in <code>assets/gateway-https.yaml</code>.</p>
+<h6>5. Enable Container-Native Load Balancing (Recommended)</h6>
+<p>Container-native load balancing allows load balancers to target Kubernetes Pods</p>
+<p>directly, rather than targeting nodes. This improves latency and distribution.</p>
+<p><strong>Prerequisites</strong>: Cluster must be VPC-native.</p>
+<p><strong>How it works</strong>: the <code>cloud.google.com/neg</code> annotation on a Service triggers</p>
+<p>creation of a NEG that mirrors the Pod IPs. GKE often adds it for you, but not</p>
+<p>always, and knowing which case you are in is the whole point.</p>
+<p><pre><code># In your Kubernetes Service manifest metadata.annotations:
+cloud.google.com/neg: &#39;{&quot;ingress&quot;: true}&#39;</code></pre></p>
+<p><strong>When the annotation is automatic</strong> (do not add it by hand):</p>
+<ul>
+<li><strong>Internal Ingress</strong>, container-native load balancing is <em>always</em> used, not</li>
+</ul>
+<p>    optional. Internal Ingress always uses <code>GCE_VM_IP_PORT</code> NEGs and requires a</p>
+<p>    VPC-native cluster.</p>
+<ul>
+<li><strong>External Ingress</strong>, but only when all four hold: the cluster is</li>
+</ul>
+<p>    VPC-native, is not on Shared VPC, does not use GKE Network Policy, and has</p>
+<p>    the <code>HttpLoadBalancing</code> add-on enabled (on by default, do not disable it).</p>
+<p>    GKE then annotates Services automatically.</p>
+<p><strong>When you must add it explicitly</strong>:</p>
+<ul>
+<li><strong>Standalone NEGs</strong>, you manage the load balancer yourself instead of</li>
+</ul>
+<p>    letting Ingress own it. Required if the LB must be configured outside GKE,</p>
+<p>    since Ingress overwrites managed load balancer settings on sync or upgrade.</p>
+<p>    You become responsible for every part of the load balancer.</p>
+<ul>
+<li><strong>Any external-Ingress cluster failing one of the four conditions above</strong>, Shared VPC, GKE Network Policy, or non-VPC-native. Enable per Service.</li>
+<li><strong>Legacy configurations</strong>, some older external Ingress objects created on</li>
+</ul>
+<p>    VPC-native clusters still use instance group backends.</p>
+<p><strong>Not supported / no NEG fallback</strong>:</p>
+<ul>
+<li>Windows Server node pools.</li>
+<li>Routes-based (non-VPC-native) clusters with external Ingress, the Ingress</li>
+</ul>
+<p>    controller falls back to unmanaged instance groups spanning all nodes.</p>
+<p>&gt; <strong>Scale consequence</strong>: without NEGs a cluster is capped at 1,000 nodes, and</p>
+<p>&gt; non-NEG Services behind Ingress stop functioning correctly beyond that. With</p>
+<p>&gt; NEGs there is no GKE node limit.</p>
+<h6>6. Configure Private Service Connect (PSC)</h6>
+<p>Private Service Connect allows you to expose services in one VPC to consumers in</p>
+<p>another VPC securely, without VPC peering.</p>
+<p><strong>Prerequisite</strong>: The backing Service must be an internal passthrough Network</p>
+<p>Load Balancer, i.e. <code>type: LoadBalancer</code> with the</p>
+<p><code>networking.gke.io/load-balancer-type: &quot;Internal&quot;</code> annotation. The</p>
+<p><code>ServiceAttachment</code> requires this; a ClusterIP or external LoadBalancer Service</p>
+<p>will not work.</p>
+<p><strong>Steps:</strong></p>
+<ol>
+<li>Create an internal LoadBalancer Service for your workload.</li>
+<li>Create a <code>ServiceAttachment</code> referencing that Service:</li>
+</ol>
+<p>    <code>assets/service-attachment.yaml</code> (sets <code>connectionPreference</code>, the PSC NAT</p>
+<p>    subnet, and the Service <code>resourceRef</code>).</p>
+<ol>
+<li>Share the <code>ServiceAttachment</code> URI with consumers to create a PSC endpoint in</li>
+</ol>
+<p>    their VPC.</p>
+<h6>7. Topology Aware Routing (Cost &amp; Latency Optimization)</h6>
+<p>To minimize cross-zone data transfer costs and network latency, configure</p>
+<p>Kubernetes Services with Topology Aware Routing. This routes traffic to Pods in</p>
+<p>the same zone as the originating client:</p>
+<p><pre><code># In your Kubernetes Service manifest metadata.annotations:
+service.kubernetes.io/topology-mode: auto</code></pre></p>
+<h6>Gotchas</h6>
+<ol>
+<li><strong>Certificate Manager API must be enabled</strong> for the</li>
+</ol>
+<p>    <code>networking.gke.io/certmap</code> annotation to work (`gcloud services enable</p>
+<p>    certificatemanager.googleapis.com`); without it the Gateway fails to</p>
+<p>    provision the certificate map.</p>
+<ol>
+<li><strong>Regional Gateway classes need a proxy-only subnet</strong>: classes like</li>
+</ol>
+<p>    <code>gke-l7-regional-external-managed</code> and <code>gke-l7-rilb</code> require a subnet with</p>
+<p>    <code>--purpose=REGIONAL_MANAGED_PROXY</code> in the region; the Gateway stays</p>
+<p>    unprogrammed without it.</p>
+<ol>
+<li><strong>ManagedCertificate provisioning depends on DNS</strong>: the certificate stays in</li>
+</ol>
+<p>    <code>Provisioning</code> until the domain&#39;s A/AAAA records point at the load balancer</p>
+<p>    IP, and can take 15-60 minutes after DNS is correct.</p></div></details>
+
+<div class="related-section"><h2>Useful alongside this</h2><p>Related by collection, topic, or format.</p><div class="related-list"><article class="shelf-card"><a href="../../../../skills/google-cloud/cloud/agent-platform-alert-configuration/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>agent platform alert configuration</h3><p>Configures best-practice alerting policies for AI agents using OpenTelemetry (OTel) metrics, generating output as Terraform (.tf) configuration files</p><div class="shelf-card-meta">google/skills<span>Apache-2.0</span></div></a></article><article class="shelf-card"><a href="../../../../skills/google-cloud/cloud/agent-platform-deploy/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>agent platform deploy</h3><p>Deploy open models or custom weights from Model Garden to Agent Platform endpoints, check the status of an in-progress deployment operation, or clean up resources by undeploying models and deleting endpoints</p><div class="shelf-card-meta">google/skills<span>Apache-2.0</span></div></a></article><article class="shelf-card"><a href="../../../../skills/google-cloud/cloud/agent-platform-endpoint-management/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>agent platform endpoint management</h3><p>Manages Agent Platform serving endpoints</p><div class="shelf-card-meta">google/skills<span>Apache-2.0</span></div></a></article></div></div></div>
+<aside class="resource-facts"><h2>Source notes</h2><dl><div><dt>Author / source</dt><dd><a href="https://github.com/google/skills" rel="noopener">Google LLC ↗</a></dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Catalog status</dt><dd>stable</dd></div><div><dt>Resource ID</dt><dd><code>google-cloud/cloud/gke-service-networking</code></dd></div><div><dt>Native path</dt><dd><code>skills/google-cloud/cloud/gke-service-networking/SKILL.md</code></dd></div><div><dt>Recorded static scan</dt><dd>0 findings across 9 files in the recorded scan</dd></div></dl><p class="section-note">A static scan does not certify runtime safety or task quality.</p><a class="product-text-link" href="../../../../security.json">Read scan evidence ↗</a><a class="product-text-link" href="../../../../about/index.html">Understand the checks →</a><a class="product-text-link" href="https://github.com/google/skills" rel="noopener">View upstream ↗</a></aside></div></section></main>
+<footer class="product-footer"><div class="wrap"><div class="footer-library-top"><a class="wordmark" href="../../../../index.html"><span class="brand-square" aria-hidden="true"></span>aidentity.</a><p>A useful resource for your next task.</p><a href="../../../../setup/index.html">Find a setup →</a></div><div class="footer-product-bottom"><p>© 2026 Aidentity contributors. Resources retain their upstream licenses.</p><div><a href="../../../../catalog.json">Catalog JSON</a><a href="../../../../collections.json">Collections JSON</a><a href="../../../../llms.txt">llms.txt</a><a href="../../../../sources/index.html">Source credits</a></div></div></div></footer>
+<script src="../../../../assets/app.js?v=mx3bjujj" defer></script><script src="../../../../assets/product.js?v=mx3bjujj" defer></script>
+</body></html>

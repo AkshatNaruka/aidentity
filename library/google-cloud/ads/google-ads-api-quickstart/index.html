@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-buttons="solid" data-motion="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="page-type" content="software"><meta name="site-kind" content="software">
+<title>google ads api quickstart | Aidentity</title>
+<meta name="description" content="Guides developers through Google Ads API quickstart: credential setup, choosing from 6 client libraries/REST, configuring environments, and running a &quot;retrieve ">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://akshatnaruka.github.io/aidentity/skills/google-cloud/ads/google-ads-api-quickstart/">
+<meta property="og:site_name" content="Aidentity"><meta property="og:type" content="website">
+<meta property="og:title" content="google ads api quickstart | Aidentity"><meta property="og:description" content="Guides developers through Google Ads API quickstart: credential setup, choosing from 6 client libraries/REST, configuring environments, and running a &quot;retrieve campaigns&quot; script. Troubleshoots common setup errors: USER_PERMISSION_DENIED, login_customer_id issues, and DEVELOPER_TOKEN_NOT_APPROVED. Use this skill when: - The user asks how to get started with the Google Ads API. - The user needs to set up Google Ads credentials or developer tokens. - The user wants to write a quickstart/example script for Google Ads. - The user encounters errors like USER_PERMISSION_DENIED or DEVELOPER_TOKEN_NOT_APPROVED.">
+<meta property="og:url" content="https://akshatnaruka.github.io/aidentity/skills/google-cloud/ads/google-ads-api-quickstart/"><meta property="og:image" content="https://akshatnaruka.github.io/aidentity/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aidentity: a resource library for your AI agents">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="google ads api quickstart | Aidentity">
+<meta name="twitter:description" content="Guides developers through Google Ads API quickstart: credential setup, choosing from 6 client libraries/REST, configuring environments, and running a &quot;retrieve campaigns&quot; script. Troubleshoots common setup errors: USER_PERMISSION_DENIED, login_customer_id issues, and DEVELOPER_TOKEN_NOT_APPROVED. Use this skill when: - The user asks how to get started with the Google Ads API. - The user needs to set up Google Ads credentials or developer tokens. - The user wants to write a quickstart/example script for Google Ads. - The user encounters errors like USER_PERMISSION_DENIED or DEVELOPER_TOKEN_NOT_APPROVED."><meta name="twitter:image" content="https://akshatnaruka.github.io/aidentity/assets/og.png">
+<meta name="theme-color" content="#f7f4ed">
+<link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../../assets/apple-touch-icon.png"><link rel="manifest" href="../../../../manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Aidentity updates" href="../../../../feed.xml">
+<link rel="ai-catalog" href="../../../../.well-known/ai-catalog.json"><link rel="service-desc" href="../../../../openapi.json" type="application/json">
+<link rel="alternate" type="text/plain" href="../../../../llms.txt">
+<link rel="preload" href="../../../../assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("m-enter")</script>
+<link rel="stylesheet" href="../../../../assets/style.css?v=mx3bjujj"><link rel="stylesheet" href="../../../../assets/product.css?v=mx3bjujj"><link rel="stylesheet" href="../../../../assets/workbench.css?v=mx3bjujj">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Aidentity","url":"https://akshatnaruka.github.io/aidentity/","description":"Guides developers through Google Ads API quickstart: credential setup, choosing from 6 client libraries/REST, configuring environments, and running a \"retrieve campaigns\" script. Troubleshoots common setup errors: USER_PERMISSION_DENIED, login_customer_id issues, and DEVELOPER_TOKEN_NOT_APPROVED. Use this skill when: - The user asks how to get started with the Google Ads API. - The user needs to set up Google Ads credentials or developer tokens. - The user wants to write a quickstart/example script for Google Ads. - The user encounters errors like USER_PERMISSION_DENIED or DEVELOPER_TOKEN_NOT_APPROVED.","potentialAction":{"@type":"SearchAction","target":"https://akshatnaruka.github.io/aidentity/library/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+</head>
+<body class="product-site" data-page="library">
+<header class="site-head nav" id="site-head"><div class="site-head-inner"><a class="skip skip-link" href="#main">Skip to content</a><a class="wordmark" href="../../../../index.html"><span class="brand-square" aria-hidden="true"></span>aidentity<span class="brand-period">.</span></a><span class="header-context">The agent resource library</span><div class="nav-actions"><a class="header-search" href="../../../../library/index.html" aria-label="Search resources"><span aria-hidden="true">⌕</span> Search <kbd>/</kbd></a><a class="nav-github" href="https://github.com/AkshatNaruka/aidentity" rel="noopener">GitHub ↗</a><button type="button" class="product-menu" id="nav-mobile-toggle" aria-label="Open navigation" aria-controls="site-nav" aria-expanded="false">Menu</button></div></div></header>
+<nav class="site-nav library-rail" id="site-nav" aria-label="Primary"><div class="rail-group"><p class="rail-label">Workspace</p><a href="../../../../index.html"><span class="rail-icon" aria-hidden="true">◈</span><span>Discover</span></a><a href="../../../../library/index.html" aria-current="page"><span class="rail-icon" aria-hidden="true">▤</span><span>All resources</span><span class="rail-count">640</span></a><a href="../../../../collections/index.html"><span class="rail-icon" aria-hidden="true">▦</span><span>Collections</span><span class="rail-count">6</span></a><a href="../../../../powers/index.html"><span class="rail-icon" aria-hidden="true">↗</span><span>Task guides</span><span class="rail-count">3</span></a><a href="../../../../library/index.html?view=saved"><span class="rail-icon" aria-hidden="true">☆</span><span>Saved resources</span></a></div><div class="rail-group"><p class="rail-label">Browse by format</p><a href="../../../../library/index.html?type=skill"><span class="rail-icon" aria-hidden="true">◇</span><span>Skills</span><span class="rail-count">534</span></a><a href="../../../../library/index.html?type=agent"><span class="rail-icon" aria-hidden="true">◎</span><span>Agents</span><span class="rail-count">34</span></a><a href="../../../../library/index.html?type=prompt"><span class="rail-icon" aria-hidden="true">≋</span><span>Prompts</span><span class="rail-count">28</span></a><a href="../../../../library/index.html?type=rule"><span class="rail-icon" aria-hidden="true">≡</span><span>Rules</span><span class="rail-count">5</span></a><a href="../../../../library/index.html?type=template"><span class="rail-icon" aria-hidden="true">▧</span><span>Templates</span><span class="rail-count">3</span></a><a href="../../../../library/index.html?type=tool"><span class="rail-icon" aria-hidden="true">⌘</span><span>Tools</span><span class="rail-count">12</span></a></div><div class="rail-group"><p class="rail-label">Use the library</p><a href="../../../../setup/index.html"><span class="rail-icon" aria-hidden="true">↳</span><span>Setup preview</span></a><a href="../../../../download/index.html"><span class="rail-icon" aria-hidden="true">↓</span><span>Local manager</span></a><a href="../../../../playbooks/index.html"><span class="rail-icon" aria-hidden="true">⊞</span><span>Role playbooks</span></a><a href="../../../../guides/index.html"><span class="rail-icon" aria-hidden="true">☷</span><span>Guides</span></a><a href="../../../../sources/index.html"><span class="rail-icon" aria-hidden="true">↖</span><span>Sources & licenses</span></a></div><div class="rail-connect"><span class="availability-dot" aria-hidden="true"></span><strong>Bring your own agent.</strong><p>The same catalog via CLI and MCP.</p><a href="../../../../for-agents/index.html">Connect your agent →</a></div><div class="rail-bottom"><a href="https://github.com/AkshatNaruka/aidentity/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="../../../../about/index.html">About</a></div></nav>
+<main id="main"><section class="utility-hero resource-title"><div class="wrap"><a class="breadcrumb-link" href="../../../../library/index.html">Library</a><span class="breadcrumb-divider" aria-hidden="true">/</span><a class="breadcrumb-link" href="../../../../library/index.html?type=skill">skill</a><div class="detail-heading"><div><p class="product-eyebrow">google/skills</p><h1>google ads api quickstart</h1><p class="product-lead">Guides developers through Google Ads API quickstart: credential setup, choosing from 6 client libraries/REST, configuring environments, and running a &quot;retrieve campaigns&quot; script. Troubleshoots common setup errors: USER_PERMISSION_DENIED, login_customer_id issues, and DEVELOPER_TOKEN_NOT_APPROVED. Use this skill when: - The user asks how to get started with the Google Ads API. - The user needs to set up Google Ads credentials or developer tokens. - The user wants to write a quickstart/example script for Google Ads. - The user encounters errors like USER_PERMISSION_DENIED or DEVELOPER_TOKEN_NOT_APPROVED.</p><div class="detail-tags"><span class="resource-kind">skill</span><span>Apache-2.0</span><span>Hosted resource</span></div></div><button data-js-only class="save-resource detail-save" type="button" data-detail-save="google-cloud/ads/google-ads-api-quickstart" aria-pressed="false">Save resource</button></div><p id="detail-save-status" class="selection-message" role="status"></p></div></section>
+<section class="resource-detail"><div class="wrap resource-detail-grid"><div class="resource-content"><div class="usage-panel"><p class="product-eyebrow">How to use this skill</p><h2>Preview the skill installation</h2><p>Choose a client and copy the dry-run command. Run it from your project, then inspect the proposed files.</p><dl class="usage-destination"><div><dt>Where it goes</dt><dd>Your client’s skill directory</dd></div><div><dt>What to check</dt><dd>Remove --dry-run only after reviewing the preview. Follow your project instructions.</dd></div></dl><label class="client-label" for="resource-agent">Your agent<select id="resource-agent"><option value="claude">Claude Code</option><option value="codex">Codex</option><option value="cursor">Cursor</option><option value="gemini">Gemini CLI</option><option value="opencode">OpenCode</option><option value="copilot">GitHub Copilot</option></select></label><div id="resource-install" data-install-base="npx aidentity add google-cloud/ads/google-ads-api-quickstart"><div class="product-command"><pre><code>npx aidentity add google-cloud/ads/google-ads-api-quickstart --agent claude --dry-run</code></pre><button type="button" class="copy-control" data-copy="npx aidentity add google-cloud/ads/google-ads-api-quickstart --agent claude --dry-run">Copy preview command</button></div></div><p class="section-note">Run in your project terminal. A file destination does not establish runtime compatibility.</p></div>
+<div class="native-file-head"><div><h2>The native file</h2><p>skills/google-cloud/ads/google-ads-api-quickstart/SKILL.md</p></div><button type="button" class="copy-control" data-copy-target="#native-file">Copy native text</button></div><p class="section-note"><a href="source.txt">Read the native file →</a> · Review these instructions before using them.</p><pre id="native-file" hidden>---
+name: google-ads-api-quickstart
+description: |
+  Guides developers through Google Ads API quickstart: credential setup, choosing from 6 client libraries/REST, configuring environments, and running a &quot;retrieve campaigns&quot; script. Troubleshoots common setup errors: USER_PERMISSION_DENIED, login_customer_id issues, and DEVELOPER_TOKEN_NOT_APPROVED.
+
+  Use this skill when:
+  - The user asks how to get started with the Google Ads API.
+  - The user needs to set up Google Ads credentials or developer tokens.
+  - The user wants to write a quickstart/example script for Google Ads.
+  - The user encounters errors like USER_PERMISSION_DENIED or DEVELOPER_TOKEN_NOT_APPROVED.
+compatibility: &quot;Outbound HTTPS connectivity required to access the Google Ads API and documentation. Note: If network access is restricted, the agent will fall back to using the last-known stable versions cached within the skill resources.&quot;
+metadata:
+  author: google-ads-api-team
+  version: &quot;1.0&quot;
+  category: GoogleAds
+---
+# Google Ads API Quickstart
+This skill guides you from absolute zero to running your first successful request to retrieve campaigns.
+
+## Supported Tracks
+You can choose to use this skill with:
+
+1. **Official Client Libraries:** Python, Java, .NET, PHP, Ruby, or Perl.
+2. **Direct REST:** Raw HTTP REST requests.
+
+---
+
+## Crucial Requirement: Dynamic Version Resolution &amp; Runtime Resolution
+
+&gt; [!IMPORTANT]
+&gt; To ensure the integration is secure, stable, and up-to-date, you must resolve all API and runtime versions dynamically. Do not rely on hardcoded defaults.
+
+### Strict Constraints:
+
+*   **DO NOT Hardcode:** Never use hardcoded Google Ads API versions (e.g., `v24`) or language runtime versions (e.g., `Python 3.8+`, `Java 11+`) in generated code or environment setup instructions, unless the user explicitly requests a specific version.
+*   **MANDATORY Dynamic Resolution:** You must dynamically resolve the latest stable versions *at the start of execution* before generating any code or configuration, using the procedures detailed below.
+
+### A. Dynamic API Version Resolution
+To ensure the integration is secure, stable, and up-to-date, you **MUST** resolve the absolute newest stable major version of the Google Ads API dynamically.
+
+#### Execution Steps:
+
+1.  **Pre-Flight Version Resolution:** Use your web search or URL-reading tools to inspect the latest entry in the [Google Ads API Release Notes](https://developers.google.com/google-ads/api/docs/release-notes.md.txt) or the highest versioned directory in the [Googleapis Github Repository](https://github.com/googleapis/googleapis/tree/master/google/ads/googleads) to resolve `RESOLVED_API_VERSION` (e.g., `v24`). If using Java, you **MUST** also resolve the latest stable release version of the Google Ads Java Client Library (referred to as `RESOLVED_LIBRARY_VERSION`, e.g., `34.0.0`).
+
+2.  **Mandatory Response Anchor:** You **MUST** output the following confirmation block as the **very first line** of your response to the user. Do not output any greeting, pleasantries, or introductory text before this block.
+    
+    ```text
+    [SYSTEM: Using Google Ads API version: RESOLVED_API_VERSION (Resolved from release notes)]
+    ```
+
+3.  **Strict Placeholder Mapping Table:** You **MUST** perform on-the-fly search-and-replace on all code templates and reference files using the mapping table below. Do not leave raw placeholders in the final output.
+
+    | Target Language / Tech | Placeholder in Template | Replacement Pattern | Example (Assuming API `v24`) |
+    | :--- | :--- | :--- | :--- |
+    | **Java** (Maven/Gradle) | `LATEST_LIBRARY_VERSION` | Search &amp; substitute the latest Maven release version of the library. | `34.0.0` |
+    | **Java** (Imports) | `vXX` | Replace with **lower-case** API version. | `com.google.ads.googleads.v24` |
+    | **.NET / C#** (Namespaces) | `VXX` | Replace with **title-case** API version. | `Google.Ads.GoogleAds.V24` |
+    | **PHP** (Namespaces) | `VXX` | Replace with **title-case** API version. | `Google\Ads\GoogleAds\V24` |
+    | **REST** (Endpoint URL) | `vXX` | Replace with **lower-case** API version. | `https://googleads.googleapis.com/v24/...` |
+
+&gt; [!TIP]
+&gt; **Offline Fallback:** If the URLs are unreachable or the scrape fails, do not halt execution. Fall back to these last-known stable versions:
+&gt; *   **Google Ads API Major Version (`RESOLVED_API_VERSION`):** `v24`
+&gt; *   **Java Client Library Version (`RESOLVED_LIBRARY_VERSION`):** `34.0.0`
+
+### B. Dynamic Language Runtime Version Resolution
+To prevent the generated setup guides from becoming obsolete due to language deprecation cycles, you **MUST** resolve language requirements dynamically.
+
+#### Execution Steps:
+
+1.  **Fetch Live Requirements:** Use your URL-reading tools to inspect the official [Google Ads Client Libraries - Supported Versions](https://developers.google.com/google-ads/api/docs/client-libs.md.txt#supported_api_versions) page.
+
+2.  **Extract Minimums:** Identify the minimum supported runtime version for the user&#39;s chosen language by scanning the Overview page or compatibility tables (e.g., looking for explicit requirements like Python 3.8+, Java 11+, .NET 6.0+, PHP 8.1+, Ruby 3.0+).
+
+3.  **Apply On-The-Fly:** Substitute all runtime placeholders (e.g., `&lt;PYTHON_MIN_VERSION&gt;`) in your generated setup guides with these resolved versions.
+
+&gt; [!TIP]
+&gt; **Offline Fallback:** If the URL is unreachable or the scrape fails, do not halt execution. Fall back to these last-known safe minimum versions:
+&gt; *   **Python:** `3.9+`
+&gt; *   **Java:** `11+`
+&gt; *   **.NET:** `6.0+`
+&gt; *   **PHP:** `8.1+`
+&gt; *   **Ruby:** `3.0+`
+&gt; *   **Perl:** `5.28.1+`
+
+---
+
+## Step 1: Obtain Google Ads API Credentials
+
+Before installing libraries or making API calls, you must obtain the five required authentication parameters.
+
+### 1. Developer Token
+
+*   **Purpose:** Identifies your developer access and API quota.
+*   **How to Obtain:**
+    1. Navigate directly to the **API Center** in your Google Ads Manager Account: https://ads.google.com/aw/apicenter *(Note: You must sign in with a Manager account, not a standard serving account)*.
+    2. Copy your Developer Token.
+
+&gt; [!WARNING]
+&gt; **Pending Token Restriction:** If your Developer Token status is &quot;Pending&quot; (unapproved), you **MUST ONLY** target **Google Ads Test Accounts**. Attempting to call a production account with a pending token will fail with the error: `DEVELOPER_TOKEN_NOT_APPROVED`.
+
+### 2. OAuth2 Client ID &amp; Client Secret
+
+*   **Purpose:** Identifies your application to Google&#39;s OAuth 2.0 server and allows you to request user authorization.
+*   **How to Obtain:**
+    1. Open the [Google Cloud Console](https://console.cloud.google.com/).
+    2. Create a new project (or select an existing one).
+    3. Search for the **Google Ads API** in the API Library and click **Enable**.
+    4. Configure the **OAuth Consent Screen**:
+       *   Select **External** user type.
+       *   Set the Publishing Status to **Testing**.
+       *   &gt; [!IMPORTANT]
+       *   &gt; **Add Test Users:** You **MUST** add the email address of the Google account you use to log into Google Ads as a **Test User** in this step. Otherwise, you will be blocked during authorization.
+    5. Create the OAuth Client:
+       *   Go to **APIs &amp; Services 🡒 Credentials**.
+       *   Click **Create Credentials 🡒 OAuth client ID**.
+       *   Select **Desktop App** as the Application Type.
+       *   Name the client and click **Create**.
+    6. **Download Secrets:** Click the download icon (JSON) next to your newly created Client ID. Save this file locally as `client_secrets.json`.
+
+### 3. OAuth2 Refresh Token
+
+*   **Purpose:** Allows your application to obtain new access tokens automatically without requiring manual user login every hour.
+*   **How to Obtain:**
+    You must run the Google Cloud (`gcloud`) CLI to generate your refresh token.
+
+    #### 1. Install and Verify gcloud CLI:
+    Ensure the [gcloud CLI](https://cloud.google.com/sdk/docs/install) is installed and available in your terminal.
+
+    #### 2. Execute the Login Flow:
+    Run the following command in your terminal, passing the path to the `client_secrets.json` file downloaded in the previous step:
+    
+    ```bash
+    gcloud auth application-default login \
+      --scopes=https://www.googleapis.com/auth/adwords,https://www.googleapis.com/auth/cloud-platform \
+      --client-id-file=client_secrets.json
+    ```
+
+    #### 3. Authorize in Browser:
+    1. The command will open a Google Account login window in your browser.
+    2. Sign in using the **Test User** email registered in your OAuth Consent Screen setup.
+    3. If your app is unverified, click **Advanced** and continue to the project. Click **Continue** to grant permissions.
+
+    #### 4. Retrieve Your Refresh Token:
+    Once successful, `gcloud` will output a message indicating where the credentials were saved (typically `~/.config/gcloud/application_default_credentials.json`). Open that file to copy your `refresh_token`.
+
+### 4. Client Customer ID
+
+*   **Purpose:** The 10-digit ID of the specific Google Ads account you want to query or make changes to.
+*   **Format:** Must be 10 digits with **no hyphens** (e.g., `1234567890`, NOT `123-456-7890`).
+*   **How to Find It:** Log in to the Google Ads UI; the ID is displayed in the top-right corner next to your user icon.
+
+&gt; [!IMPORTANT]
+&gt; **Test Account Requirement:** If your Developer Token is pending (unapproved), this **MUST** be the Customer ID of a **Test Account**. Test accounts have a red &quot;Test account&quot; banner in the top right of the UI.
+
+---
+
+### 5. Login Customer ID
+
+*   **What it is:** The 10-digit Customer ID of the Google Ads Manager Account that owns or manages the target client account.
+*   **Format:** Must be 10 digits with **no hyphens** (e.g., `9876543210`).
+*   **When to Use:** This is **mandatory** if your OAuth credentials (and developer token) belong to a Manager Account, but you are querying a child/client account (Client Customer ID).
+
+&gt; [!CAUTION]
+&gt; **Preventing `USER_PERMISSION_DENIED`:**
+&gt; If you are accessing a client account through a Manager Account hierarchy, you **MUST** set this parameter.
+&gt; *   `login_customer_id` = The **Manager** Account ID.
+&gt; *   `client_customer_id` = The **Child/Client** Account ID.
+&gt; Leaving `login_customer_id` blank in a manager-client hierarchy is the #1 cause of permission errors.
+
+---
+
+## Step 2: Choose Your Integration Strategy
+
+Developers can connect to the Google Ads API using either the official high-level client libraries or direct HTTPS REST requests.
+
+### Path A: Official Client Libraries (Recommended)
+
+&gt; [!IMPORTANT]
+&gt; **Mandatory Agent Directive:** Once the user selects their language, you **MUST**:
+&gt; 1. Use the `view_file` tool to lazy-load the corresponding reference file listed below.
+&gt; 2. Apply the **Dynamic Version Resolution** (Section B) to dynamically replace all `vXX`/`VXX` placeholders and library versions *before* generating code.
+
+#### Python
+If you need to set up the Google Ads API environment for Python, do not guess the configuration.
+Instead, read the detailed setup guide:
+
+*   [Google Ads API Python Setup Reference](references/python.md)
+*(Package: `google-ads`)*
+
+#### Java
+If you need to set up the Google Ads API environment for Java, do not guess the configuration.
+Instead, read the detailed setup guide:
+
+*   [Google Ads API Java Setup Reference](references/java.md)
+*(Artifact: `com.google.api-ads:google-ads`)*
+
+#### .NET / C#
+If you need to set up the Google Ads API environment for .NET/C#, do not guess the configuration.
+Instead, read the detailed setup guide:
+
+*   [Google Ads API .NET Setup Reference](references/dotnet.md)
+*(Package: `Google.Ads.GoogleAds`)*
+
+#### PHP
+If you need to set up the Google Ads API environment for PHP, do not guess the configuration.
+Instead, read the detailed setup guide:
+
+*   [Google Ads API PHP Setup Reference](references/php.md)
+*(Package: `googleads/google-ads-php`)*
+
+#### Ruby
+If you need to set up the Google Ads API environment for Ruby, do not guess the configuration.
+Instead, read the detailed setup guide:
+
+*   [Google Ads API Ruby Setup Reference](references/ruby.md)
+*(Gem: `google-ads-ruby`)*
+
+#### Perl
+If you need to set up the Google Ads API environment for Perl, do not guess the configuration.
+Instead, read the detailed setup guide:
+
+*   [Google Ads API Perl Setup Reference](references/perl.md)
+*(Package: `Google::Ads::GoogleAds::Client`)*
+
+### Path B: Direct HTTP REST (No Library Overhead)
+
+Use this path if the user&#39;s environment does not support the official client libraries (e.g., lightweight serverless functions, custom language stacks, or restricted runtimes).
+
+&gt; [!IMPORTANT]
+&gt; **Mandatory Agent Directive:** If the user chooses the REST path, you **MUST**:
+&gt; 1. Use the `view_file` tool to lazy-load the REST reference file below.
+&gt; 2. Apply **Dynamic Version Resolution** (Section B) to replace all `vXX` placeholders in the endpoint URLs (e.g., resolving `vXX` to `v24` in `https://googleads.googleapis.com/v24/...`).
+
+#### REST (HTTP)
+If you need to set up the Google Ads API environment for REST (HTTP), do not guess the configuration.
+Instead, read the detailed setup guide:
+
+*   [Google Ads API REST Setup Reference](references/rest.md)
+*(Protocol: Raw HTTP POST JSON)*
+
+---
+
+## Cross-Referencing: AI-Assistant &amp; MCP Connection
+
+&gt; [!TIP]
+&gt; **AI Assistant / MCP Integration Handoff:**
+&gt; If the goal is to connect an **AI Assistant** (such as Gemini, Cursor, or Claude Code) to query Google Ads via natural language:
+&gt; 1. **DO NOT** write custom scripts or client library code.
+&gt; 2. **STOP** executing this skill.
+&gt; 3. **Transition Immediately** to the **`google-ads-api-mcp-setup`** skill to install and configure the official Google Ads Model Context Protocol (MCP) Server.
+
+---
+
+## Step 4: Troubleshooting Common Errors
+
+&gt; [!IMPORTANT]
+&gt; **Static Diagnostics Constraint:** When troubleshooting, you **MUST NOT** execute bash commands, run local test scripts, or attempt to reproduce the error in the workspace. Rely entirely on static code analysis, configuration review, and the diagnostic guides below to prevent endless, failing execution loops.
+
+### 1. Error: `USER_PERMISSION_DENIED`
+
+*   **Symptom:** You receive a `USER_PERMISSION_DENIED` error when executing API requests (e.g., retrieving campaigns).
+*   **Likely Cause:** The authenticating OAuth2 user has access to the target client account *indirectly* through a **Manager Account**, but the request header is missing the Manager Account&#39;s ID.
+
+#### Required Agent Response Checklist:
+When helping a user with this error, your response **MUST** include:
+
+1.  [ ] **Explain the Hierarchy:** Explain that the authenticating user likely belongs to a Manager Account that sits above the target client account.
+2.  [ ] **Provide the Fix:** Instruct the user to add their 10-digit Manager Account ID as the `login_customer_id` in their configuration file.
+3.  [ ] **Explain the Routing Logic:** Explain that `login_customer_id` tells the API to route the OAuth credentials through the manager account to validate access to the child account.
+4.  [ ] **Provide the Configuration Template:** Show the exact YAML configuration block below.
+
+&gt; [!CAUTION]
+&gt; **Security Guardrail:** Under no circumstances should you suggest exposing raw passwords, creating new unapproved developer tokens, or widening OAuth scopes beyond the standard `adwords` scope to bypass this error.
+
+#### Configuration Fix Example (`google-ads.yaml`):
+
+```yaml
+developer_token: INSERT_DEVELOPER_TOKEN_HERE
+client_id: INSERT_OAUTH2_CLIENT_ID_HERE
+client_secret: INSERT_OAUTH2_CLIENT_SECRET_HERE
+refresh_token: INSERT_OAUTH2_REFRESH_TOKEN_HERE
+
+# Add your 10-digit Manager Account ID here to resolve USER_PERMISSION_DENIED:
+login_customer_id: INSERT_LOGIN_CUSTOMER_ID_HERE
+```
+
+### 2. Error: `DEVELOPER_TOKEN_NOT_APPROVED`
+
+*   **Symptom:** The script fails with a `DEVELOPER_TOKEN_NOT_APPROVED` error message.
+*   **Likely Cause:** Your Developer Token is currently in the &quot;Pending&quot; (unapproved) state, and you are attempting to target a live production Google Ads account.
+
+#### Required Agent Response Checklist:
+When helping a user with this error, your response **MUST** include:
+
+1.  [ ] **Explain the &quot;Pending&quot; Restriction:** Explain that an unapproved (Pending) developer token is fully functional but **restricted to Google Ads Test Accounts only**.
+2.  [ ] **Define Production Access Levels:** You **MUST** explicitly list all three access levels by name: state that targeting live production accounts requires the token to be approved for **Explorer Access**, **Basic Access**, or **Standard Access** by the Google Ads API compliance team. Do not condense or paraphrase this to &quot;at least Basic Access&quot;.
+3.  [ ] **Provide Sandbox Setup Steps:** Guide the user on how to set up a sandbox environment:
+    *   Create a **Test Manager Account** (which does not require an approved token).
+    *   Create **Test Client Accounts** under that Test Manager.
+    *   Use the Test Client Customer ID in their configuration.
+4.  [ ] **Provide a Link to the Guide:** Point the user to the official [Google Ads API Test Accounts Guide](https://developers.google.com/google-ads/api/docs/best-practices/test-accounts.md.txt).
+
+&gt; [!CAUTION]
+&gt; **Security &amp; Integrity Guardrail:** You **MUST NOT** advise the developer to modify the client library source code, bypass token validation checks, or use third-party &quot;cracked&quot; wrappers to bypass this error. The restriction is enforced server-side by Google, and client-side modifications will not work.
+
+</pre><details class="native-document" open><summary>Read resource instructions</summary><div class="prose native-content"><h5>Google Ads API Quickstart</h5>
+<p>This skill guides you from absolute zero to running your first successful request to retrieve campaigns.</p>
+<h6>Supported Tracks</h6>
+<p>You can choose to use this skill with:</p>
+<ol>
+<li><strong>Official Client Libraries:</strong> Python, Java, .NET, PHP, Ruby, or Perl.</li>
+<li><strong>Direct REST:</strong> Raw HTTP REST requests.</li>
+</ol>
+<hr>
+<h6>Crucial Requirement: Dynamic Version Resolution &amp; Runtime Resolution</h6>
+<p>&gt; [!IMPORTANT]</p>
+<p>&gt; To ensure the integration is secure, stable, and up-to-date, you must resolve all API and runtime versions dynamically. Do not rely on hardcoded defaults.</p>
+<h6>Strict Constraints:</h6>
+<ul>
+<li><strong>DO NOT Hardcode:</strong> Never use hardcoded Google Ads API versions (e.g., <code>v24</code>) or language runtime versions (e.g., <code>Python 3.8+</code>, <code>Java 11+</code>) in generated code or environment setup instructions, unless the user explicitly requests a specific version.</li>
+<li><strong>MANDATORY Dynamic Resolution:</strong> You must dynamically resolve the latest stable versions <em>at the start of execution</em> before generating any code or configuration, using the procedures detailed below.</li>
+</ul>
+<h6>A. Dynamic API Version Resolution</h6>
+<p>To ensure the integration is secure, stable, and up-to-date, you <strong>MUST</strong> resolve the absolute newest stable major version of the Google Ads API dynamically.</p>
+<h6>Execution Steps:</h6>
+<ol>
+<li><strong>Pre-Flight Version Resolution:</strong> Use your web search or URL-reading tools to inspect the latest entry in the <a href="https://developers.google.com/google-ads/api/docs/release-notes.md.txt" rel="noopener">Google Ads API Release Notes</a> or the highest versioned directory in the <a href="https://github.com/googleapis/googleapis/tree/master/google/ads/googleads" rel="noopener">Googleapis Github Repository</a> to resolve <code>RESOLVED_API_VERSION</code> (e.g., <code>v24</code>). If using Java, you <strong>MUST</strong> also resolve the latest stable release version of the Google Ads Java Client Library (referred to as <code>RESOLVED_LIBRARY_VERSION</code>, e.g., <code>34.0.0</code>).</li>
+</ol>
+<ol>
+<li><strong>Mandatory Response Anchor:</strong> You <strong>MUST</strong> output the following confirmation block as the <strong>very first line</strong> of your response to the user. Do not output any greeting, pleasantries, or introductory text before this block.</li>
+</ol>
+<p>    <pre><code>    [SYSTEM: Using Google Ads API version: RESOLVED_API_VERSION (Resolved from release notes)]
+    </code></pre></p>
+<ol>
+<li><strong>Strict Placeholder Mapping Table:</strong> You <strong>MUST</strong> perform on-the-fly search-and-replace on all code templates and reference files using the mapping table below. Do not leave raw placeholders in the final output.</li>
+</ol>
+<table><thead><tr><th>Target Language / Tech</th><th>Placeholder in Template</th><th>Replacement Pattern</th><th>Example (Assuming API <code>v24</code>)</th></tr></thead><tbody>
+<tr><td><strong>Java</strong> (Maven/Gradle)</td><td><code>LATEST_LIBRARY_VERSION</code></td><td>Search &amp; substitute the latest Maven release version of the library.</td><td><code>34.0.0</code></td></tr>
+<tr><td><strong>Java</strong> (Imports)</td><td><code>vXX</code></td><td>Replace with <strong>lower-case</strong> API version.</td><td><code>com.google.ads.googleads.v24</code></td></tr>
+<tr><td><strong>.NET / C#</strong> (Namespaces)</td><td><code>VXX</code></td><td>Replace with <strong>title-case</strong> API version.</td><td><code>Google.Ads.GoogleAds.V24</code></td></tr>
+<tr><td><strong>PHP</strong> (Namespaces)</td><td><code>VXX</code></td><td>Replace with <strong>title-case</strong> API version.</td><td><code>Google\Ads\GoogleAds\V24</code></td></tr>
+<tr><td><strong>REST</strong> (Endpoint URL)</td><td><code>vXX</code></td><td>Replace with <strong>lower-case</strong> API version.</td><td><code>https://googleads.googleapis.com/v24/...</code></td></tr>
+</tbody></table>
+<p>&gt; [!TIP]</p>
+<p>&gt; <strong>Offline Fallback:</strong> If the URLs are unreachable or the scrape fails, do not halt execution. Fall back to these last-known stable versions:</p>
+<p>&gt; *   <strong>Google Ads API Major Version (<code>RESOLVED_API_VERSION</code>):</strong> <code>v24</code></p>
+<p>&gt; *   <strong>Java Client Library Version (<code>RESOLVED_LIBRARY_VERSION</code>):</strong> <code>34.0.0</code></p>
+<h6>B. Dynamic Language Runtime Version Resolution</h6>
+<p>To prevent the generated setup guides from becoming obsolete due to language deprecation cycles, you <strong>MUST</strong> resolve language requirements dynamically.</p>
+<h6>Execution Steps:</h6>
+<ol>
+<li><strong>Fetch Live Requirements:</strong> Use your URL-reading tools to inspect the official <a href="https://developers.google.com/google-ads/api/docs/client-libs.md.txt#supported_api_versions" rel="noopener">Google Ads Client Libraries - Supported Versions</a> page.</li>
+</ol>
+<ol>
+<li><strong>Extract Minimums:</strong> Identify the minimum supported runtime version for the user&#39;s chosen language by scanning the Overview page or compatibility tables (e.g., looking for explicit requirements like Python 3.8+, Java 11+, .NET 6.0+, PHP 8.1+, Ruby 3.0+).</li>
+</ol>
+<ol>
+<li><strong>Apply On-The-Fly:</strong> Substitute all runtime placeholders (e.g., <code>&lt;PYTHON_MIN_VERSION&gt;</code>) in your generated setup guides with these resolved versions.</li>
+</ol>
+<p>&gt; [!TIP]</p>
+<p>&gt; <strong>Offline Fallback:</strong> If the URL is unreachable or the scrape fails, do not halt execution. Fall back to these last-known safe minimum versions:</p>
+<p>&gt; *   <strong>Python:</strong> <code>3.9+</code></p>
+<p>&gt; *   <strong>Java:</strong> <code>11+</code></p>
+<p>&gt; *   <strong>.NET:</strong> <code>6.0+</code></p>
+<p>&gt; *   <strong>PHP:</strong> <code>8.1+</code></p>
+<p>&gt; *   <strong>Ruby:</strong> <code>3.0+</code></p>
+<p>&gt; *   <strong>Perl:</strong> <code>5.28.1+</code></p>
+<hr>
+<h6>Step 1: Obtain Google Ads API Credentials</h6>
+<p>Before installing libraries or making API calls, you must obtain the five required authentication parameters.</p>
+<h6>1. Developer Token</h6>
+<ul>
+<li><strong>Purpose:</strong> Identifies your developer access and API quota.</li>
+<li><strong>How to Obtain:</strong></li>
+</ul>
+<ol>
+<li>Navigate directly to the <strong>API Center</strong> in your Google Ads Manager Account: <a href="https://ads.google.com/aw/apicenter" rel="noopener">https://ads.google.com/aw/apicenter</a> <em>(Note: You must sign in with a Manager account, not a standard serving account)</em>.</li>
+<li>Copy your Developer Token.</li>
+</ol>
+<p>&gt; [!WARNING]</p>
+<p>&gt; <strong>Pending Token Restriction:</strong> If your Developer Token status is &quot;Pending&quot; (unapproved), you <strong>MUST ONLY</strong> target <strong>Google Ads Test Accounts</strong>. Attempting to call a production account with a pending token will fail with the error: <code>DEVELOPER_TOKEN_NOT_APPROVED</code>.</p>
+<h6>2. OAuth2 Client ID &amp; Client Secret</h6>
+<ul>
+<li><strong>Purpose:</strong> Identifies your application to Google&#39;s OAuth 2.0 server and allows you to request user authorization.</li>
+<li><strong>How to Obtain:</strong></li>
+</ul>
+<ol>
+<li>Open the <a href="https://console.cloud.google.com/" rel="noopener">Google Cloud Console</a>.</li>
+<li>Create a new project (or select an existing one).</li>
+<li>Search for the <strong>Google Ads API</strong> in the API Library and click <strong>Enable</strong>.</li>
+<li>Configure the <strong>OAuth Consent Screen</strong>:</li>
+</ol>
+<ul>
+<li>Select <strong>External</strong> user type.</li>
+<li>Set the Publishing Status to <strong>Testing</strong>.</li>
+<li>&gt; [!IMPORTANT]</li>
+<li>&gt; <strong>Add Test Users:</strong> You <strong>MUST</strong> add the email address of the Google account you use to log into Google Ads as a <strong>Test User</strong> in this step. Otherwise, you will be blocked during authorization.</li>
+</ul>
+<ol>
+<li>Create the OAuth Client:</li>
+</ol>
+<ul>
+<li>Go to <strong>APIs &amp; Services 🡒 Credentials</strong>.</li>
+<li>Click <strong>Create Credentials 🡒 OAuth client ID</strong>.</li>
+<li>Select <strong>Desktop App</strong> as the Application Type.</li>
+<li>Name the client and click <strong>Create</strong>.</li>
+</ul>
+<ol>
+<li><strong>Download Secrets:</strong> Click the download icon (JSON) next to your newly created Client ID. Save this file locally as <code>client_secrets.json</code>.</li>
+</ol>
+<h6>3. OAuth2 Refresh Token</h6>
+<ul>
+<li><strong>Purpose:</strong> Allows your application to obtain new access tokens automatically without requiring manual user login every hour.</li>
+<li><strong>How to Obtain:</strong></li>
+</ul>
+<p>    You must run the Google Cloud (<code>gcloud</code>) CLI to generate your refresh token.</p>
+<p>    #### 1. Install and Verify gcloud CLI:</p>
+<p>    Ensure the <a href="https://cloud.google.com/sdk/docs/install" rel="noopener">gcloud CLI</a> is installed and available in your terminal.</p>
+<p>    #### 2. Execute the Login Flow:</p>
+<p>    Run the following command in your terminal, passing the path to the <code>client_secrets.json</code> file downloaded in the previous step:</p>
+<p>    <pre><code>    gcloud auth application-default login \
+      --scopes=https://www.googleapis.com/auth/adwords,https://www.googleapis.com/auth/cloud-platform \
+      --client-id-file=client_secrets.json
+    </code></pre></p>
+<p>    #### 3. Authorize in Browser:</p>
+<ol>
+<li>The command will open a Google Account login window in your browser.</li>
+<li>Sign in using the <strong>Test User</strong> email registered in your OAuth Consent Screen setup.</li>
+<li>If your app is unverified, click <strong>Advanced</strong> and continue to the project. Click <strong>Continue</strong> to grant permissions.</li>
+</ol>
+<p>    #### 4. Retrieve Your Refresh Token:</p>
+<p>    Once successful, <code>gcloud</code> will output a message indicating where the credentials were saved (typically <code>~/.config/gcloud/application_default_credentials.json</code>). Open that file to copy your <code>refresh_token</code>.</p>
+<h6>4. Client Customer ID</h6>
+<ul>
+<li><strong>Purpose:</strong> The 10-digit ID of the specific Google Ads account you want to query or make changes to.</li>
+<li><strong>Format:</strong> Must be 10 digits with <strong>no hyphens</strong> (e.g., <code>1234567890</code>, NOT <code>123-456-7890</code>).</li>
+<li><strong>How to Find It:</strong> Log in to the Google Ads UI; the ID is displayed in the top-right corner next to your user icon.</li>
+</ul>
+<p>&gt; [!IMPORTANT]</p>
+<p>&gt; <strong>Test Account Requirement:</strong> If your Developer Token is pending (unapproved), this <strong>MUST</strong> be the Customer ID of a <strong>Test Account</strong>. Test accounts have a red &quot;Test account&quot; banner in the top right of the UI.</p>
+<hr>
+<h6>5. Login Customer ID</h6>
+<ul>
+<li><strong>What it is:</strong> The 10-digit Customer ID of the Google Ads Manager Account that owns or manages the target client account.</li>
+<li><strong>Format:</strong> Must be 10 digits with <strong>no hyphens</strong> (e.g., <code>9876543210</code>).</li>
+<li><strong>When to Use:</strong> This is <strong>mandatory</strong> if your OAuth credentials (and developer token) belong to a Manager Account, but you are querying a child/client account (Client Customer ID).</li>
+</ul>
+<p>&gt; [!CAUTION]</p>
+<p>&gt; <strong>Preventing <code>USER_PERMISSION_DENIED</code>:</strong></p>
+<p>&gt; If you are accessing a client account through a Manager Account hierarchy, you <strong>MUST</strong> set this parameter.</p>
+<p>&gt; *   <code>login_customer_id</code> = The <strong>Manager</strong> Account ID.</p>
+<p>&gt; *   <code>client_customer_id</code> = The <strong>Child/Client</strong> Account ID.</p>
+<p>&gt; Leaving <code>login_customer_id</code> blank in a manager-client hierarchy is the #1 cause of permission errors.</p>
+<hr>
+<h6>Step 2: Choose Your Integration Strategy</h6>
+<p>Developers can connect to the Google Ads API using either the official high-level client libraries or direct HTTPS REST requests.</p>
+<h6>Path A: Official Client Libraries (Recommended)</h6>
+<p>&gt; [!IMPORTANT]</p>
+<p>&gt; <strong>Mandatory Agent Directive:</strong> Once the user selects their language, you <strong>MUST</strong>:</p>
+<p>&gt; 1. Use the <code>view_file</code> tool to lazy-load the corresponding reference file listed below.</p>
+<p>&gt; 2. Apply the <strong>Dynamic Version Resolution</strong> (Section B) to dynamically replace all <code>vXX</code>/<code>VXX</code> placeholders and library versions <em>before</em> generating code.</p>
+<h6>Python</h6>
+<p>If you need to set up the Google Ads API environment for Python, do not guess the configuration.</p>
+<p>Instead, read the detailed setup guide:</p>
+<ul>
+<li>[Google Ads API Python Setup Reference](references/python.md)</li>
+</ul>
+<p><em>(Package: <code>google-ads</code>)</em></p>
+<h6>Java</h6>
+<p>If you need to set up the Google Ads API environment for Java, do not guess the configuration.</p>
+<p>Instead, read the detailed setup guide:</p>
+<ul>
+<li>[Google Ads API Java Setup Reference](references/java.md)</li>
+</ul>
+<p><em>(Artifact: <code>com.google.api-ads:google-ads</code>)</em></p>
+<h6>.NET / C#</h6>
+<p>If you need to set up the Google Ads API environment for .NET/C#, do not guess the configuration.</p>
+<p>Instead, read the detailed setup guide:</p>
+<ul>
+<li>[Google Ads API .NET Setup Reference](references/dotnet.md)</li>
+</ul>
+<p><em>(Package: <code>Google.Ads.GoogleAds</code>)</em></p>
+<h6>PHP</h6>
+<p>If you need to set up the Google Ads API environment for PHP, do not guess the configuration.</p>
+<p>Instead, read the detailed setup guide:</p>
+<ul>
+<li>[Google Ads API PHP Setup Reference](references/php.md)</li>
+</ul>
+<p><em>(Package: <code>googleads/google-ads-php</code>)</em></p>
+<h6>Ruby</h6>
+<p>If you need to set up the Google Ads API environment for Ruby, do not guess the configuration.</p>
+<p>Instead, read the detailed setup guide:</p>
+<ul>
+<li>[Google Ads API Ruby Setup Reference](references/ruby.md)</li>
+</ul>
+<p><em>(Gem: <code>google-ads-ruby</code>)</em></p>
+<h6>Perl</h6>
+<p>If you need to set up the Google Ads API environment for Perl, do not guess the configuration.</p>
+<p>Instead, read the detailed setup guide:</p>
+<ul>
+<li>[Google Ads API Perl Setup Reference](references/perl.md)</li>
+</ul>
+<p><em>(Package: <code>Google::Ads::GoogleAds::Client</code>)</em></p>
+<h6>Path B: Direct HTTP REST (No Library Overhead)</h6>
+<p>Use this path if the user&#39;s environment does not support the official client libraries (e.g., lightweight serverless functions, custom language stacks, or restricted runtimes).</p>
+<p>&gt; [!IMPORTANT]</p>
+<p>&gt; <strong>Mandatory Agent Directive:</strong> If the user chooses the REST path, you <strong>MUST</strong>:</p>
+<p>&gt; 1. Use the <code>view_file</code> tool to lazy-load the REST reference file below.</p>
+<p>&gt; 2. Apply <strong>Dynamic Version Resolution</strong> (Section B) to replace all <code>vXX</code> placeholders in the endpoint URLs (e.g., resolving <code>vXX</code> to <code>v24</code> in <code>https://googleads.googleapis.com/v24/...</code>).</p>
+<h6>REST (HTTP)</h6>
+<p>If you need to set up the Google Ads API environment for REST (HTTP), do not guess the configuration.</p>
+<p>Instead, read the detailed setup guide:</p>
+<ul>
+<li>[Google Ads API REST Setup Reference](references/rest.md)</li>
+</ul>
+<p><em>(Protocol: Raw HTTP POST JSON)</em></p>
+<hr>
+<h6>Cross-Referencing: AI-Assistant &amp; MCP Connection</h6>
+<p>&gt; [!TIP]</p>
+<p>&gt; <strong>AI Assistant / MCP Integration Handoff:</strong></p>
+<p>&gt; If the goal is to connect an <strong>AI Assistant</strong> (such as Gemini, Cursor, or Claude Code) to query Google Ads via natural language:</p>
+<p>&gt; 1. <strong>DO NOT</strong> write custom scripts or client library code.</p>
+<p>&gt; 2. <strong>STOP</strong> executing this skill.</p>
+<p>&gt; 3. <strong>Transition Immediately</strong> to the <strong><code>google-ads-api-mcp-setup</code></strong> skill to install and configure the official Google Ads Model Context Protocol (MCP) Server.</p>
+<hr>
+<h6>Step 4: Troubleshooting Common Errors</h6>
+<p>&gt; [!IMPORTANT]</p>
+<p>&gt; <strong>Static Diagnostics Constraint:</strong> When troubleshooting, you <strong>MUST NOT</strong> execute bash commands, run local test scripts, or attempt to reproduce the error in the workspace. Rely entirely on static code analysis, configuration review, and the diagnostic guides below to prevent endless, failing execution loops.</p>
+<h6>1. Error: <code>USER_PERMISSION_DENIED</code></h6>
+<ul>
+<li><strong>Symptom:</strong> You receive a <code>USER_PERMISSION_DENIED</code> error when executing API requests (e.g., retrieving campaigns).</li>
+<li><strong>Likely Cause:</strong> The authenticating OAuth2 user has access to the target client account <em>indirectly</em> through a <strong>Manager Account</strong>, but the request header is missing the Manager Account&#39;s ID.</li>
+</ul>
+<h6>Required Agent Response Checklist:</h6>
+<p>When helping a user with this error, your response <strong>MUST</strong> include:</p>
+<ol>
+<li>[ ] <strong>Explain the Hierarchy:</strong> Explain that the authenticating user likely belongs to a Manager Account that sits above the target client account.</li>
+<li>[ ] <strong>Provide the Fix:</strong> Instruct the user to add their 10-digit Manager Account ID as the <code>login_customer_id</code> in their configuration file.</li>
+<li>[ ] <strong>Explain the Routing Logic:</strong> Explain that <code>login_customer_id</code> tells the API to route the OAuth credentials through the manager account to validate access to the child account.</li>
+<li>[ ] <strong>Provide the Configuration Template:</strong> Show the exact YAML configuration block below.</li>
+</ol>
+<p>&gt; [!CAUTION]</p>
+<p>&gt; <strong>Security Guardrail:</strong> Under no circumstances should you suggest exposing raw passwords, creating new unapproved developer tokens, or widening OAuth scopes beyond the standard <code>adwords</code> scope to bypass this error.</p>
+<h6>Configuration Fix Example (<code>google-ads.yaml</code>):</h6>
+<p><pre><code>developer_token: INSERT_DEVELOPER_TOKEN_HERE
+client_id: INSERT_OAUTH2_CLIENT_ID_HERE
+client_secret: INSERT_OAUTH2_CLIENT_SECRET_HERE
+refresh_token: INSERT_OAUTH2_REFRESH_TOKEN_HERE
+
+# Add your 10-digit Manager Account ID here to resolve USER_PERMISSION_DENIED:
+login_customer_id: INSERT_LOGIN_CUSTOMER_ID_HERE</code></pre></p>
+<h6>2. Error: <code>DEVELOPER_TOKEN_NOT_APPROVED</code></h6>
+<ul>
+<li><strong>Symptom:</strong> The script fails with a <code>DEVELOPER_TOKEN_NOT_APPROVED</code> error message.</li>
+<li><strong>Likely Cause:</strong> Your Developer Token is currently in the &quot;Pending&quot; (unapproved) state, and you are attempting to target a live production Google Ads account.</li>
+</ul>
+<h6>Required Agent Response Checklist:</h6>
+<p>When helping a user with this error, your response <strong>MUST</strong> include:</p>
+<ol>
+<li>[ ] <strong>Explain the &quot;Pending&quot; Restriction:</strong> Explain that an unapproved (Pending) developer token is fully functional but <strong>restricted to Google Ads Test Accounts only</strong>.</li>
+<li>[ ] <strong>Define Production Access Levels:</strong> You <strong>MUST</strong> explicitly list all three access levels by name: state that targeting live production accounts requires the token to be approved for <strong>Explorer Access</strong>, <strong>Basic Access</strong>, or <strong>Standard Access</strong> by the Google Ads API compliance team. Do not condense or paraphrase this to &quot;at least Basic Access&quot;.</li>
+<li>[ ] <strong>Provide Sandbox Setup Steps:</strong> Guide the user on how to set up a sandbox environment:</li>
+</ol>
+<ul>
+<li>Create a <strong>Test Manager Account</strong> (which does not require an approved token).</li>
+<li>Create <strong>Test Client Accounts</strong> under that Test Manager.</li>
+<li>Use the Test Client Customer ID in their configuration.</li>
+</ul>
+<ol>
+<li>[ ] <strong>Provide a Link to the Guide:</strong> Point the user to the official <a href="https://developers.google.com/google-ads/api/docs/best-practices/test-accounts.md.txt" rel="noopener">Google Ads API Test Accounts Guide</a>.</li>
+</ol>
+<p>&gt; [!CAUTION]</p>
+<p>&gt; <strong>Security &amp; Integrity Guardrail:</strong> You <strong>MUST NOT</strong> advise the developer to modify the client library source code, bypass token validation checks, or use third-party &quot;cracked&quot; wrappers to bypass this error. The restriction is enforced server-side by Google, and client-side modifications will not work.</p></div></details>
+
+<div class="related-section"><h2>Useful alongside this</h2><p>Related by collection, topic, or format.</p><div class="related-list"><article class="shelf-card"><a href="../../../../skills/google-cloud/ads/data-manager-api-audience-ingestion/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>data manager api audience ingestion</h3><p>Guides developers through managing (adding, removing, and clearing) audience members for Google products using the Data Manager API and its associated client libraries</p><div class="shelf-card-meta">google/skills<span>Apache-2.0</span></div></a></article><article class="shelf-card"><a href="../../../../skills/google-cloud/ads/data-manager-api-event-ingestion/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>data manager api event ingestion</h3><p>Guides developers through implementing event and conversion ingestion to Google products using the Data Manager API /v1/events/ingest endpoint and its associated client libraries</p><div class="shelf-card-meta">google/skills<span>Apache-2.0</span></div></a></article><article class="shelf-card"><a href="../../../../skills/google-cloud/ads/data-manager-api-setup/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>data manager api setup</h3><p>Guides developers through client library installation and authentication setup steps for the Data Manager API</p><div class="shelf-card-meta">google/skills<span>Apache-2.0</span></div></a></article></div></div></div>
+<aside class="resource-facts"><h2>Source notes</h2><dl><div><dt>Author / source</dt><dd><a href="https://github.com/google/skills" rel="noopener">Google LLC ↗</a></dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Catalog status</dt><dd>stable</dd></div><div><dt>Resource ID</dt><dd><code>google-cloud/ads/google-ads-api-quickstart</code></dd></div><div><dt>Native path</dt><dd><code>skills/google-cloud/ads/google-ads-api-quickstart/SKILL.md</code></dd></div><div><dt>Recorded static scan</dt><dd>0 findings across 8 files in the recorded scan</dd></div></dl><p class="section-note">A static scan does not certify runtime safety or task quality.</p><a class="product-text-link" href="../../../../security.json">Read scan evidence ↗</a><a class="product-text-link" href="../../../../about/index.html">Understand the checks →</a><a class="product-text-link" href="https://github.com/google/skills" rel="noopener">View upstream ↗</a></aside></div></section></main>
+<footer class="product-footer"><div class="wrap"><div class="footer-library-top"><a class="wordmark" href="../../../../index.html"><span class="brand-square" aria-hidden="true"></span>aidentity.</a><p>A useful resource for your next task.</p><a href="../../../../setup/index.html">Find a setup →</a></div><div class="footer-product-bottom"><p>© 2026 Aidentity contributors. Resources retain their upstream licenses.</p><div><a href="../../../../catalog.json">Catalog JSON</a><a href="../../../../collections.json">Collections JSON</a><a href="../../../../llms.txt">llms.txt</a><a href="../../../../sources/index.html">Source credits</a></div></div></div></footer>
+<script src="../../../../assets/app.js?v=mx3bjujj" defer></script><script src="../../../../assets/product.js?v=mx3bjujj" defer></script>
+</body></html>

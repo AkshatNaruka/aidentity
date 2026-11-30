@@ -64,7 +64,7 @@
           selection.removeAllRanges();
           selection.addRange(range);
         }
-        button.textContent = "selected";
+        button.textContent = "Copy failed. Try again";
         window.setTimeout(function () {
           button.innerHTML = originalHTML;
         }, 2000);
@@ -647,52 +647,6 @@
     window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
   }
-
-  // --- Mobile Navigation Drawer ------------------------------------------
-  const mobileToggle = document.getElementById("nav-mobile-toggle");
-  const siteNav = document.getElementById("site-nav");
-  if (mobileToggle && siteNav) {
-    mobileToggle.addEventListener("click", function () {
-      const isOpen = siteNav.classList.toggle("open");
-      mobileToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
-    });
-    document.addEventListener("click", function (e) {
-      if (!siteNav.contains(e.target) && !mobileToggle.contains(e.target)) {
-        siteNav.classList.remove("open");
-        mobileToggle.setAttribute("aria-expanded", "false");
-      }
-    });
-  }
-
-  // --- Quick Search Trigger & Shortcuts (⌘K & /) --------------------------
-  function triggerSearch() {
-    const search = document.getElementById("q");
-    if (search) {
-      search.focus();
-      search.select();
-    } else {
-      const pathname = window.location.pathname;
-      const isSub = pathname.includes("/skills/") || pathname.includes("/playbooks/") || pathname.includes("/guides/") || pathname.includes("/sources/") || pathname.includes("/setup/") || pathname.includes("/about/") || pathname.includes("/for-agents/");
-      window.location.href = (isSub ? "../skills/index.html" : "skills/index.html") + "?focus=1";
-    }
-  }
-
-  const searchTrigger = document.getElementById("nav-search-trigger");
-  if (searchTrigger) {
-    searchTrigger.addEventListener("click", triggerSearch);
-  }
-
-  document.addEventListener("keydown", function (event) {
-    const isCmdK = (event.metaKey || event.ctrlKey) && (event.key === "k" || event.key === "K");
-    const isSlash = event.key === "/" && !event.metaKey && !event.ctrlKey && !event.altKey;
-    if (!isCmdK && !isSlash) return;
-
-    const tag = (event.target.tagName || "").toLowerCase();
-    if (tag === "input" || tag === "textarea" || tag === "select") return;
-
-    event.preventDefault();
-    triggerSearch();
-  });
 
   // Focus search if URL query contains focus=1
   if (window.location.search.indexOf("focus=1") !== -1) {

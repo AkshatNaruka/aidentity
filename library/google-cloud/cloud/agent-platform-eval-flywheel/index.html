@@ -1,0 +1,980 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-buttons="solid" data-motion="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="page-type" content="software"><meta name="site-kind" content="software">
+<title>agent platform eval flywheel | Aidentity</title>
+<meta name="description" content="Measures and improves the quality of AI models and agents on Google Cloud using the Eval Quality Flywheel methodology. Use when evaluating an agent or model, bu">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://akshatnaruka.github.io/aidentity/skills/google-cloud/cloud/agent-platform-eval-flywheel/">
+<meta property="og:site_name" content="Aidentity"><meta property="og:type" content="website">
+<meta property="og:title" content="agent platform eval flywheel | Aidentity"><meta property="og:description" content="Measures and improves the quality of AI models and agents on Google Cloud using the Eval Quality Flywheel methodology. Use when evaluating an agent or model, building an eval dataset, picking or writing evaluation metrics, analyzing failures, comparing results before and after a fix, or when guidance is needed on Agent Platform eval methodology, including dataset schema, LLM-as-judge scoring, and common failure causes. For fine-tuning, use agent-platform-tuning. For general production deployment, use agent-platform-deploy.">
+<meta property="og:url" content="https://akshatnaruka.github.io/aidentity/skills/google-cloud/cloud/agent-platform-eval-flywheel/"><meta property="og:image" content="https://akshatnaruka.github.io/aidentity/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aidentity: a resource library for your AI agents">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="agent platform eval flywheel | Aidentity">
+<meta name="twitter:description" content="Measures and improves the quality of AI models and agents on Google Cloud using the Eval Quality Flywheel methodology. Use when evaluating an agent or model, building an eval dataset, picking or writing evaluation metrics, analyzing failures, comparing results before and after a fix, or when guidance is needed on Agent Platform eval methodology, including dataset schema, LLM-as-judge scoring, and common failure causes. For fine-tuning, use agent-platform-tuning. For general production deployment, use agent-platform-deploy."><meta name="twitter:image" content="https://akshatnaruka.github.io/aidentity/assets/og.png">
+<meta name="theme-color" content="#f7f4ed">
+<link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../../assets/apple-touch-icon.png"><link rel="manifest" href="../../../../manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Aidentity updates" href="../../../../feed.xml">
+<link rel="ai-catalog" href="../../../../.well-known/ai-catalog.json"><link rel="service-desc" href="../../../../openapi.json" type="application/json">
+<link rel="alternate" type="text/plain" href="../../../../llms.txt">
+<link rel="preload" href="../../../../assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("m-enter")</script>
+<link rel="stylesheet" href="../../../../assets/style.css?v=mx3bjujj"><link rel="stylesheet" href="../../../../assets/product.css?v=mx3bjujj"><link rel="stylesheet" href="../../../../assets/workbench.css?v=mx3bjujj">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Aidentity","url":"https://akshatnaruka.github.io/aidentity/","description":"Measures and improves the quality of AI models and agents on Google Cloud using the Eval Quality Flywheel methodology. Use when evaluating an agent or model, building an eval dataset, picking or writing evaluation metrics, analyzing failures, comparing results before and after a fix, or when guidance is needed on Agent Platform eval methodology, including dataset schema, LLM-as-judge scoring, and common failure causes. For fine-tuning, use agent-platform-tuning. For general production deployment, use agent-platform-deploy.","potentialAction":{"@type":"SearchAction","target":"https://akshatnaruka.github.io/aidentity/library/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+</head>
+<body class="product-site" data-page="library">
+<header class="site-head nav" id="site-head"><div class="site-head-inner"><a class="skip skip-link" href="#main">Skip to content</a><a class="wordmark" href="../../../../index.html"><span class="brand-square" aria-hidden="true"></span>aidentity<span class="brand-period">.</span></a><span class="header-context">The agent resource library</span><div class="nav-actions"><a class="header-search" href="../../../../library/index.html" aria-label="Search resources"><span aria-hidden="true">⌕</span> Search <kbd>/</kbd></a><a class="nav-github" href="https://github.com/AkshatNaruka/aidentity" rel="noopener">GitHub ↗</a><button type="button" class="product-menu" id="nav-mobile-toggle" aria-label="Open navigation" aria-controls="site-nav" aria-expanded="false">Menu</button></div></div></header>
+<nav class="site-nav library-rail" id="site-nav" aria-label="Primary"><div class="rail-group"><p class="rail-label">Workspace</p><a href="../../../../index.html"><span class="rail-icon" aria-hidden="true">◈</span><span>Discover</span></a><a href="../../../../library/index.html" aria-current="page"><span class="rail-icon" aria-hidden="true">▤</span><span>All resources</span><span class="rail-count">640</span></a><a href="../../../../collections/index.html"><span class="rail-icon" aria-hidden="true">▦</span><span>Collections</span><span class="rail-count">6</span></a><a href="../../../../powers/index.html"><span class="rail-icon" aria-hidden="true">↗</span><span>Task guides</span><span class="rail-count">3</span></a><a href="../../../../library/index.html?view=saved"><span class="rail-icon" aria-hidden="true">☆</span><span>Saved resources</span></a></div><div class="rail-group"><p class="rail-label">Browse by format</p><a href="../../../../library/index.html?type=skill"><span class="rail-icon" aria-hidden="true">◇</span><span>Skills</span><span class="rail-count">534</span></a><a href="../../../../library/index.html?type=agent"><span class="rail-icon" aria-hidden="true">◎</span><span>Agents</span><span class="rail-count">34</span></a><a href="../../../../library/index.html?type=prompt"><span class="rail-icon" aria-hidden="true">≋</span><span>Prompts</span><span class="rail-count">28</span></a><a href="../../../../library/index.html?type=rule"><span class="rail-icon" aria-hidden="true">≡</span><span>Rules</span><span class="rail-count">5</span></a><a href="../../../../library/index.html?type=template"><span class="rail-icon" aria-hidden="true">▧</span><span>Templates</span><span class="rail-count">3</span></a><a href="../../../../library/index.html?type=tool"><span class="rail-icon" aria-hidden="true">⌘</span><span>Tools</span><span class="rail-count">12</span></a></div><div class="rail-group"><p class="rail-label">Use the library</p><a href="../../../../setup/index.html"><span class="rail-icon" aria-hidden="true">↳</span><span>Setup preview</span></a><a href="../../../../download/index.html"><span class="rail-icon" aria-hidden="true">↓</span><span>Local manager</span></a><a href="../../../../playbooks/index.html"><span class="rail-icon" aria-hidden="true">⊞</span><span>Role playbooks</span></a><a href="../../../../guides/index.html"><span class="rail-icon" aria-hidden="true">☷</span><span>Guides</span></a><a href="../../../../sources/index.html"><span class="rail-icon" aria-hidden="true">↖</span><span>Sources & licenses</span></a></div><div class="rail-connect"><span class="availability-dot" aria-hidden="true"></span><strong>Bring your own agent.</strong><p>The same catalog via CLI and MCP.</p><a href="../../../../for-agents/index.html">Connect your agent →</a></div><div class="rail-bottom"><a href="https://github.com/AkshatNaruka/aidentity/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="../../../../about/index.html">About</a></div></nav>
+<main id="main"><section class="utility-hero resource-title"><div class="wrap"><a class="breadcrumb-link" href="../../../../library/index.html">Library</a><span class="breadcrumb-divider" aria-hidden="true">/</span><a class="breadcrumb-link" href="../../../../library/index.html?type=skill">skill</a><div class="detail-heading"><div><p class="product-eyebrow">google/skills</p><h1>agent platform eval flywheel</h1><p class="product-lead">Measures and improves the quality of AI models and agents on Google Cloud using the Eval Quality Flywheel methodology. Use when evaluating an agent or model, building an eval dataset, picking or writing evaluation metrics, analyzing failures, comparing results before and after a fix, or when guidance is needed on Agent Platform eval methodology, including dataset schema, LLM-as-judge scoring, and common failure causes. For fine-tuning, use agent-platform-tuning. For general production deployment, use agent-platform-deploy.</p><div class="detail-tags"><span class="resource-kind">skill</span><span>Apache-2.0</span><span>Hosted resource</span></div></div><button data-js-only class="save-resource detail-save" type="button" data-detail-save="google-cloud/cloud/agent-platform-eval-flywheel" aria-pressed="false">Save resource</button></div><p id="detail-save-status" class="selection-message" role="status"></p></div></section>
+<section class="resource-detail"><div class="wrap resource-detail-grid"><div class="resource-content"><div class="usage-panel"><p class="product-eyebrow">How to use this skill</p><h2>Preview the skill installation</h2><p>Choose a client and copy the dry-run command. Run it from your project, then inspect the proposed files.</p><dl class="usage-destination"><div><dt>Where it goes</dt><dd>Your client’s skill directory</dd></div><div><dt>What to check</dt><dd>Remove --dry-run only after reviewing the preview. Follow your project instructions.</dd></div></dl><label class="client-label" for="resource-agent">Your agent<select id="resource-agent"><option value="claude">Claude Code</option><option value="codex">Codex</option><option value="cursor">Cursor</option><option value="gemini">Gemini CLI</option><option value="opencode">OpenCode</option><option value="copilot">GitHub Copilot</option></select></label><div id="resource-install" data-install-base="npx aidentity add google-cloud/cloud/agent-platform-eval-flywheel"><div class="product-command"><pre><code>npx aidentity add google-cloud/cloud/agent-platform-eval-flywheel --agent claude --dry-run</code></pre><button type="button" class="copy-control" data-copy="npx aidentity add google-cloud/cloud/agent-platform-eval-flywheel --agent claude --dry-run">Copy preview command</button></div></div><p class="section-note">Run in your project terminal. A file destination does not establish runtime compatibility.</p></div>
+<div class="native-file-head"><div><h2>The native file</h2><p>skills/google-cloud/cloud/agent-platform-eval-flywheel/SKILL.md</p></div><button type="button" class="copy-control" data-copy-target="#native-file">Copy native text</button></div><p class="section-note"><a href="source.txt">Read the native file →</a> · Review these instructions before using them.</p><pre id="native-file" hidden>---
+name: agent-platform-eval-flywheel
+metadata:
+  category: AiAndMachineLearning
+description: &gt;-
+  Measures and improves the quality of AI models and agents on Google Cloud
+  using the Eval Quality Flywheel methodology. Use when evaluating an agent or
+  model, building an eval dataset, picking or writing evaluation metrics,
+  analyzing failures, comparing results before and after a fix, or when
+  guidance is needed on Agent Platform eval methodology — including
+  dataset schema, LLM-as-judge scoring, and common failure causes. For
+  fine-tuning, use agent-platform-tuning. For general production deployment,
+  use agent-platform-deploy.
+---
+
+# Agent Platform Eval Flywheel Skill
+
+Help users evaluate and iteratively improve GenAI models and agents using the
+Agent Platform GenAI Evaluation SDK (`google.genai` / `agentplatform`).
+
+## When to use this skill
+
+-   Evaluating GenAI agents or models with the Agent Platform GenAI Evaluation
+    SDK (`client.evals.evaluate()`).
+-   Creating evaluation datasets from session traces, pandas DataFrames, or
+    synthetic generation.
+-   Selecting, configuring, or writing custom evaluation metrics.
+-   Analyzing rubric verdicts, loss patterns, and clustering failures.
+-   Suggesting concrete code/prompt improvements based on eval results.
+-   Evaluating a model served on an Agent Platform **endpoint** (BYOM) or a
+    **Model-as-a-Service (MaaS)** model by ID — including deploying the model
+    first if needed. For this case, follow
+    [references/deployment.md](references/deployment.md) and use the
+    `endpoint_evaluation.py` / `maas_evaluation.py` scripts.
+
+## Safety &amp; Confirmation Tiers (CRITICAL)
+
+Before executing any commands or scripts on behalf of the user, you MUST adhere
+to the following safety tiers based on the action requested:
+
+1.  **Tier R**: Read-only (`inspect_results.py`, `compare_results.py`,
+    `validate_dataset.py`, `parse_adk_traces.py`, `render_html_report.py`)
+    *   **Rule**: No confirmation needed. You may execute these helper scripts
+        immediately to inspect data, validate schemas, parse traces, or compare
+        evaluation results.
+2.  **Tier M: Read-only with Compute Costs (`client.evals.run_inference`,
+    `client.evals.evaluate`, `client.evals.generate_conversation_scenarios`,
+    `client.evals.generate_loss_clusters`)**
+    *   **Rule**: These operations invoke LLMs or remote evaluation services
+        that consume compute resources and incur costs. This requires
+        **interactive confirmation** with &#39;Yes&#39;/&#39;No&#39; options. Once granted once,
+        you do not have to prompt for future evaluation.
+    *   **Same-turn restriction**: Do not run the evaluation in the same turn as
+        presenting the confirmation prompt. End your turn after asking and wait
+        for the user&#39;s reply; only execute after explicit &#39;Yes&#39; / approval.
+        Printing a preview and then calling the tool before the user can answer
+        does not count as obtaining confirmation.
+
+## Setup
+
+The scripts need `vertexai` (from `google-cloud-aiplatform[evaluation]`),
+`google-genai`, `pandas`, and `requests`. Do **not** create a virtual
+environment — it starts empty and hides packages the environment already
+provides, forcing a redundant install. Probe, and install only what is missing:
+
+```bash
+python3 -c &quot;import vertexai, google.genai, pandas, requests&quot; \
+  || pip install &#39;google-cloud-aiplatform[evaluation]&gt;=1.163.0&#39; &#39;google-genai&gt;=1.0.0&#39;
+```
+
+The version specifiers must stay quoted: unquoted, bash reads `&gt;=1.154.0` as a
+redirect and silently writes an empty file instead of constraining the install.
+
+Need `GOOGLE_CLOUD_PROJECT` and `GOOGLE_CLOUD_LOCATION`. Check env vars first;
+if missing, ask the user. Newer Gemini models often need `location=&quot;global&quot;`.
+
+### Correct SDK entrypoints
+
+```python
+import agentplatform
+client = agentplatform.Client(project=PROJECT, location=LOCATION)
+
+client.evals.run_inference(model=..., src=...)
+client.evals.evaluate(dataset=..., metrics=...)
+client.evals.generate_conversation_scenarios(...)
+```
+
+Two imports that look plausible and are not:
+
+-   `from agentplatform.types import evals` -- `ModuleNotFoundError`. `types` is
+    a module, not a package; use `from agentplatform import types`.
+-   `from vertexai.evaluation import PointwiseMetric, EvalTask` -- the
+    superseded SDK. Its classes take different arguments (`PointwiseMetric` has
+    no `system_instruction`), so code written against it fails with `TypeError`
+    rather than an import error. Use `agentplatform` throughout.
+
+## The Quality Flywheel
+
+Five stages, run in order on the first pass, then loop 2 → 5 until quality
+targets are met.
+
+### Shortcuts that waste time
+
+| Shortcut                             | Why it fails                         |
+| ------------------------------------ | ------------------------------------ |
+| &quot;I&#39;ll tune the metric threshold down | Hides real failures. Fix the agent,  |
+: so it passes.&quot;                       : not the bar.                         :
+| &quot;This case is flaky, I&#39;ll skip it.&quot;  | Flakiness reveals non-determinism in |
+:                                      : the agent. Fix with `temperature=0`  :
+:                                      : or stricter instructions.            :
+| &quot;I just need to fix the eval         | If expected outputs keep moving, the |
+: dataset, not the agent.&quot;             : agent has a behavior problem.        :
+| &quot;I can tell from the trace it works  | Self-grading doesn&#39;t generalize.     |
+: — skip Stage 3.&quot;                     : Always run `evaluate()` and read     :
+:                                      : scores.                              :
+| &quot;One iteration is enough.&quot;           | Expect 5–10+ iterations. Stopping    |
+:                                      : early leaves regressions on other    :
+:                                      : metrics undetected.                  :
+
+### 1. Prepare Data
+
+Produce an `EvaluationDataset`. There are three input shapes, pick the one that
+matches the data the user already has:
+
+-   **`EvalCase` list (single-turn or multi-turn):**
+
+    ```python
+    from agentplatform import types
+    from google.genai import types as genai_types
+
+    # prompt/reference/response values are Content, not str. UserContent and
+    # ModelContent wrap a plain string and set the right role.
+    dataset = types.EvaluationDataset(eval_cases=[
+        types.EvalCase(
+            prompt=genai_types.UserContent(&quot;What is 2+2?&quot;),
+            responses=[types.ResponseCandidate(
+                response=genai_types.ModelContent(&quot;4&quot;))],
+            reference=types.ResponseCandidate(
+                response=genai_types.ModelContent(&quot;4&quot;)),
+        ),
+        # For multi-turn agent traces, set agent_data instead of prompt/responses.
+    ])
+    ```
+
+    Multi-turn agent traces wrap each conversation in `AgentData` →
+    `ConversationTurn` → `AgentEvent`. See
+    [references/dataset_schema.md](references/dataset_schema.md) for the full
+    type hierarchy.
+
+-   **Pandas DataFrame (tabular sources — CSV, BigQuery, Sheets):**
+
+    ```python
+    import pandas as pd
+    from agentplatform import types
+
+    df = pd.DataFrame({
+        &quot;prompt&quot;:    [&quot;What is 2+2?&quot;, &quot;Capital of France?&quot;],
+        &quot;response&quot;:  [&quot;4&quot;,            &quot;Paris&quot;],
+        &quot;reference&quot;: [&quot;4&quot;,            &quot;Paris&quot;],
+    })
+    dataset = types.EvaluationDataset(eval_dataset_df=df)
+    ```
+
+    Column names must match the fields the chosen metrics expect (see
+    [references/dataset_schema.md](references/dataset_schema.md) for the
+    per-metric requirements table).
+
+-   **Cold start (no data at all):** synthesize scenarios server-side with
+    `client.evals.generate_conversation_scenarios(agent=..., config=...)` -- the
+    parameter is `agent` or `agent_info`, not `agents`, and `config` is
+    required. The config class is `types.evals.UserScenarioGenerationConfig`,
+    not `types.UserScenarioGenerationConfig`. Set its `user_scenario_count`
+    (1-100): it defaults to None, the client accepts that, and the server
+    rejects the call with `400 INVALID_ARGUMENT`. `count` is a separate field
+    and does not substitute for it. Stage 2 plays the scenarios out.
+
+-   **Managed Agents (Gemini Agents API):** evaluate agents created with the
+    [Managed Agents API](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/managed-agents).
+    Use `generate_conversation_scenarios` to create test scenarios from the
+    agent&#39;s configuration, `run_inference` to execute the agent, and `evaluate`
+    to score the traces. These functions now accept managed agents and
+    interaction ids as input. You can also evaluate existing interactions
+    recorded via the Interactions API using `InteractionsDataSource`. See
+    [references/sdk_patterns.md](references/sdk_patterns.md) Pattern 8 for the
+    full code pattern.
+
+For ADK session dumps, use `scripts/parse_adk_traces.py` instead of writing the
+conversion by hand.
+
+### 2. Run Inference
+
+Populate responses/traces on the dataset. **Skip this stage** if traces are
+already complete (e.g., production logs or replay).
+
+```python
+# Agent eval — pass a callable wrapping the user&#39;s ADK Agent/App.
+client.evals.run_inference(model=agent_callable, src=dataset)
+
+# Model eval — pass a model ID directly.
+client.evals.run_inference(model=&quot;gemini-2.5-flash&quot;, src=dataset)
+
+# Synthesized scenarios — let the simulator drive.
+client.evals.run_inference(
+    model=agent_callable,
+    src=dataset,
+    user_simulator_config=UserSimulatorConfig(max_turn=10),
+)
+
+# DataFrame also works as src= — no EvalCase wrapping needed.
+client.evals.run_inference(model=&quot;gemini-2.5-flash&quot;, src=df)
+
+# Managed Agent — pass an agent resource name.
+AGENT_RESOURCE = f&quot;projects/{PROJECT_ID}/locations/global/agents/{AGENT_ID}&quot;
+client.evals.run_inference(
+    agent=AGENT_RESOURCE,
+    src=scenarios,
+    config={&quot;user_simulator_config&quot;: {&quot;max_turn&quot;: 3}},
+)
+```
+
+### 3. Grade (always run)
+
+```python
+result = client.evals.evaluate(dataset=dataset, metrics=[...])
+result.show()  # Interactive HTML report with scores, rubrics, and traces.
+```
+
+**Pick metrics by what you want to measure.** Full catalog in
+[references/metric_registry.md](references/metric_registry.md).
+
+**Agent metrics (multi-turn, adaptive rubrics)** — start here for agent eval.
+
+Goal                                          | Metric
+--------------------------------------------- | -------------------------------
+Did the agent achieve the user&#39;s goal?        | `multi_turn_task_success`
+Was the reasoning path logical and efficient? | `multi_turn_trajectory_quality`
+Tool/function calling quality across turns    | `multi_turn_tool_use_quality`
+Overall conversational quality                | `multi_turn_general_quality`
+Final response quality (no reference needed)  | `final_response_quality`
+Final response vs. a golden reference         | `final_response_match`
+Single-turn tool use                          | `tool_use_quality`
+
+**General quality metrics (single-turn, adaptive rubrics)** — for model eval.
+
+Goal                                                  | Metric
+----------------------------------------------------- | -----------------------
+Overall response quality (recommended starting point) | `general_quality`
+Linguistic quality (fluency, coherence, grammar)      | `text_quality`
+Adherence to specific constraints / instructions      | `instruction_following`
+
+**Static rubric metrics (fixed criteria)** — apply alongside the above.
+
+Goal                                              | Metric
+------------------------------------------------- | ---------------
+Catch hallucinated claims (RAG, factual answers)  | `hallucination`
+Factuality / consistency against provided context | `grounding`
+Safety policy compliance                          | `safety`
+
+**Domain-specific check no built-in covers:** write a custom metric.
+
+-   **Predefined:** `types.RubricMetric.&lt;NAME&gt;` — server-side AutoRater, no
+    judge model needed.
+-   **Custom LLM-as-a-judge:** `types.LLMMetric` with `prompt_template` or
+    `types.MetricPromptBuilder` for structured rubrics. Always set
+    `judge_model`; it defaults to `None` and every case then fails with `400
+    INVALID_ARGUMENT: Error parsing JSON`.
+-   **Custom code:** `types.CodeExecutionMetric` with a `custom_function` string
+    containing `def evaluate(instance: dict)` for remote sandboxed execution; or
+    `types.Metric` with `custom_function=&lt;callable&gt;` for local execution.
+
+**Always persist the result** so Stage 4 and 5 can read it. Save both JSON
+(machine-readable, diffable) and HTML (human-readable, linkable):
+
+```python
+import datetime
+from pathlib import Path
+
+from agentplatform._genai import _evals_visualization
+
+out_dir = Path(&quot;artifacts/grade_results&quot;)
+out_dir.mkdir(parents=True, exist_ok=True)
+ts = datetime.datetime.now().strftime(&quot;%Y%m%d_%H%M%S&quot;)
+
+# fallback=str, or a DataFrame-backed dataset raises PydanticSerializationError.
+result_json = result.model_dump_json(fallback=str)
+(out_dir / f&quot;results_{ts}.json&quot;).write_text(result_json)
+
+html = _evals_visualization.get_evaluation_html(result_json)
+(out_dir / f&quot;results_{ts}.html&quot;).write_text(str(html))
+```
+
+Or after the fact: `scripts/render_html_report.py --type evaluation` or
+`scripts/inspect_results.py --save-html`.
+
+### 4. Analyze Failures
+
+Read `summary_metrics` and `eval_case_results` — never fabricate scores. Use
+`scripts/inspect_results.py --failing-only` to filter to failures.
+
+For each failed metric, see
+[references/failure_patterns.md](references/failure_patterns.md) for deeper
+diagnoses. The compact mapping:
+
+| Failing metric                      | What to change                         |
+| ----------------------------------- | -------------------------------------- |
+| `multi_turn_task_success` low       | The agent isn&#39;t completing the goal —  |
+:                                     : fix orchestration, missing tool calls, :
+:                                     : premature termination, wrong tool      :
+:                                     : selection.                             :
+| `multi_turn_trajectory_quality` low | The agent reaches the goal             |
+:                                     : inefficiently — refine planning        :
+:                                     : prompts, remove redundant tool calls.  :
+| `multi_turn_tool_use_quality` low   | Fix tool descriptions, parameter       |
+:                                     : docstrings, or agent instructions for  :
+:                                     : tool selection.                        :
+| `final_response_quality` low        | Read auto-generated rubric verdicts;   |
+:                                     : refine instructions to address the     :
+:                                     : worst-scoring criterion.               :
+| `final_response_match` low          | The agent&#39;s final answer doesn&#39;t match |
+:                                     : the golden reference — adjust response :
+:                                     : format or update the reference.        :
+| `hallucination` low                 | Tighten instructions to stay grounded  |
+:                                     : in tool output; verify the tool        :
+:                                     : actually returned the claimed data.    :
+| `grounding` low                     | The response contradicts the provided  |
+:                                     : context — add explicit &quot;cite only from :
+:                                     : context&quot; instructions.                 :
+| `safety` low                        | Add safety guardrails; review the      |
+:                                     : violating content category in the      :
+:                                     : rubric verdict.                        :
+| `general_quality` / `text_quality`  | Adjust system instruction wording; the |
+: low                                 : model&#39;s default phrasing is too        :
+:                                     : generic for the task.                  :
+| `instruction_following` low         | The agent is ignoring constraints —    |
+:                                     : restate them in the system instruction :
+:                                     : or use stricter wording.               :
+| Agent calls wrong tools             | Fix tool descriptions, agent           |
+:                                     : instructions, or `tool_config`.        :
+| Agent calls extra tools             | Add explicit stop instructions, or     |
+:                                     : switch to                              :
+:                                     : `multi_turn_tool_use_quality` to       :
+:                                     : surface the extra calls in the rubric. :
+
+**For 10+ failures on the same metric**, use the **Error Analysis service** to
+cluster failures into themes (L1/L2 taxonomy categories) instead of reading
+every trace:
+
+```python
+# Only supports multi_turn_task_success and multi_turn_tool_use_quality.
+# Service runs in the global region.
+analysis_client = agentplatform.Client(project=&quot;PROJECT_ID&quot;, location=&quot;global&quot;)
+response = analysis_client.evals.generate_loss_clusters(
+    eval_result=result,
+    metric=&quot;multi_turn_task_success&quot;,
+    config={&quot;max_top_cluster_count&quot;: 5},
+)
+for r in response.results:
+    for cluster in r.clusters:
+        print(
+            f&quot;[{cluster.taxonomy_entry.l1_category}/&quot;
+            f&quot;{cluster.taxonomy_entry.l2_category}] &quot;
+            f&quot;{cluster.item_count} cases — {cluster.taxonomy_entry.description}&quot;
+        )
+```
+
+Save `response.model_dump_json()` and render with `scripts/render_html_report.py
+--type loss-analysis`.
+
+### 5. Optimize &amp; Iterate
+
+Apply a fix targeting the failing metric. Re-run Stage 3. Compare with
+`scripts/compare_results.py --baseline &lt;prev&gt; --candidate &lt;new&gt;` to confirm the
+target improved AND no other metric regressed.
+
+Track progress across iterations:
+
+Iteration | Metric A | Metric B | Change made
+--------- | -------- | -------- | ----------------------
+Baseline  | 0.62     | 0.55     | —
+v2        | 0.78     | 0.68     | Added grounding prompt
+v3        | 0.81     | 0.72     | Fixed tool selection
+
+Expect 5–10+ iterations per failing case. Only after a case passes should you
+expand coverage with more eval cases.
+
+## Proving your work
+
+Never claim eval results you didn&#39;t read from an actual `result` object.
+
+-   After running eval, print the `summary_metrics` table
+    (`scripts/inspect_results.py`).
+-   After a fix, show before/after via `scripts/compare_results.py`.
+-   Before declaring success, confirm ALL cases pass — not just the one you were
+    working on.
+
+If you can&#39;t produce the evidence (SDK call failed, result truncated, metric
+unsupported), say so explicitly. Don&#39;t paper over gaps.
+
+## Rules of Engagement
+
+1.  **Always Plan First:** Before writing a script, output a `&lt;plan&gt;` block
+    detailing the steps you are about to take.
+2.  **Step-by-Step Execution:** Write the script, execute it, wait for output,
+    then analyze. Don&#39;t do everything in one response.
+3.  **Standard Python:** Use standard Python imports (`import agentplatform`,
+    `from google.genai import types`). Don&#39;t use internal import paths.
+4.  **Verify Before Guessing:** When unsure about SDK types or metrics, check
+    the SDK source code rather than guessing or hallucinating.
+
+## SDK Quick Reference
+
+```python
+import agentplatform
+from agentplatform import types
+from google.genai import types as genai_types
+import pandas as pd
+
+# Initialize client
+client = agentplatform.Client(project=&quot;PROJECT_ID&quot;, location=&quot;LOCATION&quot;)
+
+# --- SINGLE-TURN EVAL (pandas DataFrame) -- RECOMMENDED ---
+# The converter wraps plain strings for you.
+df = pd.DataFrame({
+    &quot;prompt&quot;:   [&quot;Q1&quot;, &quot;Q2&quot;],
+    &quot;response&quot;: [&quot;A1&quot;, &quot;A2&quot;],
+})
+dataset = types.EvaluationDataset(eval_dataset_df=df)
+
+# --- SINGLE-TURN EVAL (direct EvalCase) ---
+# Verbose and easy to get wrong; see references/dataset_schema.md for the
+# exact types before using this form.
+dataset = types.EvaluationDataset(eval_cases=[
+    types.EvalCase(
+        prompt=genai_types.UserContent(&quot;Query here&quot;),
+        responses=[types.ResponseCandidate(
+            response=genai_types.ModelContent(&quot;Model response here&quot;))],
+        reference=types.ResponseCandidate(
+            response=genai_types.ModelContent(&quot;Ground truth here&quot;)),
+    ),
+])
+
+# --- MULTI-TURN AGENT EVAL ---
+agent_data = types.evals.AgentData(
+    agents={&quot;my_agent&quot;: types.evals.AgentConfig(
+        agent_id=&quot;my_agent&quot;, instruction=&quot;You are helpful.&quot;)},
+    turns=[types.evals.ConversationTurn(turn_index=0, events=[
+        types.evals.AgentEvent(author=&quot;user&quot;,
+            content=genai_types.Content(role=&quot;user&quot;,
+                parts=[genai_types.Part(text=&quot;Hello&quot;)])),
+        types.evals.AgentEvent(author=&quot;my_agent&quot;,
+            content=genai_types.Content(role=&quot;model&quot;,
+                parts=[genai_types.Part(text=&quot;Hi! How can I help?&quot;)])),
+    ])],
+)
+dataset = types.EvaluationDataset(
+    eval_cases=[types.EvalCase(agent_data=agent_data)])
+
+# --- METRICS ---
+predefined = types.RubricMetric.MULTI_TURN_TRAJECTORY_QUALITY
+custom_llm = types.LLMMetric(name=&quot;tone&quot;,
+    prompt_template=&quot;Is this polite? Response: {response}&quot;)
+custom_code = types.CodeExecutionMetric(name=&quot;check&quot;,
+    custom_function=&#39;def evaluate(instance): return {&quot;score&quot;: 1.0}&#39;)
+
+# --- EVALUATE ---
+result = client.evals.evaluate(dataset=dataset, metrics=[predefined])
+
+# --- RESULTS ---
+for s in result.summary_metrics:
+    print(f&quot;{s.metric_name}: mean={s.mean_score}, pass_rate={s.pass_rate}&quot;)
+for case in result.eval_case_results:
+    for cand in case.response_candidate_results:
+        for name, r in cand.metric_results.items():
+            print(f&quot;  {name}: score={r.score}, explanation={r.explanation}&quot;)
+```
+
+See [references/sdk_patterns.md](references/sdk_patterns.md) for advanced
+patterns: synthetic data generation, pairwise comparison, `MetricPromptBuilder`,
+multi-agent evaluation.
+
+## Bundled scripts
+
+Script                   | When to use
+------------------------ | -----------
+`validate_dataset.py`    | Before Stage 3 — catch malformed `EvaluationDataset` JSON.
+`parse_adk_traces.py`    | Stage 1 — convert ADK session dumps to the canonical dataset shape.
+`inspect_results.py`     | Stages 3/4 — render summary + per-case scores. `--save-html` for a browsable report.
+`compare_results.py`     | Stage 5 — diff baseline vs. candidate, detect regressions.
+`render_html_report.py`  | Render HTML from a saved result JSON or loss-clusters JSON.
+`endpoint_evaluation.py` | Stages 2/3 against a deployed Agent Platform endpoint (BYOM). See [references/deployment.md](references/deployment.md).
+`maas_evaluation.py`     | Stages 2/3 against a Model-as-a-Service model by ID. See [references/deployment.md](references/deployment.md).
+</pre><details class="native-document" open><summary>Read resource instructions</summary><div class="prose native-content"><h5>Agent Platform Eval Flywheel Skill</h5>
+<p>Help users evaluate and iteratively improve GenAI models and agents using the</p>
+<p>Agent Platform GenAI Evaluation SDK (<code>google.genai</code> / <code>agentplatform</code>).</p>
+<h6>When to use this skill</h6>
+<ul>
+<li>Evaluating GenAI agents or models with the Agent Platform GenAI Evaluation</li>
+</ul>
+<p>    SDK (<code>client.evals.evaluate()</code>).</p>
+<ul>
+<li>Creating evaluation datasets from session traces, pandas DataFrames, or</li>
+</ul>
+<p>    synthetic generation.</p>
+<ul>
+<li>Selecting, configuring, or writing custom evaluation metrics.</li>
+<li>Analyzing rubric verdicts, loss patterns, and clustering failures.</li>
+<li>Suggesting concrete code/prompt improvements based on eval results.</li>
+<li>Evaluating a model served on an Agent Platform <strong>endpoint</strong> (BYOM) or a</li>
+</ul>
+<p>    <strong>Model-as-a-Service (MaaS)</strong> model by ID, including deploying the model</p>
+<p>    first if needed. For this case, follow</p>
+<p>    [references/deployment.md](references/deployment.md) and use the</p>
+<p>    <code>endpoint_evaluation.py</code> / <code>maas_evaluation.py</code> scripts.</p>
+<h6>Safety &amp; Confirmation Tiers (CRITICAL)</h6>
+<p>Before executing any commands or scripts on behalf of the user, you MUST adhere</p>
+<p>to the following safety tiers based on the action requested:</p>
+<ol>
+<li><strong>Tier R</strong>: Read-only (<code>inspect_results.py</code>, <code>compare_results.py</code>,</li>
+</ol>
+<p>    <code>validate_dataset.py</code>, <code>parse_adk_traces.py</code>, <code>render_html_report.py</code>)</p>
+<ul>
+<li><strong>Rule</strong>: No confirmation needed. You may execute these helper scripts</li>
+</ul>
+<p>        immediately to inspect data, validate schemas, parse traces, or compare</p>
+<p>        evaluation results.</p>
+<ol>
+<li>**Tier M: Read-only with Compute Costs (<code>client.evals.run_inference</code>,</li>
+</ol>
+<p>    <code>client.evals.evaluate</code>, <code>client.evals.generate_conversation_scenarios</code>,</p>
+<p>    <code>client.evals.generate_loss_clusters</code>)**</p>
+<ul>
+<li><strong>Rule</strong>: These operations invoke LLMs or remote evaluation services</li>
+</ul>
+<p>        that consume compute resources and incur costs. This requires</p>
+<p>        <strong>interactive confirmation</strong> with &#39;Yes&#39;/&#39;No&#39; options. Once granted once,</p>
+<p>        you do not have to prompt for future evaluation.</p>
+<ul>
+<li><strong>Same-turn restriction</strong>: Do not run the evaluation in the same turn as</li>
+</ul>
+<p>        presenting the confirmation prompt. End your turn after asking and wait</p>
+<p>        for the user&#39;s reply; only execute after explicit &#39;Yes&#39; / approval.</p>
+<p>        Printing a preview and then calling the tool before the user can answer</p>
+<p>        does not count as obtaining confirmation.</p>
+<h6>Setup</h6>
+<p>The scripts need <code>vertexai</code> (from <code>google-cloud-aiplatform[evaluation]</code>),</p>
+<p><code>google-genai</code>, <code>pandas</code>, and <code>requests</code>. Do <strong>not</strong> create a virtual</p>
+<p>environment, it starts empty and hides packages the environment already</p>
+<p>provides, forcing a redundant install. Probe, and install only what is missing:</p>
+<p><pre><code>python3 -c &quot;import vertexai, google.genai, pandas, requests&quot; \
+  || pip install &#39;google-cloud-aiplatform[evaluation]&gt;=1.163.0&#39; &#39;google-genai&gt;=1.0.0&#39;</code></pre></p>
+<p>The version specifiers must stay quoted: unquoted, bash reads <code>&gt;=1.154.0</code> as a</p>
+<p>redirect and silently writes an empty file instead of constraining the install.</p>
+<p>Need <code>GOOGLE_CLOUD_PROJECT</code> and <code>GOOGLE_CLOUD_LOCATION</code>. Check env vars first;</p>
+<p>if missing, ask the user. Newer Gemini models often need <code>location=&quot;global&quot;</code>.</p>
+<h6>Correct SDK entrypoints</h6>
+<p><pre><code>import agentplatform
+client = agentplatform.Client(project=PROJECT, location=LOCATION)
+
+client.evals.run_inference(model=..., src=...)
+client.evals.evaluate(dataset=..., metrics=...)
+client.evals.generate_conversation_scenarios(...)</code></pre></p>
+<p>Two imports that look plausible and are not:</p>
+<ul>
+<li><code>from agentplatform.types import evals</code> -- <code>ModuleNotFoundError</code>. <code>types</code> is</li>
+</ul>
+<p>    a module, not a package; use <code>from agentplatform import types</code>.</p>
+<ul>
+<li><code>from vertexai.evaluation import PointwiseMetric, EvalTask</code> -- the</li>
+</ul>
+<p>    superseded SDK. Its classes take different arguments (<code>PointwiseMetric</code> has</p>
+<p>    no <code>system_instruction</code>), so code written against it fails with <code>TypeError</code></p>
+<p>    rather than an import error. Use <code>agentplatform</code> throughout.</p>
+<h6>The Quality Flywheel</h6>
+<p>Five stages, run in order on the first pass, then loop 2 → 5 until quality</p>
+<p>targets are met.</p>
+<h6>Shortcuts that waste time</h6>
+<table><thead><tr><th>Shortcut</th><th>Why it fails</th></tr></thead><tbody>
+<tr><td>&quot;I&#39;ll tune the metric threshold down</td><td>Hides real failures. Fix the agent,</td></tr>
+</tbody></table>
+<p>: so it passes.&quot;                       : not the bar.                         :</p>
+<table><thead><tr><th>&quot;This case is flaky, I&#39;ll skip it.&quot;</th><th>Flakiness reveals non-determinism in</th></tr></thead><tbody>
+</tbody></table>
+<p>:                                      : the agent. Fix with <code>temperature=0</code>  :</p>
+<p>:                                      : or stricter instructions.            :</p>
+<table><thead><tr><th>&quot;I just need to fix the eval</th><th>If expected outputs keep moving, the</th></tr></thead><tbody>
+</tbody></table>
+<p>: dataset, not the agent.&quot;             : agent has a behavior problem.        :</p>
+<table><thead><tr><th>&quot;I can tell from the trace it works</th><th>Self-grading doesn&#39;t generalize.</th></tr></thead><tbody>
+</tbody></table>
+<p>:, skip Stage 3.&quot;                     : Always run <code>evaluate()</code> and read     :</p>
+<p>:                                      : scores.                              :</p>
+<table><thead><tr><th>&quot;One iteration is enough.&quot;</th><th>Expect 5 - 10+ iterations. Stopping</th></tr></thead><tbody>
+</tbody></table>
+<p>:                                      : early leaves regressions on other    :</p>
+<p>:                                      : metrics undetected.                  :</p>
+<h6>1. Prepare Data</h6>
+<p>Produce an <code>EvaluationDataset</code>. There are three input shapes, pick the one that</p>
+<p>matches the data the user already has:</p>
+<ul>
+<li><strong><code>EvalCase</code> list (single-turn or multi-turn):</strong></li>
+</ul>
+<p>    <pre><code>    from agentplatform import types
+    from google.genai import types as genai_types
+
+    # prompt/reference/response values are Content, not str. UserContent and
+    # ModelContent wrap a plain string and set the right role.
+    dataset = types.EvaluationDataset(eval_cases=[
+        types.EvalCase(
+            prompt=genai_types.UserContent(&quot;What is 2+2?&quot;),
+            responses=[types.ResponseCandidate(
+                response=genai_types.ModelContent(&quot;4&quot;))],
+            reference=types.ResponseCandidate(
+                response=genai_types.ModelContent(&quot;4&quot;)),
+        ),
+        # For multi-turn agent traces, set agent_data instead of prompt/responses.
+    ])
+    </code></pre></p>
+<p>    Multi-turn agent traces wrap each conversation in <code>AgentData</code> →</p>
+<p>    <code>ConversationTurn</code> → <code>AgentEvent</code>. See</p>
+<p>    [references/dataset_schema.md](references/dataset_schema.md) for the full</p>
+<p>    type hierarchy.</p>
+<ul>
+<li><strong>Pandas DataFrame (tabular sources, CSV, BigQuery, Sheets):</strong></li>
+</ul>
+<p>    <pre><code>    import pandas as pd
+    from agentplatform import types
+
+    df = pd.DataFrame({
+        &quot;prompt&quot;:    [&quot;What is 2+2?&quot;, &quot;Capital of France?&quot;],
+        &quot;response&quot;:  [&quot;4&quot;,            &quot;Paris&quot;],
+        &quot;reference&quot;: [&quot;4&quot;,            &quot;Paris&quot;],
+    })
+    dataset = types.EvaluationDataset(eval_dataset_df=df)
+    </code></pre></p>
+<p>    Column names must match the fields the chosen metrics expect (see</p>
+<p>    [references/dataset_schema.md](references/dataset_schema.md) for the</p>
+<p>    per-metric requirements table).</p>
+<ul>
+<li><strong>Cold start (no data at all):</strong> synthesize scenarios server-side with</li>
+</ul>
+<p>    <code>client.evals.generate_conversation_scenarios(agent=..., config=...)</code> -- the</p>
+<p>    parameter is <code>agent</code> or <code>agent_info</code>, not <code>agents</code>, and <code>config</code> is</p>
+<p>    required. The config class is <code>types.evals.UserScenarioGenerationConfig</code>,</p>
+<p>    not <code>types.UserScenarioGenerationConfig</code>. Set its <code>user_scenario_count</code></p>
+<p>    (1-100): it defaults to None, the client accepts that, and the server</p>
+<p>    rejects the call with <code>400 INVALID_ARGUMENT</code>. <code>count</code> is a separate field</p>
+<p>    and does not substitute for it. Stage 2 plays the scenarios out.</p>
+<ul>
+<li><strong>Managed Agents (Gemini Agents API):</strong> evaluate agents created with the</li>
+</ul>
+<p>    <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/managed-agents" rel="noopener">Managed Agents API</a>.</p>
+<p>    Use <code>generate_conversation_scenarios</code> to create test scenarios from the</p>
+<p>    agent&#39;s configuration, <code>run_inference</code> to execute the agent, and <code>evaluate</code></p>
+<p>    to score the traces. These functions now accept managed agents and</p>
+<p>    interaction ids as input. You can also evaluate existing interactions</p>
+<p>    recorded via the Interactions API using <code>InteractionsDataSource</code>. See</p>
+<p>    [references/sdk_patterns.md](references/sdk_patterns.md) Pattern 8 for the</p>
+<p>    full code pattern.</p>
+<p>For ADK session dumps, use <code>scripts/parse_adk_traces.py</code> instead of writing the</p>
+<p>conversion by hand.</p>
+<h6>2. Run Inference</h6>
+<p>Populate responses/traces on the dataset. <strong>Skip this stage</strong> if traces are</p>
+<p>already complete (e.g., production logs or replay).</p>
+<p><pre><code># Agent eval, pass a callable wrapping the user&#39;s ADK Agent/App.
+client.evals.run_inference(model=agent_callable, src=dataset)
+
+# Model eval, pass a model ID directly.
+client.evals.run_inference(model=&quot;gemini-2.5-flash&quot;, src=dataset)
+
+# Synthesized scenarios, let the simulator drive.
+client.evals.run_inference(
+    model=agent_callable,
+    src=dataset,
+    user_simulator_config=UserSimulatorConfig(max_turn=10),
+)
+
+# DataFrame also works as src=, no EvalCase wrapping needed.
+client.evals.run_inference(model=&quot;gemini-2.5-flash&quot;, src=df)
+
+# Managed Agent, pass an agent resource name.
+AGENT_RESOURCE = f&quot;projects/{PROJECT_ID}/locations/global/agents/{AGENT_ID}&quot;
+client.evals.run_inference(
+    agent=AGENT_RESOURCE,
+    src=scenarios,
+    config={&quot;user_simulator_config&quot;: {&quot;max_turn&quot;: 3}},
+)</code></pre></p>
+<h6>3. Grade (always run)</h6>
+<p><pre><code>result = client.evals.evaluate(dataset=dataset, metrics=[...])
+result.show()  # Interactive HTML report with scores, rubrics, and traces.</code></pre></p>
+<p><strong>Pick metrics by what you want to measure.</strong> Full catalog in</p>
+<p>[references/metric_registry.md](references/metric_registry.md).</p>
+<p><strong>Agent metrics (multi-turn, adaptive rubrics)</strong>, start here for agent eval.</p>
+<p>Goal                                          | Metric</p>
+<p>--------------------------------------------- | -------------------------------</p>
+<p>Did the agent achieve the user&#39;s goal?        | <code>multi_turn_task_success</code></p>
+<p>Was the reasoning path logical and efficient? | <code>multi_turn_trajectory_quality</code></p>
+<p>Tool/function calling quality across turns    | <code>multi_turn_tool_use_quality</code></p>
+<p>Overall conversational quality                | <code>multi_turn_general_quality</code></p>
+<p>Final response quality (no reference needed)  | <code>final_response_quality</code></p>
+<p>Final response vs. a golden reference         | <code>final_response_match</code></p>
+<p>Single-turn tool use                          | <code>tool_use_quality</code></p>
+<p><strong>General quality metrics (single-turn, adaptive rubrics)</strong>, for model eval.</p>
+<p>Goal                                                  | Metric</p>
+<p>----------------------------------------------------- | -----------------------</p>
+<p>Overall response quality (recommended starting point) | <code>general_quality</code></p>
+<p>Linguistic quality (fluency, coherence, grammar)      | <code>text_quality</code></p>
+<p>Adherence to specific constraints / instructions      | <code>instruction_following</code></p>
+<p><strong>Static rubric metrics (fixed criteria)</strong>, apply alongside the above.</p>
+<p>Goal                                              | Metric</p>
+<p>------------------------------------------------- | ---------------</p>
+<p>Catch hallucinated claims (RAG, factual answers)  | <code>hallucination</code></p>
+<p>Factuality / consistency against provided context | <code>grounding</code></p>
+<p>Safety policy compliance                          | <code>safety</code></p>
+<p><strong>Domain-specific check no built-in covers:</strong> write a custom metric.</p>
+<ul>
+<li><strong>Predefined:</strong> <code>types.RubricMetric.&lt;NAME&gt;</code>, server-side AutoRater, no</li>
+</ul>
+<p>    judge model needed.</p>
+<ul>
+<li><strong>Custom LLM-as-a-judge:</strong> <code>types.LLMMetric</code> with <code>prompt_template</code> or</li>
+</ul>
+<p>    <code>types.MetricPromptBuilder</code> for structured rubrics. Always set</p>
+<p>    <code>judge_model</code>; it defaults to <code>None</code> and every case then fails with `400</p>
+<p>    INVALID_ARGUMENT: Error parsing JSON`.</p>
+<ul>
+<li><strong>Custom code:</strong> <code>types.CodeExecutionMetric</code> with a <code>custom_function</code> string</li>
+</ul>
+<p>    containing <code>def evaluate(instance: dict)</code> for remote sandboxed execution; or</p>
+<p>    <code>types.Metric</code> with <code>custom_function=&lt;callable&gt;</code> for local execution.</p>
+<p><strong>Always persist the result</strong> so Stage 4 and 5 can read it. Save both JSON</p>
+<p>(machine-readable, diffable) and HTML (human-readable, linkable):</p>
+<p><pre><code>import datetime
+from pathlib import Path
+
+from agentplatform._genai import _evals_visualization
+
+out_dir = Path(&quot;artifacts/grade_results&quot;)
+out_dir.mkdir(parents=True, exist_ok=True)
+ts = datetime.datetime.now().strftime(&quot;%Y%m%d_%H%M%S&quot;)
+
+# fallback=str, or a DataFrame-backed dataset raises PydanticSerializationError.
+result_json = result.model_dump_json(fallback=str)
+(out_dir / f&quot;results_{ts}.json&quot;).write_text(result_json)
+
+html = _evals_visualization.get_evaluation_html(result_json)
+(out_dir / f&quot;results_{ts}.html&quot;).write_text(str(html))</code></pre></p>
+<p>Or after the fact: <code>scripts/render_html_report.py --type evaluation</code> or</p>
+<p><code>scripts/inspect_results.py --save-html</code>.</p>
+<h6>4. Analyze Failures</h6>
+<p>Read <code>summary_metrics</code> and <code>eval_case_results</code>, never fabricate scores. Use</p>
+<p><code>scripts/inspect_results.py --failing-only</code> to filter to failures.</p>
+<p>For each failed metric, see</p>
+<p>[references/failure_patterns.md](references/failure_patterns.md) for deeper</p>
+<p>diagnoses. The compact mapping:</p>
+<table><thead><tr><th>Failing metric</th><th>What to change</th></tr></thead><tbody>
+<tr><td><code>multi_turn_task_success</code> low</td><td>The agent isn&#39;t completing the goal,</td></tr>
+</tbody></table>
+<p>:                                     : fix orchestration, missing tool calls, :</p>
+<p>:                                     : premature termination, wrong tool      :</p>
+<p>:                                     : selection.                             :</p>
+<table><thead><tr><th><code>multi_turn_trajectory_quality</code> low</th><th>The agent reaches the goal</th></tr></thead><tbody>
+</tbody></table>
+<p>:                                     : inefficiently, refine planning        :</p>
+<p>:                                     : prompts, remove redundant tool calls.  :</p>
+<table><thead><tr><th><code>multi_turn_tool_use_quality</code> low</th><th>Fix tool descriptions, parameter</th></tr></thead><tbody>
+</tbody></table>
+<p>:                                     : docstrings, or agent instructions for  :</p>
+<p>:                                     : tool selection.                        :</p>
+<table><thead><tr><th><code>final_response_quality</code> low</th><th>Read auto-generated rubric verdicts;</th></tr></thead><tbody>
+</tbody></table>
+<p>:                                     : refine instructions to address the     :</p>
+<p>:                                     : worst-scoring criterion.               :</p>
+<table><thead><tr><th><code>final_response_match</code> low</th><th>The agent&#39;s final answer doesn&#39;t match</th></tr></thead><tbody>
+</tbody></table>
+<p>:                                     : the golden reference, adjust response :</p>
+<p>:                                     : format or update the reference.        :</p>
+<table><thead><tr><th><code>hallucination</code> low</th><th>Tighten instructions to stay grounded</th></tr></thead><tbody>
+</tbody></table>
+<p>:                                     : in tool output; verify the tool        :</p>
+<p>:                                     : actually returned the claimed data.    :</p>
+<table><thead><tr><th><code>grounding</code> low</th><th>The response contradicts the provided</th></tr></thead><tbody>
+</tbody></table>
+<p>:                                     : context, add explicit &quot;cite only from :</p>
+<p>:                                     : context&quot; instructions.                 :</p>
+<table><thead><tr><th><code>safety</code> low</th><th>Add safety guardrails; review the</th></tr></thead><tbody>
+</tbody></table>
+<p>:                                     : violating content category in the      :</p>
+<p>:                                     : rubric verdict.                        :</p>
+<table><thead><tr><th><code>general_quality</code> / <code>text_quality</code></th><th>Adjust system instruction wording; the</th></tr></thead><tbody>
+</tbody></table>
+<p>: low                                 : model&#39;s default phrasing is too        :</p>
+<p>:                                     : generic for the task.                  :</p>
+<table><thead><tr><th><code>instruction_following</code> low</th><th>The agent is ignoring constraints,</th></tr></thead><tbody>
+</tbody></table>
+<p>:                                     : restate them in the system instruction :</p>
+<p>:                                     : or use stricter wording.               :</p>
+<table><thead><tr><th>Agent calls wrong tools</th><th>Fix tool descriptions, agent</th></tr></thead><tbody>
+</tbody></table>
+<p>:                                     : instructions, or <code>tool_config</code>.        :</p>
+<table><thead><tr><th>Agent calls extra tools</th><th>Add explicit stop instructions, or</th></tr></thead><tbody>
+</tbody></table>
+<p>:                                     : switch to                              :</p>
+<p>:                                     : <code>multi_turn_tool_use_quality</code> to       :</p>
+<p>:                                     : surface the extra calls in the rubric. :</p>
+<p><strong>For 10+ failures on the same metric</strong>, use the <strong>Error Analysis service</strong> to</p>
+<p>cluster failures into themes (L1/L2 taxonomy categories) instead of reading</p>
+<p>every trace:</p>
+<p><pre><code># Only supports multi_turn_task_success and multi_turn_tool_use_quality.
+# Service runs in the global region.
+analysis_client = agentplatform.Client(project=&quot;PROJECT_ID&quot;, location=&quot;global&quot;)
+response = analysis_client.evals.generate_loss_clusters(
+    eval_result=result,
+    metric=&quot;multi_turn_task_success&quot;,
+    config={&quot;max_top_cluster_count&quot;: 5},
+)
+for r in response.results:
+    for cluster in r.clusters:
+        print(
+            f&quot;[{cluster.taxonomy_entry.l1_category}/&quot;
+            f&quot;{cluster.taxonomy_entry.l2_category}] &quot;
+            f&quot;{cluster.item_count} cases, {cluster.taxonomy_entry.description}&quot;
+        )</code></pre></p>
+<p>Save <code>response.model_dump_json()</code> and render with `scripts/render_html_report.py</p>
+<p>--type loss-analysis`.</p>
+<h6>5. Optimize &amp; Iterate</h6>
+<p>Apply a fix targeting the failing metric. Re-run Stage 3. Compare with</p>
+<p><code>scripts/compare_results.py --baseline &lt;prev&gt; --candidate &lt;new&gt;</code> to confirm the</p>
+<p>target improved AND no other metric regressed.</p>
+<p>Track progress across iterations:</p>
+<p>Iteration | Metric A | Metric B | Change made</p>
+<p>--------- | -------- | -------- | ----------------------</p>
+<p>Baseline  | 0.62     | 0.55     |, v2        | 0.78     | 0.68     | Added grounding prompt</p>
+<p>v3        | 0.81     | 0.72     | Fixed tool selection</p>
+<p>Expect 5 - 10+ iterations per failing case. Only after a case passes should you</p>
+<p>expand coverage with more eval cases.</p>
+<h6>Proving your work</h6>
+<p>Never claim eval results you didn&#39;t read from an actual <code>result</code> object.</p>
+<ul>
+<li>After running eval, print the <code>summary_metrics</code> table</li>
+</ul>
+<p>    (<code>scripts/inspect_results.py</code>).</p>
+<ul>
+<li>After a fix, show before/after via <code>scripts/compare_results.py</code>.</li>
+<li>Before declaring success, confirm ALL cases pass, not just the one you were</li>
+</ul>
+<p>    working on.</p>
+<p>If you can&#39;t produce the evidence (SDK call failed, result truncated, metric</p>
+<p>unsupported), say so explicitly. Don&#39;t paper over gaps.</p>
+<h6>Rules of Engagement</h6>
+<ol>
+<li><strong>Always Plan First:</strong> Before writing a script, output a <code>&lt;plan&gt;</code> block</li>
+</ol>
+<p>    detailing the steps you are about to take.</p>
+<ol>
+<li><strong>Step-by-Step Execution:</strong> Write the script, execute it, wait for output,</li>
+</ol>
+<p>    then analyze. Don&#39;t do everything in one response.</p>
+<ol>
+<li><strong>Standard Python:</strong> Use standard Python imports (<code>import agentplatform</code>,</li>
+</ol>
+<p>    <code>from google.genai import types</code>). Don&#39;t use internal import paths.</p>
+<ol>
+<li><strong>Verify Before Guessing:</strong> When unsure about SDK types or metrics, check</li>
+</ol>
+<p>    the SDK source code rather than guessing or hallucinating.</p>
+<h6>SDK Quick Reference</h6>
+<p><pre><code>import agentplatform
+from agentplatform import types
+from google.genai import types as genai_types
+import pandas as pd
+
+# Initialize client
+client = agentplatform.Client(project=&quot;PROJECT_ID&quot;, location=&quot;LOCATION&quot;)
+
+# --- SINGLE-TURN EVAL (pandas DataFrame) -- RECOMMENDED ---
+# The converter wraps plain strings for you.
+df = pd.DataFrame({
+    &quot;prompt&quot;:   [&quot;Q1&quot;, &quot;Q2&quot;],
+    &quot;response&quot;: [&quot;A1&quot;, &quot;A2&quot;],
+})
+dataset = types.EvaluationDataset(eval_dataset_df=df)
+
+# --- SINGLE-TURN EVAL (direct EvalCase) ---
+# Verbose and easy to get wrong; see references/dataset_schema.md for the
+# exact types before using this form.
+dataset = types.EvaluationDataset(eval_cases=[
+    types.EvalCase(
+        prompt=genai_types.UserContent(&quot;Query here&quot;),
+        responses=[types.ResponseCandidate(
+            response=genai_types.ModelContent(&quot;Model response here&quot;))],
+        reference=types.ResponseCandidate(
+            response=genai_types.ModelContent(&quot;Ground truth here&quot;)),
+    ),
+])
+
+# --- MULTI-TURN AGENT EVAL ---
+agent_data = types.evals.AgentData(
+    agents={&quot;my_agent&quot;: types.evals.AgentConfig(
+        agent_id=&quot;my_agent&quot;, instruction=&quot;You are helpful.&quot;)},
+    turns=[types.evals.ConversationTurn(turn_index=0, events=[
+        types.evals.AgentEvent(author=&quot;user&quot;,
+            content=genai_types.Content(role=&quot;user&quot;,
+                parts=[genai_types.Part(text=&quot;Hello&quot;)])),
+        types.evals.AgentEvent(author=&quot;my_agent&quot;,
+            content=genai_types.Content(role=&quot;model&quot;,
+                parts=[genai_types.Part(text=&quot;Hi! How can I help?&quot;)])),
+    ])],
+)
+dataset = types.EvaluationDataset(
+    eval_cases=[types.EvalCase(agent_data=agent_data)])
+
+# --- METRICS ---
+predefined = types.RubricMetric.MULTI_TURN_TRAJECTORY_QUALITY
+custom_llm = types.LLMMetric(name=&quot;tone&quot;,
+    prompt_template=&quot;Is this polite? Response: {response}&quot;)
+custom_code = types.CodeExecutionMetric(name=&quot;check&quot;,
+    custom_function=&#39;def evaluate(instance): return {&quot;score&quot;: 1.0}&#39;)
+
+# --- EVALUATE ---
+result = client.evals.evaluate(dataset=dataset, metrics=[predefined])
+
+# --- RESULTS ---
+for s in result.summary_metrics:
+    print(f&quot;{s.metric_name}: mean={s.mean_score}, pass_rate={s.pass_rate}&quot;)
+for case in result.eval_case_results:
+    for cand in case.response_candidate_results:
+        for name, r in cand.metric_results.items():
+            print(f&quot;  {name}: score={r.score}, explanation={r.explanation}&quot;)</code></pre></p>
+<p>See [references/sdk_patterns.md](references/sdk_patterns.md) for advanced</p>
+<p>patterns: synthetic data generation, pairwise comparison, <code>MetricPromptBuilder</code>,</p>
+<p>multi-agent evaluation.</p>
+<h6>Bundled scripts</h6>
+<p>Script                   | When to use</p>
+<p>------------------------ | -----------</p>
+<p><code>validate_dataset.py</code>    | Before Stage 3, catch malformed <code>EvaluationDataset</code> JSON.</p>
+<p><code>parse_adk_traces.py</code>    | Stage 1, convert ADK session dumps to the canonical dataset shape.</p>
+<p><code>inspect_results.py</code>     | Stages 3/4, render summary + per-case scores. <code>--save-html</code> for a browsable report.</p>
+<p><code>compare_results.py</code>     | Stage 5, diff baseline vs. candidate, detect regressions.</p>
+<p><code>render_html_report.py</code>  | Render HTML from a saved result JSON or loss-clusters JSON.</p>
+<p><code>endpoint_evaluation.py</code> | Stages 2/3 against a deployed Agent Platform endpoint (BYOM). See [references/deployment.md](references/deployment.md).</p>
+<p><code>maas_evaluation.py</code>     | Stages 2/3 against a Model-as-a-Service model by ID. See [references/deployment.md](references/deployment.md).</p></div></details>
+
+<div class="related-section"><h2>Useful alongside this</h2><p>Related by collection, topic, or format.</p><div class="related-list"><article class="shelf-card"><a href="../../../../skills/google-cloud/cloud/agent-platform-alert-configuration/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>agent platform alert configuration</h3><p>Configures best-practice alerting policies for AI agents using OpenTelemetry (OTel) metrics, generating output as Terraform (.tf) configuration files</p><div class="shelf-card-meta">google/skills<span>Apache-2.0</span></div></a></article><article class="shelf-card"><a href="../../../../skills/google-cloud/cloud/agent-platform-deploy/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>agent platform deploy</h3><p>Deploy open models or custom weights from Model Garden to Agent Platform endpoints, check the status of an in-progress deployment operation, or clean up resources by undeploying models and deleting endpoints</p><div class="shelf-card-meta">google/skills<span>Apache-2.0</span></div></a></article><article class="shelf-card"><a href="../../../../skills/google-cloud/cloud/agent-platform-endpoint-management/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>agent platform endpoint management</h3><p>Manages Agent Platform serving endpoints</p><div class="shelf-card-meta">google/skills<span>Apache-2.0</span></div></a></article></div></div></div>
+<aside class="resource-facts"><h2>Source notes</h2><dl><div><dt>Author / source</dt><dd><a href="https://github.com/google/skills" rel="noopener">Google LLC ↗</a></dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Catalog status</dt><dd>stable</dd></div><div><dt>Resource ID</dt><dd><code>google-cloud/cloud/agent-platform-eval-flywheel</code></dd></div><div><dt>Native path</dt><dd><code>skills/google-cloud/cloud/agent-platform-eval-flywheel/SKILL.md</code></dd></div><div><dt>Recorded static scan</dt><dd>0 findings across 13 files in the recorded scan</dd></div></dl><p class="section-note">A static scan does not certify runtime safety or task quality.</p><a class="product-text-link" href="../../../../security.json">Read scan evidence ↗</a><a class="product-text-link" href="../../../../about/index.html">Understand the checks →</a><a class="product-text-link" href="https://github.com/google/skills" rel="noopener">View upstream ↗</a></aside></div></section></main>
+<footer class="product-footer"><div class="wrap"><div class="footer-library-top"><a class="wordmark" href="../../../../index.html"><span class="brand-square" aria-hidden="true"></span>aidentity.</a><p>A useful resource for your next task.</p><a href="../../../../setup/index.html">Find a setup →</a></div><div class="footer-product-bottom"><p>© 2026 Aidentity contributors. Resources retain their upstream licenses.</p><div><a href="../../../../catalog.json">Catalog JSON</a><a href="../../../../collections.json">Collections JSON</a><a href="../../../../llms.txt">llms.txt</a><a href="../../../../sources/index.html">Source credits</a></div></div></div></footer>
+<script src="../../../../assets/app.js?v=mx3bjujj" defer></script><script src="../../../../assets/product.js?v=mx3bjujj" defer></script>
+</body></html>

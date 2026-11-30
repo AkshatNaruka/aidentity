@@ -1,0 +1,1559 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-buttons="solid" data-motion="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="page-type" content="software"><meta name="site-kind" content="software">
+<title>copilot sdk | Aidentity</title>
+<meta name="description" content="Build applications powered by GitHub Copilot using the Copilot SDK. Use when creating programmatic integrations with Copilot across Node.js/TypeScript, Python, ">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://akshatnaruka.github.io/aidentity/skills/microsoft-azure/copilot-sdk/">
+<meta property="og:site_name" content="Aidentity"><meta property="og:type" content="website">
+<meta property="og:title" content="copilot sdk | Aidentity"><meta property="og:description" content="Build applications powered by GitHub Copilot using the Copilot SDK. Use when creating programmatic integrations with Copilot across Node.js/TypeScript, Python, Go, or .NET. Covers session management, custom tools, streaming, hooks, MCP servers, BYOK providers, session persistence, custom agents, skills, and deployment patterns. Requires GitHub Copilot CLI installed and a GitHub Copilot subscription (unless using BYOK).">
+<meta property="og:url" content="https://akshatnaruka.github.io/aidentity/skills/microsoft-azure/copilot-sdk/"><meta property="og:image" content="https://akshatnaruka.github.io/aidentity/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aidentity: a resource library for your AI agents">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="copilot sdk | Aidentity">
+<meta name="twitter:description" content="Build applications powered by GitHub Copilot using the Copilot SDK. Use when creating programmatic integrations with Copilot across Node.js/TypeScript, Python, Go, or .NET. Covers session management, custom tools, streaming, hooks, MCP servers, BYOK providers, session persistence, custom agents, skills, and deployment patterns. Requires GitHub Copilot CLI installed and a GitHub Copilot subscription (unless using BYOK)."><meta name="twitter:image" content="https://akshatnaruka.github.io/aidentity/assets/og.png">
+<meta name="theme-color" content="#f7f4ed">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png"><link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Aidentity updates" href="../../../feed.xml">
+<link rel="ai-catalog" href="../../../.well-known/ai-catalog.json"><link rel="service-desc" href="../../../openapi.json" type="application/json">
+<link rel="alternate" type="text/plain" href="../../../llms.txt">
+<link rel="preload" href="../../../assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("m-enter")</script>
+<link rel="stylesheet" href="../../../assets/style.css?v=mx3bjujj"><link rel="stylesheet" href="../../../assets/product.css?v=mx3bjujj"><link rel="stylesheet" href="../../../assets/workbench.css?v=mx3bjujj">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Aidentity","url":"https://akshatnaruka.github.io/aidentity/","description":"Build applications powered by GitHub Copilot using the Copilot SDK. Use when creating programmatic integrations with Copilot across Node.js/TypeScript, Python, Go, or .NET. Covers session management, custom tools, streaming, hooks, MCP servers, BYOK providers, session persistence, custom agents, skills, and deployment patterns. Requires GitHub Copilot CLI installed and a GitHub Copilot subscription (unless using BYOK).","potentialAction":{"@type":"SearchAction","target":"https://akshatnaruka.github.io/aidentity/library/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+</head>
+<body class="product-site" data-page="library">
+<header class="site-head nav" id="site-head"><div class="site-head-inner"><a class="skip skip-link" href="#main">Skip to content</a><a class="wordmark" href="../../../index.html"><span class="brand-square" aria-hidden="true"></span>aidentity<span class="brand-period">.</span></a><span class="header-context">The agent resource library</span><div class="nav-actions"><a class="header-search" href="../../../library/index.html" aria-label="Search resources"><span aria-hidden="true">⌕</span> Search <kbd>/</kbd></a><a class="nav-github" href="https://github.com/AkshatNaruka/aidentity" rel="noopener">GitHub ↗</a><button type="button" class="product-menu" id="nav-mobile-toggle" aria-label="Open navigation" aria-controls="site-nav" aria-expanded="false">Menu</button></div></div></header>
+<nav class="site-nav library-rail" id="site-nav" aria-label="Primary"><div class="rail-group"><p class="rail-label">Workspace</p><a href="../../../index.html"><span class="rail-icon" aria-hidden="true">◈</span><span>Discover</span></a><a href="../../../library/index.html" aria-current="page"><span class="rail-icon" aria-hidden="true">▤</span><span>All resources</span><span class="rail-count">640</span></a><a href="../../../collections/index.html"><span class="rail-icon" aria-hidden="true">▦</span><span>Collections</span><span class="rail-count">6</span></a><a href="../../../powers/index.html"><span class="rail-icon" aria-hidden="true">↗</span><span>Task guides</span><span class="rail-count">3</span></a><a href="../../../library/index.html?view=saved"><span class="rail-icon" aria-hidden="true">☆</span><span>Saved resources</span></a></div><div class="rail-group"><p class="rail-label">Browse by format</p><a href="../../../library/index.html?type=skill"><span class="rail-icon" aria-hidden="true">◇</span><span>Skills</span><span class="rail-count">534</span></a><a href="../../../library/index.html?type=agent"><span class="rail-icon" aria-hidden="true">◎</span><span>Agents</span><span class="rail-count">34</span></a><a href="../../../library/index.html?type=prompt"><span class="rail-icon" aria-hidden="true">≋</span><span>Prompts</span><span class="rail-count">28</span></a><a href="../../../library/index.html?type=rule"><span class="rail-icon" aria-hidden="true">≡</span><span>Rules</span><span class="rail-count">5</span></a><a href="../../../library/index.html?type=template"><span class="rail-icon" aria-hidden="true">▧</span><span>Templates</span><span class="rail-count">3</span></a><a href="../../../library/index.html?type=tool"><span class="rail-icon" aria-hidden="true">⌘</span><span>Tools</span><span class="rail-count">12</span></a></div><div class="rail-group"><p class="rail-label">Use the library</p><a href="../../../setup/index.html"><span class="rail-icon" aria-hidden="true">↳</span><span>Setup preview</span></a><a href="../../../download/index.html"><span class="rail-icon" aria-hidden="true">↓</span><span>Local manager</span></a><a href="../../../playbooks/index.html"><span class="rail-icon" aria-hidden="true">⊞</span><span>Role playbooks</span></a><a href="../../../guides/index.html"><span class="rail-icon" aria-hidden="true">☷</span><span>Guides</span></a><a href="../../../sources/index.html"><span class="rail-icon" aria-hidden="true">↖</span><span>Sources & licenses</span></a></div><div class="rail-connect"><span class="availability-dot" aria-hidden="true"></span><strong>Bring your own agent.</strong><p>The same catalog via CLI and MCP.</p><a href="../../../for-agents/index.html">Connect your agent →</a></div><div class="rail-bottom"><a href="https://github.com/AkshatNaruka/aidentity/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="../../../about/index.html">About</a></div></nav>
+<main id="main"><section class="utility-hero resource-title"><div class="wrap"><a class="breadcrumb-link" href="../../../library/index.html">Library</a><span class="breadcrumb-divider" aria-hidden="true">/</span><a class="breadcrumb-link" href="../../../library/index.html?type=skill">skill</a><div class="detail-heading"><div><p class="product-eyebrow">microsoft/skills</p><h1>copilot sdk</h1><p class="product-lead">Build applications powered by GitHub Copilot using the Copilot SDK. Use when creating programmatic integrations with Copilot across Node.js/TypeScript, Python, Go, or .NET. Covers session management, custom tools, streaming, hooks, MCP servers, BYOK providers, session persistence, custom agents, skills, and deployment patterns. Requires GitHub Copilot CLI installed and a GitHub Copilot subscription (unless using BYOK).</p><div class="detail-tags"><span class="resource-kind">skill</span><span>MIT</span><span>Hosted resource</span></div></div><button data-js-only class="save-resource detail-save" type="button" data-detail-save="microsoft-azure/copilot-sdk" aria-pressed="false">Save resource</button></div><p id="detail-save-status" class="selection-message" role="status"></p></div></section>
+<section class="resource-detail"><div class="wrap resource-detail-grid"><div class="resource-content"><div class="usage-panel"><p class="product-eyebrow">How to use this skill</p><h2>Preview the skill installation</h2><p>Choose a client and copy the dry-run command. Run it from your project, then inspect the proposed files.</p><dl class="usage-destination"><div><dt>Where it goes</dt><dd>Your client’s skill directory</dd></div><div><dt>What to check</dt><dd>Remove --dry-run only after reviewing the preview. Follow your project instructions.</dd></div></dl><label class="client-label" for="resource-agent">Your agent<select id="resource-agent"><option value="claude">Claude Code</option><option value="codex">Codex</option><option value="cursor">Cursor</option><option value="gemini">Gemini CLI</option><option value="opencode">OpenCode</option><option value="copilot">GitHub Copilot</option></select></label><div id="resource-install" data-install-base="npx aidentity add microsoft-azure/copilot-sdk"><div class="product-command"><pre><code>npx aidentity add microsoft-azure/copilot-sdk --agent claude --dry-run</code></pre><button type="button" class="copy-control" data-copy="npx aidentity add microsoft-azure/copilot-sdk --agent claude --dry-run">Copy preview command</button></div></div><p class="section-note">Run in your project terminal. A file destination does not establish runtime compatibility.</p></div>
+<div class="native-file-head"><div><h2>The native file</h2><p>skills/microsoft-azure/copilot-sdk/SKILL.md</p></div><button type="button" class="copy-control" data-copy-target="#native-file">Copy native text</button></div><p class="section-note"><a href="source.txt">Read the native file →</a> · Review these instructions before using them.</p><pre id="native-file" hidden>---
+name: copilot-sdk
+description: Build applications powered by GitHub Copilot using the Copilot SDK. Use when creating programmatic integrations with Copilot across Node.js/TypeScript, Python, Go, or .NET. Covers session management, custom tools, streaming, hooks, MCP servers, BYOK providers, session persistence, custom agents, skills, and deployment patterns. Requires GitHub Copilot CLI installed and a GitHub Copilot subscription (unless using BYOK).
+---
+
+# GitHub Copilot SDK
+
+Build applications that programmatically interact with GitHub Copilot. The SDK wraps the Copilot CLI via JSON-RPC, providing session management, custom tools, hooks, MCP server integration, and streaming across Node.js, Python, Go, and .NET.
+
+## Prerequisites
+
+- **GitHub Copilot CLI** installed and authenticated (`copilot --version`)
+- **GitHub Copilot subscription** (Individual, Business, or Enterprise) — not required for BYOK
+- **Runtime:** Node.js 18+ / Python 3.8+ / Go 1.21+ / .NET 8.0+
+
+## Installation
+
+| Language | Package | Install |
+|----------|---------|---------|
+| Node.js | `@github/copilot-sdk` | `npm install @github/copilot-sdk` |
+| Python | `github-copilot-sdk` | `pip install github-copilot-sdk` |
+| Go | `github.com/github/copilot-sdk/go` | `go get github.com/github/copilot-sdk/go` |
+| .NET | `GitHub.Copilot.SDK` | `dotnet add package GitHub.Copilot.SDK` |
+
+## Architecture
+
+The SDK communicates with the Copilot CLI via JSON-RPC over stdio (default) or TCP. The CLI manages model calls, tool execution, session state, and MCP server lifecycle.
+
+```
+Your App → SDK Client → [stdio/TCP] → Copilot CLI → Model Provider
+                                          ↕
+                                     MCP Servers
+```
+
+**Transport modes:**
+
+| Mode | Description | Use Case |
+|------|-------------|----------|
+| **Stdio** (default) | CLI as subprocess via pipes | Local dev, single process |
+| **TCP** | CLI as network server | Multi-client, backend services |
+
+---
+
+## Core Pattern: Client → Session → Message
+
+All SDK usage follows: create a client, create a session, send messages.
+
+### Node.js / TypeScript
+
+```typescript
+import { CopilotClient } from &quot;@github/copilot-sdk&quot;;
+
+const client = new CopilotClient();
+const session = await client.createSession({ model: &quot;gpt-4.1&quot; });
+
+const response = await session.sendAndWait({ prompt: &quot;What is 2 + 2?&quot; });
+console.log(response?.data.content);
+
+await client.stop();
+```
+
+### Python
+
+```python
+import asyncio
+from copilot import CopilotClient
+
+async def main():
+    client = CopilotClient()
+    await client.start()
+    session = await client.create_session({&quot;model&quot;: &quot;gpt-4.1&quot;})
+    response = await session.send_and_wait({&quot;prompt&quot;: &quot;What is 2 + 2?&quot;})
+    print(response.data.content)
+    await client.stop()
+
+asyncio.run(main())
+```
+
+### Go
+
+```go
+client := copilot.NewClient(nil)
+if err := client.Start(ctx); err != nil { log.Fatal(err) }
+defer client.Stop()
+
+session, _ := client.CreateSession(ctx, &amp;copilot.SessionConfig{Model: &quot;gpt-4.1&quot;})
+response, _ := session.SendAndWait(ctx, copilot.MessageOptions{Prompt: &quot;What is 2 + 2?&quot;})
+fmt.Println(*response.Data.Content)
+```
+
+### .NET
+
+```csharp
+await using var client = new CopilotClient();
+await using var session = await client.CreateSessionAsync(new SessionConfig { Model = &quot;gpt-4.1&quot; });
+var response = await session.SendAndWaitAsync(new MessageOptions { Prompt = &quot;What is 2 + 2?&quot; });
+Console.WriteLine(response?.Data.Content);
+```
+
+---
+
+## Streaming Responses
+
+Enable real-time output by setting `streaming: true` and subscribing to delta events.
+
+### Node.js
+
+```typescript
+const session = await client.createSession({ model: &quot;gpt-4.1&quot;, streaming: true });
+
+session.on(&quot;assistant.message_delta&quot;, (event) =&gt; {
+    process.stdout.write(event.data.deltaContent);
+});
+session.on(&quot;session.idle&quot;, () =&gt; console.log());
+
+await session.sendAndWait({ prompt: &quot;Tell me a joke&quot; });
+```
+
+### Python
+
+```python
+from copilot.generated.session_events import SessionEventType
+
+session = await client.create_session({&quot;model&quot;: &quot;gpt-4.1&quot;, &quot;streaming&quot;: True})
+
+def handle_event(event):
+    if event.type == SessionEventType.ASSISTANT_MESSAGE_DELTA:
+        sys.stdout.write(event.data.delta_content)
+        sys.stdout.flush()
+    if event.type == SessionEventType.SESSION_IDLE:
+        print()
+
+session.on(handle_event)
+await session.send_and_wait({&quot;prompt&quot;: &quot;Tell me a joke&quot;})
+```
+
+### Event Subscription
+
+| Method | Description |
+|--------|-------------|
+| `on(handler)` | Subscribe to all events; returns unsubscribe function |
+| `on(eventType, handler)` | Subscribe to specific event type (Node.js only) |
+
+Call the returned function to unsubscribe. In .NET, call `.Dispose()` on the returned disposable.
+
+---
+
+## Custom Tools
+
+Define tools that Copilot can call to extend its capabilities.
+
+### Node.js
+
+```typescript
+import { CopilotClient, defineTool } from &quot;@github/copilot-sdk&quot;;
+
+const getWeather = defineTool(&quot;get_weather&quot;, {
+    description: &quot;Get the current weather for a city&quot;,
+    parameters: {
+        type: &quot;object&quot;,
+        properties: { city: { type: &quot;string&quot;, description: &quot;The city name&quot; } },
+        required: [&quot;city&quot;],
+    },
+    handler: async ({ city }) =&gt; ({ city, temperature: &quot;72°F&quot;, condition: &quot;sunny&quot; }),
+});
+
+const session = await client.createSession({
+    model: &quot;gpt-4.1&quot;,
+    tools: [getWeather],
+});
+```
+
+### Python
+
+```python
+from copilot.tools import define_tool
+from pydantic import BaseModel, Field
+
+class GetWeatherParams(BaseModel):
+    city: str = Field(description=&quot;The city name&quot;)
+
+@define_tool(description=&quot;Get the current weather for a city&quot;)
+async def get_weather(params: GetWeatherParams) -&gt; dict:
+    return {&quot;city&quot;: params.city, &quot;temperature&quot;: &quot;72°F&quot;, &quot;condition&quot;: &quot;sunny&quot;}
+
+session = await client.create_session({&quot;model&quot;: &quot;gpt-4.1&quot;, &quot;tools&quot;: [get_weather]})
+```
+
+### Go
+
+```go
+type WeatherParams struct {
+    City string `json:&quot;city&quot; jsonschema:&quot;The city name&quot;`
+}
+
+getWeather := copilot.DefineTool(&quot;get_weather&quot;, &quot;Get weather for a city&quot;,
+    func(params WeatherParams, inv copilot.ToolInvocation) (WeatherResult, error) {
+        return WeatherResult{City: params.City, Temperature: &quot;72°F&quot;}, nil
+    },
+)
+
+session, _ := client.CreateSession(ctx, &amp;copilot.SessionConfig{
+    Model: &quot;gpt-4.1&quot;,
+    Tools: []copilot.Tool{getWeather},
+})
+```
+
+### .NET
+
+```csharp
+using Microsoft.Extensions.AI;
+using System.ComponentModel;
+
+var getWeather = AIFunctionFactory.Create(
+    ([Description(&quot;The city name&quot;)] string city) =&gt; new { city, temperature = &quot;72°F&quot; },
+    &quot;get_weather&quot;, &quot;Get the current weather for a city&quot;);
+
+await using var session = await client.CreateSessionAsync(new SessionConfig {
+    Model = &quot;gpt-4.1&quot;, Tools = [getWeather],
+});
+```
+
+### Tool Requirements
+
+- Handler must return JSON-serializable data (not `undefined`)
+- Parameters must follow JSON Schema format
+- Tool description should clearly state when the tool should be used
+
+---
+
+## Hooks
+
+Intercept and customize session behavior at key lifecycle points.
+
+| Hook | Trigger | Use Case |
+|------|---------|----------|
+| `onPreToolUse` | Before tool executes | Permission control, argument modification |
+| `onPostToolUse` | After tool executes | Result transformation, logging, redaction |
+| `onUserPromptSubmitted` | User sends message | Prompt modification, filtering, context injection |
+| `onSessionStart` | Session begins (new or resumed) | Add context, configure session |
+| `onSessionEnd` | Session ends | Cleanup, analytics, metrics |
+| `onErrorOccurred` | Error happens | Custom error handling, retry logic, monitoring |
+
+### Pre-Tool Use Hook
+
+Control tool permissions, modify arguments, or inject context before tool execution.
+
+```typescript
+const session = await client.createSession({
+    hooks: {
+        onPreToolUse: async (input) =&gt; {
+            if ([&quot;shell&quot;, &quot;bash&quot;].includes(input.toolName)) {
+                return { permissionDecision: &quot;deny&quot;, permissionDecisionReason: &quot;Shell access not permitted&quot; };
+            }
+            return { permissionDecision: &quot;allow&quot; };
+        },
+    },
+});
+```
+
+**Input fields:** `timestamp`, `cwd`, `toolName`, `toolArgs`
+
+**Output fields:**
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `permissionDecision` | `&quot;allow&quot;` \| `&quot;deny&quot;` \| `&quot;ask&quot;` | Whether to allow the tool call |
+| `permissionDecisionReason` | string | Explanation for deny/ask |
+| `modifiedArgs` | object | Modified arguments to pass |
+| `additionalContext` | string | Extra context for conversation |
+| `suppressOutput` | boolean | Hide tool output from conversation |
+
+### Post-Tool Use Hook
+
+Transform results, redact sensitive data, or log tool activity after execution.
+
+```typescript
+hooks: {
+    onPostToolUse: async (input) =&gt; {
+        // Redact sensitive data from results
+        if (typeof input.toolResult === &quot;string&quot;) {
+            let redacted = input.toolResult;
+            for (const pattern of SENSITIVE_PATTERNS) {
+                redacted = redacted.replace(pattern, &quot;[REDACTED]&quot;);
+            }
+            if (redacted !== input.toolResult) {
+                return { modifiedResult: redacted };
+            }
+        }
+        return null; // Pass through unchanged
+    },
+}
+```
+
+**Output fields:** `modifiedResult`, `additionalContext`, `suppressOutput`
+
+### User Prompt Submitted Hook
+
+Modify or enhance user prompts before processing. Useful for prompt templates, context injection, and input validation.
+
+```typescript
+hooks: {
+    onUserPromptSubmitted: async (input) =&gt; {
+        return {
+            modifiedPrompt: `[User from engineering team] ${input.prompt}`,
+            additionalContext: &quot;Follow company coding standards.&quot;,
+        };
+    },
+}
+```
+
+**Output fields:** `modifiedPrompt`, `additionalContext`, `suppressOutput`
+
+### Session Lifecycle Hooks
+
+```typescript
+hooks: {
+    onSessionStart: async (input, invocation) =&gt; {
+        // input.source: &quot;startup&quot; | &quot;resume&quot; | &quot;new&quot;
+        console.log(`Session ${invocation.sessionId} started (${input.source})`);
+        return { additionalContext: &quot;Project uses TypeScript and React.&quot; };
+    },
+    onSessionEnd: async (input, invocation) =&gt; {
+        // input.reason: &quot;complete&quot; | &quot;error&quot; | &quot;abort&quot; | &quot;timeout&quot; | &quot;user_exit&quot;
+        await recordMetrics({ sessionId: invocation.sessionId, reason: input.reason });
+        return null;
+    },
+}
+```
+
+### Error Handling Hook
+
+```typescript
+hooks: {
+    onErrorOccurred: async (input) =&gt; {
+        // input.errorContext: &quot;model_call&quot; | &quot;tool_execution&quot; | &quot;system&quot; | &quot;user_input&quot;
+        // input.recoverable: boolean
+        if (input.errorContext === &quot;model_call&quot; &amp;&amp; input.error.includes(&quot;rate&quot;)) {
+            return { errorHandling: &quot;retry&quot;, retryCount: 3, userNotification: &quot;Rate limited. Retrying...&quot; };
+        }
+        return null; // Default error handling
+    },
+}
+```
+
+**Output fields:** `suppressOutput`, `errorHandling` (`&quot;retry&quot;` | `&quot;skip&quot;` | `&quot;abort&quot;`), `retryCount`, `userNotification`
+
+### Python Hook Example
+
+```python
+async def on_pre_tool_use(input_data, invocation):
+    if input_data[&quot;toolName&quot;] in [&quot;shell&quot;, &quot;bash&quot;]:
+        return {&quot;permissionDecision&quot;: &quot;deny&quot;, &quot;permissionDecisionReason&quot;: &quot;Not permitted&quot;}
+    return {&quot;permissionDecision&quot;: &quot;allow&quot;}
+
+session = await client.create_session({
+    &quot;hooks&quot;: {&quot;on_pre_tool_use&quot;: on_pre_tool_use}
+})
+```
+
+### Go Hook Example
+
+```go
+session, _ := client.CreateSession(ctx, &amp;copilot.SessionConfig{
+    Hooks: &amp;copilot.SessionHooks{
+        OnPreToolUse: func(input copilot.PreToolUseHookInput, inv copilot.HookInvocation) (*copilot.PreToolUseHookOutput, error) {
+            return &amp;copilot.PreToolUseHookOutput{PermissionDecision: &quot;allow&quot;}, nil
+        },
+    },
+})
+```
+
+---
+
+## MCP Server Integration
+
+Connect to MCP (Model Context Protocol) servers for pre-built tool capabilities.
+
+### Local Stdio Server
+
+```typescript
+const session = await client.createSession({
+    mcpServers: {
+        filesystem: {
+            type: &quot;local&quot;,
+            command: &quot;npx&quot;,
+            args: [&quot;-y&quot;, &quot;@modelcontextprotocol/server-filesystem&quot;, &quot;/allowed/path&quot;],
+            tools: [&quot;*&quot;],
+            env: { DEBUG: &quot;true&quot; },
+            cwd: &quot;./servers&quot;,
+            timeout: 30000,
+        },
+    },
+});
+```
+
+### Remote HTTP Server
+
+```typescript
+const session = await client.createSession({
+    mcpServers: {
+        github: {
+            type: &quot;http&quot;,
+            url: &quot;https://api.githubcopilot.com/mcp/&quot;,
+            headers: { Authorization: &quot;Bearer ${TOKEN}&quot; },
+            tools: [&quot;*&quot;],
+        },
+    },
+});
+```
+
+### MCP Config Fields
+
+**Local/Stdio:**
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `type` | `&quot;local&quot;` | No | Defaults to local |
+| `command` | string | Yes | Executable path |
+| `args` | string[] | Yes | Command arguments |
+| `env` | object | No | Environment variables |
+| `cwd` | string | No | Working directory |
+| `tools` | string[] | No | `[&quot;*&quot;]` for all, `[]` for none |
+| `timeout` | number | No | Timeout in milliseconds |
+
+**Remote HTTP:**
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `type` | `&quot;http&quot;` | Yes | Server type |
+| `url` | string | Yes | Server URL |
+| `headers` | object | No | HTTP headers |
+| `tools` | string[] | No | Tool filter |
+| `timeout` | number | No | Timeout in ms |
+
+### MCP Debugging
+
+Test MCP servers independently before integrating:
+
+```bash
+echo &#39;{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;initialize&quot;,&quot;params&quot;:{&quot;protocolVersion&quot;:&quot;2024-11-05&quot;,&quot;capabilities&quot;:{},&quot;clientInfo&quot;:{&quot;name&quot;:&quot;test&quot;,&quot;version&quot;:&quot;1.0&quot;}}}&#39; | /path/to/your/mcp-server
+```
+
+Use the MCP Inspector for interactive debugging:
+
+```bash
+npx @modelcontextprotocol/inspector /path/to/your/mcp-server
+```
+
+**Common MCP issues:**
+- Tools not appearing → Set `tools: [&quot;*&quot;]` and verify server responds to `tools/list`
+- Server not starting → Use absolute command paths, check `cwd`
+- Stdout pollution → Debug output must go to stderr, not stdout
+
+---
+
+## Authentication
+
+### Methods (Priority Order)
+
+1. **Explicit token** — `githubToken` in constructor
+2. **HMAC key** — `CAPI_HMAC_KEY` or `COPILOT_HMAC_KEY` env vars
+3. **Direct API token** — `GITHUB_COPILOT_API_TOKEN` with `COPILOT_API_URL`
+4. **Environment variables** — `COPILOT_GITHUB_TOKEN` → `GH_TOKEN` → `GITHUB_TOKEN`
+5. **Stored OAuth** — From `copilot auth login`
+6. **GitHub CLI** — `gh auth` credentials
+
+### Programmatic Token
+
+```typescript
+const client = new CopilotClient({ githubToken: process.env.GITHUB_TOKEN });
+```
+
+### OAuth GitHub App
+
+For multi-user apps where users sign in with GitHub:
+
+```typescript
+const client = new CopilotClient({
+    githubToken: userAccessToken,    // gho_ or ghu_ token from OAuth flow
+    useLoggedInUser: false,          // Don&#39;t use stored CLI credentials
+});
+```
+
+**Supported token types:** `gho_` (OAuth), `ghu_` (GitHub App), `github_pat_` (fine-grained PAT).
+**Not supported:** `ghp_` (classic PAT — deprecated).
+
+### Disable Auto-Login
+
+Prevent the SDK from using stored credentials:
+
+```typescript
+const client = new CopilotClient({ useLoggedInUser: false });
+```
+
+---
+
+## BYOK (Bring Your Own Key)
+
+Use your own API keys — no Copilot subscription required. The CLI acts as agent runtime only.
+
+### Provider Configurations
+
+**OpenAI:**
+```typescript
+provider: { type: &quot;openai&quot;, baseUrl: &quot;https://api.openai.com/v1&quot;, apiKey: process.env.OPENAI_API_KEY }
+```
+
+**Azure AI Foundry (OpenAI-compatible):**
+```typescript
+provider: {
+    type: &quot;openai&quot;,
+    baseUrl: &quot;https://your-resource.openai.azure.com/openai/v1/&quot;,
+    apiKey: process.env.FOUNDRY_API_KEY,
+    wireApi: &quot;responses&quot;,  // Use &quot;responses&quot; for GPT-5 series, &quot;completions&quot; for others
+}
+```
+
+**Azure OpenAI (native endpoint):**
+```typescript
+provider: {
+    type: &quot;azure&quot;,
+    baseUrl: &quot;https://my-resource.openai.azure.com&quot;,  // Just the host — no /openai/v1
+    apiKey: process.env.AZURE_OPENAI_KEY,
+    azure: { apiVersion: &quot;2024-10-21&quot; },
+}
+```
+
+**Anthropic:**
+```typescript
+provider: { type: &quot;anthropic&quot;, baseUrl: &quot;https://api.anthropic.com&quot;, apiKey: process.env.ANTHROPIC_API_KEY }
+```
+
+**Ollama (local):**
+```typescript
+provider: { type: &quot;openai&quot;, baseUrl: &quot;http://localhost:11434/v1&quot; }
+```
+
+### Provider Config Reference
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `type` | `&quot;openai&quot;` \| `&quot;azure&quot;` \| `&quot;anthropic&quot;` | Provider type |
+| `baseUrl` | string | **Required.** API endpoint URL |
+| `apiKey` | string | API key (optional for local providers) |
+| `bearerToken` | string | Bearer token auth (takes precedence over apiKey) |
+| `wireApi` | `&quot;completions&quot;` \| `&quot;responses&quot;` | API format (default: `&quot;completions&quot;`) |
+| `azure.apiVersion` | string | Azure API version (default: `&quot;2024-10-21&quot;`) |
+
+### Azure Managed Identity with BYOK
+
+Use `DefaultAzureCredential` to get short-lived bearer tokens for Azure deployments:
+
+```python
+from azure.identity import DefaultAzureCredential
+from copilot import CopilotClient, ProviderConfig, SessionConfig
+
+credential = DefaultAzureCredential()
+token = credential.get_token(&quot;https://cognitiveservices.azure.com/.default&quot;).token
+
+session = await client.create_session(SessionConfig(
+    model=&quot;gpt-4.1&quot;,
+    provider=ProviderConfig(
+        type=&quot;openai&quot;,
+        base_url=f&quot;{foundry_url}/openai/v1/&quot;,
+        bearer_token=token,
+        wire_api=&quot;responses&quot;,
+    ),
+))
+```
+
+&gt; **Note:** Bearer tokens expire (~1 hour). For long-running apps, refresh the token before each new session. The SDK does not auto-refresh tokens.
+
+### BYOK Limitations
+
+- **Static credentials only** — no native Entra ID, OIDC, or managed identity support
+- **No auto-refresh** — expired tokens require creating a new session
+- **Keys not persisted** — must re-provide `provider` config on session resume
+- **Model availability** — limited to what your provider offers
+
+---
+
+## Session Persistence
+
+Resume sessions across restarts by providing your own session ID.
+
+```typescript
+// Create with explicit ID
+const session = await client.createSession({
+    sessionId: &quot;user-123-task-456&quot;,
+    model: &quot;gpt-4.1&quot;,
+});
+
+// Resume later (even from a different client instance)
+const resumed = await client.resumeSession(&quot;user-123-task-456&quot;);
+await resumed.sendAndWait({ prompt: &quot;What did we discuss?&quot; });
+```
+
+### Session Management
+
+```typescript
+const sessions = await client.listSessions();           // List all
+const lastId = await client.getLastSessionId();          // Get most recent
+await client.deleteSession(&quot;user-123-task-456&quot;);         // Delete from storage
+await session.destroy();                                 // Destroy active session
+```
+
+### Resume Options
+
+When resuming, you can reconfigure: `model`, `systemMessage`, `availableTools`, `excludedTools`, `provider` (required for BYOK), `reasoningEffort`, `streaming`, `mcpServers`, `customAgents`, `skillDirectories`, `infiniteSessions`.
+
+### Session ID Best Practices
+
+| Pattern | Example | Use Case |
+|---------|---------|----------|
+| `user-{userId}-{taskId}` | `user-alice-pr-review-42` | Multi-user apps |
+| `tenant-{tenantId}-{workflow}` | `tenant-acme-onboarding` | Multi-tenant SaaS |
+| `{userId}-{taskType}-{timestamp}` | `alice-deploy-1706932800` | Time-based cleanup |
+
+### What Gets Persisted
+
+Session state is saved to `~/.copilot/session-state/{sessionId}/`:
+
+| Data | Persisted? | Notes |
+|------|------------|-------|
+| Conversation history | ✅ Yes | Full message thread |
+| Tool call results | ✅ Yes | Cached for context |
+| Agent planning state | ✅ Yes | `plan.md` file |
+| Session artifacts | ✅ Yes | In `files/` directory |
+| Provider/API keys | ❌ No | Must re-provide on resume |
+| In-memory tool state | ❌ No | Design tools to be stateless |
+
+### Infinite Sessions
+
+For long-running workflows that may exceed context limits, enable auto-compaction:
+
+```typescript
+const session = await client.createSession({
+    infiniteSessions: {
+        enabled: true,
+        backgroundCompactionThreshold: 0.80,  // Start background compaction at 80%
+        bufferExhaustionThreshold: 0.95,       // Block and compact at 95%
+    },
+});
+```
+
+&gt; Thresholds are context utilization ratios (0.0–1.0), not absolute token counts.
+
+---
+
+## Custom Agents
+
+Define specialized AI personas:
+
+```typescript
+const session = await client.createSession({
+    customAgents: [{
+        name: &quot;pr-reviewer&quot;,
+        displayName: &quot;PR Reviewer&quot;,
+        description: &quot;Reviews pull requests for best practices&quot;,
+        prompt: &quot;You are an expert code reviewer. Focus on security, performance, and maintainability.&quot;,
+    }],
+});
+```
+
+---
+
+## System Message
+
+Control AI behavior and personality:
+
+```typescript
+const session = await client.createSession({
+    systemMessage: { content: &quot;You are a helpful assistant. Always be concise.&quot; },
+});
+```
+
+---
+
+## Skills Integration
+
+Load skill directories to extend Copilot&#39;s capabilities:
+
+```typescript
+const session = await client.createSession({
+    skillDirectories: [&quot;./skills/code-review&quot;, &quot;./skills/documentation&quot;],
+    disabledSkills: [&quot;experimental-feature&quot;],
+});
+```
+
+Skills can be combined with custom agents and MCP servers:
+
+```typescript
+const session = await client.createSession({
+    skillDirectories: [&quot;./skills/security&quot;],
+    customAgents: [{ name: &quot;auditor&quot;, prompt: &quot;Focus on OWASP Top 10.&quot; }],
+    mcpServers: { postgres: { type: &quot;local&quot;, command: &quot;npx&quot;, args: [&quot;-y&quot;, &quot;@modelcontextprotocol/server-postgres&quot;], tools: [&quot;*&quot;] } },
+});
+```
+
+---
+
+## Permission &amp; Input Handlers
+
+Handle tool permissions and user input requests programmatically. The SDK uses a **deny-by-default** permission model — all permission requests are denied unless you provide a handler.
+
+```typescript
+const session = await client.createSession({
+    onPermissionRequest: async (request) =&gt; {
+        if (request.kind === &quot;shell&quot;) {
+            return { approved: request.command.startsWith(&quot;git&quot;) };
+        }
+        return { approved: true };
+    },
+    onUserInputRequest: async (request) =&gt; {
+        return { response: &quot;yes&quot; };
+    },
+});
+```
+
+### Token Usage Tracking
+
+Subscribe to usage events instead of using CLI `/usage`:
+
+```typescript
+session.on(&quot;assistant.usage&quot;, (event) =&gt; {
+    console.log(&quot;Tokens:&quot;, { input: event.data.inputTokens, output: event.data.outputTokens });
+});
+```
+
+---
+
+## Deployment Patterns
+
+### Local CLI (Default)
+
+SDK auto-spawns CLI as subprocess. Simplest setup — zero configuration.
+
+```typescript
+const client = new CopilotClient(); // Auto-manages CLI process
+```
+
+### External CLI Server (Backend Services)
+
+Run CLI in headless mode, connect SDK over TCP:
+
+```bash
+copilot --headless --port 4321
+```
+
+```typescript
+const client = new CopilotClient({ cliUrl: &quot;localhost:4321&quot; });
+```
+
+**Multi-client support:** Multiple SDK clients can share one CLI server.
+
+### Bundled CLI (Desktop Apps)
+
+Ship CLI binary with your app:
+
+```typescript
+const client = new CopilotClient({ cliPath: path.join(__dirname, &quot;vendor&quot;, &quot;copilot&quot;) });
+```
+
+### Docker Compose
+
+```yaml
+services:
+  copilot-cli:
+    image: ghcr.io/github/copilot-cli:latest
+    command: [&quot;--headless&quot;, &quot;--port&quot;, &quot;4321&quot;]
+    environment:
+      - COPILOT_GITHUB_TOKEN=${COPILOT_GITHUB_TOKEN}
+    volumes:
+      - session-data:/root/.copilot/session-state
+  api:
+    build: .
+    environment:
+      - CLI_URL=copilot-cli:4321
+    depends_on: [copilot-cli]
+volumes:
+  session-data:
+```
+
+### Session Isolation Patterns
+
+| Pattern | Isolation | Resources | Best For |
+|---------|-----------|-----------|----------|
+| **CLI per user** | Complete | High | Multi-tenant SaaS, compliance |
+| **Shared CLI + session IDs** | Logical | Low | Internal tools |
+| **Shared sessions** | None | Low | Team collaboration (requires locking) |
+
+### Production Checklist
+
+- Session cleanup: periodic deletion of expired sessions
+- Health checks: ping CLI server, restart if unresponsive
+- Persistent storage: mount `~/.copilot/session-state/` for containers
+- Secret management: use Vault/K8s Secrets for tokens
+- Session locking: Redis or similar for shared session access
+- Graceful shutdown: drain active sessions before stopping CLI
+
+---
+
+## Client Configuration
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `cliPath` | string | Auto-detected | Path to Copilot CLI executable |
+| `cliUrl` | string | — | URL of external CLI server |
+| `githubToken` | string | — | GitHub token for auth |
+| `useLoggedInUser` | boolean | `true` | Use stored CLI credentials |
+| `logLevel` | string | `&quot;none&quot;` | `&quot;none&quot;` \| `&quot;error&quot;` \| `&quot;warning&quot;` \| `&quot;info&quot;` \| `&quot;debug&quot;` |
+| `autoRestart` | boolean | `true` | Auto-restart CLI on crash |
+| `useStdio` | boolean | `true` | Use stdio transport |
+
+## Session Configuration
+
+| Option | Type | Description |
+|--------|------|-------------|
+| `model` | string | Model to use (e.g., `&quot;gpt-4.1&quot;`, `&quot;claude-sonnet-4&quot;`) |
+| `sessionId` | string | Custom ID for resumable sessions |
+| `streaming` | boolean | Enable streaming responses |
+| `tools` | Tool[] | Custom tools |
+| `mcpServers` | object | MCP server configurations |
+| `hooks` | object | Session hooks |
+| `provider` | object | BYOK provider config |
+| `customAgents` | object[] | Custom agent definitions |
+| `systemMessage` | object | System message override |
+| `skillDirectories` | string[] | Directories to load skills from |
+| `disabledSkills` | string[] | Skills to disable |
+| `reasoningEffort` | string | Reasoning effort level |
+| `availableTools` | string[] | Restrict available tools |
+| `excludedTools` | string[] | Exclude specific tools |
+| `infiniteSessions` | object | Auto-compaction config |
+| `workingDirectory` | string | Working directory |
+
+---
+
+## SDK vs CLI Feature Comparison
+
+### ✅ Available in SDK
+
+Session management, messaging (`send`/`sendAndWait`/`abort`), message history (`getMessages`), custom tools, tool permission hooks, MCP servers (local + HTTP), streaming, model selection, BYOK providers, custom agents, system message, skills, infinite sessions, permission handlers, 40+ event types.
+
+### ❌ CLI-Only Features
+
+Session export (`--share`), slash commands, interactive UI, terminal rendering, YOLO mode, login/logout flows, `/compact` (use `infiniteSessions` instead), `/usage` (use usage events), `/review`, `/delegate`.
+
+**Workarounds:**
+- Session export → Collect events manually with `session.on()` + `session.getMessages()`
+- Permission control → Use `onPermissionRequest` handler instead of `--allow-all-paths`
+- Context compaction → Use `infiniteSessions` config instead of `/compact`
+
+---
+
+## Debugging
+
+Enable debug logging:
+
+```typescript
+const client = new CopilotClient({ logLevel: &quot;debug&quot; });
+```
+
+Custom log directory:
+
+```typescript
+const client = new CopilotClient({ cliArgs: [&quot;--log-dir&quot;, &quot;/path/to/logs&quot;] });
+```
+
+### Common Issues
+
+| Issue | Cause | Solution |
+|-------|-------|----------|
+| `CLI not found` | CLI not installed or not in PATH | Install CLI or set `cliPath` |
+| `Not authenticated` | No valid credentials | Run `copilot auth login` or provide `githubToken` |
+| `Session not found` | Using session after `destroy()` | Check `listSessions()` for valid IDs |
+| `Connection refused` | CLI process crashed | Enable `autoRestart: true`, check port conflicts |
+| MCP tools missing | Server init failure or tools not enabled | Set `tools: [&quot;*&quot;]`, test server independently |
+
+### Connection State
+
+```typescript
+console.log(&quot;State:&quot;, client.getState());  // &quot;connected&quot; after start()
+client.on(&quot;stateChange&quot;, (state) =&gt; console.log(&quot;Changed to:&quot;, state));
+```
+
+---
+
+## Key API Summary
+
+| Language | Client | Session Create | Send | Resume | Stop |
+|----------|--------|---------------|------|--------|------|
+| Node.js | `new CopilotClient()` | `client.createSession()` | `session.sendAndWait()` | `client.resumeSession()` | `client.stop()` |
+| Python | `CopilotClient()` | `client.create_session()` | `session.send_and_wait()` | `client.resume_session()` | `client.stop()` |
+| Go | `copilot.NewClient(nil)` | `client.CreateSession()` | `session.SendAndWait()` | `client.ResumeSession()` | `client.Stop()` |
+| .NET | `new CopilotClient()` | `client.CreateSessionAsync()` | `session.SendAndWaitAsync()` | `client.ResumeSessionAsync()` | `client.DisposeAsync()` |
+
+## References
+
+- [GitHub Copilot SDK](https://github.com/github/copilot-sdk)
+- [Copilot CLI Installation](https://docs.github.com/en/copilot/how-tos/set-up/install-copilot-cli)
+- [MCP Protocol Specification](https://modelcontextprotocol.io)
+- [MCP Servers Directory](https://github.com/modelcontextprotocol/servers)
+- [GitHub MCP Server](https://github.com/github/github-mcp-server)
+</pre><details class="native-document" open><summary>Read resource instructions</summary><div class="prose native-content"><h5>GitHub Copilot SDK</h5>
+<p>Build applications that programmatically interact with GitHub Copilot. The SDK wraps the Copilot CLI via JSON-RPC, providing session management, custom tools, hooks, MCP server integration, and streaming across Node.js, Python, Go, and .NET.</p>
+<h6>Prerequisites</h6>
+<ul>
+<li><strong>GitHub Copilot CLI</strong> installed and authenticated (<code>copilot --version</code>)</li>
+<li><strong>GitHub Copilot subscription</strong> (Individual, Business, or Enterprise), not required for BYOK</li>
+<li><strong>Runtime:</strong> Node.js 18+ / Python 3.8+ / Go 1.21+ / .NET 8.0+</li>
+</ul>
+<h6>Installation</h6>
+<table><thead><tr><th>Language</th><th>Package</th><th>Install</th></tr></thead><tbody>
+<tr><td>Node.js</td><td><code>@github/copilot-sdk</code></td><td><code>npm install @github/copilot-sdk</code></td></tr>
+<tr><td>Python</td><td><code>github-copilot-sdk</code></td><td><code>pip install github-copilot-sdk</code></td></tr>
+<tr><td>Go</td><td><code>github.com/github/copilot-sdk/go</code></td><td><code>go get github.com/github/copilot-sdk/go</code></td></tr>
+<tr><td>.NET</td><td><code>GitHub.Copilot.SDK</code></td><td><code>dotnet add package GitHub.Copilot.SDK</code></td></tr>
+</tbody></table>
+<h6>Architecture</h6>
+<p>The SDK communicates with the Copilot CLI via JSON-RPC over stdio (default) or TCP. The CLI manages model calls, tool execution, session state, and MCP server lifecycle.</p>
+<p><pre><code>Your App → SDK Client → [stdio/TCP] → Copilot CLI → Model Provider
+                                          ↕
+                                     MCP Servers</code></pre></p>
+<p><strong>Transport modes:</strong></p>
+<table><thead><tr><th>Mode</th><th>Description</th><th>Use Case</th></tr></thead><tbody>
+<tr><td><strong>Stdio</strong> (default)</td><td>CLI as subprocess via pipes</td><td>Local dev, single process</td></tr>
+<tr><td><strong>TCP</strong></td><td>CLI as network server</td><td>Multi-client, backend services</td></tr>
+</tbody></table>
+<hr>
+<h6>Core Pattern: Client → Session → Message</h6>
+<p>All SDK usage follows: create a client, create a session, send messages.</p>
+<h6>Node.js / TypeScript</h6>
+<p><pre><code>import { CopilotClient } from &quot;@github/copilot-sdk&quot;;
+
+const client = new CopilotClient();
+const session = await client.createSession({ model: &quot;gpt-4.1&quot; });
+
+const response = await session.sendAndWait({ prompt: &quot;What is 2 + 2?&quot; });
+console.log(response?.data.content);
+
+await client.stop();</code></pre></p>
+<h6>Python</h6>
+<p><pre><code>import asyncio
+from copilot import CopilotClient
+
+async def main():
+    client = CopilotClient()
+    await client.start()
+    session = await client.create_session({&quot;model&quot;: &quot;gpt-4.1&quot;})
+    response = await session.send_and_wait({&quot;prompt&quot;: &quot;What is 2 + 2?&quot;})
+    print(response.data.content)
+    await client.stop()
+
+asyncio.run(main())</code></pre></p>
+<h6>Go</h6>
+<p><pre><code>client := copilot.NewClient(nil)
+if err := client.Start(ctx); err != nil { log.Fatal(err) }
+defer client.Stop()
+
+session, _ := client.CreateSession(ctx, &amp;copilot.SessionConfig{Model: &quot;gpt-4.1&quot;})
+response, _ := session.SendAndWait(ctx, copilot.MessageOptions{Prompt: &quot;What is 2 + 2?&quot;})
+fmt.Println(*response.Data.Content)</code></pre></p>
+<h6>.NET</h6>
+<p><pre><code>await using var client = new CopilotClient();
+await using var session = await client.CreateSessionAsync(new SessionConfig { Model = &quot;gpt-4.1&quot; });
+var response = await session.SendAndWaitAsync(new MessageOptions { Prompt = &quot;What is 2 + 2?&quot; });
+Console.WriteLine(response?.Data.Content);</code></pre></p>
+<hr>
+<h6>Streaming Responses</h6>
+<p>Enable real-time output by setting <code>streaming: true</code> and subscribing to delta events.</p>
+<h6>Node.js</h6>
+<p><pre><code>const session = await client.createSession({ model: &quot;gpt-4.1&quot;, streaming: true });
+
+session.on(&quot;assistant.message_delta&quot;, (event) =&gt; {
+    process.stdout.write(event.data.deltaContent);
+});
+session.on(&quot;session.idle&quot;, () =&gt; console.log());
+
+await session.sendAndWait({ prompt: &quot;Tell me a joke&quot; });</code></pre></p>
+<h6>Python</h6>
+<p><pre><code>from copilot.generated.session_events import SessionEventType
+
+session = await client.create_session({&quot;model&quot;: &quot;gpt-4.1&quot;, &quot;streaming&quot;: True})
+
+def handle_event(event):
+    if event.type == SessionEventType.ASSISTANT_MESSAGE_DELTA:
+        sys.stdout.write(event.data.delta_content)
+        sys.stdout.flush()
+    if event.type == SessionEventType.SESSION_IDLE:
+        print()
+
+session.on(handle_event)
+await session.send_and_wait({&quot;prompt&quot;: &quot;Tell me a joke&quot;})</code></pre></p>
+<h6>Event Subscription</h6>
+<table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>on(handler)</code></td><td>Subscribe to all events; returns unsubscribe function</td></tr>
+<tr><td><code>on(eventType, handler)</code></td><td>Subscribe to specific event type (Node.js only)</td></tr>
+</tbody></table>
+<p>Call the returned function to unsubscribe. In .NET, call <code>.Dispose()</code> on the returned disposable.</p>
+<hr>
+<h6>Custom Tools</h6>
+<p>Define tools that Copilot can call to extend its capabilities.</p>
+<h6>Node.js</h6>
+<p><pre><code>import { CopilotClient, defineTool } from &quot;@github/copilot-sdk&quot;;
+
+const getWeather = defineTool(&quot;get_weather&quot;, {
+    description: &quot;Get the current weather for a city&quot;,
+    parameters: {
+        type: &quot;object&quot;,
+        properties: { city: { type: &quot;string&quot;, description: &quot;The city name&quot; } },
+        required: [&quot;city&quot;],
+    },
+    handler: async ({ city }) =&gt; ({ city, temperature: &quot;72°F&quot;, condition: &quot;sunny&quot; }),
+});
+
+const session = await client.createSession({
+    model: &quot;gpt-4.1&quot;,
+    tools: [getWeather],
+});</code></pre></p>
+<h6>Python</h6>
+<p><pre><code>from copilot.tools import define_tool
+from pydantic import BaseModel, Field
+
+class GetWeatherParams(BaseModel):
+    city: str = Field(description=&quot;The city name&quot;)
+
+@define_tool(description=&quot;Get the current weather for a city&quot;)
+async def get_weather(params: GetWeatherParams) -&gt; dict:
+    return {&quot;city&quot;: params.city, &quot;temperature&quot;: &quot;72°F&quot;, &quot;condition&quot;: &quot;sunny&quot;}
+
+session = await client.create_session({&quot;model&quot;: &quot;gpt-4.1&quot;, &quot;tools&quot;: [get_weather]})</code></pre></p>
+<h6>Go</h6>
+<p><pre><code>type WeatherParams struct {
+    City string `json:&quot;city&quot; jsonschema:&quot;The city name&quot;`
+}
+
+getWeather := copilot.DefineTool(&quot;get_weather&quot;, &quot;Get weather for a city&quot;,
+    func(params WeatherParams, inv copilot.ToolInvocation) (WeatherResult, error) {
+        return WeatherResult{City: params.City, Temperature: &quot;72°F&quot;}, nil
+    },
+)
+
+session, _ := client.CreateSession(ctx, &amp;copilot.SessionConfig{
+    Model: &quot;gpt-4.1&quot;,
+    Tools: []copilot.Tool{getWeather},
+})</code></pre></p>
+<h6>.NET</h6>
+<p><pre><code>using Microsoft.Extensions.AI;
+using System.ComponentModel;
+
+var getWeather = AIFunctionFactory.Create(
+    ([Description(&quot;The city name&quot;)] string city) =&gt; new { city, temperature = &quot;72°F&quot; },
+    &quot;get_weather&quot;, &quot;Get the current weather for a city&quot;);
+
+await using var session = await client.CreateSessionAsync(new SessionConfig {
+    Model = &quot;gpt-4.1&quot;, Tools = [getWeather],
+});</code></pre></p>
+<h6>Tool Requirements</h6>
+<ul>
+<li>Handler must return JSON-serializable data (not <code>undefined</code>)</li>
+<li>Parameters must follow JSON Schema format</li>
+<li>Tool description should clearly state when the tool should be used</li>
+</ul>
+<hr>
+<h6>Hooks</h6>
+<p>Intercept and customize session behavior at key lifecycle points.</p>
+<table><thead><tr><th>Hook</th><th>Trigger</th><th>Use Case</th></tr></thead><tbody>
+<tr><td><code>onPreToolUse</code></td><td>Before tool executes</td><td>Permission control, argument modification</td></tr>
+<tr><td><code>onPostToolUse</code></td><td>After tool executes</td><td>Result transformation, logging, redaction</td></tr>
+<tr><td><code>onUserPromptSubmitted</code></td><td>User sends message</td><td>Prompt modification, filtering, context injection</td></tr>
+<tr><td><code>onSessionStart</code></td><td>Session begins (new or resumed)</td><td>Add context, configure session</td></tr>
+<tr><td><code>onSessionEnd</code></td><td>Session ends</td><td>Cleanup, analytics, metrics</td></tr>
+<tr><td><code>onErrorOccurred</code></td><td>Error happens</td><td>Custom error handling, retry logic, monitoring</td></tr>
+</tbody></table>
+<h6>Pre-Tool Use Hook</h6>
+<p>Control tool permissions, modify arguments, or inject context before tool execution.</p>
+<p><pre><code>const session = await client.createSession({
+    hooks: {
+        onPreToolUse: async (input) =&gt; {
+            if ([&quot;shell&quot;, &quot;bash&quot;].includes(input.toolName)) {
+                return { permissionDecision: &quot;deny&quot;, permissionDecisionReason: &quot;Shell access not permitted&quot; };
+            }
+            return { permissionDecision: &quot;allow&quot; };
+        },
+    },
+});</code></pre></p>
+<p><strong>Input fields:</strong> <code>timestamp</code>, <code>cwd</code>, <code>toolName</code>, <code>toolArgs</code></p>
+<p><strong>Output fields:</strong></p>
+<table><thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>permissionDecision</code></td><td><code>&quot;allow&quot;</code> \</td><td><code>&quot;deny&quot;</code> \</td><td><code>&quot;ask&quot;</code></td><td>Whether to allow the tool call</td></tr>
+<tr><td><code>permissionDecisionReason</code></td><td>string</td><td>Explanation for deny/ask</td></tr>
+<tr><td><code>modifiedArgs</code></td><td>object</td><td>Modified arguments to pass</td></tr>
+<tr><td><code>additionalContext</code></td><td>string</td><td>Extra context for conversation</td></tr>
+<tr><td><code>suppressOutput</code></td><td>boolean</td><td>Hide tool output from conversation</td></tr>
+</tbody></table>
+<h6>Post-Tool Use Hook</h6>
+<p>Transform results, redact sensitive data, or log tool activity after execution.</p>
+<p><pre><code>hooks: {
+    onPostToolUse: async (input) =&gt; {
+        // Redact sensitive data from results
+        if (typeof input.toolResult === &quot;string&quot;) {
+            let redacted = input.toolResult;
+            for (const pattern of SENSITIVE_PATTERNS) {
+                redacted = redacted.replace(pattern, &quot;[REDACTED]&quot;);
+            }
+            if (redacted !== input.toolResult) {
+                return { modifiedResult: redacted };
+            }
+        }
+        return null; // Pass through unchanged
+    },
+}</code></pre></p>
+<p><strong>Output fields:</strong> <code>modifiedResult</code>, <code>additionalContext</code>, <code>suppressOutput</code></p>
+<h6>User Prompt Submitted Hook</h6>
+<p>Modify or enhance user prompts before processing. Useful for prompt templates, context injection, and input validation.</p>
+<p><pre><code>hooks: {
+    onUserPromptSubmitted: async (input) =&gt; {
+        return {
+            modifiedPrompt: `[User from engineering team] ${input.prompt}`,
+            additionalContext: &quot;Follow company coding standards.&quot;,
+        };
+    },
+}</code></pre></p>
+<p><strong>Output fields:</strong> <code>modifiedPrompt</code>, <code>additionalContext</code>, <code>suppressOutput</code></p>
+<h6>Session Lifecycle Hooks</h6>
+<p><pre><code>hooks: {
+    onSessionStart: async (input, invocation) =&gt; {
+        // input.source: &quot;startup&quot; | &quot;resume&quot; | &quot;new&quot;
+        console.log(`Session ${invocation.sessionId} started (${input.source})`);
+        return { additionalContext: &quot;Project uses TypeScript and React.&quot; };
+    },
+    onSessionEnd: async (input, invocation) =&gt; {
+        // input.reason: &quot;complete&quot; | &quot;error&quot; | &quot;abort&quot; | &quot;timeout&quot; | &quot;user_exit&quot;
+        await recordMetrics({ sessionId: invocation.sessionId, reason: input.reason });
+        return null;
+    },
+}</code></pre></p>
+<h6>Error Handling Hook</h6>
+<p><pre><code>hooks: {
+    onErrorOccurred: async (input) =&gt; {
+        // input.errorContext: &quot;model_call&quot; | &quot;tool_execution&quot; | &quot;system&quot; | &quot;user_input&quot;
+        // input.recoverable: boolean
+        if (input.errorContext === &quot;model_call&quot; &amp;&amp; input.error.includes(&quot;rate&quot;)) {
+            return { errorHandling: &quot;retry&quot;, retryCount: 3, userNotification: &quot;Rate limited. Retrying...&quot; };
+        }
+        return null; // Default error handling
+    },
+}</code></pre></p>
+<p><strong>Output fields:</strong> <code>suppressOutput</code>, <code>errorHandling</code> (<code>&quot;retry&quot;</code> | <code>&quot;skip&quot;</code> | <code>&quot;abort&quot;</code>), <code>retryCount</code>, <code>userNotification</code></p>
+<h6>Python Hook Example</h6>
+<p><pre><code>async def on_pre_tool_use(input_data, invocation):
+    if input_data[&quot;toolName&quot;] in [&quot;shell&quot;, &quot;bash&quot;]:
+        return {&quot;permissionDecision&quot;: &quot;deny&quot;, &quot;permissionDecisionReason&quot;: &quot;Not permitted&quot;}
+    return {&quot;permissionDecision&quot;: &quot;allow&quot;}
+
+session = await client.create_session({
+    &quot;hooks&quot;: {&quot;on_pre_tool_use&quot;: on_pre_tool_use}
+})</code></pre></p>
+<h6>Go Hook Example</h6>
+<p><pre><code>session, _ := client.CreateSession(ctx, &amp;copilot.SessionConfig{
+    Hooks: &amp;copilot.SessionHooks{
+        OnPreToolUse: func(input copilot.PreToolUseHookInput, inv copilot.HookInvocation) (*copilot.PreToolUseHookOutput, error) {
+            return &amp;copilot.PreToolUseHookOutput{PermissionDecision: &quot;allow&quot;}, nil
+        },
+    },
+})</code></pre></p>
+<hr>
+<h6>MCP Server Integration</h6>
+<p>Connect to MCP (Model Context Protocol) servers for pre-built tool capabilities.</p>
+<h6>Local Stdio Server</h6>
+<p><pre><code>const session = await client.createSession({
+    mcpServers: {
+        filesystem: {
+            type: &quot;local&quot;,
+            command: &quot;npx&quot;,
+            args: [&quot;-y&quot;, &quot;@modelcontextprotocol/server-filesystem&quot;, &quot;/allowed/path&quot;],
+            tools: [&quot;*&quot;],
+            env: { DEBUG: &quot;true&quot; },
+            cwd: &quot;./servers&quot;,
+            timeout: 30000,
+        },
+    },
+});</code></pre></p>
+<h6>Remote HTTP Server</h6>
+<p><pre><code>const session = await client.createSession({
+    mcpServers: {
+        github: {
+            type: &quot;http&quot;,
+            url: &quot;https://api.githubcopilot.com/mcp/&quot;,
+            headers: { Authorization: &quot;Bearer ${TOKEN}&quot; },
+            tools: [&quot;*&quot;],
+        },
+    },
+});</code></pre></p>
+<h6>MCP Config Fields</h6>
+<p><strong>Local/Stdio:</strong></p>
+<table><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>type</code></td><td><code>&quot;local&quot;</code></td><td>No</td><td>Defaults to local</td></tr>
+<tr><td><code>command</code></td><td>string</td><td>Yes</td><td>Executable path</td></tr>
+<tr><td><code>args</code></td><td>string[]</td><td>Yes</td><td>Command arguments</td></tr>
+<tr><td><code>env</code></td><td>object</td><td>No</td><td>Environment variables</td></tr>
+<tr><td><code>cwd</code></td><td>string</td><td>No</td><td>Working directory</td></tr>
+<tr><td><code>tools</code></td><td>string[]</td><td>No</td><td><code>[&quot;*&quot;]</code> for all, <code>[]</code> for none</td></tr>
+<tr><td><code>timeout</code></td><td>number</td><td>No</td><td>Timeout in milliseconds</td></tr>
+</tbody></table>
+<p><strong>Remote HTTP:</strong></p>
+<table><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>type</code></td><td><code>&quot;http&quot;</code></td><td>Yes</td><td>Server type</td></tr>
+<tr><td><code>url</code></td><td>string</td><td>Yes</td><td>Server URL</td></tr>
+<tr><td><code>headers</code></td><td>object</td><td>No</td><td>HTTP headers</td></tr>
+<tr><td><code>tools</code></td><td>string[]</td><td>No</td><td>Tool filter</td></tr>
+<tr><td><code>timeout</code></td><td>number</td><td>No</td><td>Timeout in ms</td></tr>
+</tbody></table>
+<h6>MCP Debugging</h6>
+<p>Test MCP servers independently before integrating:</p>
+<p><pre><code>echo &#39;{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;initialize&quot;,&quot;params&quot;:{&quot;protocolVersion&quot;:&quot;2024-11-05&quot;,&quot;capabilities&quot;:{},&quot;clientInfo&quot;:{&quot;name&quot;:&quot;test&quot;,&quot;version&quot;:&quot;1.0&quot;}}}&#39; | /path/to/your/mcp-server</code></pre></p>
+<p>Use the MCP Inspector for interactive debugging:</p>
+<p><pre><code>npx @modelcontextprotocol/inspector /path/to/your/mcp-server</code></pre></p>
+<p><strong>Common MCP issues:</strong></p>
+<ul>
+<li>Tools not appearing → Set <code>tools: [&quot;*&quot;]</code> and verify server responds to <code>tools/list</code></li>
+<li>Server not starting → Use absolute command paths, check <code>cwd</code></li>
+<li>Stdout pollution → Debug output must go to stderr, not stdout</li>
+</ul>
+<hr>
+<h6>Authentication</h6>
+<h6>Methods (Priority Order)</h6>
+<ol>
+<li><strong>Explicit token</strong>, <code>githubToken</code> in constructor</li>
+<li><strong>HMAC key</strong>, <code>CAPI_HMAC_KEY</code> or <code>COPILOT_HMAC_KEY</code> env vars</li>
+<li><strong>Direct API token</strong>, <code>GITHUB_COPILOT_API_TOKEN</code> with <code>COPILOT_API_URL</code></li>
+<li><strong>Environment variables</strong>, <code>COPILOT_GITHUB_TOKEN</code> → <code>GH_TOKEN</code> → <code>GITHUB_TOKEN</code></li>
+<li><strong>Stored OAuth</strong>, From <code>copilot auth login</code></li>
+<li><strong>GitHub CLI</strong>, <code>gh auth</code> credentials</li>
+</ol>
+<h6>Programmatic Token</h6>
+<p><pre><code>const client = new CopilotClient({ githubToken: process.env.GITHUB_TOKEN });</code></pre></p>
+<h6>OAuth GitHub App</h6>
+<p>For multi-user apps where users sign in with GitHub:</p>
+<p><pre><code>const client = new CopilotClient({
+    githubToken: userAccessToken,    // gho_ or ghu_ token from OAuth flow
+    useLoggedInUser: false,          // Don&#39;t use stored CLI credentials
+});</code></pre></p>
+<p><strong>Supported token types:</strong> <code>gho_</code> (OAuth), <code>ghu_</code> (GitHub App), <code>github_pat_</code> (fine-grained PAT).</p>
+<p><strong>Not supported:</strong> <code>ghp_</code> (classic PAT, deprecated).</p>
+<h6>Disable Auto-Login</h6>
+<p>Prevent the SDK from using stored credentials:</p>
+<p><pre><code>const client = new CopilotClient({ useLoggedInUser: false });</code></pre></p>
+<hr>
+<h6>BYOK (Bring Your Own Key)</h6>
+<p>Use your own API keys, no Copilot subscription required. The CLI acts as agent runtime only.</p>
+<h6>Provider Configurations</h6>
+<p><strong>OpenAI:</strong></p>
+<p><pre><code>provider: { type: &quot;openai&quot;, baseUrl: &quot;https://api.openai.com/v1&quot;, apiKey: process.env.OPENAI_API_KEY }</code></pre></p>
+<p><strong>Azure AI Foundry (OpenAI-compatible):</strong></p>
+<p><pre><code>provider: {
+    type: &quot;openai&quot;,
+    baseUrl: &quot;https://your-resource.openai.azure.com/openai/v1/&quot;,
+    apiKey: process.env.FOUNDRY_API_KEY,
+    wireApi: &quot;responses&quot;,  // Use &quot;responses&quot; for GPT-5 series, &quot;completions&quot; for others
+}</code></pre></p>
+<p><strong>Azure OpenAI (native endpoint):</strong></p>
+<p><pre><code>provider: {
+    type: &quot;azure&quot;,
+    baseUrl: &quot;https://my-resource.openai.azure.com&quot;,  // Just the host, no /openai/v1
+    apiKey: process.env.AZURE_OPENAI_KEY,
+    azure: { apiVersion: &quot;2024-10-21&quot; },
+}</code></pre></p>
+<p><strong>Anthropic:</strong></p>
+<p><pre><code>provider: { type: &quot;anthropic&quot;, baseUrl: &quot;https://api.anthropic.com&quot;, apiKey: process.env.ANTHROPIC_API_KEY }</code></pre></p>
+<p><strong>Ollama (local):</strong></p>
+<p><pre><code>provider: { type: &quot;openai&quot;, baseUrl: &quot;http://localhost:11434/v1&quot; }</code></pre></p>
+<h6>Provider Config Reference</h6>
+<table><thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>type</code></td><td><code>&quot;openai&quot;</code> \</td><td><code>&quot;azure&quot;</code> \</td><td><code>&quot;anthropic&quot;</code></td><td>Provider type</td></tr>
+<tr><td><code>baseUrl</code></td><td>string</td><td><strong>Required.</strong> API endpoint URL</td></tr>
+<tr><td><code>apiKey</code></td><td>string</td><td>API key (optional for local providers)</td></tr>
+<tr><td><code>bearerToken</code></td><td>string</td><td>Bearer token auth (takes precedence over apiKey)</td></tr>
+<tr><td><code>wireApi</code></td><td><code>&quot;completions&quot;</code> \</td><td><code>&quot;responses&quot;</code></td><td>API format (default: <code>&quot;completions&quot;</code>)</td></tr>
+<tr><td><code>azure.apiVersion</code></td><td>string</td><td>Azure API version (default: <code>&quot;2024-10-21&quot;</code>)</td></tr>
+</tbody></table>
+<h6>Azure Managed Identity with BYOK</h6>
+<p>Use <code>DefaultAzureCredential</code> to get short-lived bearer tokens for Azure deployments:</p>
+<p><pre><code>from azure.identity import DefaultAzureCredential
+from copilot import CopilotClient, ProviderConfig, SessionConfig
+
+credential = DefaultAzureCredential()
+token = credential.get_token(&quot;https://cognitiveservices.azure.com/.default&quot;).token
+
+session = await client.create_session(SessionConfig(
+    model=&quot;gpt-4.1&quot;,
+    provider=ProviderConfig(
+        type=&quot;openai&quot;,
+        base_url=f&quot;{foundry_url}/openai/v1/&quot;,
+        bearer_token=token,
+        wire_api=&quot;responses&quot;,
+    ),
+))</code></pre></p>
+<p>&gt; <strong>Note:</strong> Bearer tokens expire (~1 hour). For long-running apps, refresh the token before each new session. The SDK does not auto-refresh tokens.</p>
+<h6>BYOK Limitations</h6>
+<ul>
+<li><strong>Static credentials only</strong>, no native Entra ID, OIDC, or managed identity support</li>
+<li><strong>No auto-refresh</strong>, expired tokens require creating a new session</li>
+<li><strong>Keys not persisted</strong>, must re-provide <code>provider</code> config on session resume</li>
+<li><strong>Model availability</strong>, limited to what your provider offers</li>
+</ul>
+<hr>
+<h6>Session Persistence</h6>
+<p>Resume sessions across restarts by providing your own session ID.</p>
+<p><pre><code>// Create with explicit ID
+const session = await client.createSession({
+    sessionId: &quot;user-123-task-456&quot;,
+    model: &quot;gpt-4.1&quot;,
+});
+
+// Resume later (even from a different client instance)
+const resumed = await client.resumeSession(&quot;user-123-task-456&quot;);
+await resumed.sendAndWait({ prompt: &quot;What did we discuss?&quot; });</code></pre></p>
+<h6>Session Management</h6>
+<p><pre><code>const sessions = await client.listSessions();           // List all
+const lastId = await client.getLastSessionId();          // Get most recent
+await client.deleteSession(&quot;user-123-task-456&quot;);         // Delete from storage
+await session.destroy();                                 // Destroy active session</code></pre></p>
+<h6>Resume Options</h6>
+<p>When resuming, you can reconfigure: <code>model</code>, <code>systemMessage</code>, <code>availableTools</code>, <code>excludedTools</code>, <code>provider</code> (required for BYOK), <code>reasoningEffort</code>, <code>streaming</code>, <code>mcpServers</code>, <code>customAgents</code>, <code>skillDirectories</code>, <code>infiniteSessions</code>.</p>
+<h6>Session ID Best Practices</h6>
+<table><thead><tr><th>Pattern</th><th>Example</th><th>Use Case</th></tr></thead><tbody>
+<tr><td><code>user-{userId}-{taskId}</code></td><td><code>user-alice-pr-review-42</code></td><td>Multi-user apps</td></tr>
+<tr><td><code>tenant-{tenantId}-{workflow}</code></td><td><code>tenant-acme-onboarding</code></td><td>Multi-tenant SaaS</td></tr>
+<tr><td><code>{userId}-{taskType}-{timestamp}</code></td><td><code>alice-deploy-1706932800</code></td><td>Time-based cleanup</td></tr>
+</tbody></table>
+<h6>What Gets Persisted</h6>
+<p>Session state is saved to <code>~/.copilot/session-state/{sessionId}/</code>:</p>
+<table><thead><tr><th>Data</th><th>Persisted?</th><th>Notes</th></tr></thead><tbody>
+<tr><td>Conversation history</td><td>✅ Yes</td><td>Full message thread</td></tr>
+<tr><td>Tool call results</td><td>✅ Yes</td><td>Cached for context</td></tr>
+<tr><td>Agent planning state</td><td>✅ Yes</td><td><code>plan.md</code> file</td></tr>
+<tr><td>Session artifacts</td><td>✅ Yes</td><td>In <code>files/</code> directory</td></tr>
+<tr><td>Provider/API keys</td><td>❌ No</td><td>Must re-provide on resume</td></tr>
+<tr><td>In-memory tool state</td><td>❌ No</td><td>Design tools to be stateless</td></tr>
+</tbody></table>
+<h6>Infinite Sessions</h6>
+<p>For long-running workflows that may exceed context limits, enable auto-compaction:</p>
+<p><pre><code>const session = await client.createSession({
+    infiniteSessions: {
+        enabled: true,
+        backgroundCompactionThreshold: 0.80,  // Start background compaction at 80%
+        bufferExhaustionThreshold: 0.95,       // Block and compact at 95%
+    },
+});</code></pre></p>
+<p>&gt; Thresholds are context utilization ratios (0.0 - 1.0), not absolute token counts.</p>
+<hr>
+<h6>Custom Agents</h6>
+<p>Define specialized AI personas:</p>
+<p><pre><code>const session = await client.createSession({
+    customAgents: [{
+        name: &quot;pr-reviewer&quot;,
+        displayName: &quot;PR Reviewer&quot;,
+        description: &quot;Reviews pull requests for best practices&quot;,
+        prompt: &quot;You are an expert code reviewer. Focus on security, performance, and maintainability.&quot;,
+    }],
+});</code></pre></p>
+<hr>
+<h6>System Message</h6>
+<p>Control AI behavior and personality:</p>
+<p><pre><code>const session = await client.createSession({
+    systemMessage: { content: &quot;You are a helpful assistant. Always be concise.&quot; },
+});</code></pre></p>
+<hr>
+<h6>Skills Integration</h6>
+<p>Load skill directories to extend Copilot&#39;s capabilities:</p>
+<p><pre><code>const session = await client.createSession({
+    skillDirectories: [&quot;./skills/code-review&quot;, &quot;./skills/documentation&quot;],
+    disabledSkills: [&quot;experimental-feature&quot;],
+});</code></pre></p>
+<p>Skills can be combined with custom agents and MCP servers:</p>
+<p><pre><code>const session = await client.createSession({
+    skillDirectories: [&quot;./skills/security&quot;],
+    customAgents: [{ name: &quot;auditor&quot;, prompt: &quot;Focus on OWASP Top 10.&quot; }],
+    mcpServers: { postgres: { type: &quot;local&quot;, command: &quot;npx&quot;, args: [&quot;-y&quot;, &quot;@modelcontextprotocol/server-postgres&quot;], tools: [&quot;*&quot;] } },
+});</code></pre></p>
+<hr>
+<h6>Permission &amp; Input Handlers</h6>
+<p>Handle tool permissions and user input requests programmatically. The SDK uses a <strong>deny-by-default</strong> permission model, all permission requests are denied unless you provide a handler.</p>
+<p><pre><code>const session = await client.createSession({
+    onPermissionRequest: async (request) =&gt; {
+        if (request.kind === &quot;shell&quot;) {
+            return { approved: request.command.startsWith(&quot;git&quot;) };
+        }
+        return { approved: true };
+    },
+    onUserInputRequest: async (request) =&gt; {
+        return { response: &quot;yes&quot; };
+    },
+});</code></pre></p>
+<h6>Token Usage Tracking</h6>
+<p>Subscribe to usage events instead of using CLI <code>/usage</code>:</p>
+<p><pre><code>session.on(&quot;assistant.usage&quot;, (event) =&gt; {
+    console.log(&quot;Tokens:&quot;, { input: event.data.inputTokens, output: event.data.outputTokens });
+});</code></pre></p>
+<hr>
+<h6>Deployment Patterns</h6>
+<h6>Local CLI (Default)</h6>
+<p>SDK auto-spawns CLI as subprocess. Simplest setup, zero configuration.</p>
+<p><pre><code>const client = new CopilotClient(); // Auto-manages CLI process</code></pre></p>
+<h6>External CLI Server (Backend Services)</h6>
+<p>Run CLI in headless mode, connect SDK over TCP:</p>
+<p><pre><code>copilot --headless --port 4321</code></pre></p>
+<p><pre><code>const client = new CopilotClient({ cliUrl: &quot;localhost:4321&quot; });</code></pre></p>
+<p><strong>Multi-client support:</strong> Multiple SDK clients can share one CLI server.</p>
+<h6>Bundled CLI (Desktop Apps)</h6>
+<p>Ship CLI binary with your app:</p>
+<p><pre><code>const client = new CopilotClient({ cliPath: path.join(__dirname, &quot;vendor&quot;, &quot;copilot&quot;) });</code></pre></p>
+<h6>Docker Compose</h6>
+<p><pre><code>services:
+  copilot-cli:
+    image: ghcr.io/github/copilot-cli:latest
+    command: [&quot;--headless&quot;, &quot;--port&quot;, &quot;4321&quot;]
+    environment:
+      - COPILOT_GITHUB_TOKEN=${COPILOT_GITHUB_TOKEN}
+    volumes:
+      - session-data:/root/.copilot/session-state
+  api:
+    build: .
+    environment:
+      - CLI_URL=copilot-cli:4321
+    depends_on: [copilot-cli]
+volumes:
+  session-data:</code></pre></p>
+<h6>Session Isolation Patterns</h6>
+<table><thead><tr><th>Pattern</th><th>Isolation</th><th>Resources</th><th>Best For</th></tr></thead><tbody>
+<tr><td><strong>CLI per user</strong></td><td>Complete</td><td>High</td><td>Multi-tenant SaaS, compliance</td></tr>
+<tr><td><strong>Shared CLI + session IDs</strong></td><td>Logical</td><td>Low</td><td>Internal tools</td></tr>
+<tr><td><strong>Shared sessions</strong></td><td>None</td><td>Low</td><td>Team collaboration (requires locking)</td></tr>
+</tbody></table>
+<h6>Production Checklist</h6>
+<ul>
+<li>Session cleanup: periodic deletion of expired sessions</li>
+<li>Health checks: ping CLI server, restart if unresponsive</li>
+<li>Persistent storage: mount <code>~/.copilot/session-state/</code> for containers</li>
+<li>Secret management: use Vault/K8s Secrets for tokens</li>
+<li>Session locking: Redis or similar for shared session access</li>
+<li>Graceful shutdown: drain active sessions before stopping CLI</li>
+</ul>
+<hr>
+<h6>Client Configuration</h6>
+<table><thead><tr><th>Option</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>cliPath</code></td><td>string</td><td>Auto-detected</td><td>Path to Copilot CLI executable</td></tr>
+<tr><td><code>cliUrl</code></td><td>string</td><td>,</td><td>URL of external CLI server</td></tr>
+<tr><td><code>githubToken</code></td><td>string</td><td>,</td><td>GitHub token for auth</td></tr>
+<tr><td><code>useLoggedInUser</code></td><td>boolean</td><td><code>true</code></td><td>Use stored CLI credentials</td></tr>
+<tr><td><code>logLevel</code></td><td>string</td><td><code>&quot;none&quot;</code></td><td><code>&quot;none&quot;</code> \</td><td><code>&quot;error&quot;</code> \</td><td><code>&quot;warning&quot;</code> \</td><td><code>&quot;info&quot;</code> \</td><td><code>&quot;debug&quot;</code></td></tr>
+<tr><td><code>autoRestart</code></td><td>boolean</td><td><code>true</code></td><td>Auto-restart CLI on crash</td></tr>
+<tr><td><code>useStdio</code></td><td>boolean</td><td><code>true</code></td><td>Use stdio transport</td></tr>
+</tbody></table>
+<h6>Session Configuration</h6>
+<table><thead><tr><th>Option</th><th>Type</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>model</code></td><td>string</td><td>Model to use (e.g., <code>&quot;gpt-4.1&quot;</code>, <code>&quot;claude-sonnet-4&quot;</code>)</td></tr>
+<tr><td><code>sessionId</code></td><td>string</td><td>Custom ID for resumable sessions</td></tr>
+<tr><td><code>streaming</code></td><td>boolean</td><td>Enable streaming responses</td></tr>
+<tr><td><code>tools</code></td><td>Tool[]</td><td>Custom tools</td></tr>
+<tr><td><code>mcpServers</code></td><td>object</td><td>MCP server configurations</td></tr>
+<tr><td><code>hooks</code></td><td>object</td><td>Session hooks</td></tr>
+<tr><td><code>provider</code></td><td>object</td><td>BYOK provider config</td></tr>
+<tr><td><code>customAgents</code></td><td>object[]</td><td>Custom agent definitions</td></tr>
+<tr><td><code>systemMessage</code></td><td>object</td><td>System message override</td></tr>
+<tr><td><code>skillDirectories</code></td><td>string[]</td><td>Directories to load skills from</td></tr>
+<tr><td><code>disabledSkills</code></td><td>string[]</td><td>Skills to disable</td></tr>
+<tr><td><code>reasoningEffort</code></td><td>string</td><td>Reasoning effort level</td></tr>
+<tr><td><code>availableTools</code></td><td>string[]</td><td>Restrict available tools</td></tr>
+<tr><td><code>excludedTools</code></td><td>string[]</td><td>Exclude specific tools</td></tr>
+<tr><td><code>infiniteSessions</code></td><td>object</td><td>Auto-compaction config</td></tr>
+<tr><td><code>workingDirectory</code></td><td>string</td><td>Working directory</td></tr>
+</tbody></table>
+<hr>
+<h6>SDK vs CLI Feature Comparison</h6>
+<h6>✅ Available in SDK</h6>
+<p>Session management, messaging (<code>send</code>/<code>sendAndWait</code>/<code>abort</code>), message history (<code>getMessages</code>), custom tools, tool permission hooks, MCP servers (local + HTTP), streaming, model selection, BYOK providers, custom agents, system message, skills, infinite sessions, permission handlers, 40+ event types.</p>
+<h6>❌ CLI-Only Features</h6>
+<p>Session export (<code>--share</code>), slash commands, interactive UI, terminal rendering, YOLO mode, login/logout flows, <code>/compact</code> (use <code>infiniteSessions</code> instead), <code>/usage</code> (use usage events), <code>/review</code>, <code>/delegate</code>.</p>
+<p><strong>Workarounds:</strong></p>
+<ul>
+<li>Session export → Collect events manually with <code>session.on()</code> + <code>session.getMessages()</code></li>
+<li>Permission control → Use <code>onPermissionRequest</code> handler instead of <code>--allow-all-paths</code></li>
+<li>Context compaction → Use <code>infiniteSessions</code> config instead of <code>/compact</code></li>
+</ul>
+<hr>
+<h6>Debugging</h6>
+<p>Enable debug logging:</p>
+<p><pre><code>const client = new CopilotClient({ logLevel: &quot;debug&quot; });</code></pre></p>
+<p>Custom log directory:</p>
+<p><pre><code>const client = new CopilotClient({ cliArgs: [&quot;--log-dir&quot;, &quot;/path/to/logs&quot;] });</code></pre></p>
+<h6>Common Issues</h6>
+<table><thead><tr><th>Issue</th><th>Cause</th><th>Solution</th></tr></thead><tbody>
+<tr><td><code>CLI not found</code></td><td>CLI not installed or not in PATH</td><td>Install CLI or set <code>cliPath</code></td></tr>
+<tr><td><code>Not authenticated</code></td><td>No valid credentials</td><td>Run <code>copilot auth login</code> or provide <code>githubToken</code></td></tr>
+<tr><td><code>Session not found</code></td><td>Using session after <code>destroy()</code></td><td>Check <code>listSessions()</code> for valid IDs</td></tr>
+<tr><td><code>Connection refused</code></td><td>CLI process crashed</td><td>Enable <code>autoRestart: true</code>, check port conflicts</td></tr>
+<tr><td>MCP tools missing</td><td>Server init failure or tools not enabled</td><td>Set <code>tools: [&quot;*&quot;]</code>, test server independently</td></tr>
+</tbody></table>
+<h6>Connection State</h6>
+<p><pre><code>console.log(&quot;State:&quot;, client.getState());  // &quot;connected&quot; after start()
+client.on(&quot;stateChange&quot;, (state) =&gt; console.log(&quot;Changed to:&quot;, state));</code></pre></p>
+<hr>
+<h6>Key API Summary</h6>
+<table><thead><tr><th>Language</th><th>Client</th><th>Session Create</th><th>Send</th><th>Resume</th><th>Stop</th></tr></thead><tbody>
+<tr><td>Node.js</td><td><code>new CopilotClient()</code></td><td><code>client.createSession()</code></td><td><code>session.sendAndWait()</code></td><td><code>client.resumeSession()</code></td><td><code>client.stop()</code></td></tr>
+<tr><td>Python</td><td><code>CopilotClient()</code></td><td><code>client.create_session()</code></td><td><code>session.send_and_wait()</code></td><td><code>client.resume_session()</code></td><td><code>client.stop()</code></td></tr>
+<tr><td>Go</td><td><code>copilot.NewClient(nil)</code></td><td><code>client.CreateSession()</code></td><td><code>session.SendAndWait()</code></td><td><code>client.ResumeSession()</code></td><td><code>client.Stop()</code></td></tr>
+<tr><td>.NET</td><td><code>new CopilotClient()</code></td><td><code>client.CreateSessionAsync()</code></td><td><code>session.SendAndWaitAsync()</code></td><td><code>client.ResumeSessionAsync()</code></td><td><code>client.DisposeAsync()</code></td></tr>
+</tbody></table>
+<h6>References</h6>
+<ul>
+<li><a href="https://github.com/github/copilot-sdk" rel="noopener">GitHub Copilot SDK</a></li>
+<li><a href="https://docs.github.com/en/copilot/how-tos/set-up/install-copilot-cli" rel="noopener">Copilot CLI Installation</a></li>
+<li><a href="https://modelcontextprotocol.io" rel="noopener">MCP Protocol Specification</a></li>
+<li><a href="https://github.com/modelcontextprotocol/servers" rel="noopener">MCP Servers Directory</a></li>
+<li><a href="https://github.com/github/github-mcp-server" rel="noopener">GitHub MCP Server</a></li>
+</ul></div></details>
+
+<div class="related-section"><h2>Useful alongside this</h2><p>Related by collection, topic, or format.</p><div class="related-list"><article class="shelf-card"><a href="../../../skills/microsoft-azure/agent-framework-azure-ai-py/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>agent framework azure ai py</h3><p>Build Azure AI Foundry agents using the Microsoft Agent Framework Python SDK (agent-framework-azure-ai)</p><div class="shelf-card-meta">microsoft/skills<span>MIT</span></div></a></article><article class="shelf-card"><a href="../../../skills/microsoft-azure/applicationinsights-web-ts/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>applicationinsights web ts</h3><p>Instrument browser/web apps with the Application Insights JavaScript SDK (@microsoft/applicationinsights-web)</p><div class="shelf-card-meta">microsoft/skills<span>MIT</span></div></a></article><article class="shelf-card"><a href="../../../skills/microsoft-azure/azure-ai-contentsafety-py/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>azure ai contentsafety py</h3><p>Azure AI Content Safety SDK for Python</p><div class="shelf-card-meta">microsoft/skills<span>MIT</span></div></a></article></div></div></div>
+<aside class="resource-facts"><h2>Source notes</h2><dl><div><dt>Author / source</dt><dd><a href="https://github.com/microsoft/skills" rel="noopener">Microsoft Corporation ↗</a></dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Catalog status</dt><dd>stable</dd></div><div><dt>Resource ID</dt><dd><code>microsoft-azure/copilot-sdk</code></dd></div><div><dt>Native path</dt><dd><code>skills/microsoft-azure/copilot-sdk/SKILL.md</code></dd></div><div><dt>Recorded static scan</dt><dd>0 findings across 1 files in the recorded scan</dd></div></dl><p class="section-note">A static scan does not certify runtime safety or task quality.</p><a class="product-text-link" href="../../../security.json">Read scan evidence ↗</a><a class="product-text-link" href="../../../about/index.html">Understand the checks →</a><a class="product-text-link" href="https://github.com/microsoft/skills" rel="noopener">View upstream ↗</a></aside></div></section></main>
+<footer class="product-footer"><div class="wrap"><div class="footer-library-top"><a class="wordmark" href="../../../index.html"><span class="brand-square" aria-hidden="true"></span>aidentity.</a><p>A useful resource for your next task.</p><a href="../../../setup/index.html">Find a setup →</a></div><div class="footer-product-bottom"><p>© 2026 Aidentity contributors. Resources retain their upstream licenses.</p><div><a href="../../../catalog.json">Catalog JSON</a><a href="../../../collections.json">Collections JSON</a><a href="../../../llms.txt">llms.txt</a><a href="../../../sources/index.html">Source credits</a></div></div></div></footer>
+<script src="../../../assets/app.js?v=mx3bjujj" defer></script><script src="../../../assets/product.js?v=mx3bjujj" defer></script>
+</body></html>

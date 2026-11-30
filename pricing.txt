@@ -1,23 +1,8 @@
-# Pricing: Aidentity
+# Aidentity: cost and licensing
 
-Last updated: 2026-11-27
+The public catalog and local CLI are currently free. Your agent, external tools, and model providers may have separate costs.
 
-Aidentity is 100% free and open-source. There are no paid tiers, no seat limits, no API keys required, and no paywalls.
+Code: MIT. Registry metadata: CC0. Original documentation and task-guide writing: CC BY 4.0. Vendored resources retain their upstream terms.
 
-## Individual Profile (`--profile individual`)
-- Price: $0 / forever
-- Limits: Unlimited installs, unlimited repositories, unlimited developers
-- Included: All 515 installable skills, 21 role setup playbooks, coding rules, subagents, slash commands, `block-dangerous.js` and `scan-secrets.js` hooks, SHA-256 verification
-- Install command: `npx aidentity setup <role> --profile individual`
-
-## Enterprise Profile (`--profile enterprise`)
-- Price: $0 / forever (self-hosted directly in your repository)
-- Limits: Unlimited seats, unlimited CI/CD runs, zero external telemetry
-- Included: Everything in Individual + 4 mandatory security/supply-chain audit skills (`addyosmani/security-and-hardening`, `trailofbits/supply-chain-risk-auditor`, `trailofbits/agentic-actions-auditor`, `addyosmani/code-review-and-quality`), all 4 runtime hooks (`block-dangerous.js`, `scan-secrets.js`, `format-on-save.js`, `test-on-stop.js`), and `.aidentity-lock.json` SHA-256 integrity auditing via `npx aidentity audit`
-- Install command: `npx aidentity setup <role> --profile enterprise`
-
-## Licensing
-- CLI & site generator code: MIT
-- Registry metadata (`registry/skills.json`, `roles/roles.json`, `registry/security.json`): CC0 1.0 Universal
-- Vendored skills: MIT, Apache-2.0, or CC BY-SA 4.0 (per skill entry in `registry.json`)
-- Index-only skills (`distributable: false`): Metadata & upstream link only; not redistributed
+Individual and Enterprise select resource sets; they are not paid tiers or compliance certifications.
+Restricted and unreviewed resources are reference-only. Check each resource before use.

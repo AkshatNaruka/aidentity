@@ -4,12 +4,12 @@ title: "Software architect AI Agent Setup Playbook (Individual & Enterprise)"
 description: "System design, interfaces, diagrams, trade-offs and technical direction. Verified skills, rules, subagents, and safety hooks for Claude Code, Cursor, Codex, and Gemini CLI."
 resource: https://akshatnaruka.github.io/aidentity/playbooks/architect/
 tags: [architect, architecture, design, api, docs, playbook, agent-setup]
-timestamp: 2026-11-27
+timestamp: 2026-11-30
 ---
 
 # Software architect AI Agent Setup Playbook (Individual & Enterprise)
 
-**Definition:** The **Software architect AI Agent Playbook** configures any coding agent (Claude Code, Cursor, Codex, Gemini CLI, OpenCode, or GitHub Copilot) for system design, interfaces, diagrams, trade-offs and technical direction. It installs 13 SHA-256 security-verified skills in the Individual profile and 15 skills plus 4 runtime guardrails in the Enterprise profile.
+**Definition:** The **Software architect AI Agent Playbook** provides a role-based resource setup for Claude Code, Cursor, Codex, Gemini CLI, OpenCode, or GitHub Copilot for system design, interfaces, diagrams, trade-offs and technical direction. It proposes 13 skills in the Individual profile and 15 skills in the Enterprise profile. Recorded static scans and file digests are evidence, not runtime protection. Native rules, agent definitions, and hooks differ by client.
 
 ## Quick Commands
 

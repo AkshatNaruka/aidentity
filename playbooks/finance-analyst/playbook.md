@@ -4,12 +4,12 @@ title: "Finance analyst AI Agent Setup Playbook (Individual & Enterprise)"
 description: "Three-statement models, DCF, comps, LBO, budgets and Excel workflows. Verified skills, rules, subagents, and safety hooks for Claude Code, Cursor, Codex, and Gemini CLI."
 resource: https://akshatnaruka.github.io/aidentity/playbooks/finance-analyst/
 tags: [finance-analyst, finance, corporate, quant, playbook, agent-setup]
-timestamp: 2026-11-27
+timestamp: 2026-11-30
 ---
 
 # Finance analyst AI Agent Setup Playbook (Individual & Enterprise)
 
-**Definition:** The **Finance analyst AI Agent Playbook** configures any coding agent (Claude Code, Cursor, Codex, Gemini CLI, OpenCode, or GitHub Copilot) for three-statement models, dcf, comps, lbo, budgets and excel workflows. It installs 12 SHA-256 security-verified skills in the Individual profile and 16 skills plus 4 runtime guardrails in the Enterprise profile.
+**Definition:** The **Finance analyst AI Agent Playbook** provides a role-based resource setup for Claude Code, Cursor, Codex, Gemini CLI, OpenCode, or GitHub Copilot for three-statement models, dcf, comps, lbo, budgets and excel workflows. It proposes 12 skills in the Individual profile and 16 skills in the Enterprise profile. Recorded static scans and file digests are evidence, not runtime protection. Native rules, agent definitions, and hooks differ by client.
 
 ## Quick Commands
 

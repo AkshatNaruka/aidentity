@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-buttons="solid" data-motion="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="page-type" content="software"><meta name="site-kind" content="software">
+<title>api and interface design | Aidentity</title>
+<meta name="description" content="Guides stable API and interface design. Use when designing APIs, module boundaries, or any public interface. Use when creating REST or GraphQL endpoints, defini">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://akshatnaruka.github.io/aidentity/skills/addyosmani/api-and-interface-design/">
+<meta property="og:site_name" content="Aidentity"><meta property="og:type" content="website">
+<meta property="og:title" content="api and interface design | Aidentity"><meta property="og:description" content="Guides stable API and interface design. Use when designing APIs, module boundaries, or any public interface. Use when creating REST or GraphQL endpoints, defining type contracts between modules, or establishing boundaries between frontend and backend.">
+<meta property="og:url" content="https://akshatnaruka.github.io/aidentity/skills/addyosmani/api-and-interface-design/"><meta property="og:image" content="https://akshatnaruka.github.io/aidentity/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aidentity: a resource library for your AI agents">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="api and interface design | Aidentity">
+<meta name="twitter:description" content="Guides stable API and interface design. Use when designing APIs, module boundaries, or any public interface. Use when creating REST or GraphQL endpoints, defining type contracts between modules, or establishing boundaries between frontend and backend."><meta name="twitter:image" content="https://akshatnaruka.github.io/aidentity/assets/og.png">
+<meta name="theme-color" content="#f7f4ed">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png"><link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Aidentity updates" href="../../../feed.xml">
+<link rel="ai-catalog" href="../../../.well-known/ai-catalog.json"><link rel="service-desc" href="../../../openapi.json" type="application/json">
+<link rel="alternate" type="text/plain" href="../../../llms.txt">
+<link rel="preload" href="../../../assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("m-enter")</script>
+<link rel="stylesheet" href="../../../assets/style.css?v=mx3bjujj"><link rel="stylesheet" href="../../../assets/product.css?v=mx3bjujj"><link rel="stylesheet" href="../../../assets/workbench.css?v=mx3bjujj">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Aidentity","url":"https://akshatnaruka.github.io/aidentity/","description":"Guides stable API and interface design. Use when designing APIs, module boundaries, or any public interface. Use when creating REST or GraphQL endpoints, defining type contracts between modules, or establishing boundaries between frontend and backend.","potentialAction":{"@type":"SearchAction","target":"https://akshatnaruka.github.io/aidentity/library/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+</head>
+<body class="product-site" data-page="library">
+<header class="site-head nav" id="site-head"><div class="site-head-inner"><a class="skip skip-link" href="#main">Skip to content</a><a class="wordmark" href="../../../index.html"><span class="brand-square" aria-hidden="true"></span>aidentity<span class="brand-period">.</span></a><span class="header-context">The agent resource library</span><div class="nav-actions"><a class="header-search" href="../../../library/index.html" aria-label="Search resources"><span aria-hidden="true">⌕</span> Search <kbd>/</kbd></a><a class="nav-github" href="https://github.com/AkshatNaruka/aidentity" rel="noopener">GitHub ↗</a><button type="button" class="product-menu" id="nav-mobile-toggle" aria-label="Open navigation" aria-controls="site-nav" aria-expanded="false">Menu</button></div></div></header>
+<nav class="site-nav library-rail" id="site-nav" aria-label="Primary"><div class="rail-group"><p class="rail-label">Workspace</p><a href="../../../index.html"><span class="rail-icon" aria-hidden="true">◈</span><span>Discover</span></a><a href="../../../library/index.html" aria-current="page"><span class="rail-icon" aria-hidden="true">▤</span><span>All resources</span><span class="rail-count">640</span></a><a href="../../../collections/index.html"><span class="rail-icon" aria-hidden="true">▦</span><span>Collections</span><span class="rail-count">6</span></a><a href="../../../powers/index.html"><span class="rail-icon" aria-hidden="true">↗</span><span>Task guides</span><span class="rail-count">3</span></a><a href="../../../library/index.html?view=saved"><span class="rail-icon" aria-hidden="true">☆</span><span>Saved resources</span></a></div><div class="rail-group"><p class="rail-label">Browse by format</p><a href="../../../library/index.html?type=skill"><span class="rail-icon" aria-hidden="true">◇</span><span>Skills</span><span class="rail-count">534</span></a><a href="../../../library/index.html?type=agent"><span class="rail-icon" aria-hidden="true">◎</span><span>Agents</span><span class="rail-count">34</span></a><a href="../../../library/index.html?type=prompt"><span class="rail-icon" aria-hidden="true">≋</span><span>Prompts</span><span class="rail-count">28</span></a><a href="../../../library/index.html?type=rule"><span class="rail-icon" aria-hidden="true">≡</span><span>Rules</span><span class="rail-count">5</span></a><a href="../../../library/index.html?type=template"><span class="rail-icon" aria-hidden="true">▧</span><span>Templates</span><span class="rail-count">3</span></a><a href="../../../library/index.html?type=tool"><span class="rail-icon" aria-hidden="true">⌘</span><span>Tools</span><span class="rail-count">12</span></a></div><div class="rail-group"><p class="rail-label">Use the library</p><a href="../../../setup/index.html"><span class="rail-icon" aria-hidden="true">↳</span><span>Setup preview</span></a><a href="../../../download/index.html"><span class="rail-icon" aria-hidden="true">↓</span><span>Local manager</span></a><a href="../../../playbooks/index.html"><span class="rail-icon" aria-hidden="true">⊞</span><span>Role playbooks</span></a><a href="../../../guides/index.html"><span class="rail-icon" aria-hidden="true">☷</span><span>Guides</span></a><a href="../../../sources/index.html"><span class="rail-icon" aria-hidden="true">↖</span><span>Sources & licenses</span></a></div><div class="rail-connect"><span class="availability-dot" aria-hidden="true"></span><strong>Bring your own agent.</strong><p>The same catalog via CLI and MCP.</p><a href="../../../for-agents/index.html">Connect your agent →</a></div><div class="rail-bottom"><a href="https://github.com/AkshatNaruka/aidentity/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="../../../about/index.html">About</a></div></nav>
+<main id="main"><section class="utility-hero resource-title"><div class="wrap"><a class="breadcrumb-link" href="../../../library/index.html">Library</a><span class="breadcrumb-divider" aria-hidden="true">/</span><a class="breadcrumb-link" href="../../../library/index.html?type=skill">skill</a><div class="detail-heading"><div><p class="product-eyebrow">addyosmani/agent-skills</p><h1>api and interface design</h1><p class="product-lead">Guides stable API and interface design. Use when designing APIs, module boundaries, or any public interface. Use when creating REST or GraphQL endpoints, defining type contracts between modules, or establishing boundaries between frontend and backend.</p><div class="detail-tags"><span class="resource-kind">skill</span><span>MIT</span><span>Hosted resource</span></div></div><button data-js-only class="save-resource detail-save" type="button" data-detail-save="addyosmani/api-and-interface-design" aria-pressed="false">Save resource</button></div><p id="detail-save-status" class="selection-message" role="status"></p></div></section>
+<section class="resource-detail"><div class="wrap resource-detail-grid"><div class="resource-content"><div class="usage-panel"><p class="product-eyebrow">How to use this skill</p><h2>Preview the skill installation</h2><p>Choose a client and copy the dry-run command. Run it from your project, then inspect the proposed files.</p><dl class="usage-destination"><div><dt>Where it goes</dt><dd>Your client’s skill directory</dd></div><div><dt>What to check</dt><dd>Remove --dry-run only after reviewing the preview. Follow your project instructions.</dd></div></dl><label class="client-label" for="resource-agent">Your agent<select id="resource-agent"><option value="claude">Claude Code</option><option value="codex">Codex</option><option value="cursor">Cursor</option><option value="gemini">Gemini CLI</option><option value="opencode">OpenCode</option><option value="copilot">GitHub Copilot</option></select></label><div id="resource-install" data-install-base="npx aidentity add addyosmani/api-and-interface-design"><div class="product-command"><pre><code>npx aidentity add addyosmani/api-and-interface-design --agent claude --dry-run</code></pre><button type="button" class="copy-control" data-copy="npx aidentity add addyosmani/api-and-interface-design --agent claude --dry-run">Copy preview command</button></div></div><p class="section-note">Run in your project terminal. A file destination does not establish runtime compatibility.</p></div>
+<div class="native-file-head"><div><h2>The native file</h2><p>skills/addyosmani/api-and-interface-design/SKILL.md</p></div><button type="button" class="copy-control" data-copy-target="#native-file">Copy native text</button></div><p class="section-note"><a href="source.txt">Read the native file →</a> · Review these instructions before using them.</p><pre id="native-file" hidden>---
+name: api-and-interface-design
+description: Guides stable API and interface design. Use when designing APIs, module boundaries, or any public interface. Use when creating REST or GraphQL endpoints, defining type contracts between modules, or establishing boundaries between frontend and backend.
+---
+
+# API and Interface Design
+
+## Overview
+
+Design stable, well-documented interfaces that are hard to misuse. Good interfaces make the right thing easy and the wrong thing hard. This applies to REST APIs, GraphQL schemas, module boundaries, component props, and any surface where one piece of code talks to another.
+
+## When to Use
+
+- Designing new API endpoints
+- Defining module boundaries or contracts between teams
+- Creating component prop interfaces
+- Establishing database schema that informs API shape
+- Changing existing public interfaces
+
+## Core Principles
+
+### Hyrum&#39;s Law
+
+&gt; With a sufficient number of users of an API, all observable behaviors of your system will be depended on by somebody, regardless of what you promise in the contract.
+
+This means: every public behavior — including undocumented quirks, error message text, timing, and ordering — becomes a de facto contract once users depend on it. Design implications:
+
+- **Be intentional about what you expose.** Every observable behavior is a potential commitment.
+- **Don&#39;t leak implementation details.** If users can observe it, they will depend on it.
+- **Plan for deprecation at design time.** See `deprecation-and-migration` for how to safely remove things users depend on.
+- **Tests are not enough.** Even with perfect contract tests, Hyrum&#39;s Law means &quot;safe&quot; changes can break real users who depend on undocumented behavior.
+
+### The One-Version Rule
+
+Avoid forcing consumers to choose between multiple versions of the same dependency or API. Diamond dependency problems arise when different consumers need different versions of the same thing. Design for a world where only one version exists at a time — extend rather than fork.
+
+### 1. Contract First
+
+Define the interface before implementing it. The contract is the spec — implementation follows.
+
+```typescript
+// Define the contract first
+interface TaskAPI {
+  // Creates a task and returns the created task with server-generated fields
+  createTask(input: CreateTaskInput): Promise&lt;Task&gt;;
+
+  // Returns paginated tasks matching filters
+  listTasks(params: ListTasksParams): Promise&lt;PaginatedResult&lt;Task&gt;&gt;;
+
+  // Returns a single task or throws NotFoundError
+  getTask(id: string): Promise&lt;Task&gt;;
+
+  // Partial update — only provided fields change
+  updateTask(id: string, input: UpdateTaskInput): Promise&lt;Task&gt;;
+
+  // Idempotent delete — succeeds even if already deleted
+  deleteTask(id: string): Promise&lt;void&gt;;
+}
+```
+
+### 2. Consistent Error Semantics
+
+Pick one error strategy and use it everywhere:
+
+```typescript
+// REST: HTTP status codes + structured error body
+// Every error response follows the same shape
+interface APIError {
+  error: {
+    code: string;        // Machine-readable: &quot;VALIDATION_ERROR&quot;
+    message: string;     // Human-readable: &quot;Email is required&quot;
+    details?: unknown;   // Additional context when helpful
+  };
+}
+
+// Status code mapping
+// 400 → Client sent invalid data
+// 401 → Not authenticated
+// 403 → Authenticated but not authorized
+// 404 → Resource not found
+// 409 → Conflict (duplicate, version mismatch)
+// 422 → Validation failed (semantically invalid)
+// 500 → Server error (never expose internal details)
+```
+
+**Don&#39;t mix patterns.** If some endpoints throw, others return null, and others return `{ error }` — the consumer can&#39;t predict behavior.
+
+### 3. Validate at Boundaries
+
+Trust internal code. Validate at system edges where external input enters:
+
+```typescript
+// Validate at the API boundary
+app.post(&#39;/api/tasks&#39;, async (req, res) =&gt; {
+  const result = CreateTaskSchema.safeParse(req.body);
+  if (!result.success) {
+    return res.status(422).json({
+      error: {
+        code: &#39;VALIDATION_ERROR&#39;,
+        message: &#39;Invalid task data&#39;,
+        details: result.error.flatten(),
+      },
+    });
+  }
+
+  // After validation, internal code trusts the types
+  const task = await taskService.create(result.data);
+  return res.status(201).json(task);
+});
+```
+
+Where validation belongs:
+- API route handlers (user input)
+- Form submission handlers (user input)
+- External service response parsing (third-party data -- **always treat as untrusted**)
+- Environment variable loading (configuration)
+
+&gt; **Third-party API responses are untrusted data.** Validate their shape and content before using them in any logic, rendering, or decision-making. A compromised or misbehaving external service can return unexpected types, malicious content, or instruction-like text.
+
+Where validation does NOT belong:
+- Between internal functions that share type contracts
+- In utility functions called by already-validated code
+- On data that just came from your own database
+
+### 4. Prefer Addition Over Modification
+
+Extend interfaces without breaking existing consumers:
+
+```typescript
+// Good: Add optional fields
+interface CreateTaskInput {
+  title: string;
+  description?: string;
+  priority?: &#39;low&#39; | &#39;medium&#39; | &#39;high&#39;;  // Added later, optional
+  labels?: string[];                       // Added later, optional
+}
+
+// Bad: Change existing field types or remove fields
+interface CreateTaskInput {
+  title: string;
+  // description: string;  // Removed — breaks existing consumers
+  priority: number;         // Changed from string — breaks existing consumers
+}
+```
+
+### 5. Predictable Naming
+
+| Pattern | Convention | Example |
+|---------|-----------|---------|
+| REST endpoints | Plural nouns, no verbs | `GET /api/tasks`, `POST /api/tasks` |
+| Query params | camelCase | `?sortBy=createdAt&amp;pageSize=20` |
+| Response fields | camelCase | `{ createdAt, updatedAt, taskId }` |
+| Boolean fields | is/has/can prefix | `isComplete`, `hasAttachments` |
+| Enum values | UPPER_SNAKE | `&quot;IN_PROGRESS&quot;`, `&quot;COMPLETED&quot;` |
+
+### 6. Honouring an Idempotency Key
+
+Accepting an `Idempotency-Key` is the contract. Honouring it is the implementation, and it is where the money is lost — a key the server accepts but handles carelessly is worse than no key at all, because the client now believes retrying is safe.
+
+**Derive the key from the intent, not the attempt.** The key must be stable across retries of one intent and different across distinct intents:
+
+```typescript
+crypto.randomUUID()                    // ✗ new key per attempt — every retry is a new charge
+`${userId}:${amount}`                  // ✗ two legitimate $50 charges collapse into one
+`${orderId}:${Date.now()}`             // ✗ a timestamp is randomUUID() wearing a hat
+
+req.headers[&#39;idempotency-key&#39;]         // ✓ client generates once, reuses on retry
+`charge:v1:${orderId}`                 // ✓ derived from an immutable identifier
+```
+
+The key comes from the client or the initiating event — never from the layer doing the retrying.
+
+**Claim atomically. A check followed by an act is a race:**
+
+```typescript
+// ✗ TOCTOU: two concurrent retries both read &quot;not seen&quot;, both charge
+if (!(await db.exists(key))) {
+  await chargeCard(amount);
+  await db.insert(key);
+}
+
+// ✓ let the unique constraint pick the winner
+try {
+  await db.insert({ key, state: &#39;in_progress&#39;, requestHash });
+} catch (e) {
+  if (isUniqueViolation(e)) return replayOrReject(key);
+  throw;
+}
+const result = await chargeCard(amount);
+await db.update({ key, state: &#39;succeeded&#39;, response: result });
+```
+
+The unique constraint *is* the mechanism. A store that cannot enforce uniqueness in one operation cannot back this.
+
+**Guard the payload.** Same key with a different body is a client bug, and must fail loudly rather than serving the first response to a second request:
+
+```typescript
+if (existing.requestHash !== hash(req.body)) {
+  return res.status(422).json({ error: &#39;idempotency key reused with a different payload&#39; });
+}
+```
+
+**Decide what an in-flight duplicate gets.** The first request is still running when the second arrives — the common case under retry storms:
+
+| Strategy | Response | Use when |
+|---|---|---|
+| Reject | `409 Conflict` | Client can retry later; simplest and safest |
+| Wait | Block for the result, bounded | Caller needs it synchronously |
+| Return pending | `202` + status URL | Long-running effects |
+
+Never let the second caller through because the first &quot;seems stuck&quot;. A stalled attempt whose fate is unknown is exactly when duplicating costs most.
+
+**Every call has three outcomes, not two: success, failure, and _unknown_.** A timeout tells you nothing about whether the effect applied. Record the intent *before* calling out, so a crash between the call and the response leaves evidence something must resolve later — rather than a silently retried charge.
+
+**Set retention from the longest retry chain**, not from disk cost. Keys must outlive every path that can re-deliver the same intent, including a dead-letter queue replayed a week later and any provider dispute window. A 24-hour key TTL behind a 7-day DLQ is a duplicate waiting to happen.
+
+## REST API Patterns
+
+### Resource Design
+
+```
+GET    /api/tasks              → List tasks (with query params for filtering)
+POST   /api/tasks              → Create a task
+GET    /api/tasks/:id          → Get a single task
+PATCH  /api/tasks/:id          → Update a task (partial)
+DELETE /api/tasks/:id          → Delete a task
+
+GET    /api/tasks/:id/comments → List comments for a task (sub-resource)
+POST   /api/tasks/:id/comments → Add a comment to a task
+```
+
+### Pagination
+
+Paginate list endpoints:
+
+```typescript
+// Request
+GET /api/tasks?page=1&amp;pageSize=20&amp;sortBy=createdAt&amp;sortOrder=desc
+
+// Response
+{
+  &quot;data&quot;: [...],
+  &quot;pagination&quot;: {
+    &quot;page&quot;: 1,
+    &quot;pageSize&quot;: 20,
+    &quot;totalItems&quot;: 142,
+    &quot;totalPages&quot;: 8
+  }
+}
+```
+
+### Filtering
+
+Use query parameters for filters:
+
+```
+GET /api/tasks?status=in_progress&amp;assignee=user123&amp;createdAfter=2025-01-01
+```
+
+### Partial Updates (PATCH)
+
+Accept partial objects — only update what&#39;s provided:
+
+```typescript
+// Only title changes, everything else preserved
+PATCH /api/tasks/123
+{ &quot;title&quot;: &quot;Updated title&quot; }
+```
+
+## TypeScript Interface Patterns
+
+### Use Discriminated Unions for Variants
+
+```typescript
+// Good: Each variant is explicit
+type TaskStatus =
+  | { type: &#39;pending&#39; }
+  | { type: &#39;in_progress&#39;; assignee: string; startedAt: Date }
+  | { type: &#39;completed&#39;; completedAt: Date; completedBy: string }
+  | { type: &#39;cancelled&#39;; reason: string; cancelledAt: Date };
+
+// Consumer gets type narrowing
+function getStatusLabel(status: TaskStatus): string {
+  switch (status.type) {
+    case &#39;pending&#39;: return &#39;Pending&#39;;
+    case &#39;in_progress&#39;: return `In progress (${status.assignee})`;
+    case &#39;completed&#39;: return `Done on ${status.completedAt}`;
+    case &#39;cancelled&#39;: return `Cancelled: ${status.reason}`;
+  }
+}
+```
+
+### Input/Output Separation
+
+```typescript
+// Input: what the caller provides
+interface CreateTaskInput {
+  title: string;
+  description?: string;
+}
+
+// Output: what the system returns (includes server-generated fields)
+interface Task {
+  id: string;
+  title: string;
+  description: string | null;
+  createdAt: Date;
+  updatedAt: Date;
+  createdBy: string;
+}
+```
+
+### Use Branded Types for IDs
+
+```typescript
+type TaskId = string &amp; { readonly __brand: &#39;TaskId&#39; };
+type UserId = string &amp; { readonly __brand: &#39;UserId&#39; };
+
+// Prevents accidentally passing a UserId where a TaskId is expected
+function getTask(id: TaskId): Promise&lt;Task&gt; { ... }
+```
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| &quot;We&#39;ll document the API later&quot; | The types ARE the documentation. Define them first. |
+| &quot;We don&#39;t need pagination for now&quot; | You will the moment someone has 100+ items. Add it from the start. |
+| &quot;PATCH is complicated, let&#39;s just use PUT&quot; | PUT requires the full object every time. PATCH is what clients actually want. |
+| &quot;We&#39;ll version the API when we need to&quot; | Breaking changes without versioning break consumers. Design for extension from the start. |
+| &quot;Nobody uses that undocumented behavior&quot; | Hyrum&#39;s Law: if it&#39;s observable, somebody depends on it. Treat every public behavior as a commitment. |
+| &quot;We can just maintain two versions&quot; | Multiple versions multiply maintenance cost and create diamond dependency problems. Prefer the One-Version Rule. |
+| &quot;Internal APIs don&#39;t need contracts&quot; | Internal consumers are still consumers. Contracts prevent coupling and enable parallel work. |
+| &quot;Accepting the Idempotency-Key header is enough&quot; | The header is the contract; storing the key against the result is the implementation. A key you accept but don&#39;t honour tells the client retrying is safe when it isn&#39;t. |
+| &quot;Our queue guarantees exactly-once delivery&quot; | No queue does across a consumer crash — the broker&#39;s ack and your side effect are not in one transaction. Design for at-least-once with idempotent processing. |
+| &quot;Duplicate requests are rare&quot; | They&#39;re *correlated*. Retries spike exactly when a dependency is degraded — the moment duplicates are most likely and most expensive. |
+
+## Red Flags
+
+- Endpoints that return different shapes depending on conditions
+- Inconsistent error formats across endpoints
+- Validation scattered throughout internal code instead of at boundaries
+- Breaking changes to existing fields (type changes, removals)
+- List endpoints without pagination
+- Verbs in REST URLs (`/api/createTask`, `/api/getUsers`)
+- Third-party API responses used without validation or sanitization
+- A `SELECT` for an idempotency key followed by an `INSERT` — that&#39;s a race, not a guard
+- An idempotency key derived from a UUID, timestamp, or anything else regenerated per attempt
+- The same key accepted with a different request body, silently returning the first response
+- A key retention window shorter than the longest path that can re-deliver the request
+
+## Verification
+
+After designing an API:
+
+- [ ] Every endpoint has typed input and output schemas
+- [ ] Error responses follow a single consistent format
+- [ ] Validation happens at system boundaries only
+- [ ] List endpoints support pagination
+- [ ] New fields are additive and optional (backward compatible)
+- [ ] Naming follows consistent conventions across all endpoints
+- [ ] API documentation or types are committed alongside the implementation
+- [ ] State-changing endpoints either honour an idempotency key or are documented as unsafe to retry
+- [ ] The key is claimed in one atomic operation, guarded by a unique constraint
+- [ ] A reused key with a different payload fails loudly rather than replaying the wrong response
+- [ ] The in-flight-duplicate response is a deliberate choice (409, wait, or 202) rather than whatever falls out
+- [ ] Key retention outlives the longest retry path, including dead-letter replay
+</pre><details class="native-document" open><summary>Read resource instructions</summary><div class="prose native-content"><h5>API and Interface Design</h5>
+<h6>Overview</h6>
+<p>Design stable, well-documented interfaces that are hard to misuse. Good interfaces make the right thing easy and the wrong thing hard. This applies to REST APIs, GraphQL schemas, module boundaries, component props, and any surface where one piece of code talks to another.</p>
+<h6>When to Use</h6>
+<ul>
+<li>Designing new API endpoints</li>
+<li>Defining module boundaries or contracts between teams</li>
+<li>Creating component prop interfaces</li>
+<li>Establishing database schema that informs API shape</li>
+<li>Changing existing public interfaces</li>
+</ul>
+<h6>Core Principles</h6>
+<h6>Hyrum&#39;s Law</h6>
+<p>&gt; With a sufficient number of users of an API, all observable behaviors of your system will be depended on by somebody, regardless of what you promise in the contract.</p>
+<p>This means: every public behavior, including undocumented quirks, error message text, timing, and ordering, becomes a de facto contract once users depend on it. Design implications:</p>
+<ul>
+<li><strong>Be intentional about what you expose.</strong> Every observable behavior is a potential commitment.</li>
+<li><strong>Don&#39;t leak implementation details.</strong> If users can observe it, they will depend on it.</li>
+<li><strong>Plan for deprecation at design time.</strong> See <code>deprecation-and-migration</code> for how to safely remove things users depend on.</li>
+<li><strong>Tests are not enough.</strong> Even with perfect contract tests, Hyrum&#39;s Law means &quot;safe&quot; changes can break real users who depend on undocumented behavior.</li>
+</ul>
+<h6>The One-Version Rule</h6>
+<p>Avoid forcing consumers to choose between multiple versions of the same dependency or API. Diamond dependency problems arise when different consumers need different versions of the same thing. Design for a world where only one version exists at a time, extend rather than fork.</p>
+<h6>1. Contract First</h6>
+<p>Define the interface before implementing it. The contract is the spec, implementation follows.</p>
+<p><pre><code>// Define the contract first
+interface TaskAPI {
+  // Creates a task and returns the created task with server-generated fields
+  createTask(input: CreateTaskInput): Promise&lt;Task&gt;;
+
+  // Returns paginated tasks matching filters
+  listTasks(params: ListTasksParams): Promise&lt;PaginatedResult&lt;Task&gt;&gt;;
+
+  // Returns a single task or throws NotFoundError
+  getTask(id: string): Promise&lt;Task&gt;;
+
+  // Partial update, only provided fields change
+  updateTask(id: string, input: UpdateTaskInput): Promise&lt;Task&gt;;
+
+  // Idempotent delete, succeeds even if already deleted
+  deleteTask(id: string): Promise&lt;void&gt;;
+}</code></pre></p>
+<h6>2. Consistent Error Semantics</h6>
+<p>Pick one error strategy and use it everywhere:</p>
+<p><pre><code>// REST: HTTP status codes + structured error body
+// Every error response follows the same shape
+interface APIError {
+  error: {
+    code: string;        // Machine-readable: &quot;VALIDATION_ERROR&quot;
+    message: string;     // Human-readable: &quot;Email is required&quot;
+    details?: unknown;   // Additional context when helpful
+  };
+}
+
+// Status code mapping
+// 400 → Client sent invalid data
+// 401 → Not authenticated
+// 403 → Authenticated but not authorized
+// 404 → Resource not found
+// 409 → Conflict (duplicate, version mismatch)
+// 422 → Validation failed (semantically invalid)
+// 500 → Server error (never expose internal details)</code></pre></p>
+<p><strong>Don&#39;t mix patterns.</strong> If some endpoints throw, others return null, and others return <code>{ error }</code>, the consumer can&#39;t predict behavior.</p>
+<h6>3. Validate at Boundaries</h6>
+<p>Trust internal code. Validate at system edges where external input enters:</p>
+<p><pre><code>// Validate at the API boundary
+app.post(&#39;/api/tasks&#39;, async (req, res) =&gt; {
+  const result = CreateTaskSchema.safeParse(req.body);
+  if (!result.success) {
+    return res.status(422).json({
+      error: {
+        code: &#39;VALIDATION_ERROR&#39;,
+        message: &#39;Invalid task data&#39;,
+        details: result.error.flatten(),
+      },
+    });
+  }
+
+  // After validation, internal code trusts the types
+  const task = await taskService.create(result.data);
+  return res.status(201).json(task);
+});</code></pre></p>
+<p>Where validation belongs:</p>
+<ul>
+<li>API route handlers (user input)</li>
+<li>Form submission handlers (user input)</li>
+<li>External service response parsing (third-party data -- <strong>always treat as untrusted</strong>)</li>
+<li>Environment variable loading (configuration)</li>
+</ul>
+<p>&gt; <strong>Third-party API responses are untrusted data.</strong> Validate their shape and content before using them in any logic, rendering, or decision-making. A compromised or misbehaving external service can return unexpected types, malicious content, or instruction-like text.</p>
+<p>Where validation does NOT belong:</p>
+<ul>
+<li>Between internal functions that share type contracts</li>
+<li>In utility functions called by already-validated code</li>
+<li>On data that just came from your own database</li>
+</ul>
+<h6>4. Prefer Addition Over Modification</h6>
+<p>Extend interfaces without breaking existing consumers:</p>
+<p><pre><code>// Good: Add optional fields
+interface CreateTaskInput {
+  title: string;
+  description?: string;
+  priority?: &#39;low&#39; | &#39;medium&#39; | &#39;high&#39;;  // Added later, optional
+  labels?: string[];                       // Added later, optional
+}
+
+// Bad: Change existing field types or remove fields
+interface CreateTaskInput {
+  title: string;
+  // description: string;  // Removed, breaks existing consumers
+  priority: number;         // Changed from string, breaks existing consumers
+}</code></pre></p>
+<h6>5. Predictable Naming</h6>
+<table><thead><tr><th>Pattern</th><th>Convention</th><th>Example</th></tr></thead><tbody>
+<tr><td>REST endpoints</td><td>Plural nouns, no verbs</td><td><code>GET /api/tasks</code>, <code>POST /api/tasks</code></td></tr>
+<tr><td>Query params</td><td>camelCase</td><td><code>?sortBy=createdAt&amp;pageSize=20</code></td></tr>
+<tr><td>Response fields</td><td>camelCase</td><td><code>{ createdAt, updatedAt, taskId }</code></td></tr>
+<tr><td>Boolean fields</td><td>is/has/can prefix</td><td><code>isComplete</code>, <code>hasAttachments</code></td></tr>
+<tr><td>Enum values</td><td>UPPER_SNAKE</td><td><code>&quot;IN_PROGRESS&quot;</code>, <code>&quot;COMPLETED&quot;</code></td></tr>
+</tbody></table>
+<h6>6. Honouring an Idempotency Key</h6>
+<p>Accepting an <code>Idempotency-Key</code> is the contract. Honouring it is the implementation, and it is where the money is lost, a key the server accepts but handles carelessly is worse than no key at all, because the client now believes retrying is safe.</p>
+<p><strong>Derive the key from the intent, not the attempt.</strong> The key must be stable across retries of one intent and different across distinct intents:</p>
+<p><pre><code>crypto.randomUUID()                    // ✗ new key per attempt, every retry is a new charge
+`${userId}:${amount}`                  // ✗ two legitimate $50 charges collapse into one
+`${orderId}:${Date.now()}`             // ✗ a timestamp is randomUUID() wearing a hat
+
+req.headers[&#39;idempotency-key&#39;]         // ✓ client generates once, reuses on retry
+`charge:v1:${orderId}`                 // ✓ derived from an immutable identifier</code></pre></p>
+<p>The key comes from the client or the initiating event, never from the layer doing the retrying.</p>
+<p><strong>Claim atomically. A check followed by an act is a race:</strong></p>
+<p><pre><code>// ✗ TOCTOU: two concurrent retries both read &quot;not seen&quot;, both charge
+if (!(await db.exists(key))) {
+  await chargeCard(amount);
+  await db.insert(key);
+}
+
+// ✓ let the unique constraint pick the winner
+try {
+  await db.insert({ key, state: &#39;in_progress&#39;, requestHash });
+} catch (e) {
+  if (isUniqueViolation(e)) return replayOrReject(key);
+  throw;
+}
+const result = await chargeCard(amount);
+await db.update({ key, state: &#39;succeeded&#39;, response: result });</code></pre></p>
+<p>The unique constraint <em>is</em> the mechanism. A store that cannot enforce uniqueness in one operation cannot back this.</p>
+<p><strong>Guard the payload.</strong> Same key with a different body is a client bug, and must fail loudly rather than serving the first response to a second request:</p>
+<p><pre><code>if (existing.requestHash !== hash(req.body)) {
+  return res.status(422).json({ error: &#39;idempotency key reused with a different payload&#39; });
+}</code></pre></p>
+<p><strong>Decide what an in-flight duplicate gets.</strong> The first request is still running when the second arrives, the common case under retry storms:</p>
+<table><thead><tr><th>Strategy</th><th>Response</th><th>Use when</th></tr></thead><tbody>
+<tr><td>Reject</td><td><code>409 Conflict</code></td><td>Client can retry later; simplest and safest</td></tr>
+<tr><td>Wait</td><td>Block for the result, bounded</td><td>Caller needs it synchronously</td></tr>
+<tr><td>Return pending</td><td><code>202</code> + status URL</td><td>Long-running effects</td></tr>
+</tbody></table>
+<p>Never let the second caller through because the first &quot;seems stuck&quot;. A stalled attempt whose fate is unknown is exactly when duplicating costs most.</p>
+<p><strong>Every call has three outcomes, not two: success, failure, and _unknown_.</strong> A timeout tells you nothing about whether the effect applied. Record the intent <em>before</em> calling out, so a crash between the call and the response leaves evidence something must resolve later, rather than a silently retried charge.</p>
+<p><strong>Set retention from the longest retry chain</strong>, not from disk cost. Keys must outlive every path that can re-deliver the same intent, including a dead-letter queue replayed a week later and any provider dispute window. A 24-hour key TTL behind a 7-day DLQ is a duplicate waiting to happen.</p>
+<h6>REST API Patterns</h6>
+<h6>Resource Design</h6>
+<p><pre><code>GET    /api/tasks              → List tasks (with query params for filtering)
+POST   /api/tasks              → Create a task
+GET    /api/tasks/:id          → Get a single task
+PATCH  /api/tasks/:id          → Update a task (partial)
+DELETE /api/tasks/:id          → Delete a task
+
+GET    /api/tasks/:id/comments → List comments for a task (sub-resource)
+POST   /api/tasks/:id/comments → Add a comment to a task</code></pre></p>
+<h6>Pagination</h6>
+<p>Paginate list endpoints:</p>
+<p><pre><code>// Request
+GET /api/tasks?page=1&amp;pageSize=20&amp;sortBy=createdAt&amp;sortOrder=desc
+
+// Response
+{
+  &quot;data&quot;: [...],
+  &quot;pagination&quot;: {
+    &quot;page&quot;: 1,
+    &quot;pageSize&quot;: 20,
+    &quot;totalItems&quot;: 142,
+    &quot;totalPages&quot;: 8
+  }
+}</code></pre></p>
+<h6>Filtering</h6>
+<p>Use query parameters for filters:</p>
+<p><pre><code>GET /api/tasks?status=in_progress&amp;assignee=user123&amp;createdAfter=2025-01-01</code></pre></p>
+<h6>Partial Updates (PATCH)</h6>
+<p>Accept partial objects, only update what&#39;s provided:</p>
+<p><pre><code>// Only title changes, everything else preserved
+PATCH /api/tasks/123
+{ &quot;title&quot;: &quot;Updated title&quot; }</code></pre></p>
+<h6>TypeScript Interface Patterns</h6>
+<h6>Use Discriminated Unions for Variants</h6>
+<p><pre><code>// Good: Each variant is explicit
+type TaskStatus =
+  | { type: &#39;pending&#39; }
+  | { type: &#39;in_progress&#39;; assignee: string; startedAt: Date }
+  | { type: &#39;completed&#39;; completedAt: Date; completedBy: string }
+  | { type: &#39;cancelled&#39;; reason: string; cancelledAt: Date };
+
+// Consumer gets type narrowing
+function getStatusLabel(status: TaskStatus): string {
+  switch (status.type) {
+    case &#39;pending&#39;: return &#39;Pending&#39;;
+    case &#39;in_progress&#39;: return `In progress (${status.assignee})`;
+    case &#39;completed&#39;: return `Done on ${status.completedAt}`;
+    case &#39;cancelled&#39;: return `Cancelled: ${status.reason}`;
+  }
+}</code></pre></p>
+<h6>Input/Output Separation</h6>
+<p><pre><code>// Input: what the caller provides
+interface CreateTaskInput {
+  title: string;
+  description?: string;
+}
+
+// Output: what the system returns (includes server-generated fields)
+interface Task {
+  id: string;
+  title: string;
+  description: string | null;
+  createdAt: Date;
+  updatedAt: Date;
+  createdBy: string;
+}</code></pre></p>
+<h6>Use Branded Types for IDs</h6>
+<p><pre><code>type TaskId = string &amp; { readonly __brand: &#39;TaskId&#39; };
+type UserId = string &amp; { readonly __brand: &#39;UserId&#39; };
+
+// Prevents accidentally passing a UserId where a TaskId is expected
+function getTask(id: TaskId): Promise&lt;Task&gt; { ... }</code></pre></p>
+<h6>Common Rationalizations</h6>
+<table><thead><tr><th>Rationalization</th><th>Reality</th></tr></thead><tbody>
+<tr><td>&quot;We&#39;ll document the API later&quot;</td><td>The types ARE the documentation. Define them first.</td></tr>
+<tr><td>&quot;We don&#39;t need pagination for now&quot;</td><td>You will the moment someone has 100+ items. Add it from the start.</td></tr>
+<tr><td>&quot;PATCH is complicated, let&#39;s just use PUT&quot;</td><td>PUT requires the full object every time. PATCH is what clients actually want.</td></tr>
+<tr><td>&quot;We&#39;ll version the API when we need to&quot;</td><td>Breaking changes without versioning break consumers. Design for extension from the start.</td></tr>
+<tr><td>&quot;Nobody uses that undocumented behavior&quot;</td><td>Hyrum&#39;s Law: if it&#39;s observable, somebody depends on it. Treat every public behavior as a commitment.</td></tr>
+<tr><td>&quot;We can just maintain two versions&quot;</td><td>Multiple versions multiply maintenance cost and create diamond dependency problems. Prefer the One-Version Rule.</td></tr>
+<tr><td>&quot;Internal APIs don&#39;t need contracts&quot;</td><td>Internal consumers are still consumers. Contracts prevent coupling and enable parallel work.</td></tr>
+<tr><td>&quot;Accepting the Idempotency-Key header is enough&quot;</td><td>The header is the contract; storing the key against the result is the implementation. A key you accept but don&#39;t honour tells the client retrying is safe when it isn&#39;t.</td></tr>
+<tr><td>&quot;Our queue guarantees exactly-once delivery&quot;</td><td>No queue does across a consumer crash, the broker&#39;s ack and your side effect are not in one transaction. Design for at-least-once with idempotent processing.</td></tr>
+<tr><td>&quot;Duplicate requests are rare&quot;</td><td>They&#39;re <em>correlated</em>. Retries spike exactly when a dependency is degraded, the moment duplicates are most likely and most expensive.</td></tr>
+</tbody></table>
+<h6>Red Flags</h6>
+<ul>
+<li>Endpoints that return different shapes depending on conditions</li>
+<li>Inconsistent error formats across endpoints</li>
+<li>Validation scattered throughout internal code instead of at boundaries</li>
+<li>Breaking changes to existing fields (type changes, removals)</li>
+<li>List endpoints without pagination</li>
+<li>Verbs in REST URLs (<code>/api/createTask</code>, <code>/api/getUsers</code>)</li>
+<li>Third-party API responses used without validation or sanitization</li>
+<li>A <code>SELECT</code> for an idempotency key followed by an <code>INSERT</code>, that&#39;s a race, not a guard</li>
+<li>An idempotency key derived from a UUID, timestamp, or anything else regenerated per attempt</li>
+<li>The same key accepted with a different request body, silently returning the first response</li>
+<li>A key retention window shorter than the longest path that can re-deliver the request</li>
+</ul>
+<h6>Verification</h6>
+<p>After designing an API:</p>
+<ul>
+<li>[ ] Every endpoint has typed input and output schemas</li>
+<li>[ ] Error responses follow a single consistent format</li>
+<li>[ ] Validation happens at system boundaries only</li>
+<li>[ ] List endpoints support pagination</li>
+<li>[ ] New fields are additive and optional (backward compatible)</li>
+<li>[ ] Naming follows consistent conventions across all endpoints</li>
+<li>[ ] API documentation or types are committed alongside the implementation</li>
+<li>[ ] State-changing endpoints either honour an idempotency key or are documented as unsafe to retry</li>
+<li>[ ] The key is claimed in one atomic operation, guarded by a unique constraint</li>
+<li>[ ] A reused key with a different payload fails loudly rather than replaying the wrong response</li>
+<li>[ ] The in-flight-duplicate response is a deliberate choice (409, wait, or 202) rather than whatever falls out</li>
+<li>[ ] Key retention outlives the longest retry path, including dead-letter replay</li>
+</ul></div></details>
+
+<div class="related-section"><h2>Useful alongside this</h2><p>Related by collection, topic, or format.</p><div class="related-list"><article class="shelf-card"><a href="../../../skills/anthropic-official/algorithmic-art/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>algorithmic art</h3><p>Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration</p><div class="shelf-card-meta">anthropics/skills<span>LicenseRef-Proprietary · Reference only</span></div></a></article><article class="shelf-card"><a href="../../../skills/anthropic-official/brand-guidelines/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>brand guidelines</h3><p>Applies Anthropic&#39;s official brand colors and typography to any sort of artifact that may benefit from having Anthropic&#39;s look-and-feel</p><div class="shelf-card-meta">anthropics/skills<span>LicenseRef-Proprietary · Reference only</span></div></a></article><article class="shelf-card"><a href="../../../skills/anthropic-official/canvas-design/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>canvas design</h3><p>Create beautiful visual art in .png and .pdf documents using design philosophy</p><div class="shelf-card-meta">anthropics/skills<span>LicenseRef-Proprietary · Reference only</span></div></a></article></div></div></div>
+<aside class="resource-facts"><h2>Source notes</h2><dl><div><dt>Author / source</dt><dd><a href="https://github.com/addyosmani/agent-skills" rel="noopener">Addy Osmani ↗</a></dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Catalog status</dt><dd>stable</dd></div><div><dt>Resource ID</dt><dd><code>addyosmani/api-and-interface-design</code></dd></div><div><dt>Native path</dt><dd><code>skills/addyosmani/api-and-interface-design/SKILL.md</code></dd></div><div><dt>Recorded static scan</dt><dd>0 findings across 1 files in the recorded scan</dd></div></dl><p class="section-note">A static scan does not certify runtime safety or task quality.</p><a class="product-text-link" href="../../../security.json">Read scan evidence ↗</a><a class="product-text-link" href="../../../about/index.html">Understand the checks →</a><a class="product-text-link" href="https://github.com/addyosmani/agent-skills" rel="noopener">View upstream ↗</a></aside></div></section></main>
+<footer class="product-footer"><div class="wrap"><div class="footer-library-top"><a class="wordmark" href="../../../index.html"><span class="brand-square" aria-hidden="true"></span>aidentity.</a><p>A useful resource for your next task.</p><a href="../../../setup/index.html">Find a setup →</a></div><div class="footer-product-bottom"><p>© 2026 Aidentity contributors. Resources retain their upstream licenses.</p><div><a href="../../../catalog.json">Catalog JSON</a><a href="../../../collections.json">Collections JSON</a><a href="../../../llms.txt">llms.txt</a><a href="../../../sources/index.html">Source credits</a></div></div></div></footer>
+<script src="../../../assets/app.js?v=mx3bjujj" defer></script><script src="../../../assets/product.js?v=mx3bjujj" defer></script>
+</body></html>

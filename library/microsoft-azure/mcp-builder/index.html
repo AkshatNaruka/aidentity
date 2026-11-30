@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-buttons="solid" data-motion="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="page-type" content="software"><meta name="site-kind" content="software">
+<title>mcp builder | Aidentity</title>
+<meta name="description" content="Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. Use when b">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://akshatnaruka.github.io/aidentity/skills/microsoft-azure/mcp-builder/">
+<meta property="og:site_name" content="Aidentity"><meta property="og:type" content="website">
+<meta property="og:title" content="mcp builder | Aidentity"><meta property="og:description" content="Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. Use when building MCP servers to integrate external APIs or services, whether in Python (FastMCP), Node/TypeScript (MCP SDK), or C#/.NET (Microsoft MCP SDK).">
+<meta property="og:url" content="https://akshatnaruka.github.io/aidentity/skills/microsoft-azure/mcp-builder/"><meta property="og:image" content="https://akshatnaruka.github.io/aidentity/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aidentity: a resource library for your AI agents">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="mcp builder | Aidentity">
+<meta name="twitter:description" content="Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. Use when building MCP servers to integrate external APIs or services, whether in Python (FastMCP), Node/TypeScript (MCP SDK), or C#/.NET (Microsoft MCP SDK)."><meta name="twitter:image" content="https://akshatnaruka.github.io/aidentity/assets/og.png">
+<meta name="theme-color" content="#f7f4ed">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png"><link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Aidentity updates" href="../../../feed.xml">
+<link rel="ai-catalog" href="../../../.well-known/ai-catalog.json"><link rel="service-desc" href="../../../openapi.json" type="application/json">
+<link rel="alternate" type="text/plain" href="../../../llms.txt">
+<link rel="preload" href="../../../assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("m-enter")</script>
+<link rel="stylesheet" href="../../../assets/style.css?v=mx3bjujj"><link rel="stylesheet" href="../../../assets/product.css?v=mx3bjujj"><link rel="stylesheet" href="../../../assets/workbench.css?v=mx3bjujj">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Aidentity","url":"https://akshatnaruka.github.io/aidentity/","description":"Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. Use when building MCP servers to integrate external APIs or services, whether in Python (FastMCP), Node/TypeScript (MCP SDK), or C#/.NET (Microsoft MCP SDK).","potentialAction":{"@type":"SearchAction","target":"https://akshatnaruka.github.io/aidentity/library/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+</head>
+<body class="product-site" data-page="library">
+<header class="site-head nav" id="site-head"><div class="site-head-inner"><a class="skip skip-link" href="#main">Skip to content</a><a class="wordmark" href="../../../index.html"><span class="brand-square" aria-hidden="true"></span>aidentity<span class="brand-period">.</span></a><span class="header-context">The agent resource library</span><div class="nav-actions"><a class="header-search" href="../../../library/index.html" aria-label="Search resources"><span aria-hidden="true">⌕</span> Search <kbd>/</kbd></a><a class="nav-github" href="https://github.com/AkshatNaruka/aidentity" rel="noopener">GitHub ↗</a><button type="button" class="product-menu" id="nav-mobile-toggle" aria-label="Open navigation" aria-controls="site-nav" aria-expanded="false">Menu</button></div></div></header>
+<nav class="site-nav library-rail" id="site-nav" aria-label="Primary"><div class="rail-group"><p class="rail-label">Workspace</p><a href="../../../index.html"><span class="rail-icon" aria-hidden="true">◈</span><span>Discover</span></a><a href="../../../library/index.html" aria-current="page"><span class="rail-icon" aria-hidden="true">▤</span><span>All resources</span><span class="rail-count">640</span></a><a href="../../../collections/index.html"><span class="rail-icon" aria-hidden="true">▦</span><span>Collections</span><span class="rail-count">6</span></a><a href="../../../powers/index.html"><span class="rail-icon" aria-hidden="true">↗</span><span>Task guides</span><span class="rail-count">3</span></a><a href="../../../library/index.html?view=saved"><span class="rail-icon" aria-hidden="true">☆</span><span>Saved resources</span></a></div><div class="rail-group"><p class="rail-label">Browse by format</p><a href="../../../library/index.html?type=skill"><span class="rail-icon" aria-hidden="true">◇</span><span>Skills</span><span class="rail-count">534</span></a><a href="../../../library/index.html?type=agent"><span class="rail-icon" aria-hidden="true">◎</span><span>Agents</span><span class="rail-count">34</span></a><a href="../../../library/index.html?type=prompt"><span class="rail-icon" aria-hidden="true">≋</span><span>Prompts</span><span class="rail-count">28</span></a><a href="../../../library/index.html?type=rule"><span class="rail-icon" aria-hidden="true">≡</span><span>Rules</span><span class="rail-count">5</span></a><a href="../../../library/index.html?type=template"><span class="rail-icon" aria-hidden="true">▧</span><span>Templates</span><span class="rail-count">3</span></a><a href="../../../library/index.html?type=tool"><span class="rail-icon" aria-hidden="true">⌘</span><span>Tools</span><span class="rail-count">12</span></a></div><div class="rail-group"><p class="rail-label">Use the library</p><a href="../../../setup/index.html"><span class="rail-icon" aria-hidden="true">↳</span><span>Setup preview</span></a><a href="../../../download/index.html"><span class="rail-icon" aria-hidden="true">↓</span><span>Local manager</span></a><a href="../../../playbooks/index.html"><span class="rail-icon" aria-hidden="true">⊞</span><span>Role playbooks</span></a><a href="../../../guides/index.html"><span class="rail-icon" aria-hidden="true">☷</span><span>Guides</span></a><a href="../../../sources/index.html"><span class="rail-icon" aria-hidden="true">↖</span><span>Sources & licenses</span></a></div><div class="rail-connect"><span class="availability-dot" aria-hidden="true"></span><strong>Bring your own agent.</strong><p>The same catalog via CLI and MCP.</p><a href="../../../for-agents/index.html">Connect your agent →</a></div><div class="rail-bottom"><a href="https://github.com/AkshatNaruka/aidentity/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="../../../about/index.html">About</a></div></nav>
+<main id="main"><section class="utility-hero resource-title"><div class="wrap"><a class="breadcrumb-link" href="../../../library/index.html">Library</a><span class="breadcrumb-divider" aria-hidden="true">/</span><a class="breadcrumb-link" href="../../../library/index.html?type=skill">skill</a><div class="detail-heading"><div><p class="product-eyebrow">microsoft/skills</p><h1>mcp builder</h1><p class="product-lead">Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. Use when building MCP servers to integrate external APIs or services, whether in Python (FastMCP), Node/TypeScript (MCP SDK), or C#/.NET (Microsoft MCP SDK).</p><div class="detail-tags"><span class="resource-kind">skill</span><span>MIT</span><span>Hosted resource</span></div></div><button data-js-only class="save-resource detail-save" type="button" data-detail-save="microsoft-azure/mcp-builder" aria-pressed="false">Save resource</button></div><p id="detail-save-status" class="selection-message" role="status"></p></div></section>
+<section class="resource-detail"><div class="wrap resource-detail-grid"><div class="resource-content"><div class="usage-panel"><p class="product-eyebrow">How to use this skill</p><h2>Preview the skill installation</h2><p>Choose a client and copy the dry-run command. Run it from your project, then inspect the proposed files.</p><dl class="usage-destination"><div><dt>Where it goes</dt><dd>Your client’s skill directory</dd></div><div><dt>What to check</dt><dd>Remove --dry-run only after reviewing the preview. Follow your project instructions.</dd></div></dl><label class="client-label" for="resource-agent">Your agent<select id="resource-agent"><option value="claude">Claude Code</option><option value="codex">Codex</option><option value="cursor">Cursor</option><option value="gemini">Gemini CLI</option><option value="opencode">OpenCode</option><option value="copilot">GitHub Copilot</option></select></label><div id="resource-install" data-install-base="npx aidentity add microsoft-azure/mcp-builder"><div class="product-command"><pre><code>npx aidentity add microsoft-azure/mcp-builder --agent claude --dry-run</code></pre><button type="button" class="copy-control" data-copy="npx aidentity add microsoft-azure/mcp-builder --agent claude --dry-run">Copy preview command</button></div></div><p class="section-note">Run in your project terminal. A file destination does not establish runtime compatibility.</p></div>
+<div class="native-file-head"><div><h2>The native file</h2><p>skills/microsoft-azure/mcp-builder/SKILL.md</p></div><button type="button" class="copy-control" data-copy-target="#native-file">Copy native text</button></div><p class="section-note"><a href="source.txt">Read the native file →</a> · Review these instructions before using them.</p><pre id="native-file" hidden>---
+name: mcp-builder
+description: Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. Use when building MCP servers to integrate external APIs or services, whether in Python (FastMCP), Node/TypeScript (MCP SDK), or C#/.NET (Microsoft MCP SDK).
+---
+
+# MCP Server Development Guide
+
+## Overview
+
+Create MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. The quality of an MCP server is measured by how well it enables LLMs to accomplish real-world tasks.
+
+---
+
+## Microsoft MCP Ecosystem
+
+Microsoft provides extensive MCP infrastructure for Azure and Foundry services. Understanding this ecosystem helps you decide whether to build custom servers or leverage existing ones.
+
+### Server Types
+
+| Type | Transport | Use Case | Example |
+|------|-----------|----------|---------|
+| **Local** | stdio | Desktop apps, single-user, local dev | Azure MCP Server via NPM/Docker |
+| **Remote** | Streamable HTTP | Cloud services, multi-tenant, Agent Service | `https://mcp.ai.azure.com` (Foundry) |
+
+### Microsoft MCP Servers
+
+Before building a custom server, check if Microsoft already provides one:
+
+| Server | Type | Description |
+|--------|------|-------------|
+| **Azure MCP** | Local | 48+ Azure services (Storage, KeyVault, Cosmos, SQL, etc.) |
+| **Foundry MCP** | Remote | `https://mcp.ai.azure.com` - Models, deployments, evals, agents |
+| **Fabric MCP** | Local | Microsoft Fabric APIs, OneLake, item definitions |
+| **Playwright MCP** | Local | Browser automation and testing |
+| **GitHub MCP** | Remote | `https://api.githubcopilot.com/mcp` |
+
+**Full ecosystem:** See [🔷 Microsoft MCP Patterns](./reference/microsoft_mcp_patterns.md) for complete server catalog and patterns.
+
+### When to Use Microsoft vs Custom
+
+| Scenario | Recommendation |
+|----------|----------------|
+| Azure service integration | Use **Azure MCP Server** (48 services covered) |
+| AI Foundry agents/evals | Use **Foundry MCP** remote server |
+| Custom internal APIs | Build **custom server** (this guide) |
+| Third-party SaaS integration | Build **custom server** (this guide) |
+| Extending Azure MCP | Follow [Microsoft MCP Patterns](./reference/microsoft_mcp_patterns.md)
+
+---
+
+# Process
+
+## 🚀 High-Level Workflow
+
+Creating a high-quality MCP server involves four main phases:
+
+### Phase 1: Deep Research and Planning
+
+#### 1.1 Understand Modern MCP Design
+
+**API Coverage vs. Workflow Tools:**
+Balance comprehensive API endpoint coverage with specialized workflow tools. Workflow tools can be more convenient for specific tasks, while comprehensive coverage gives agents flexibility to compose operations. Performance varies by client—some clients benefit from code execution that combines basic tools, while others work better with higher-level workflows. When uncertain, prioritize comprehensive API coverage.
+
+**Tool Naming and Discoverability:**
+Clear, descriptive tool names help agents find the right tools quickly. Use consistent prefixes (e.g., `github_create_issue`, `github_list_repos`) and action-oriented naming.
+
+**Context Management:**
+Agents benefit from concise tool descriptions and the ability to filter/paginate results. Design tools that return focused, relevant data. Some clients support code execution which can help agents filter and process data efficiently.
+
+**Actionable Error Messages:**
+Error messages should guide agents toward solutions with specific suggestions and next steps.
+
+#### 1.2 Study MCP Protocol Documentation
+
+**Navigate the MCP specification:**
+
+Start with the sitemap to find relevant pages: `https://modelcontextprotocol.io/sitemap.xml`
+
+Then fetch specific pages with `.md` suffix for markdown format (e.g., `https://modelcontextprotocol.io/specification/draft.md`).
+
+Key pages to review:
+- Specification overview and architecture
+- Transport mechanisms (streamable HTTP, stdio)
+- Tool, resource, and prompt definitions
+
+#### 1.3 Study Framework Documentation
+
+**Language Selection:**
+
+| Language | Best For | SDK |
+|----------|----------|-----|
+| **TypeScript** (recommended) | General MCP servers, broad compatibility | `@modelcontextprotocol/sdk` |
+| **Python** | Data/ML pipelines, FastAPI integration | `mcp` (FastMCP) |
+| **C#/.NET** | Azure/Microsoft ecosystem, enterprise | `Microsoft.Mcp.Core` |
+
+**Transport Selection:**
+
+| Transport | Use Case | Characteristics |
+|-----------|----------|-----------------|
+| **Streamable HTTP** | Remote servers, multi-tenant, Agent Service | Stateless, scalable, requires auth |
+| **stdio** | Local servers, desktop apps | Simple, single-user, no network |
+
+**Load framework documentation:**
+
+- **MCP Best Practices**: [📋 View Best Practices](./reference/mcp_best_practices.md) - Core guidelines
+
+**For TypeScript (recommended):**
+- **TypeScript SDK**: Use WebFetch to load `https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/main/README.md`
+- [⚡ TypeScript Guide](./reference/node_mcp_server.md) - TypeScript patterns and examples
+
+**For Python:**
+- **Python SDK**: Use WebFetch to load `https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/main/README.md`
+- [🐍 Python Guide](./reference/python_mcp_server.md) - Python patterns and examples
+
+**For C#/.NET (Microsoft ecosystem):**
+- [🔷 Microsoft MCP Patterns](./reference/microsoft_mcp_patterns.md) - C# patterns, Azure MCP architecture, command hierarchy
+
+#### 1.4 Plan Your Implementation
+
+**Understand the API:**
+Review the service&#39;s API documentation to identify key endpoints, authentication requirements, and data models. Use web search and WebFetch as needed.
+
+**Tool Selection:**
+Prioritize comprehensive API coverage. List endpoints to implement, starting with the most common operations.
+
+---
+
+### Phase 2: Implementation
+
+#### 2.1 Set Up Project Structure
+
+See language-specific guides for project setup:
+- [⚡ TypeScript Guide](./reference/node_mcp_server.md) - Project structure, package.json, tsconfig.json
+- [🐍 Python Guide](./reference/python_mcp_server.md) - Module organization, dependencies
+- [🔷 Microsoft MCP Patterns](./reference/microsoft_mcp_patterns.md) - C# project structure, command hierarchy
+
+#### 2.2 Implement Core Infrastructure
+
+Create shared utilities:
+- API client with authentication
+- Error handling helpers
+- Response formatting (JSON/Markdown)
+- Pagination support
+
+#### 2.3 Implement Tools
+
+For each tool:
+
+**Input Schema:**
+- Use Zod (TypeScript) or Pydantic (Python)
+- Include constraints and clear descriptions
+- Add examples in field descriptions
+
+**Output Schema:**
+- Define `outputSchema` where possible for structured data
+- Use `structuredContent` in tool responses (TypeScript SDK feature)
+- Helps clients understand and process tool outputs
+
+**Tool Description:**
+- Concise summary of functionality
+- Parameter descriptions
+- Return type schema
+
+**Implementation:**
+- Async/await for I/O operations
+- Proper error handling with actionable messages
+- Support pagination where applicable
+- Return both text content and structured data when using modern SDKs
+
+**Annotations:**
+- `readOnlyHint`: true/false
+- `destructiveHint`: true/false
+- `idempotentHint`: true/false
+- `openWorldHint`: true/false
+
+---
+
+### Phase 3: Review and Test
+
+#### 3.1 Code Quality
+
+Review for:
+- No duplicated code (DRY principle)
+- Consistent error handling
+- Full type coverage
+- Clear tool descriptions
+
+#### 3.2 Build and Test
+
+**TypeScript:**
+- Run `npm run build` to verify compilation
+- Test with MCP Inspector: `npx @modelcontextprotocol/inspector`
+
+**Python:**
+- Verify syntax: `python -m py_compile your_server.py`
+- Test with MCP Inspector
+
+See language-specific guides for detailed testing approaches and quality checklists.
+
+---
+
+### Phase 4: Create Evaluations
+
+After implementing your MCP server, create comprehensive evaluations to test its effectiveness.
+
+**Load [✅ Evaluation Guide](./reference/evaluation.md) for complete evaluation guidelines.**
+
+#### 4.1 Understand Evaluation Purpose
+
+Use evaluations to test whether LLMs can effectively use your MCP server to answer realistic, complex questions.
+
+#### 4.2 Create 10 Evaluation Questions
+
+To create effective evaluations, follow the process outlined in the evaluation guide:
+
+1. **Tool Inspection**: List available tools and understand their capabilities
+2. **Content Exploration**: Use READ-ONLY operations to explore available data
+3. **Question Generation**: Create 10 complex, realistic questions
+4. **Answer Verification**: Solve each question yourself to verify answers
+
+#### 4.3 Evaluation Requirements
+
+Ensure each question is:
+- **Independent**: Not dependent on other questions
+- **Read-only**: Only non-destructive operations required
+- **Complex**: Requiring multiple tool calls and deep exploration
+- **Realistic**: Based on real use cases humans would care about
+- **Verifiable**: Single, clear answer that can be verified by string comparison
+- **Stable**: Answer won&#39;t change over time
+
+#### 4.4 Output Format
+
+Create an XML file with this structure:
+
+```xml
+&lt;evaluation&gt;
+  &lt;qa_pair&gt;
+    &lt;question&gt;Find discussions about AI model launches with animal codenames. One model needed a specific safety designation that uses the format ASL-X. What number X was being determined for the model named after a spotted wild cat?&lt;/question&gt;
+    &lt;answer&gt;3&lt;/answer&gt;
+  &lt;/qa_pair&gt;
+&lt;!-- More qa_pairs... --&gt;
+&lt;/evaluation&gt;
+```
+
+---
+
+# Reference Files
+
+## 📚 Documentation Library
+
+Load these resources as needed during development:
+
+### Core MCP Documentation (Load First)
+- **MCP Protocol**: Start with sitemap at `https://modelcontextprotocol.io/sitemap.xml`, then fetch specific pages with `.md` suffix
+- [📋 MCP Best Practices](./reference/mcp_best_practices.md) - Universal MCP guidelines including:
+  - Server and tool naming conventions
+  - Response format guidelines (JSON vs Markdown)
+  - Pagination best practices
+  - Transport selection (streamable HTTP vs stdio)
+  - Security and error handling standards
+
+### Microsoft MCP Documentation (For Azure/Foundry)
+- [🔷 Microsoft MCP Patterns](./reference/microsoft_mcp_patterns.md) - Microsoft-specific patterns including:
+  - Azure MCP Server architecture (48+ Azure services)
+  - C#/.NET command implementation patterns
+  - Remote MCP with Foundry Agent Service
+  - Authentication (Entra ID, OBO flow, Managed Identity)
+  - Testing infrastructure with Bicep templates
+
+### SDK Documentation (Load During Phase 1/2)
+- **Python SDK**: Fetch from `https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/main/README.md`
+- **TypeScript SDK**: Fetch from `https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/main/README.md`
+- **Microsoft MCP SDK**: See [Microsoft MCP Patterns](./reference/microsoft_mcp_patterns.md) for C#/.NET
+
+### Language-Specific Implementation Guides (Load During Phase 2)
+- [🐍 Python Implementation Guide](./reference/python_mcp_server.md) - Complete Python/FastMCP guide with:
+  - Server initialization patterns
+  - Pydantic model examples
+  - Tool registration with `@mcp.tool`
+  - Complete working examples
+  - Quality checklist
+
+- [⚡ TypeScript Implementation Guide](./reference/node_mcp_server.md) - Complete TypeScript guide with:
+  - Project structure
+  - Zod schema patterns
+  - Tool registration with `server.registerTool`
+  - Complete working examples
+  - Quality checklist
+
+- [🔷 Microsoft MCP Patterns](./reference/microsoft_mcp_patterns.md) - Complete C#/.NET guide with:
+  - Command hierarchy (BaseCommand → GlobalCommand → SubscriptionCommand)
+  - Naming conventions (`{Resource}{Operation}Command`)
+  - Option handling with `.AsRequired()` / `.AsOptional()`
+  - Azure Functions remote MCP deployment
+  - Live test patterns with Bicep
+
+### Evaluation Guide (Load During Phase 4)
+- [✅ Evaluation Guide](./reference/evaluation.md) - Complete evaluation creation guide with:
+  - Question creation guidelines
+  - Answer verification strategies
+  - XML format specifications
+  - Example questions and answers
+  - Running an evaluation with the provided scripts
+</pre><details class="native-document" open><summary>Read resource instructions</summary><div class="prose native-content"><h5>MCP Server Development Guide</h5>
+<h6>Overview</h6>
+<p>Create MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. The quality of an MCP server is measured by how well it enables LLMs to accomplish real-world tasks.</p>
+<hr>
+<h6>Microsoft MCP Ecosystem</h6>
+<p>Microsoft provides extensive MCP infrastructure for Azure and Foundry services. Understanding this ecosystem helps you decide whether to build custom servers or leverage existing ones.</p>
+<h6>Server Types</h6>
+<table><thead><tr><th>Type</th><th>Transport</th><th>Use Case</th><th>Example</th></tr></thead><tbody>
+<tr><td><strong>Local</strong></td><td>stdio</td><td>Desktop apps, single-user, local dev</td><td>Azure MCP Server via NPM/Docker</td></tr>
+<tr><td><strong>Remote</strong></td><td>Streamable HTTP</td><td>Cloud services, multi-tenant, Agent Service</td><td><code>https://mcp.ai.azure.com</code> (Foundry)</td></tr>
+</tbody></table>
+<h6>Microsoft MCP Servers</h6>
+<p>Before building a custom server, check if Microsoft already provides one:</p>
+<table><thead><tr><th>Server</th><th>Type</th><th>Description</th></tr></thead><tbody>
+<tr><td><strong>Azure MCP</strong></td><td>Local</td><td>48+ Azure services (Storage, KeyVault, Cosmos, SQL, etc.)</td></tr>
+<tr><td><strong>Foundry MCP</strong></td><td>Remote</td><td><code>https://mcp.ai.azure.com</code> - Models, deployments, evals, agents</td></tr>
+<tr><td><strong>Fabric MCP</strong></td><td>Local</td><td>Microsoft Fabric APIs, OneLake, item definitions</td></tr>
+<tr><td><strong>Playwright MCP</strong></td><td>Local</td><td>Browser automation and testing</td></tr>
+<tr><td><strong>GitHub MCP</strong></td><td>Remote</td><td><code>https://api.githubcopilot.com/mcp</code></td></tr>
+</tbody></table>
+<p><strong>Full ecosystem:</strong> See [🔷 Microsoft MCP Patterns](./reference/microsoft_mcp_patterns.md) for complete server catalog and patterns.</p>
+<h6>When to Use Microsoft vs Custom</h6>
+<table><thead><tr><th>Scenario</th><th>Recommendation</th></tr></thead><tbody>
+<tr><td>Azure service integration</td><td>Use <strong>Azure MCP Server</strong> (48 services covered)</td></tr>
+<tr><td>AI Foundry agents/evals</td><td>Use <strong>Foundry MCP</strong> remote server</td></tr>
+<tr><td>Custom internal APIs</td><td>Build <strong>custom server</strong> (this guide)</td></tr>
+<tr><td>Third-party SaaS integration</td><td>Build <strong>custom server</strong> (this guide)</td></tr>
+</tbody></table>
+<p>| Extending Azure MCP | Follow [Microsoft MCP Patterns](./reference/microsoft_mcp_patterns.md)</p>
+<hr>
+<h5>Process</h5>
+<h6>🚀 High-Level Workflow</h6>
+<p>Creating a high-quality MCP server involves four main phases:</p>
+<h6>Phase 1: Deep Research and Planning</h6>
+<h6>1.1 Understand Modern MCP Design</h6>
+<p><strong>API Coverage vs. Workflow Tools:</strong></p>
+<p>Balance comprehensive API endpoint coverage with specialized workflow tools. Workflow tools can be more convenient for specific tasks, while comprehensive coverage gives agents flexibility to compose operations. Performance varies by client, some clients benefit from code execution that combines basic tools, while others work better with higher-level workflows. When uncertain, prioritize comprehensive API coverage.</p>
+<p><strong>Tool Naming and Discoverability:</strong></p>
+<p>Clear, descriptive tool names help agents find the right tools quickly. Use consistent prefixes (e.g., <code>github_create_issue</code>, <code>github_list_repos</code>) and action-oriented naming.</p>
+<p><strong>Context Management:</strong></p>
+<p>Agents benefit from concise tool descriptions and the ability to filter/paginate results. Design tools that return focused, relevant data. Some clients support code execution which can help agents filter and process data efficiently.</p>
+<p><strong>Actionable Error Messages:</strong></p>
+<p>Error messages should guide agents toward solutions with specific suggestions and next steps.</p>
+<h6>1.2 Study MCP Protocol Documentation</h6>
+<p><strong>Navigate the MCP specification:</strong></p>
+<p>Start with the sitemap to find relevant pages: <code>https://modelcontextprotocol.io/sitemap.xml</code></p>
+<p>Then fetch specific pages with <code>.md</code> suffix for markdown format (e.g., <code>https://modelcontextprotocol.io/specification/draft.md</code>).</p>
+<p>Key pages to review:</p>
+<ul>
+<li>Specification overview and architecture</li>
+<li>Transport mechanisms (streamable HTTP, stdio)</li>
+<li>Tool, resource, and prompt definitions</li>
+</ul>
+<h6>1.3 Study Framework Documentation</h6>
+<p><strong>Language Selection:</strong></p>
+<table><thead><tr><th>Language</th><th>Best For</th><th>SDK</th></tr></thead><tbody>
+<tr><td><strong>TypeScript</strong> (recommended)</td><td>General MCP servers, broad compatibility</td><td><code>@modelcontextprotocol/sdk</code></td></tr>
+<tr><td><strong>Python</strong></td><td>Data/ML pipelines, FastAPI integration</td><td><code>mcp</code> (FastMCP)</td></tr>
+<tr><td><strong>C#/.NET</strong></td><td>Azure/Microsoft ecosystem, enterprise</td><td><code>Microsoft.Mcp.Core</code></td></tr>
+</tbody></table>
+<p><strong>Transport Selection:</strong></p>
+<table><thead><tr><th>Transport</th><th>Use Case</th><th>Characteristics</th></tr></thead><tbody>
+<tr><td><strong>Streamable HTTP</strong></td><td>Remote servers, multi-tenant, Agent Service</td><td>Stateless, scalable, requires auth</td></tr>
+<tr><td><strong>stdio</strong></td><td>Local servers, desktop apps</td><td>Simple, single-user, no network</td></tr>
+</tbody></table>
+<p><strong>Load framework documentation:</strong></p>
+<ul>
+<li><strong>MCP Best Practices</strong>: [📋 View Best Practices](./reference/mcp_best_practices.md) - Core guidelines</li>
+</ul>
+<p><strong>For TypeScript (recommended):</strong></p>
+<ul>
+<li><strong>TypeScript SDK</strong>: Use WebFetch to load <code>https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/main/README.md</code></li>
+<li>[⚡ TypeScript Guide](./reference/node_mcp_server.md) - TypeScript patterns and examples</li>
+</ul>
+<p><strong>For Python:</strong></p>
+<ul>
+<li><strong>Python SDK</strong>: Use WebFetch to load <code>https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/main/README.md</code></li>
+<li>[🐍 Python Guide](./reference/python_mcp_server.md) - Python patterns and examples</li>
+</ul>
+<p><strong>For C#/.NET (Microsoft ecosystem):</strong></p>
+<ul>
+<li>[🔷 Microsoft MCP Patterns](./reference/microsoft_mcp_patterns.md) - C# patterns, Azure MCP architecture, command hierarchy</li>
+</ul>
+<h6>1.4 Plan Your Implementation</h6>
+<p><strong>Understand the API:</strong></p>
+<p>Review the service&#39;s API documentation to identify key endpoints, authentication requirements, and data models. Use web search and WebFetch as needed.</p>
+<p><strong>Tool Selection:</strong></p>
+<p>Prioritize comprehensive API coverage. List endpoints to implement, starting with the most common operations.</p>
+<hr>
+<h6>Phase 2: Implementation</h6>
+<h6>2.1 Set Up Project Structure</h6>
+<p>See language-specific guides for project setup:</p>
+<ul>
+<li>[⚡ TypeScript Guide](./reference/node_mcp_server.md) - Project structure, package.json, tsconfig.json</li>
+<li>[🐍 Python Guide](./reference/python_mcp_server.md) - Module organization, dependencies</li>
+<li>[🔷 Microsoft MCP Patterns](./reference/microsoft_mcp_patterns.md) - C# project structure, command hierarchy</li>
+</ul>
+<h6>2.2 Implement Core Infrastructure</h6>
+<p>Create shared utilities:</p>
+<ul>
+<li>API client with authentication</li>
+<li>Error handling helpers</li>
+<li>Response formatting (JSON/Markdown)</li>
+<li>Pagination support</li>
+</ul>
+<h6>2.3 Implement Tools</h6>
+<p>For each tool:</p>
+<p><strong>Input Schema:</strong></p>
+<ul>
+<li>Use Zod (TypeScript) or Pydantic (Python)</li>
+<li>Include constraints and clear descriptions</li>
+<li>Add examples in field descriptions</li>
+</ul>
+<p><strong>Output Schema:</strong></p>
+<ul>
+<li>Define <code>outputSchema</code> where possible for structured data</li>
+<li>Use <code>structuredContent</code> in tool responses (TypeScript SDK feature)</li>
+<li>Helps clients understand and process tool outputs</li>
+</ul>
+<p><strong>Tool Description:</strong></p>
+<ul>
+<li>Concise summary of functionality</li>
+<li>Parameter descriptions</li>
+<li>Return type schema</li>
+</ul>
+<p><strong>Implementation:</strong></p>
+<ul>
+<li>Async/await for I/O operations</li>
+<li>Proper error handling with actionable messages</li>
+<li>Support pagination where applicable</li>
+<li>Return both text content and structured data when using modern SDKs</li>
+</ul>
+<p><strong>Annotations:</strong></p>
+<ul>
+<li><code>readOnlyHint</code>: true/false</li>
+<li><code>destructiveHint</code>: true/false</li>
+<li><code>idempotentHint</code>: true/false</li>
+<li><code>openWorldHint</code>: true/false</li>
+</ul>
+<hr>
+<h6>Phase 3: Review and Test</h6>
+<h6>3.1 Code Quality</h6>
+<p>Review for:</p>
+<ul>
+<li>No duplicated code (DRY principle)</li>
+<li>Consistent error handling</li>
+<li>Full type coverage</li>
+<li>Clear tool descriptions</li>
+</ul>
+<h6>3.2 Build and Test</h6>
+<p><strong>TypeScript:</strong></p>
+<ul>
+<li>Run <code>npm run build</code> to verify compilation</li>
+<li>Test with MCP Inspector: <code>npx @modelcontextprotocol/inspector</code></li>
+</ul>
+<p><strong>Python:</strong></p>
+<ul>
+<li>Verify syntax: <code>python -m py_compile your_server.py</code></li>
+<li>Test with MCP Inspector</li>
+</ul>
+<p>See language-specific guides for detailed testing approaches and quality checklists.</p>
+<hr>
+<h6>Phase 4: Create Evaluations</h6>
+<p>After implementing your MCP server, create comprehensive evaluations to test its effectiveness.</p>
+<p><strong>Load [✅ Evaluation Guide](./reference/evaluation.md) for complete evaluation guidelines.</strong></p>
+<h6>4.1 Understand Evaluation Purpose</h6>
+<p>Use evaluations to test whether LLMs can effectively use your MCP server to answer realistic, complex questions.</p>
+<h6>4.2 Create 10 Evaluation Questions</h6>
+<p>To create effective evaluations, follow the process outlined in the evaluation guide:</p>
+<ol>
+<li><strong>Tool Inspection</strong>: List available tools and understand their capabilities</li>
+<li><strong>Content Exploration</strong>: Use READ-ONLY operations to explore available data</li>
+<li><strong>Question Generation</strong>: Create 10 complex, realistic questions</li>
+<li><strong>Answer Verification</strong>: Solve each question yourself to verify answers</li>
+</ol>
+<h6>4.3 Evaluation Requirements</h6>
+<p>Ensure each question is:</p>
+<ul>
+<li><strong>Independent</strong>: Not dependent on other questions</li>
+<li><strong>Read-only</strong>: Only non-destructive operations required</li>
+<li><strong>Complex</strong>: Requiring multiple tool calls and deep exploration</li>
+<li><strong>Realistic</strong>: Based on real use cases humans would care about</li>
+<li><strong>Verifiable</strong>: Single, clear answer that can be verified by string comparison</li>
+<li><strong>Stable</strong>: Answer won&#39;t change over time</li>
+</ul>
+<h6>4.4 Output Format</h6>
+<p>Create an XML file with this structure:</p>
+<p><pre><code>&lt;evaluation&gt;
+  &lt;qa_pair&gt;
+    &lt;question&gt;Find discussions about AI model launches with animal codenames. One model needed a specific safety designation that uses the format ASL-X. What number X was being determined for the model named after a spotted wild cat?&lt;/question&gt;
+    &lt;answer&gt;3&lt;/answer&gt;
+  &lt;/qa_pair&gt;
+&lt;!-- More qa_pairs... --&gt;
+&lt;/evaluation&gt;</code></pre></p>
+<hr>
+<h5>Reference Files</h5>
+<h6>📚 Documentation Library</h6>
+<p>Load these resources as needed during development:</p>
+<h6>Core MCP Documentation (Load First)</h6>
+<ul>
+<li><strong>MCP Protocol</strong>: Start with sitemap at <code>https://modelcontextprotocol.io/sitemap.xml</code>, then fetch specific pages with <code>.md</code> suffix</li>
+<li>[📋 MCP Best Practices](./reference/mcp_best_practices.md) - Universal MCP guidelines including:</li>
+<li>Server and tool naming conventions</li>
+<li>Response format guidelines (JSON vs Markdown)</li>
+<li>Pagination best practices</li>
+<li>Transport selection (streamable HTTP vs stdio)</li>
+<li>Security and error handling standards</li>
+</ul>
+<h6>Microsoft MCP Documentation (For Azure/Foundry)</h6>
+<ul>
+<li>[🔷 Microsoft MCP Patterns](./reference/microsoft_mcp_patterns.md) - Microsoft-specific patterns including:</li>
+<li>Azure MCP Server architecture (48+ Azure services)</li>
+<li>C#/.NET command implementation patterns</li>
+<li>Remote MCP with Foundry Agent Service</li>
+<li>Authentication (Entra ID, OBO flow, Managed Identity)</li>
+<li>Testing infrastructure with Bicep templates</li>
+</ul>
+<h6>SDK Documentation (Load During Phase 1/2)</h6>
+<ul>
+<li><strong>Python SDK</strong>: Fetch from <code>https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/main/README.md</code></li>
+<li><strong>TypeScript SDK</strong>: Fetch from <code>https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/main/README.md</code></li>
+<li><strong>Microsoft MCP SDK</strong>: See [Microsoft MCP Patterns](./reference/microsoft_mcp_patterns.md) for C#/.NET</li>
+</ul>
+<h6>Language-Specific Implementation Guides (Load During Phase 2)</h6>
+<ul>
+<li>[🐍 Python Implementation Guide](./reference/python_mcp_server.md) - Complete Python/FastMCP guide with:</li>
+<li>Server initialization patterns</li>
+<li>Pydantic model examples</li>
+<li>Tool registration with <code>@mcp.tool</code></li>
+<li>Complete working examples</li>
+<li>Quality checklist</li>
+</ul>
+<ul>
+<li>[⚡ TypeScript Implementation Guide](./reference/node_mcp_server.md) - Complete TypeScript guide with:</li>
+<li>Project structure</li>
+<li>Zod schema patterns</li>
+<li>Tool registration with <code>server.registerTool</code></li>
+<li>Complete working examples</li>
+<li>Quality checklist</li>
+</ul>
+<ul>
+<li>[🔷 Microsoft MCP Patterns](./reference/microsoft_mcp_patterns.md) - Complete C#/.NET guide with:</li>
+<li>Command hierarchy (BaseCommand → GlobalCommand → SubscriptionCommand)</li>
+<li>Naming conventions (<code>{Resource}{Operation}Command</code>)</li>
+<li>Option handling with <code>.AsRequired()</code> / <code>.AsOptional()</code></li>
+<li>Azure Functions remote MCP deployment</li>
+<li>Live test patterns with Bicep</li>
+</ul>
+<h6>Evaluation Guide (Load During Phase 4)</h6>
+<ul>
+<li>[✅ Evaluation Guide](./reference/evaluation.md) - Complete evaluation creation guide with:</li>
+<li>Question creation guidelines</li>
+<li>Answer verification strategies</li>
+<li>XML format specifications</li>
+<li>Example questions and answers</li>
+<li>Running an evaluation with the provided scripts</li>
+</ul></div></details>
+
+<div class="related-section"><h2>Useful alongside this</h2><p>Related by collection, topic, or format.</p><div class="related-list"><article class="shelf-card"><a href="../../../skills/microsoft-azure/agent-framework-azure-ai-py/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>agent framework azure ai py</h3><p>Build Azure AI Foundry agents using the Microsoft Agent Framework Python SDK (agent-framework-azure-ai)</p><div class="shelf-card-meta">microsoft/skills<span>MIT</span></div></a></article><article class="shelf-card"><a href="../../../skills/microsoft-azure/applicationinsights-web-ts/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>applicationinsights web ts</h3><p>Instrument browser/web apps with the Application Insights JavaScript SDK (@microsoft/applicationinsights-web)</p><div class="shelf-card-meta">microsoft/skills<span>MIT</span></div></a></article><article class="shelf-card"><a href="../../../skills/microsoft-azure/azure-ai-contentsafety-py/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>azure ai contentsafety py</h3><p>Azure AI Content Safety SDK for Python</p><div class="shelf-card-meta">microsoft/skills<span>MIT</span></div></a></article></div></div></div>
+<aside class="resource-facts"><h2>Source notes</h2><dl><div><dt>Author / source</dt><dd><a href="https://github.com/microsoft/skills" rel="noopener">Microsoft Corporation ↗</a></dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Catalog status</dt><dd>stable</dd></div><div><dt>Resource ID</dt><dd><code>microsoft-azure/mcp-builder</code></dd></div><div><dt>Native path</dt><dd><code>skills/microsoft-azure/mcp-builder/SKILL.md</code></dd></div><div><dt>Recorded static scan</dt><dd>0 findings across 10 files in the recorded scan</dd></div></dl><p class="section-note">A static scan does not certify runtime safety or task quality.</p><a class="product-text-link" href="../../../security.json">Read scan evidence ↗</a><a class="product-text-link" href="../../../about/index.html">Understand the checks →</a><a class="product-text-link" href="https://github.com/microsoft/skills" rel="noopener">View upstream ↗</a></aside></div></section></main>
+<footer class="product-footer"><div class="wrap"><div class="footer-library-top"><a class="wordmark" href="../../../index.html"><span class="brand-square" aria-hidden="true"></span>aidentity.</a><p>A useful resource for your next task.</p><a href="../../../setup/index.html">Find a setup →</a></div><div class="footer-product-bottom"><p>© 2026 Aidentity contributors. Resources retain their upstream licenses.</p><div><a href="../../../catalog.json">Catalog JSON</a><a href="../../../collections.json">Collections JSON</a><a href="../../../llms.txt">llms.txt</a><a href="../../../sources/index.html">Source credits</a></div></div></div></footer>
+<script src="../../../assets/app.js?v=mx3bjujj" defer></script><script src="../../../assets/product.js?v=mx3bjujj" defer></script>
+</body></html>

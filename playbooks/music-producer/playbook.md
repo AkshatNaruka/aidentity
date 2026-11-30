@@ -4,12 +4,12 @@ title: "Music producer AI Agent Setup Playbook (Individual & Enterprise)"
 description: "Lyrics, song structure, mastering, album concepts and release assets. Verified skills, rules, subagents, and safety hooks for Claude Code, Cursor, Codex, and Gemini CLI."
 resource: https://akshatnaruka.github.io/aidentity/playbooks/music-producer/
 tags: [music-producer, music, motion, playbook, agent-setup]
-timestamp: 2026-11-27
+timestamp: 2026-11-30
 ---
 
 # Music producer AI Agent Setup Playbook (Individual & Enterprise)
 
-**Definition:** The **Music producer AI Agent Playbook** configures any coding agent (Claude Code, Cursor, Codex, Gemini CLI, OpenCode, or GitHub Copilot) for lyrics, song structure, mastering, album concepts and release assets. It installs 11 SHA-256 security-verified skills in the Individual profile and 15 skills plus 4 runtime guardrails in the Enterprise profile.
+**Definition:** The **Music producer AI Agent Playbook** provides a role-based resource setup for Claude Code, Cursor, Codex, Gemini CLI, OpenCode, or GitHub Copilot for lyrics, song structure, mastering, album concepts and release assets. It proposes 11 skills in the Individual profile and 15 skills in the Enterprise profile. Recorded static scans and file digests are evidence, not runtime protection. Native rules, agent definitions, and hooks differ by client.
 
 ## Quick Commands
 

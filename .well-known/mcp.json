@@ -1,34 +1,94 @@
 {
   "$schema": "https://modelcontextprotocol.io/schema.json",
   "name": "aidentity-mcp",
-  "version": "1.2.0",
+  "version": "1.0.0",
   "description": "Model Context Protocol (MCP) server for Aidentity to search skills, inspect security digests, and generate role blueprints.",
-  "command": "npx",
+  "command": "node",
   "args": [
-    "-y",
-    "aidentity-mcp"
+    "cli/mcp.js"
   ],
+  "availability": "Launch with node from this checkout; new tools require a release containing them.",
   "transport": "stdio",
   "tools": [
     {
+      "name": "search_resources",
+      "description": "Search the unified catalog of skills, instructions, agents, scripts, tools, and task guides. Read-only metadata.",
+      "readOnly": true
+    },
+    {
+      "name": "get_resource",
+      "description": "Inspect an exact resource ID, source, license, and reference status. Does not install or execute it.",
+      "readOnly": true
+    },
+    {
+      "name": "list_powers",
+      "description": "List guided task workflows and acceptance checks composed from catalog resources.",
+      "readOnly": true
+    },
+    {
+      "name": "get_power",
+      "description": "Read a task guide, resource references, workflow, and acceptance checks. Does not run it.",
+      "readOnly": true
+    },
+    {
+      "name": "find_skills_for_task",
+      "description": "Primary entry point. Given a description of what you are about to do, return the skills that apply, ranked, each with the reason it matched and its context cost in tokens. Call this before starting a task you do not have a skill for.",
+      "readOnly": false
+    },
+    {
       "name": "search_skills",
-      "description": "Search 534 verified AI agent skills by query, category, or tag."
+      "description": "Keyword search over the index. Prefer find_skills_for_task for natural-language tasks.",
+      "readOnly": false
+    },
+    {
+      "name": "recommend",
+      "description": "Recommend a curated bundle and specific skills for a task, with the total context cost.",
+      "readOnly": false
     },
     {
       "name": "get_skill",
-      "description": "Retrieve complete metadata, provenance, and SKILL.md instructions for a skill by ID."
+      "description": "Get one skill with metadata, security status, context cost, and its full SKILL.md instructions.",
+      "readOnly": false
     },
     {
-      "name": "verify_security",
-      "description": "Inspect 7-gate static security audit and SHA-256 digests for any skill."
-    },
-    {
-      "name": "get_role_setup",
-      "description": "Retrieve deterministic workspace setup blueprint for any of 21 job roles."
+      "name": "list_bundles",
+      "description": "List curated task-based install sets, with skill counts and total context cost.",
+      "readOnly": false
     },
     {
       "name": "list_roles",
-      "description": "List all 21 available role blueprints with skill counts and profiles."
+      "description": "List all job roles with their skills, rules, subagents, commands and hooks.",
+      "readOnly": false
+    },
+    {
+      "name": "setup_role",
+      "description": "Build a role-based setup plan and prompt (Individual or Enterprise profile) and optionally install skills, rules, subagents, commands and hooks. Dry-run by default.",
+      "readOnly": false
+    },
+    {
+      "name": "verify_skill_security",
+      "description": "Check the security verification report and SHA-256 digest for one skill or the whole registry.",
+      "readOnly": false
+    },
+    {
+      "name": "install_skill",
+      "description": "Install security-verified hosted skills into an agent's skills directory and record them in the project manifest. Dry-run by default; pass dry_run:false to write.",
+      "readOnly": false
+    },
+    {
+      "name": "installed_skills",
+      "description": "List what this project (or the home directory) already has installed, with integrity status and context cost.",
+      "readOnly": false
+    },
+    {
+      "name": "remove_skill",
+      "description": "Remove an installed skill and update the manifest. Dry-run by default.",
+      "readOnly": false
+    },
+    {
+      "name": "doctor",
+      "description": "Health check: detected agents, manifest state, content drift, untracked skill directories.",
+      "readOnly": false
     }
   ],
   "homepage": "https://akshatnaruka.github.io/aidentity/for-agents/#mcp"
