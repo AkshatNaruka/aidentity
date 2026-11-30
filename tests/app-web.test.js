@@ -1,0 +1,30 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { createServer } = require('../app/server');
+
+test('local manager web app serves its UI, retrieval, and reference boundaries', async t => {
+  const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'aidentity-web-test-'));
+  const { server } = createServer({ cwd });
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  t.after(async () => { await new Promise(resolve => server.close(resolve)); fs.rmSync(cwd, { recursive:true, force:true }); });
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const ui = await fetch(base);
+  assert.equal(ui.status, 200);
+  const html = await ui.text();
+  assert.ok(html.includes('data-page="overview"'));
+  assert.ok(!html.includes('__AIDENTITY_TOKEN__'));
+  const state = await (await fetch(base+'/api/state')).json();
+  assert.equal(state.totals.skills, require('../registry/skills.json').total);
+  const search = await (await fetch(base+'/api/search?q=postgres%20migrations')).json();
+  assert.ok(search.results.some(entry => /postgres|supabase/.test(entry.id)));
+  const pointer = require('../registry/skills.json').skills.find(skill => !skill.distributable);
+  const detail = await (await fetch(base+'/api/skill?id='+encodeURIComponent(pointer.id))).json();
+  assert.equal(detail.content, null);
+  assert.equal(detail.distributable, false);
+  const denied = await fetch(base+'/api/install', { method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({ids:['memory/project-memory']}) });
+  assert.equal(denied.status, 403);
+  assert.deepEqual(fs.readdirSync(cwd), []);
+});

@@ -127,16 +127,29 @@ node cli/mcp.js
 
 The MCP server exposes read-only `search_resources`, `get_resource`, `list_powers`, and `get_power` tools alongside existing skill and role tools. The website, CLI, and MCP use the same catalog and task definitions. Inspect each tool’s write/dry-run behavior before invoking installation; new tools require a release containing them or a local checkout.
 
+## Local manager
+
+The local skill manager is available as a desktop app or browser UI:
+
+```bash
+npx aidentity app
+npx aidentity app --web
+```
+
+It reads the package registry, shows installed skills and context estimates, and supports local setup and skill management. The CLI records skill ownership and content hashes in `.aidentity/installed.json`; `installed`, `update`, `remove`, and `doctor` inspect and manage that state. The server binds to `127.0.0.1`. Agent/provider behavior and external tools have their own permissions and data handling.
+
+[App and CLI instructions](https://akshatnaruka.github.io/aidentity/download/) include the existing macOS release. The website's saved selections contain public IDs and are separate from the local installed manifest.
+
 ## Where the product is going
 
 The direction is a portable agent setup manager built on this registry:
 
 1. Reliable discovery with unique IDs and explicit provenance.
 2. Small **powers**: three guided task workflows that reference existing resources and acceptance checks, now implemented.
-3. One local install engine with preview, updates, ownership tracking, and restore.
-4. A web library with search, source details, saved selections, task guides, and setup previews, now implemented. A local companion for project writes remains planned.
+3. Skill install, preview, update, removal and ownership tracking now exist in the CLI and local manager; automatic restore remains planned.
+4. A web library with search, source details, saved selections, task guides, and setup previews, now implemented. The local manager handles supported skill/project writes separately from this public website.
 
-The complete managed update/restore lifecycle and local companion remain planned. Saved web selections are public resource lists, not installed project state. The [research report](docs/research/2026-11-28-agent-ecosystem.md) compares Superpowers, Vercel Skills, ECC, Agency Agents, Spec Kit, OpenSpec, and related standards. The [product and growth roadmap](docs/superpowers/specs/2026-11-28-portable-agent-library-design.md) explains the choices and acceptance criteria.
+Automatic rollback and a unified lifecycle across every resource format remain planned. Saved web selections are public resource lists, not installed project state. The [research report](docs/research/2026-11-28-agent-ecosystem.md) compares Superpowers, Vercel Skills, ECC, Agency Agents, Spec Kit, OpenSpec, and related standards. The [product and growth roadmap](docs/superpowers/specs/2026-11-28-portable-agent-library-design.md) explains the choices and acceptance criteria.
 
 ## Develop and contribute
 

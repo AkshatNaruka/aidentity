@@ -2273,12 +2273,14 @@ Apache License
 - **Entries indexed:** 1
 - **Content hosted here:** yes
 
+> Existing local instructions include modifications. Upstream content and MIT license reviewed at reviewed_commit; the original import revision was not recorded reliably.
+
 <details><summary>LICENSE</summary>
 
 ```
 MIT License
 
-Copyright (c) 2024 Next Level Builder
+Copyright (c) 2023 shadcn
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -2303,19 +2305,21 @@ SOFTWARE.
 
 ---
 
-## Design Spells — [designspells/design-spells](https://github.com/designspells/design-spells)
+## Antigravity User — [sickn33/antigravity-awesome-skills](https://github.com/sickn33/antigravity-awesome-skills)
 
 - **License:** MIT
-- **Copyright:** Copyright (c) 2026 Design Spells
+- **Copyright:** Copyright (c) 2026 Antigravity User
 - **Entries indexed:** 1
 - **Content hosted here:** yes
+
+> Existing local instructions include modifications. Upstream content and MIT license reviewed at reviewed_commit; the original import revision was not recorded reliably.
 
 <details><summary>LICENSE</summary>
 
 ```
 MIT License
 
-Copyright (c) 2024 Next Level Builder
+Copyright (c) 2026 Antigravity User
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -2340,19 +2344,21 @@ SOFTWARE.
 
 ---
 
-## Community contributors — [tailwindlabs/tailwindcss](https://github.com/tailwindlabs/tailwindcss)
+## Antigravity User — [sickn33/antigravity-awesome-skills](https://github.com/sickn33/antigravity-awesome-skills)
 
 - **License:** MIT
-- **Copyright:** Copyright (c) Tailwind Labs
+- **Copyright:** Copyright (c) 2026 Antigravity User
 - **Entries indexed:** 1
 - **Content hosted here:** yes
+
+> Existing local instructions include modifications. Upstream content and MIT license reviewed at reviewed_commit; the original import revision was not recorded reliably.
 
 <details><summary>LICENSE</summary>
 
 ```
 MIT License
 
-Copyright (c) 2024 Next Level Builder
+Copyright (c) 2026 Antigravity User
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

@@ -143,7 +143,7 @@ async function main() {
     await navigate('/setup/index.html');check('Mobile setup controls fit',await evaluate("Array.from(document.querySelectorAll('.setup-fields select')).every(e=>{const r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth})"));
     for(const width of [1440,390]){
       await viewport(width,900);
-      for(const route of ['sources','playbooks','skills','bundles','support','powers','guides','about','for-agents','setup','collections']){
+      for(const route of ['sources','playbooks','skills','bundles','support','powers','guides','about','for-agents','setup','collections','download']){
         await navigate(`/${route}/index.html`);
         check(`${route} fits the shared layout at ${width}px`,await evaluate('document.documentElement.scrollWidth<=innerWidth && document.querySelector("main h1")!==null'));
       }

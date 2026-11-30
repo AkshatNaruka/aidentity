@@ -56,9 +56,13 @@ Files: extend `scripts/test-product-browser.js`; update `site/README.md`; create
 - [x] Run `bash scripts/check-all.sh` and `node site/build.js`.
 - [x] Run `npm run test:browser` with added facet, collection, canonical detail, native-copy and client-preview checks.
 - [x] Inspect responsive screenshots. Fix observed layout or interaction failures and rerun affected checks.
-- [ ] Run the frontend skill copy lint, consistency, layout, performance and finish gate. Document application-specific diagnostic waivers precisely, never hide checks.
+- [x] Run the frontend skill copy lint, consistency, layout, performance and finish gate. Document application-specific diagnostic waivers precisely, never hide checks.
 - [x] Review the diff and save actual pass/failure counts and remaining scope. Provide the research and local result paths.
 
 ## Longer-term roadmap
 
 This implementation completes website discovery and richer resource use. Subsequent work should be measured against real user tasks: first useful resource, preview completion and successful task outcomes. A separately scoped follow-up can add evidence-backed client runtime matrices and recorded source freshness. Managed updates, account sync, model benchmarks and a hosted agent runtime require their own product and engineering work; this design does not advertise them.
+
+## Follow-up authorization
+
+On 2026-11-30 the user requested completion, push, and updating the web app. This supersedes the original no-commit/no-deployment scope for this delivery. The optional finish gate timed out; the full diagnostic findings and functional evidence remain recorded separately.

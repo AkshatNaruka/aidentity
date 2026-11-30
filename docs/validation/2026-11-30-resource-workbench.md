@@ -1,6 +1,8 @@
+GATE: ERROR (the final design checks ran past 9.5 minutes). Functional and repository checks passed; this is not a passing design certification.
+
 # Resource workbench validation
 
-Date: 2026-11-30. Scope: local repository and built website. No commit, deployment, publication, installation of third-party content, or live agent task was performed.
+Date: 2026-11-30. Initial scope: local repository and built website. The user subsequently authorized commit, push, and web deployment; release preparation is recorded below. No new upstream skill instructions were imported and no live model task was performed.
 
 ## Delivered
 
@@ -12,7 +14,7 @@ Date: 2026-11-30. Scope: local repository and built website. No commit, deployme
 - Shared saved selection format across list/detail, saved client choice, clipboard failure wording and keyboard/mobile navigation.
 - Existing setup, powers, source, role, guide, support and machine endpoints retained.
 
-The catalog remains 640 entries across 12 resource types. The site builds 1,228 HTML pages. The homepage's 44-source count includes every catalog resource source; the skill-only registry contains 31 sources. These counts describe inventory, not quality or adoption.
+The catalog remains 640 entries across 12 resource types. The site builds 1,229 HTML pages. The homepage's 44-source count includes every catalog resource source; the skill-only registry contains 31 sources. These counts describe inventory, not quality or adoption.
 
 ## Functional evidence
 
@@ -42,6 +44,16 @@ The local homepage performance check passed at desktop and mobile: zero failures
 
 ## Boundaries
 
-The public-site deployment and real user trials were not exercised. No claim that this is objectively the best resource site, or that the redesign improves agent task outcomes, has been made. Existing source/license attribution questions documented in the prior validation and current About page remain unresolved; the automated legal gate is narrower than a full provenance audit.
+The public-site deployment and real user trials were not exercised. No claim that this is objectively the best resource site, or that the redesign improves agent task outcomes, has been made. The three attribution discrepancies from the prior audit were corrected during release preparation. The automated legal gate remains narrower than a complete provenance audit.
 
 Research and design: [13-site comparison](../research/2026-11-30-useful-resource-sites.md), [specification](../superpowers/specs/2026-11-30-resource-workbench-design.md), [implementation plan](../superpowers/plans/2026-11-30-resource-workbench.md).
+
+## Release preparation after push authorization
+
+Merged upstream commits through `f6da08e5`, preserving the local skill-manager app, ranked retrieval, tracked install/update/remove lifecycle, version 1.0.0 and npm workflow changes. The canonical MCP contract now exposes both unified resources/powers and the newer skill lifecycle tools. The local manager API test verifies UI serving, retrieval, reference-only content, and rejection of unauthenticated mutations in a temporary workspace.
+
+The actual upstream sources and MIT notices for `community-design`, `designspells`, and `shadcn` were reviewed and corrected. Unreliable import revisions were removed; reviewed upstream revisions are explicitly separate from the unknown original import revisions. See [provenance evidence](2026-11-30-provenance-review.json). No source instruction content was replaced.
+
+The source page now labels unavailable source-check dates as `Not recorded`, rather than using the build date. The download page preserves verified v1.0.0 asset links, distinguishes that release from website updates, and documents browser-manager launch. An additional local manager navigation link is present.
+
+Release checks: 40 resource/web/MCP tests and 25 retrieval/install lifecycle tests, plus 105 browser checks. Local macOS/Electron launch and a fresh native binary build were not tested or published. The existing native v1.0.0 release remains separate.

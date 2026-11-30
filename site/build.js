@@ -163,7 +163,7 @@ function statusTag(status) {
 
 function verifiedOn(key) {
   const entry = verified.sources && verified.sources[key];
-  return entry && entry.checked_at ? entry.checked_at.slice(0, 10) : GENERATED;
+  return entry && entry.checked_at && entry.url === sources[key]?.url ? entry.checked_at.slice(0, 10) : 'Not recorded';
 }
 
 const skills = registry.skills.slice().sort((a, b) => a.id.localeCompare(b.id));
@@ -792,7 +792,7 @@ function buildSources() {
           <h2 style="font-family:var(--serif);font-size:1.85rem;font-weight:400;margin:4px 0">All ${sourceList.length} Indexed Repositories</h2>
         </div>
         <div class="mono" style="font-size:12px;color:var(--ink-soft)">
-          Live verification status updated on every CI commit
+          Recorded source checks; missing dates are marked as not recorded
         </div>
       </div>
 
@@ -824,7 +824,7 @@ function buildSources() {
     <div class="callout" style="margin-top:36px">
       <strong>Why "index only" exists.</strong> Some upstream repositories do not grant redistribution rights.
       Copying that content into a public repo would violate their license, so those entries carry metadata and a
-      direct upstream link instead. You still find them; you just install them from the source. The check is
+      direct upstream link instead. Read them at the source and review its terms before use. The check is
       automated in <span class="mono">scripts/check-licenses.js</span> and runs on every pull request.
     </div>
   </div>
@@ -1897,6 +1897,14 @@ function buildSupport() {
   }));
 }
 
+function buildDownload() {
+  const release = "https://github.com/AkshatNaruka/aidentity/releases/download/v1.0.0";
+  const body = `<section class="utility-hero"><div class="wrap"><p class="product-eyebrow">Local skill management</p><h1>Aidentity in your workspace.</h1><p class="product-lead">Browse the skill registry, inspect installed resources, and manage your agent setup from a local browser or desktop window.</p><div class="product-actions"><a class="btn btn-primary" href="${release}/Aidentity-mac.dmg">Download Mac app</a><a class="btn btn-secondary" href="${REPO}/releases/tag/v1.0.0">Read release notes ↗</a></div><p class="section-note">These downloads are the published v1.0.0 release. Website updates and local app releases are separate.</p></div></section>
+<section class="utility-section"><div class="wrap setup-product-grid"><div><h2>Use the browser manager</h2><p>Run from your project folder. The local server listens on 127.0.0.1 and opens the manager in your browser.</p><div class="product-command"><pre><code>npx aidentity app --web</code></pre><button class="copy-control" type="button" data-copy="npx aidentity app --web">Copy launch command</button></div><h2>Inspect a setup first</h2><div class="product-command"><pre><code>npx aidentity setup software-engineer --agent claude --dry-run</code></pre><button class="copy-control" type="button" data-copy="npx aidentity setup software-engineer --agent claude --dry-run">Copy preview command</button></div><p class="section-note">Review proposed files and client requirements before applying a setup.</p><a class="product-text-link" href="../setup/index.html">Choose your agent and role →</a></div><aside class="setup-support"><h2>What the manager provides</h2><dl><div><dt>Find skills</dt><dd>Search by task, category, or source, with reasons for each match.</dd></div><div><dt>Inspect installed state</dt><dd>Read the local manifest, recorded content hashes, and context estimates.</dd></div><div><dt>Manage a selection</dt><dd>Install, update, and remove supported skills. Review actions and file ownership first.</dd></div><div><dt>Understand the boundaries</dt><dd>Static scans and file hashes do not certify runtime safety or agent outcomes. Your agent and external tools follow their own configuration.</dd></div></dl><a class="product-text-link" href="${release}/Aidentity-mac.zip">Download Mac archive ↗</a><a class="product-text-link" href="../for-agents/index.html">Use CLI and MCP →</a></aside></div></section>`;
+  write("download/index.html", layout({title:"Local app and CLI",description:"Use the Aidentity skill manager in a local browser or download the published Mac app. Inspect installed resources and preview your agent setup.",depth:1,body,page:"download",canonical:SITE+"/download/"}));
+}
+
+
 function buildMachineReadable() {
   write("registry.json", JSON.stringify(registry, null, 2) + "\n");
 
@@ -2540,6 +2548,7 @@ buildGuides();
 buildEnterprise();
 buildBundlesPage();
 buildSupport();
+buildDownload();
 buildMachineReadable();
 buildAgentSurface();
 

@@ -54,3 +54,14 @@ test("MCP rejects unknown resources and never gives index-only content a hosted 
   assert.equal(reference.isError, false);
   assert.equal(JSON.parse(reference.content[0].text).path, null);
 });
+
+test('merged MCP exposes resource discovery and install lifecycle from the same public contract', () => {
+  const input = JSON.stringify({jsonrpc:'2.0', id:1, method:'tools/list'})+'\n';
+  const result = spawnSync(process.execPath, ['cli/mcp.js'], {cwd:ROOT,encoding:'utf8',input});
+  assert.equal(result.status, 0, result.stderr);
+  const tools = JSON.parse(result.stdout.trim()).result.tools;
+  const names = tools.map(tool => tool.name);
+  assert.equal(new Set(names).size, names.length);
+  assert.deepEqual(tools, require('../cli/lib/mcp-tools')());
+  for(const name of ['search_resources','list_powers','find_skills_for_task','installed_skills','remove_skill','doctor']) assert.ok(names.includes(name));
+});

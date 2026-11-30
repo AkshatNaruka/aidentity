@@ -1,6 +1,6 @@
 {
   "name": "aidentity",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Find skills, agents, instructions, scripts, and tools in one agent resource library.",
   "keywords": [
     "ai",
@@ -45,14 +45,13 @@
     "ROLES.md",
     "LICENSE",
     "LICENSE-DATA",
-    "THIRD_PARTY_NOTICES.md"
+    "THIRD_PARTY_NOTICES.md",
+    "app"
   ],
   "engines": {
     "node": ">=18"
   },
   "scripts": {
-    "test": "node --test tests/*.test.js",
-    "test:browser": "node scripts/test-product-browser.js",
     "build": "node site/build.js",
     "registry": "node scripts/build-registry.js",
     "security": "node scripts/scan-skills-security.js",
@@ -61,11 +60,16 @@
     "notices": "node scripts/generate-notices.js",
     "verify": "node scripts/verify-sources.js",
     "serve": "node site/serve.js",
+    "app": "electron app/main.js",
+    "app:web": "node app/server.js",
+    "app:build:mac": "bash scripts/build-mac-app.sh",
     "mcp": "node cli/mcp.js",
     "recommend": "node cli/index.js recommend",
     "setup": "node cli/index.js setup",
     "audit": "node cli/index.js audit",
-    "prepublishOnly": "npm test && node scripts/build-registry.js --check && node scripts/scan-skills-security.js --check && node scripts/check-licenses.js && node scripts/validate.js"
+    "test": "node --test tests/*.test.js && node scripts/test.js",
+    "prepublishOnly": "npm test && node scripts/build-registry.js --check && node scripts/scan-skills-security.js --check && node scripts/check-licenses.js && node scripts/validate.js",
+    "test:browser": "node scripts/test-product-browser.js"
   },
   "funding": [
     {
@@ -76,5 +80,11 @@
       "type": "individual",
       "url": "https://paypal.me/AkshatNaruka007"
     }
-  ]
+  ],
+  "devDependencies": {
+    "electron": "^33.4.11"
+  },
+  "allowScripts": {
+    "electron@33.4.11": true
+  }
 }

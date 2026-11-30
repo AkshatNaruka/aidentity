@@ -106,3 +106,9 @@ test('library facets have canonical metadata without pretending to know runtime 
   assert.match(page, /data-availability="reference"/);
   assert.match(read('index.html'), /action="library\/index.html"/);
 });
+
+test('source freshness never substitutes the build date for missing source evidence', () => {
+  const sources = read('sources/index.html');
+  assert.match(sources, /Not recorded/);
+  assert.ok(!sources.includes('Live verification status updated on every CI commit'));
+});
