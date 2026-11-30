@@ -81,7 +81,7 @@ async function main() {
     check('Slash focuses homepage search',await evaluate("document.activeElement.id==='home-query'"));
     await evaluate("document.getElementById('home-query').value='project memory';document.querySelector('.discovery-search').requestSubmit()");
     let searchReady=false;
-    for(let i=0;i<100;i++){searchReady=await evaluate("location.pathname==='/library/index.html'&&document.documentElement.classList.contains('product-js')&&document.readyState==='complete'");if(searchReady)break;await wait(50);}
+    for(let i=0;i<100;i++){searchReady=await evaluate("location.pathname==='/library/index.html'&&document.readyState==='complete'&&Boolean(document.documentElement&&document.documentElement.classList.contains('product-js'))");if(searchReady)break;await wait(50);}
     check('Homepage search submits into a filtered resource library',searchReady&&await evaluate("new URL(location.href).searchParams.get('q')==='project memory'&&document.querySelector('[data-resource-id=\"memory/project-memory\"]').hidden===false"));
     await navigate('/index.html');
     for(let i=0;i<24;i++){

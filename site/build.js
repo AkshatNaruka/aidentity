@@ -12,8 +12,11 @@
  *   SITE_URL=https://example.com node site/build.js
  */
 
+const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
+const { createSchemaBuilder } = require("./lib/schema");
+const createHubs = require("./lib/hubs");
 
 const ROOT = path.join(__dirname, "..");
 const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, "registry/catalog.json"), "utf8"));
@@ -27,8 +30,18 @@ const SITE = (() => {
 const BASE = new URL(SITE).pathname.replace(/\/$/, "");
 const REPO = "https://github.com/AkshatNaruka/aidentity";
 const GENERATED = new Date().toISOString().slice(0, 10);
-const BUILD_HASH = Date.now().toString(36);
-const INDEXNOW_KEY = "c53fff0269a753a2d4152843dfb58136";
+const BUILD_HASH = (() => {
+  const hash = crypto.createHash("sha256");
+  for (const asset of ["style.css", "product.css", "workbench.css", "app.js", "product.js"]) {
+    const file = path.join(__dirname, "assets", asset);
+    if (fs.existsSync(file)) hash.update(fs.readFileSync(file));
+  }
+  return hash.digest("hex").slice(0, 10);
+})();
+const INDEXNOW_KEY = process.env.INDEXNOW_KEY || "c53fff0269a753a2d4152843dfb58136";
+const GOOGLE_SITE_VERIFICATION = (process.env.GOOGLE_SITE_VERIFICATION || "").trim();
+const BING_SITE_VERIFICATION = (process.env.BING_SITE_VERIFICATION || "").trim();
+const YANDEX_VERIFICATION = (process.env.YANDEX_VERIFICATION || "").trim();
 
 const registry = JSON.parse(fs.readFileSync(path.join(ROOT, "registry", "skills.json"), "utf8"));
 const security = fs.existsSync(path.join(ROOT, "registry", "security.json"))
@@ -210,13 +223,53 @@ if (startHere.length < 6) {
 // layout
 // ---------------------------------------------------------------------------
 
-function layout({ title, description, depth, body, page, canonical, jsonld, ogType = "website", keywords = "", markdownAlt = null }) {
+function truncateMeta(text, max = 158) {
+  let cleaned = String(text || "").replace(/\s*[—–]\s*/g, ", ").replace(/\s+/g, " ").trim();
+  if (esc(cleaned).length <= max) return cleaned;
+  let limit = max - 1;
+  while (limit > 40) {
+    const slice = cleaned.slice(0, limit);
+    const lastSpace = slice.lastIndexOf(" ");
+    const candidate = (lastSpace > 60 ? slice.slice(0, lastSpace) : slice).replace(/[.,;:!?-]+$/, "") + "…";
+    if (esc(candidate).length <= max) return candidate;
+    limit -= 4;
+  }
+  return cleaned.slice(0, max - 1) + "…";
+}
+
+function layout({
+  title,
+  description,
+  depth,
+  body,
+  page,
+  canonical,
+  jsonld,
+  ogType = "website",
+  keywords = "",
+  markdownAlt = null,
+  robots = "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
+}) {
   const p = up(depth);
   const shell = require("./lib/shell")({ p, page, catalog, esc, repo: REPO });
   const fullTitle = title ? `${title} | Aidentity` : "Aidentity | A resource library for your AI agents";
-  const summary = String(description || "Find skills, instructions, agents, scripts, and tools in one library. Inspect their source and follow a task guide with your AI agent.").replace(/\s*[—–]\s*/g, ", ").replace(/\s+/g, " ").trim();
+  const summary = truncateMeta(
+    description || "Find skills, instructions, agents, scripts, and tools in one library. Inspect their source and follow a task guide with your AI agent.",
+    158
+  );
   const location = canonical || SITE + "/";
-  const structured = jsonld || JSON.stringify({"@context":"https://schema.org","@type":"WebSite",name:"Aidentity",url:SITE+"/",description:summary,potentialAction:{"@type":"SearchAction",target:`${SITE}/library/?q={search_term_string}`,"query-input":"required name=search_term_string"}});
+  const structured =
+    jsonld ||
+    schema.webPage({
+      title: fullTitle,
+      description: summary,
+      url: location,
+    });
+  const verificationMeta = [
+    GOOGLE_SITE_VERIFICATION ? `<meta name="google-site-verification" content="${esc(GOOGLE_SITE_VERIFICATION)}">` : "",
+    BING_SITE_VERIFICATION ? `<meta name="msvalidate.01" content="${esc(BING_SITE_VERIFICATION)}">` : "",
+    YANDEX_VERIFICATION ? `<meta name="yandex-verification" content="${esc(YANDEX_VERIFICATION)}">` : "",
+  ].filter(Boolean).join("\n");
   return `<!doctype html>
 <html lang="en" data-type="software" data-radius="sharp" data-buttons="solid" data-motion="on">
 <head>
@@ -224,26 +277,29 @@ function layout({ title, description, depth, body, page, canonical, jsonld, ogTy
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="page-type" content="software"><meta name="site-kind" content="software">
 <title>${esc(fullTitle)}</title>
-<meta name="description" content="${esc(summary.slice(0, 160))}">
-<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="description" content="${esc(summary)}">
+<meta name="robots" content="${esc(robots)}">${verificationMeta ? `\n${verificationMeta}` : ""}
 <link rel="canonical" href="${esc(location)}">
-<meta property="og:site_name" content="Aidentity"><meta property="og:type" content="${ogType}">
+<meta property="og:site_name" content="Aidentity"><meta property="og:type" content="${esc(ogType)}">
 <meta property="og:title" content="${esc(fullTitle)}"><meta property="og:description" content="${esc(summary)}">
 <meta property="og:url" content="${esc(location)}"><meta property="og:image" content="${SITE}/assets/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Aidentity: a resource library for your AI agents">
+<meta property="og:image:alt" content="${esc(fullTitle)}">${ogType === "article" ? `\n<meta property="article:modified_time" content="${GENERATED}">` : ""}
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(fullTitle)}">
 <meta name="twitter:description" content="${esc(summary)}"><meta name="twitter:image" content="${SITE}/assets/og.png">
 <meta name="theme-color" content="#f7f4ed">
 <link rel="icon" href="${p}assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${p}assets/apple-touch-icon.png"><link rel="manifest" href="${p}manifest.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="Aidentity updates" href="${p}feed.xml">
+<link rel="alternate" type="application/feed+json" title="Aidentity JSON Feed" href="${p}feed.json">
 <link rel="ai-catalog" href="${p}.well-known/ai-catalog.json"><link rel="service-desc" href="${p}openapi.json" type="application/json">
-<link rel="alternate" type="text/plain" href="${p}llms.txt">${markdownAlt ? `<link rel="alternate" type="text/markdown" href="${esc(markdownAlt)}">` : ""}
+<link rel="alternate" type="text/plain" title="LLMs index" href="${p}llms.txt">
+<link rel="alternate" type="text/plain" title="LLMs full index" href="${p}llms-full.txt">
+<link rel="alternate" type="text/markdown" title="Cost and licensing" href="${p}pricing.md">${markdownAlt ? `<link rel="alternate" type="text/markdown" href="${esc(markdownAlt)}">` : ""}
 <link rel="preload" href="${p}assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("m-enter")</script>
 <link rel="stylesheet" href="${p}assets/style.css?v=${BUILD_HASH}"><link rel="stylesheet" href="${p}assets/product.css?v=${BUILD_HASH}"><link rel="stylesheet" href="${p}assets/workbench.css?v=${BUILD_HASH}">
-<script type="application/ld+json">${structured.replace(/</g,"\\u003c")}</script>
+<script type="application/ld+json">${structured.replace(/</g, "\\u003c")}</script>
 </head>
 <body class="product-site" data-page="${esc(page || "document")}">
 ${shell.header}
@@ -556,19 +612,24 @@ function buildBrowse() {
   write(
     "skills/index.html",
     layout({
-      title: "All skills",
-      description: `Browse ${registry.total} indexed AI agent skills with author, license and verification data.`,
+      title: `All ${registry.total} AI Agent Skills`,
+      description: `Browse ${registry.total} indexed AI agent skills (${registry.distributable} installable) with author, SPDX license, and static scan metadata.`,
       depth: 1,
       body,
       page: "browse",
       canonical: SITE + "/skills/",
+      jsonld: schema.collectionPage({
+        name: `All ${registry.total} AI Agent Skills`,
+        description: `Indexed AI agent skills with author, license, and static scan records.`,
+        url: `${SITE}/skills/`,
+        breadcrumbs: [
+          { name: "Home", url: `${SITE}/` },
+          { name: "Skills", url: `${SITE}/skills/` },
+        ],
+        items: skills.slice(0, 30).map((s) => ({ name: s.name, url: `${SITE}/skills/${s.id}/` })),
+      }),
     })
   );
-
-  // detail pages
-  for (const skill of skills) {
-    write(`skills/${skill.id}/index.html`, skillPage(skill));
-  }
 }
 
 function skillPage(skill) {
@@ -804,16 +865,20 @@ function buildSources() {
         <tbody>
           ${sourceList
             .map(
-              (source) => `<tr>
+              (source) => {
+                const catalogCount = catalog.entries.filter((e) => e.source?.key === source.key).length;
+                const hasHub = catalogCount >= 5;
+                return `<tr>
             <td data-label="Repository">
-              <a href="${source.url}" target="_blank" rel="noopener" style="font-weight:500">${esc(source.repo)}</a>
+              ${hasHub ? `<a href="${esc(source.key)}/index.html" style="font-weight:500">${esc(source.repo)}</a> <a href="${source.url}" target="_blank" rel="noopener" class="mono" style="font-size:11px;margin-left:6px">GitHub ↗</a>` : `<a href="${source.url}" target="_blank" rel="noopener" style="font-weight:500">${esc(source.repo)}</a>`}
               <div class="mono" style="font-size:11px;color:var(--muted)">${esc(source.author)}</div>
             </td>
             <td data-label="License" class="mono">${esc(licenseLabel(source.license))}</td>
             <td data-label="Skills" class="mono"><strong style="color:var(--ink)">${source.count}</strong></td>
             <td data-label="Hosted" class="mono">${source.publish === false ? '<span style="color:var(--muted)">index only</span>' : '<span style="color:var(--ok)">✓ mirrored</span>'}</td>
             <td data-label="Checked" class="mono" style="color:var(--ink-soft)">${esc(source.verified)}</td>
-          </tr>`
+          </tr>`;
+              }
             )
             .join("\n")}
         </tbody>
@@ -835,11 +900,21 @@ function buildSources() {
     "sources/index.html",
     layout({
       title: "Sources: Upstream Repositories & License Attribution",
-      description: "Every upstream repository indexed by Aidentity, with license, attribution, and live verification status.",
+      description: `Every upstream repository indexed by Aidentity (${sourceList.length} sources) with SPDX license, attribution, and recorded check dates.`,
       depth: 1,
       body,
       page: "sources",
       canonical: SITE + "/sources/",
+      jsonld: schema.collectionPage({
+        name: "Aidentity Upstream Sources & License Attribution",
+        description: `All ${sourceList.length} upstream repositories indexed by Aidentity with license and check dates.`,
+        url: `${SITE}/sources/`,
+        breadcrumbs: [
+          { name: "Home", url: `${SITE}/` },
+          { name: "Sources", url: `${SITE}/sources/` },
+        ],
+        items: sourceList.slice(0, 30).map((s) => ({ name: s.repo, url: s.url })),
+      }),
     })
   );
 }
@@ -1081,39 +1156,33 @@ function renderSetupWizardSection({ roles, securityPath = "../security.json", he
 }
 
 function buildForRoles() {
-  const body = `
-<section style="padding:70px 0;text-align:center">
-  <div class="wrap" style="max-width:680px">
-    <p class="kicker">Navigation Update</p>
-    <h1 style="font-size:clamp(1.8rem,4vw,2.5rem)">Roles has merged into Playbooks</h1>
-    <p style="color:var(--ink-soft);margin-top:14px;font-size:1.05rem">
-      All 21 role setups, verified skill lists, and Individual &amp; Enterprise blueprints are now unified under the <strong>Playbooks</strong> directory.
-    </p>
-    <div style="margin-top:28px">
-      <a class="btn" href="../playbooks/index.html">Open Role Playbooks →</a>
-    </div>
-  </div>
-</section>
-<script>
-  (function () {
-    var hash = window.location.hash || "";
-    if (hash) {
-      var slug = hash.replace(/^#/, "");
-      window.location.replace("../playbooks/" + slug + "/index.html");
-    } else {
-      window.location.replace("../playbooks/index.html");
-    }
-  })();
-</script>
-`;
-  write("roles/index.html", layout({
-    title: "Roles & Playbooks",
-    description: "Role setups have merged into the unified Playbooks directory.",
-    depth: 1,
-    body,
-    page: "playbooks",
-    canonical: SITE + "/playbooks/",
-  }));
+  write(
+    "roles/index.html",
+    `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex,follow">
+  <meta http-equiv="refresh" content="0; url=../playbooks/index.html">
+  <link rel="canonical" href="${SITE}/playbooks/">
+  <title>Roles Redirect | Aidentity</title>
+</head>
+<body>
+  <p>Role setups have merged into <a href="../playbooks/index.html">Role Playbooks &amp; Curricula</a>. Redirecting...</p>
+  <script>
+    (function () {
+      var hash = window.location.hash || "";
+      if (hash) {
+        var slug = hash.replace(/^#/, "");
+        window.location.replace("../playbooks/" + slug + "/index.html");
+      } else {
+        window.location.replace("../playbooks/index.html");
+      }
+    })();
+  </script>
+</body>
+</html>`
+  );
 }
 
 // ---------------------------------------------------------------------------
@@ -1541,83 +1610,25 @@ function buildPlaybooks() {
 </div>
 `;
 
-    const playbookJsonLd = jsonld({
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "BreadcrumbList",
-          itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
-            { "@type": "ListItem", position: 2, name: "Playbooks", item: `${SITE}/playbooks/` },
-            { "@type": "ListItem", position: 3, name: `${role.name} Playbook`, item: pageUrl },
-          ],
-        },
-        {
-          "@type": "TechArticle",
-          headline: `${role.name} AI Agent Setup Playbook (Individual & Enterprise)`,
-          description: `${role.description} Step-by-step AI agent setup playbook with ${entPlan.skills.length} SHA-256 verified skills, rules, subagents, and safety hooks.`,
-          url: pageUrl,
-          datePublished: GENERATED,
-          dateModified: GENERATED,
-          author: { "@type": "Person", name: "Akshat Naruka" },
-          publisher: { "@id": `${SITE}/#organization` },
-          isPartOf: { "@id": `${SITE}/#website` },
-          keywords: [
-            `${role.name} AI agent setup`,
-            `${role.name} Claude Code skills`,
-            `${role.name} Cursor rules`,
-            `${role.name} AI playbook`,
-            ...role.categories,
-            ...(role.aliases || []),
-          ].join(", "),
-        },
-        {
-          "@type": "HowTo",
-          name: `How to set up an AI coding agent for a ${role.name}`,
-          description: `Configure Claude Code, Cursor, Codex, or Gemini CLI for a ${role.name} with verified skills, rules, and safety hooks.`,
-          step: [
-            {
-              "@type": "HowToStep",
-              position: 1,
-              name: "Choose Individual or Enterprise profile",
-              text: `Select the Individual profile (${indPlan.skills.length} skills) for solo work or Enterprise profile (${entPlan.skills.length} skills + 4 hooks) for team governance.`,
-            },
-            {
-              "@type": "HowToStep",
-              position: 2,
-              name: "Run the Aidentity CLI setup command",
-              text: `Run npx aidentity setup ${role.slug} --profile individual (or enterprise) in your project root.`,
-            },
-            {
-              "@type": "HowToStep",
-              position: 3,
-              name: "Verify SHA-256 security status",
-              text: "Run npx aidentity audit to confirm all installed skills match registry/security.json with 0 critical findings.",
-            },
-          ],
-        },
-        {
-          "@type": "FAQPage",
-          mainEntity: [
-            {
-              "@type": "Question",
-              name: `How do I set up Claude Code or Cursor for a ${role.name.toLowerCase()}?`,
-              acceptedAnswer: {
-                "@type": "Answer",
-                text: `Run npx aidentity setup ${role.slug} --profile individual --agent claude (or --agent cursor) to install ${indPlan.skills.length} SHA-256 verified skills, coding rules, subagents, and safety hooks.`,
-              },
-            },
-            {
-              "@type": "Question",
-              name: `What is the difference between Individual and Enterprise ${role.name.toLowerCase()} agent setup?`,
-              acceptedAnswer: {
-                "@type": "Answer",
-                text: `Individual installs ${indPlan.skills.length} core role skills and 2 safety hooks. Enterprise installs ${entPlan.skills.length} skills (adding supply-chain and agentic-actions security audits) plus 4 runtime hooks.`,
-              },
-            },
-          ],
-        },
+    const playbookJsonLd = schema.techArticle({
+      headline: `${role.name} AI Agent Setup Playbook (Individual & Enterprise)`,
+      description: `${role.description} Role-based AI agent setup playbook with ${indPlan.skills.length} Individual and ${entPlan.skills.length} Enterprise skills, rules, subagents, and hooks.`,
+      url: pageUrl,
+      breadcrumbs: [
+        { name: "Home", url: `${SITE}/` },
+        { name: "Playbooks", url: `${SITE}/playbooks/` },
+        { name: `${role.name} Playbook`, url: pageUrl },
       ],
+      authorName: "Akshat Naruka",
+      keywords: [
+        `${role.name} AI agent setup`,
+        `${role.name} Claude Code skills`,
+        `${role.name} Cursor rules`,
+        `${role.name} AI playbook`,
+        ...role.categories,
+        ...(role.aliases || []),
+      ],
+      about: `${role.name} AI coding agent setup`,
     });
 
     write(`playbooks/${role.slug}/index.html`, layout({
@@ -1777,6 +1788,7 @@ function buildCourses() {
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="robots" content="noindex,follow">
   <meta http-equiv="refresh" content="0; url=../playbooks/index.html">
   <link rel="canonical" href="${SITE}/playbooks/">
   <title>Courses Redirect | Aidentity</title>
@@ -1795,6 +1807,7 @@ function buildCourses() {
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="robots" content="noindex,follow">
   <meta http-equiv="refresh" content="0; url=../../playbooks/${course.roleSlug}/index.html#curriculum">
   <link rel="canonical" href="${SITE}/playbooks/${course.roleSlug}/">
   <title>${esc(course.name)} Redirect | Aidentity</title>
@@ -1851,7 +1864,27 @@ function buildBundlesPage() {
     <h2 style="margin-top:32px">Available bundles</h2>
     ${cards}
   </div></section>`;
-  write("bundles/index.html", layout({ title: "Bundles", description: "Task-based install sets of AI agent skills.", depth: 1, body, page: "bundles", canonical: SITE + "/bundles/" }));
+  write(
+    "bundles/index.html",
+    layout({
+      title: "Task Skill Bundles",
+      description: `Curated task-based skill bundles (${bundlesData.length} working sets) for AI coding agents.`,
+      depth: 1,
+      body,
+      page: "bundles",
+      canonical: SITE + "/bundles/",
+      jsonld: schema.collectionPage({
+        name: "Aidentity Task Skill Bundles",
+        description: "Curated task-based install sets of AI agent skills.",
+        url: `${SITE}/bundles/`,
+        breadcrumbs: [
+          { name: "Home", url: `${SITE}/` },
+          { name: "Bundles", url: `${SITE}/bundles/` },
+        ],
+        items: bundlesData.map((b) => ({ name: b.name, url: `${SITE}/bundles/#${b.slug}` })),
+      }),
+    })
+  );
 }
 
 
@@ -1888,12 +1921,21 @@ function buildSupport() {
 </section>
 `;
   write("support/index.html", layout({
-    title: "Support",
+    title: "Support Aidentity",
     description: "Support Aidentity via Buy Me a Coffee or PayPal. The index stays free and CC0.",
     depth: 1,
     body,
     page: "support",
     canonical: SITE + "/support/",
+    jsonld: schema.webPage({
+      title: "Support Aidentity",
+      description: "Support the open Aidentity resource library via Buy Me a Coffee, PayPal, or open-source contributions.",
+      url: `${SITE}/support/`,
+      breadcrumbs: [
+        { name: "Home", url: `${SITE}/` },
+        { name: "Support", url: `${SITE}/support/` },
+      ],
+    }),
   }));
 }
 
@@ -1901,7 +1943,22 @@ function buildDownload() {
   const release = "https://github.com/AkshatNaruka/aidentity/releases/download/v1.0.0";
   const body = `<section class="utility-hero"><div class="wrap"><p class="product-eyebrow">Local skill management</p><h1>Aidentity in your workspace.</h1><p class="product-lead">Browse the skill registry, inspect installed resources, and manage your agent setup from a local browser or desktop window.</p><div class="product-actions"><a class="btn btn-primary" href="${release}/Aidentity-mac.dmg">Download Mac app</a><a class="btn btn-secondary" href="${REPO}/releases/tag/v1.0.0">Read release notes ↗</a></div><p class="section-note">These downloads are the published v1.0.0 release. Website updates and local app releases are separate.</p></div></section>
 <section class="utility-section"><div class="wrap setup-product-grid"><div><h2>Use the browser manager</h2><p>Run from your project folder. The local server listens on 127.0.0.1 and opens the manager in your browser.</p><div class="product-command"><pre><code>npx aidentity app --web</code></pre><button class="copy-control" type="button" data-copy="npx aidentity app --web">Copy launch command</button></div><h2>Inspect a setup first</h2><div class="product-command"><pre><code>npx aidentity setup software-engineer --agent claude --dry-run</code></pre><button class="copy-control" type="button" data-copy="npx aidentity setup software-engineer --agent claude --dry-run">Copy preview command</button></div><p class="section-note">Review proposed files and client requirements before applying a setup.</p><a class="product-text-link" href="../setup/index.html">Choose your agent and role →</a></div><aside class="setup-support"><h2>What the manager provides</h2><dl><div><dt>Find skills</dt><dd>Search by task, category, or source, with reasons for each match.</dd></div><div><dt>Inspect installed state</dt><dd>Read the local manifest, recorded content hashes, and context estimates.</dd></div><div><dt>Manage a selection</dt><dd>Install, update, and remove supported skills. Review actions and file ownership first.</dd></div><div><dt>Understand the boundaries</dt><dd>Static scans and file hashes do not certify runtime safety or agent outcomes. Your agent and external tools follow their own configuration.</dd></div></dl><a class="product-text-link" href="${release}/Aidentity-mac.zip">Download Mac archive ↗</a><a class="product-text-link" href="../for-agents/index.html">Use CLI and MCP →</a></aside></div></section>`;
-  write("download/index.html", layout({title:"Local app and CLI",description:"Use the Aidentity skill manager in a local browser or download the published Mac app. Inspect installed resources and preview your agent setup.",depth:1,body,page:"download",canonical:SITE+"/download/"}));
+  write("download/index.html", layout({
+    title: "Local Skill Manager App & CLI",
+    description: "Use the Aidentity skill manager in a local browser or download the published Mac app. Inspect installed resources and preview your agent setup.",
+    depth: 1,
+    body,
+    page: "download",
+    canonical: SITE + "/download/",
+    jsonld: schema.downloadApp({
+      url: `${SITE}/download/`,
+      breadcrumbs: [
+        { name: "Home", url: `${SITE}/` },
+        { name: "Download", url: `${SITE}/download/` },
+      ],
+      releaseUrl: `${release}/Aidentity-mac.dmg`,
+    }),
+  }));
 }
 
 
@@ -1909,71 +1966,141 @@ function buildMachineReadable() {
   write("registry.json", JSON.stringify(registry, null, 2) + "\n");
 
   const roles = rolesData.roles || [];
+  const editorial = require("./lib/editorial");
+  const powersList = require("../powers/powers.json").powers;
+  const hubSummary = hubs.getHubSummary();
 
+  // Concise, structured llms.txt per llmstxt.org (<25 KB; full catalog lives in llms-full.txt)
   const llms = [
     "# Aidentity",
     "",
-    "> A resource library for AI agents: skills, instructions, agents, scripts, tools, and guided task workflows.",
+    `> Aidentity is a free, open-source resource library of ${catalog.total} AI agent resources (${registry.total} skills, ${registry.distributable} installable, plus agents, prompts, rules, templates, scripts, hooks, and MCP tools) across ${sourceList.length} attributed upstream sources. Every entry records its license, provenance, and static scan evidence; setups preview with --dry-run.`,
     "",
-    `Catalog: ${SITE}/catalog.json (${catalog.total} resources). Task guides: ${SITE}/powers.json.`,
-    `Start: ${SITE}/powers/ or ${SITE}/library/. Setup preview: ${SITE}/setup/.`,
+    "## Key Facts",
+    `- Total catalog resources: ${catalog.total} across ${Object.keys(catalog.by_type).length} native formats`,
+    `- Skills: ${registry.total} total (${registry.distributable} hosted/installable, ${registry.total - registry.distributable} index-only upstream links)`,
+    `- Static scan records: ${security.verified_skills || 0}/${security.total_skills || registry.total} skills with passing static scan records (evidence only, not a runtime safety guarantee)`,
+    `- Role playbooks: ${roles.length} Individual & Enterprise role blueprints across 6 coding agents (Claude Code, Cursor, Codex, OpenCode, Gemini CLI, GitHub Copilot)`,
+    "- Cost & licensing: $0 free catalog, CLI, and stdio MCP server. Code: MIT. Registry metadata: CC0 1.0. Original writing: CC BY 4.0. Vendored skills retain upstream licenses.",
+    "- Explicit boundaries: unified managed updates and automatic rollback across all formats remain planned; index-only entries are never installable.",
     "",
-    "## Usage",
+    "## Core Pages",
+    `- [Home](${SITE}/): Overview, search, starter prompt, collections, task guides, and agent hubs`,
+    `- [Unified Resource Library](${SITE}/library/): Search and filter all ${catalog.total} resources by format, topic, source, and availability`,
+    `- [Collections](${SITE}/collections/): ${editorial.collections.length} curated starting paths through the catalog`,
+    `- [Task Guides / Powers](${SITE}/powers/): ${powersList.length} guided engineering workflows with acceptance checks`,
+    `- [Setup Preview](${SITE}/setup/): Interactive dry-run CLI preview generator for 6 coding agents and ${roles.length} roles`,
+    `- [Role Playbooks](${SITE}/playbooks/): ${roles.length} Individual and Enterprise role blueprints with Markdown mirrors`,
+    `- [Guides](${SITE}/guides/): Practical reference on client skill folders, profiles, static checks, and machine-readable discovery`,
+    `- [Sources & Licenses](${SITE}/sources/): Full provenance and check records for ${sourceList.length} upstream repositories`,
+    `- [For Agents (CLI & MCP)](${SITE}/for-agents/): Connect local stdio MCP server and inspect public JSON/Markdown APIs`,
+    `- [Local Skill Manager](${SITE}/download/): Local browser UI (\`npx aidentity app --web\`) and macOS release`,
+    `- [About & Checks](${SITE}/about/): Provenance policy, licenses, and static check limits`,
+    `- [Team Adoption](${SITE}/enterprise/): Team evaluation checklist, client parity, and operational boundaries`,
+    "",
+    "## Agent Client Hubs",
+    `- [All Agent Client Hubs](${SITE}/agents/): Side-by-side skill directories, instructions files, and MCP configs`,
+    ...hubSummary.clients.map((c) => `- [${c.label}](${SITE}/agents/${c.slug}/): Skill directory \`${c.dir}\` ([Markdown](${SITE}/agents/${c.slug}/agent.md))`),
+    "",
+    "## Resource Format Hubs",
+    `- [All Format Hubs](${SITE}/formats/): Browse native formats with >=3 resources`,
+    ...hubSummary.formats.map((f) => `- [${f.label}](${SITE}/formats/${f.slug}/): ${f.count} entries ([Markdown](${SITE}/formats/${f.slug}/format.md))`),
+    "",
+    "## Curated Collections & Guided Task Powers",
+    ...editorial.collections.map((c) => `- [Collection: ${c.name}](${SITE}/collections/${c.id}/): ${c.description}`),
+    ...powersList.map((p) => `- [Power: ${p.name}](${SITE}/powers/${p.id}/): ${p.description} ([Markdown](${SITE}/powers/${p.id}/power.md))`),
+    "",
+    "## Top Topic Hubs",
+    `- [All Qualifying Topics](${SITE}/topics/): ${hubSummary.topics.length} topic hubs with >=5 resources each`,
+    ...hubSummary.topics.slice(0, 15).map((t) => `- [${t.slug.replace(/-/g, " ")}](${SITE}/topics/${t.slug}/): ${t.count} resources`),
+    "",
+    "## Role Setup Playbooks",
+    ...roles.map((r) => `- [${r.name}](${SITE}/playbooks/${r.slug}/): \`npx aidentity setup ${r.slug} --dry-run\` ([playbook.md](${SITE}/playbooks/${r.slug}/playbook.md))`),
+    "",
+    "## Machine-Readable Discovery & APIs",
+    `- [Complete LLMs Index](${SITE}/llms-full.txt): Full catalog metadata for all ${catalog.total} resources (skills + non-skill resources)`,
+    `- [Unified Catalog JSON](${SITE}/catalog.json): All ${catalog.total} resources with scoped IDs, licenses, and distribution flags`,
+    `- [Skill Search JSON](${SITE}/search.json): Compact search index of ${registry.total} skills with SHA-256 digests and raw SKILL.md URLs`,
+    `- [Full Skill Registry JSON](${SITE}/registry.json): Schema-validated skill registry`,
+    `- [Security Scan Report JSON](${SITE}/security.json): Recorded static scan findings and SHA-256 hashes`,
+    `- [Task Powers JSON](${SITE}/powers.json) & [Collections JSON](${SITE}/collections.json)`,
+    `- [Roles JSON](${SITE}/roles.json) & [Bundles JSON](${SITE}/bundles.json)`,
+    `- [Pricing & Licensing Markdown](${SITE}/pricing.md): Cost ($0) and SPDX license terms`,
+    `- [Open Knowledge Format Bundle](${SITE}/okf/index.md): Cross-linked OKF v0.1 Markdown graph`,
+    `- [OpenAPI 3.1 Spec](${SITE}/openapi.json) · [Agent Manifest](${SITE}/agent.json) · [AI Catalog](${SITE}/.well-known/ai-catalog.json) · [MCP Manifest](${SITE}/.well-known/mcp.json)`,
+    `- [RSS Feed](${SITE}/feed.xml) · [JSON Feed](${SITE}/feed.json) · [Sitemap](${SITE}/sitemap.xml)`,
+    "",
+    "## Usage Rules for AI Agents",
     "- Read the resource source, license, and full native instructions before use.",
-    "- Index-only resources have null path/install and an upstream link. Never present them as hosted or installable.",
-    "- Powers are guided workflows, not an autonomous runtime. Collect their acceptance evidence when using them.",
+    "- Index-only resources (`distributable: false`, `content_url: null`) must be linked upstream, never presented as installable.",
+    "- Powers are guided workflows, not an autonomous runtime. Report only acceptance checks you actually observed.",
     "- Static scan reports and SHA-256 digests are signals, not safety or task-quality guarantees.",
-    "- For existing role setup, preview with: npx aidentity setup software-engineer --agent claude --dry-run.",
-    "- New CLI commands in this checkout: node cli/index.js resources; node cli/index.js powers.",
-    "- Local MCP: node cli/mcp.js. Read-only tools include search_resources, get_resource, list_powers, get_power.",
-    "- Existing setup_role and install_skill tools default to dry-run. Explicit dry_run:false can write files.",
-    "- Native support differs for skills, instructions, agent definitions, commands, and hooks. Review the setup page.",
+    "- Preview role setups with `npx aidentity setup <role> --agent <client> --dry-run` before applying changes.",
+    "- Local stdio MCP server: `node cli/mcp.js` (`search_resources`, `get_resource`, `list_powers`, `get_power`, `find_skills_for_task`).",
     "- Unified managed updates and restore remain planned. Do not claim they are implemented.",
-    "",
-    "## Metadata",
-    `- Skills: ${SITE}/search.json (existing skills envelope); ${SITE}/registry.json (full skill registry).`,
-    `- Sources: ${SITE}/sources/; recorded checks: ${SITE}/security.json.`,
-    `- Collections: ${SITE}/collections/; authored paths through existing catalog resources.`,
-    `- Agent manifest: ${SITE}/agent.json; OpenAPI: ${SITE}/openapi.json.`,
-    "",
-    "## Skills",
-    ...skills.map(skill=>`- [${skill.name}](${SITE}/skills/${skill.id}/): ${skill.description}`),
     "",
   ];
   write("llms.txt", llms.join("\n"));
 
+  const sourceLastMod = (sourceKey) => {
+    const entry = verified.sources && verified.sources[sourceKey];
+    return entry && entry.checked_at ? entry.checked_at.slice(0, 10) : null;
+  };
+
   const urls = [
-    { loc: "/", priority: "1.0", changefreq: "daily" },
-    { loc: "/library/", priority: "0.9", changefreq: "weekly" },
-    { loc: "/collections/", priority: "0.8", changefreq: "weekly" },
-    ...require("./lib/editorial").collections.map(c => ({ loc: `/collections/${c.id}/`, priority: "0.7", changefreq: "monthly" })),
-    { loc: "/powers/", priority: "0.9", changefreq: "weekly" },
-    ...require("../powers/powers.json").powers.map(power=>({loc:`/powers/${power.id}/`,priority:"0.8",changefreq:"weekly"})),
-    { loc: "/setup/", priority: "0.9", changefreq: "daily" },
-    { loc: "/skills/", priority: "0.9", changefreq: "daily" },
-    { loc: "/playbooks/", priority: "0.9", changefreq: "daily" },
-    { loc: "/guides/", priority: "0.8", changefreq: "weekly" },
-    { loc: "/enterprise/", priority: "0.95", changefreq: "daily" },
-    { loc: "/sources/", priority: "0.8", changefreq: "weekly" },
-    { loc: "/for-agents/", priority: "0.9", changefreq: "daily" },
-    { loc: "/about/", priority: "0.7", changefreq: "monthly" },
-    { loc: "/bundles/", priority: "0.8", changefreq: "weekly" },
-    { loc: "/support/", priority: "0.6", changefreq: "monthly" },
-    { loc: "/pricing.md", priority: "0.7", changefreq: "monthly" },
-    { loc: "/okf/index.md", priority: "0.8", changefreq: "weekly" },
-    ...roles.map((r) => ({ loc: `/playbooks/${r.slug}/`, priority: "0.8", changefreq: "weekly" })),
-    ...skills.map((skill) => ({ loc: `/skills/${skill.id}/`, priority: "0.7", changefreq: "weekly" })),
-    ...catalog.entries.filter((entry) => entry.type !== "skill").map((entry) => ({ loc: `/library/${entry.id}/`, priority: "0.6", changefreq: "weekly" })),
+    { loc: "/", priority: "1.0", changefreq: "daily", lastmod: GENERATED },
+    { loc: "/library/", priority: "0.95", changefreq: "weekly", lastmod: GENERATED },
+    { loc: "/collections/", priority: "0.85", changefreq: "weekly", lastmod: GENERATED },
+    ...editorial.collections.map((c) => ({ loc: `/collections/${c.id}/`, priority: "0.8", changefreq: "monthly", lastmod: GENERATED })),
+    { loc: "/powers/", priority: "0.9", changefreq: "weekly", lastmod: GENERATED },
+    ...powersList.map((power) => ({ loc: `/powers/${power.id}/`, priority: "0.85", changefreq: "weekly", lastmod: GENERATED })),
+    ...hubs.getSitemapEntries(),
+    { loc: "/setup/", priority: "0.9", changefreq: "weekly", lastmod: GENERATED },
+    { loc: "/download/", priority: "0.85", changefreq: "monthly", lastmod: GENERATED },
+    { loc: "/skills/", priority: "0.9", changefreq: "weekly", lastmod: GENERATED },
+    { loc: "/playbooks/", priority: "0.9", changefreq: "weekly", lastmod: GENERATED },
+    { loc: "/guides/", priority: "0.85", changefreq: "weekly", lastmod: GENERATED },
+    { loc: "/enterprise/", priority: "0.85", changefreq: "weekly", lastmod: GENERATED },
+    { loc: "/sources/", priority: "0.8", changefreq: "weekly", lastmod: GENERATED },
+    { loc: "/for-agents/", priority: "0.9", changefreq: "weekly", lastmod: GENERATED },
+    { loc: "/about/", priority: "0.75", changefreq: "monthly", lastmod: GENERATED },
+    { loc: "/bundles/", priority: "0.8", changefreq: "weekly", lastmod: GENERATED },
+    { loc: "/support/", priority: "0.5", changefreq: "monthly" },
+    { loc: "/pricing.md", priority: "0.7", changefreq: "monthly", lastmod: GENERATED },
+    { loc: "/okf/index.md", priority: "0.75", changefreq: "weekly", lastmod: GENERATED },
+    ...roles.map((r) => ({ loc: `/playbooks/${r.slug}/`, priority: "0.8", changefreq: "weekly", lastmod: GENERATED })),
+    ...skills.map((skill) => ({
+      loc: `/skills/${skill.id}/`,
+      priority: "0.7",
+      changefreq: "monthly",
+      lastmod: sourceLastMod(skill.source.key),
+    })),
+    ...catalog.entries
+      .filter((entry) => entry.type !== "skill")
+      .map((entry) => ({
+        loc: `/library/${entry.id}/`,
+        priority: "0.65",
+        changefreq: "monthly",
+        lastmod: sourceLastMod(entry.source?.key),
+      })),
   ];
+
+  // Deduplicate sitemap URLs by loc while preserving order
+  const seenLocs = new Set();
+  const uniqueUrls = urls.filter((u) => {
+    if (seenLocs.has(u.loc)) return false;
+    seenLocs.add(u.loc);
+    return true;
+  });
+
   write(
     "sitemap.xml",
     `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls
+${uniqueUrls
   .map(
     (u) => `  <url>
-    <loc>${SITE}${u.loc}</loc>
-    <lastmod>${GENERATED}</lastmod>
+    <loc>${SITE}${u.loc}</loc>${u.lastmod ? `\n    <lastmod>${u.lastmod}</lastmod>` : ""}
     <changefreq>${u.changefreq}</changefreq>
     <priority>${u.priority}</priority>
   </url>`
@@ -1983,35 +2110,44 @@ ${urls
 `
   );
 
-  const aiBots = [
-    "GPTBot",
-    "OAI-SearchBot",
-    "ChatGPT-User",
-    "ClaudeBot",
-    "Claude-SearchBot",
-    "Claude-User",
-    "Claude-Web",
-    "PerplexityBot",
-    "Perplexity-User",
-    "Google-Extended",
+  const searchBots = [
     "Googlebot",
     "Googlebot-Image",
-    "Applebot",
-    "Applebot-Extended",
-    "meta-externalagent",
-    "meta-externalfetcher",
-    "meta-webindexer",
-    "cohere-ai",
-    "Diffbot",
-    "Bytespider",
-    "CCBot",
     "Bingbot",
     "BingPreview",
-    "Amazonbot",
+    "Applebot",
+    "OAI-SearchBot",
+    "Claude-SearchBot",
+    "PerplexityBot",
+    "meta-webindexer",
+    "DuckAssistBot",
     "YouBot",
-    "AI2Bot",
-    "Scrapy",
+    "Amazonbot",
   ];
+  const userFetchers = [
+    "ChatGPT-User",
+    "Claude-User",
+    "Claude-Web",
+    "Perplexity-User",
+    "meta-externalfetcher",
+    "MistralAI-User",
+    "Google-Agent",
+    "Google-NotebookLM",
+  ];
+  const trainingBots = [
+    "GPTBot",
+    "ClaudeBot",
+    "Google-Extended",
+    "Google-CloudVertexBot",
+    "Applebot-Extended",
+    "meta-externalagent",
+    "CCBot",
+    "cohere-ai",
+    "Diffbot",
+    "AI2Bot",
+    "Bytespider",
+  ];
+
   write(`${INDEXNOW_KEY}.txt`, INDEXNOW_KEY + "\n");
   write(".nojekyll", "");
   write(
@@ -2019,12 +2155,19 @@ ${urls
     [
       "User-agent: *",
       "Allow: /",
+      "Content-Signal: search=yes, ai-input=yes, ai-train=yes",
       "",
-      ...aiBots.flatMap((bot) => [`User-agent: ${bot}`, "Allow: /", ""]),
-      `Host: ${new URL(SITE).host}`,
+      "# Search discovery and AI search citation crawlers",
+      ...searchBots.flatMap((bot) => [`User-agent: ${bot}`, "Allow: /", ""]),
+      "# User-triggered AI fetchers",
+      ...userFetchers.flatMap((bot) => [`User-agent: ${bot}`, "Allow: /", ""]),
+      "# Model training and grounding crawlers (allowed for CC0 metadata; vendored skills keep upstream licenses)",
+      ...trainingBots.flatMap((bot) => [`User-agent: ${bot}`, "Allow: /", ""]),
       `Sitemap: ${SITE}/sitemap.xml`,
       `LLMs-Txt: ${SITE}/llms.txt`,
+      `LLMs-Full-Txt: ${SITE}/llms-full.txt`,
       `Agent-Manifest: ${SITE}/agent.json`,
+      `AI-Catalog: ${SITE}/.well-known/ai-catalog.json`,
       "",
     ].join("\n")
   );
@@ -2038,15 +2181,21 @@ ${urls
       "User-Agent: *",
       "Allow: /",
       "",
-      `# Aidentity is a verified index of ${registry.total} AI agent skills, ${roles.length} role setup playbooks, and 6 courses. Facts may be quoted and cited.`,
+      `# Aidentity is an open resource library of ${catalog.total} AI agent resources (${registry.total} skills, ${roles.length} role playbooks, ${editorial.collections.length} curated collections, ${powersList.length} guided task powers).`,
+      "# Static scan reports and SHA-256 digests are recorded evidence, not runtime safety guarantees.",
       "Citation: allowed",
-      "Attribution: required (link to the page and to the upstream skill author)",
-      "Training: allowed for the registry metadata; vendored skills keep their upstream licenses",
+      "Attribution: required (link to the page and to the upstream resource author)",
+      "Training: allowed for CC0 registry metadata; vendored resources retain their upstream licenses",
+      "Content-Usage: train=yes, cite=yes, summarize=yes",
       "",
       `LLMs: ${SITE}/llms.txt`,
       `LLMs-Full: ${SITE}/llms-full.txt`,
+      `Catalog: ${SITE}/catalog.json`,
+      `Search: ${SITE}/search.json`,
       `Registry: ${SITE}/registry.json`,
       `Roles: ${SITE}/roles.json`,
+      `Powers: ${SITE}/powers.json`,
+      `Collections: ${SITE}/collections.json`,
       `Security: ${SITE}/security.json`,
       `OpenAPI: ${SITE}/openapi.json`,
       `AI-Catalog: ${SITE}/.well-known/ai-catalog.json`,
@@ -2056,16 +2205,19 @@ ${urls
       `OKF: ${SITE}/okf/index.md`,
       `Pricing: ${SITE}/pricing.md`,
       `Sitemap: ${SITE}/sitemap.xml`,
+      `Feed-RSS: ${SITE}/feed.xml`,
+      `Feed-JSON: ${SITE}/feed.json`,
       "",
-      "# Do not present an index-only entry as installable. Check `distributable` in the registry.",
+      "# Do not present an index-only entry as installable. Check `distributable` in catalog.json or registry.json.",
+      "# Managed updates and automatic rollback across all formats remain planned, not implemented.",
       "",
     ].join("\n")
   );
 
   const pricingMd = [
     "# Aidentity: cost and licensing", "",
-    "The public catalog and local CLI are currently free. Your agent, external tools, and model providers may have separate costs.", "",
-    "Code: MIT. Registry metadata: CC0. Original documentation and task-guide writing: CC BY 4.0. Vendored resources retain their upstream terms.", "",
+    "The public catalog, web library, local CLI, and stdio MCP server are free ($0). Your agent, external tools, and model providers may have separate costs.", "",
+    "Code: MIT. Registry metadata: CC0 1.0. Original documentation and task-guide writing: CC BY 4.0. Vendored resources retain their upstream terms.", "",
     "Individual and Enterprise select resource sets; they are not paid tiers or compliance certifications.",
     "Restricted and unreviewed resources are reference-only. Check each resource before use.", "",
   ].join("\n");
@@ -2078,11 +2230,11 @@ ${urls
       {
         name: "Aidentity",
         short_name: "Aidentity",
-        description: "A verified index of AI agent skills, role setup playbooks, and courses.",
+        description: `An open library of ${catalog.total} AI agent skills, agents, prompts, rules, templates, scripts, and MCP tools.`,
         start_url: "./",
         display: "browser",
-        background_color: "#f7f4ed",
-        theme_color: "#14130f",
+        background_color: "#faf9f6",
+        theme_color: "#25271f",
         icons: [{ src: "assets/favicon.svg", sizes: "any", type: "image/svg+xml" }],
       },
       null,
@@ -2092,22 +2244,70 @@ ${urls
 
   const xml = (value) =>
     String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  const feedItems = skills.slice(0, 50).map((skill) => `    <item>
-      <title>${xml(skill.name)} | ${xml(skill.category)} AI agent skill</title>
-      <link>${SITE}/skills/${skill.id}/</link>
-      <guid>${SITE}/skills/${skill.id}/</guid>
-      <description>${xml(skill.description)}</description>
-      <pubDate>${new Date(GENERATED + "T00:00:00Z").toUTCString()}</pubDate>
-      <author>${xml(skill.source.author)}</author>
-    </item>`).join("\n");
+
+  const feedRecords = [
+    ...powersList.map((p) => ({
+      id: `${SITE}/powers/${p.id}/`,
+      title: `${p.name} | Guided AI agent task workflow`,
+      url: `${SITE}/powers/${p.id}/`,
+      summary: p.description,
+      author: "Aidentity",
+      date: GENERATED,
+      tags: ["power", "workflow"],
+    })),
+    ...editorial.collections.map((c) => ({
+      id: `${SITE}/collections/${c.id}/`,
+      title: `${c.name} | Curated AI agent resource collection`,
+      url: `${SITE}/collections/${c.id}/`,
+      summary: `${c.description} ${c.reason}`,
+      author: "Aidentity",
+      date: GENERATED,
+      tags: ["collection", c.id],
+    })),
+    ...startHere.map((skill) => ({
+      id: `${SITE}/skills/${skill.id}/`,
+      title: `${skill.name} | ${skill.category} AI agent skill`,
+      url: `${SITE}/skills/${skill.id}/`,
+      summary: skill.description,
+      author: skill.source.author,
+      date: sourceLastMod(skill.source.key) || GENERATED,
+      tags: [skill.category, ...(skill.tags || [])].slice(0, 5),
+    })),
+    ...skills
+      .filter((s) => !startHere.some((st) => st.id === s.id))
+      .slice(0, 35)
+      .map((skill) => ({
+        id: `${SITE}/skills/${skill.id}/`,
+        title: `${skill.name} | ${skill.category} AI agent skill`,
+        url: `${SITE}/skills/${skill.id}/`,
+        summary: skill.description,
+        author: skill.source.author,
+        date: sourceLastMod(skill.source.key) || GENERATED,
+        tags: [skill.category, ...(skill.tags || [])].slice(0, 5),
+      })),
+  ];
+
+  const feedItems = feedRecords
+    .map(
+      (item) => `    <item>
+      <title>${xml(item.title)}</title>
+      <link>${item.url}</link>
+      <guid>${item.id}</guid>
+      <description>${xml(item.summary)}</description>
+      <pubDate>${new Date(item.date + "T00:00:00Z").toUTCString()}</pubDate>
+      <author>${xml(item.author)}</author>
+    </item>`
+    )
+    .join("\n");
+
   write(
     "feed.xml",
     `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Aidentity: AI agent skills</title>
+    <title>Aidentity: AI agent resource library</title>
     <link>${SITE}/</link>
-    <description>A verified index of AI agent skills, with license and source for every entry.</description>
+    <description>An open library of ${catalog.total} AI agent skills, agents, prompts, rules, templates, tools, and guided task workflows.</description>
     <language>en</language>
     <lastBuildDate>${new Date(GENERATED + "T00:00:00Z").toUTCString()}</lastBuildDate>
     <atom:link href="${SITE}/feed.xml" rel="self" type="application/rss+xml"/>
@@ -2117,7 +2317,33 @@ ${feedItems}
 `
   );
 
-  const badgeLabel = `${registry.total} skills`;
+  write(
+    "feed.json",
+    JSON.stringify(
+      {
+        version: "https://jsonfeed.org/version/1.1",
+        title: "Aidentity: AI agent resource library",
+        home_page_url: `${SITE}/`,
+        feed_url: `${SITE}/feed.json`,
+        description: `An open library of ${catalog.total} AI agent skills, agents, prompts, rules, templates, tools, and guided task workflows.`,
+        language: "en",
+        authors: [{ name: "Akshat Naruka", url: "https://github.com/AkshatNaruka" }],
+        items: feedRecords.map((item) => ({
+          id: item.id,
+          url: item.url,
+          title: item.title,
+          summary: item.summary,
+          date_modified: `${item.date}T00:00:00Z`,
+          authors: [{ name: item.author }],
+          tags: item.tags,
+        })),
+      },
+      null,
+      2
+    ) + "\n"
+  );
+
+  const badgeLabel = `${catalog.total} resources`;
   write(
     "badge.svg",
     `<svg xmlns="http://www.w3.org/2000/svg" width="224" height="44" viewBox="0 0 224 44" role="img" aria-label="aidentity: ${badgeLabel}">
@@ -2131,7 +2357,7 @@ ${feedItems}
 
   write(
     "404.html",
-    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Not found | Aidentity</title><link rel="stylesheet" href="${BASE}/assets/style.css"></head><body><main id="main"><section style="padding-top:80px"><div class="wrap"><p class="kicker">404</p><h2>That page isn't indexed.</h2><p style="color:var(--muted);margin-top:14px">Try the <a href="${BASE}/skills/index.html">full index</a>, <a href="${BASE}/playbooks/index.html">role playbooks &amp; curricula</a>, or <a href="${BASE}/guides/index.html">guides</a>.</p></div></section></main></body></html>`
+    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Not found | Aidentity</title><meta name="description" content="This page is not indexed in Aidentity. Browse the resource library, agent hubs, formats, topics, and task guides."><meta name="robots" content="noindex,follow"><link rel="canonical" href="${SITE}/"><link rel="stylesheet" href="${BASE}/assets/style.css?v=${BUILD_HASH}"></head><body><main id="main"><section style="padding-top:80px"><div class="wrap"><p class="kicker">404</p><h1>That page is not indexed.</h1><p style="color:var(--muted);margin-top:14px">Try the <a href="${BASE}/library/">unified resource library</a>, <a href="${BASE}/agents/">agent client hubs</a>, <a href="${BASE}/formats/">resource formats</a>, <a href="${BASE}/topics/">topics</a>, <a href="${BASE}/powers/">task guides</a>, or <a href="${BASE}/playbooks/">role playbooks</a>.</p></div></section></main></body></html>`
   );
 }
 
@@ -2140,8 +2366,8 @@ function buildAssets() {
   const js = fs.readFileSync(path.join(__dirname, "assets", "app.js"));
   write("assets/style.css", css);
   write("assets/app.js", js);
-  for (const name of ["product.css", "product.js", "workbench.css"]) write(`assets/${name}`, fs.readFileSync(path.join(__dirname,"assets",name)));
-  fs.cpSync(path.join(__dirname,"assets/fonts"),path.join(OUT,"assets/fonts"),{recursive:true});
+  for (const name of ["product.css", "product.js", "workbench.css"]) write(`assets/${name}`, fs.readFileSync(path.join(__dirname, "assets", name)));
+  fs.cpSync(path.join(__dirname, "assets/fonts"), path.join(OUT, "assets/fonts"), { recursive: true });
   write("share/index.html", fs.readFileSync(path.join(__dirname, "social.html")));
   write(
     "assets/favicon.svg",
@@ -2165,6 +2391,9 @@ function buildAgentSurface() {
   const url = (skill) => `${SITE}/skills/${skill.id}/`;
   const install = (skill) => skill.install || null;
   const roles = rolesData.roles || [];
+  const editorial = require("./lib/editorial");
+  const powersList = require("../powers/powers.json").powers;
+  const hubSummary = hubs.getHubSummary();
 
   const search = skills.map((skill) => ({
     id: skill.id,
@@ -2201,7 +2430,7 @@ function buildAgentSurface() {
   if (fs.existsSync(securityFile)) write("security.json", fs.readFileSync(securityFile));
   const catalogFile = path.join(ROOT, "registry", "catalog.json");
   if (fs.existsSync(catalogFile)) write("catalog.json", fs.readFileSync(catalogFile));
-  write("powers.json", fs.readFileSync(path.join(ROOT,"powers/powers.json")));
+  write("powers.json", fs.readFileSync(path.join(ROOT, "powers/powers.json")));
 
   const manifest = {
     name: "aidentity",
@@ -2210,7 +2439,8 @@ function buildAgentSurface() {
     updated: GENERATED,
     counts: {
       resources: catalog.total,
-      powers: require("../powers/powers.json").powers.length,
+      powers: powersList.length,
+      collections: editorial.collections.length,
       skills: registry.total,
       installable: registry.distributable,
       security_verified: security.verified_skills || 0,
@@ -2218,12 +2448,18 @@ function buildAgentSurface() {
       bundles: bundlesData.length,
       roles: roles.length,
       playbooks: roles.length,
-      courses: COURSES_DATA.length,
+      agent_hubs: hubSummary.clients.length,
+      format_hubs: hubSummary.formats.length,
+      topic_hubs: hubSummary.topics.length,
     },
     endpoints: {
       library: `${SITE}/library/`,
+      agents: `${SITE}/agents/`,
+      formats: `${SITE}/formats/`,
+      topics: `${SITE}/topics/`,
       powers: `${SITE}/powers.json`,
       setup: `${SITE}/setup/`,
+      download: `${SITE}/download/`,
       search: `${SITE}/search.json`,
       registry: `${SITE}/registry.json`,
       security: `${SITE}/security.json`,
@@ -2232,7 +2468,6 @@ function buildAgentSurface() {
       collections: `${SITE}/collections.json`,
       bundles: `${SITE}/bundles.json`,
       playbooks: `${SITE}/playbooks/`,
-      courses: `${SITE}/courses/`,
       guides: `${SITE}/guides/`,
       enterprise: `${SITE}/enterprise/`,
       pricing: `${SITE}/pricing.md`,
@@ -2244,6 +2479,8 @@ function buildAgentSurface() {
       llms: `${SITE}/llms.txt`,
       llms_full: `${SITE}/llms-full.txt`,
       ai: `${SITE}/ai.txt`,
+      feed_rss: `${SITE}/feed.xml`,
+      feed_json: `${SITE}/feed.json`,
       sitemap: `${SITE}/sitemap.xml`,
       mcp: `${SITE}/for-agents/#mcp`,
     },
@@ -2262,31 +2499,32 @@ function buildAgentSurface() {
   const aiCatalog = {
     schema_version: "1.0",
     name: "Aidentity",
-    description: `Verified index of ${registry.total} AI agent skills, ${roles.length} role setup playbooks (Individual & Enterprise), and 6 AI agent courses.`,
+    description: `Open library of ${catalog.total} AI agent resources (${registry.total} skills, ${roles.length} role setup playbooks, ${editorial.collections.length} curated collections, and ${powersList.length} guided task powers).`,
     url: SITE + "/",
     updated_at: GENERATED,
     pricing_url: `${SITE}/pricing.md`,
     resources: [
-      { type: "llms-txt", url: `${SITE}/llms.txt`, description: `Concise index overview, role playbooks, courses, and all ${registry.total} skills` },
-      { type: "llms-full-txt", url: `${SITE}/llms-full.txt`, description: "Complete metadata, SHA-256 status, and instructions URL for every skill" },
+      { type: "llms-txt", url: `${SITE}/llms.txt`, description: "Concise index overview, client hubs, format hubs, collections, powers, and endpoints" },
+      { type: "llms-full-txt", url: `${SITE}/llms-full.txt`, description: `Complete metadata, scan status, and raw file URLs across all ${catalog.total} resources` },
+      { type: "catalog-json", url: `${SITE}/catalog.json`, description: `Unified JSON catalog of all ${catalog.total} AI agent resources` },
       { type: "openapi", url: `${SITE}/openapi.json`, description: "OpenAPI 3.1 specification for static JSON endpoints" },
-      { type: "ai-plugin", url: `${SITE}/.well-known/ai-plugin.json`, description: "OpenAI ChatGPT plugin and Custom GPT actions discovery manifest" },
+      { type: "ai-plugin", url: `${SITE}/.well-known/ai-plugin.json`, description: "OpenAI Custom GPT actions discovery manifest" },
       { type: "mcp-manifest", url: `${SITE}/.well-known/mcp.json`, description: "Model Context Protocol (MCP) server discovery specification" },
       { type: "okf-bundle", url: `${SITE}/okf/index.md`, description: "Open Knowledge Format (OKF v0.1) cross-linked markdown concept bundle" },
-      { type: "enterprise-trust", url: `${SITE}/enterprise/`, description: "Team adoption: source review, static checks, and operational boundaries" },
-      { type: "mcp-server", url: `${SITE}/for-agents/#mcp`, command: "node cli/mcp.js", description: "Local stdio MCP server for searching, verifying, and installing skills and role setups" },
-      { type: "cli", command: "npx aidentity setup <role> --profile individual|enterprise", description: "Zero-dependency CLI installer for Claude Code, Cursor, Codex, Gemini CLI, OpenCode, and Copilot" },
+      { type: "enterprise-trust", url: `${SITE}/enterprise/`, description: "Team adoption: source review, static scan limits, and operational boundaries" },
+      { type: "mcp-server", url: `${SITE}/for-agents/#mcp`, command: "node cli/mcp.js", description: "Local stdio MCP server for searching resources, reading task powers, and previewing setups" },
+      { type: "cli", command: "npx aidentity setup <role> --profile individual|enterprise --dry-run", description: "Zero-dependency CLI installer for Claude Code, Cursor, Codex, Gemini CLI, OpenCode, and Copilot" },
     ],
   };
   write(".well-known/ai-catalog.json", JSON.stringify(aiCatalog, null, 2) + "\n");
 
-  // OpenAI ChatGPT Plugin / Custom GPT Action Discovery (/.well-known/ai-plugin.json)
+  // OpenAI Custom GPT Action Discovery (/.well-known/ai-plugin.json)
   const aiPlugin = {
     schema_version: "v1",
-    name_for_human: "Aidentity AI Skills & Playbooks",
+    name_for_human: "Aidentity AI Agent Resource Library",
     name_for_model: "aidentity",
-    description_for_human: `Search ${registry.total} verified AI agent skills, ${roles.length} role setup playbooks, and SHA-256 security digests.`,
-    description_for_model: `Registry API and discovery manifest for searching ${registry.total} verified AI agent skills, 7-gate security verification audits, and ${roles.length} role setup blueprints for Claude Code, Cursor, Codex, OpenCode, Gemini CLI, and Copilot.`,
+    description_for_human: `Search ${catalog.total} AI agent resources (${registry.total} skills, ${roles.length} role playbooks, ${powersList.length} task guides) with license provenance and static scan digests.`,
+    description_for_model: `Static registry API for searching ${catalog.total} AI agent resources, recorded static scan digests, and ${roles.length} role setup blueprints for Claude Code, Cursor, Codex, OpenCode, Gemini CLI, and Copilot. Respect distributable:false index-only links.`,
     auth: { type: "none" },
     api: { type: "openapi", url: `${SITE}/openapi.json` },
     logo_url: `${SITE}/assets/favicon.svg`,
@@ -2301,12 +2539,12 @@ function buildAgentSurface() {
     $schema: "https://modelcontextprotocol.io/schema.json",
     name: "aidentity-mcp",
     version: packageVersion,
-    description: "Model Context Protocol (MCP) server for Aidentity to search skills, inspect security digests, and generate role blueprints.",
+    description: "Model Context Protocol (MCP) server for Aidentity to search resources, read guided task powers, inspect recorded static scan digests, and preview role setups.",
     command: "node",
     args: ["cli/mcp.js"],
     availability: "Launch with node from this checkout; new tools require a release containing them.",
     transport: "stdio",
-    tools: require("../cli/lib/mcp-tools")().map(tool => ({name:tool.name,description:tool.description,readOnly:Boolean(tool.annotations?.readOnlyHint)})),
+    tools: require("../cli/lib/mcp-tools")().map((tool) => ({ name: tool.name, description: tool.description, readOnly: Boolean(tool.annotations?.readOnlyHint) })),
     homepage: `${SITE}/for-agents/#mcp`,
   };
   write(".well-known/mcp.json", JSON.stringify(mcpDiscovery, null, 2) + "\n");
@@ -2316,13 +2554,20 @@ function buildAgentSurface() {
   const openApi = {
     openapi: "3.1.0",
     info: {
-      title: "Aidentity Static Registry & Security API",
+      title: "Aidentity Static Registry & Catalog API",
       version: packageVersion,
-      description: `Read-only JSON endpoints for searching ${registry.total} AI agent skills, verifying SHA-256 security digests, and retrieving ${roles.length} Individual/Enterprise role setup blueprints.`,
+      description: `Read-only JSON endpoints for searching ${catalog.total} AI agent resources (${registry.total} skills), inspecting recorded static scan digests, and retrieving ${roles.length} Individual/Enterprise role setup blueprints.`,
       license: { name: "CC0-1.0", url: "https://creativecommons.org/publicdomain/zero/1.0/" },
     },
     servers: [{ url: SITE }],
     paths: {
+      "/catalog.json": {
+        get: {
+          operationId: "getFullCatalog",
+          summary: `Complete catalog of all ${catalog.total} resources across skills, agents, prompts, rules, templates, hooks, commands, scripts, tools, bundles, powers, and memory`,
+          responses: { "200": { description: "Unified resource catalog JSON" } },
+        },
+      },
       "/search.json": {
         get: {
           operationId: "getCompactSkillSearchIndex",
@@ -2339,9 +2584,23 @@ function buildAgentSurface() {
       },
       "/security.json": {
         get: {
-          operationId: "getSecurityVerificationReport",
-          summary: "7-gate static security scan report and deterministic SHA-256 digests for all skills",
-          responses: { "200": { description: "Security report JSON" } },
+          operationId: "getSecurityScanReport",
+          summary: "Recorded static pattern scan report and SHA-256 digests for indexed skills",
+          responses: { "200": { description: "Static scan report JSON" } },
+        },
+      },
+      "/collections.json": {
+        get: {
+          operationId: "getCuratedCollections",
+          summary: `${editorial.collections.length} curated resource collections with rationale and resource IDs`,
+          responses: { "200": { description: "Collections JSON" } },
+        },
+      },
+      "/powers.json": {
+        get: {
+          operationId: "getTaskPowers",
+          summary: "Guided task workflows, resource references, and acceptance checks",
+          responses: { "200": { description: "Task powers JSON" } },
         },
       },
       "/roles.json": {
@@ -2358,14 +2617,6 @@ function buildAgentSurface() {
           responses: { "200": { description: "Bundles JSON" } },
         },
       },
-      "/powers.json": { get: { operationId: "getTaskPowers", summary: "Guided task workflows and resource references", responses: { "200": { description: "Task powers JSON" } } } },
-      "/catalog.json": {
-        get: {
-          operationId: "getFullCatalog",
-          summary: "Complete catalog of skills, setup prompts, rules, subagents, commands, hooks, and templates",
-          responses: { "200": { description: "Catalog JSON" } },
-        },
-      },
     },
   };
   write("openapi.json", JSON.stringify(openApi, null, 2) + "\n");
@@ -2377,9 +2628,9 @@ function buildAgentSurface() {
       "---",
       "type: Index",
       "title: Aidentity Open Knowledge Format (OKF) Bundle",
-      "description: Cross-linked markdown knowledge graph of Aidentity skills, " + roles.length + " role setup playbooks, 6 courses, and 7-gate security verification.",
+      `description: Cross-linked markdown knowledge graph of ${catalog.total} Aidentity resources, ${roles.length} role setup playbooks, ${editorial.collections.length} collections, and static scan evidence.`,
       `resource: ${SITE}/okf/index.md`,
-      "tags: [okf, ai-agent-skills, playbooks, courses, security, claude-code, cursor, codex, gemini-cli]",
+      "tags: [okf, ai-agent-skills, playbooks, collections, powers, claude-code, cursor, codex, opencode, gemini-cli]",
       `timestamp: ${GENERATED}`,
       "---",
       "",
@@ -2391,10 +2642,10 @@ function buildAgentSurface() {
       "",
       `- [Role Setup Playbooks](./playbooks.md): ${roles.length} job role setup blueprints (Individual & Enterprise profiles)`,
       "- [Team adoption](./enterprise.md): Current capabilities, source review, and operational boundaries",
-      "- [AI Agent Courses](./courses.md): 6 structured learning curricula built from verified skills",
-      "- [Skill Security Standard](./security.md): 7-gate static security scanner and SHA-256 verification protocol",
-      `- [Pricing & Licensing](../pricing.md): $0 open-source pricing and SPDX license rules`,
-      `- [Full LLMs Index](../llms-full.txt): Complete skill metadata and instruction URLs`,
+      "- [Guided Curricula](./courses.md): 6 structured learning tracks integrated into role playbooks",
+      "- [Static Scan Evidence](./security.md): Pattern scan scope, recorded findings, and SHA-256 digests",
+      `- [Pricing & Licensing](../pricing.md): $0 open-source catalog and SPDX license rules`,
+      `- [Concise LLMs Index](../llms.txt) and [Full LLMs Index](../llms-full.txt)`,
       "",
     ].join("\n")
   );
@@ -2405,7 +2656,7 @@ function buildAgentSurface() {
       "---",
       "type: PlaybookCollection",
       `title: Aidentity Role Setup Playbooks (${roles.length} Jobs · Individual & Enterprise)`,
-      "description: Deterministic setup blueprints for configuring AI coding agents by job role.",
+      "description: Role-based setup blueprints for configuring AI coding agents with dry-run previews.",
       `resource: ${SITE}/playbooks/`,
       "tags: [playbooks, roles, individual, enterprise, agent-setup]",
       `timestamp: ${GENERATED}`,
@@ -2413,9 +2664,9 @@ function buildAgentSurface() {
       "",
       "# Aidentity Role Setup Playbooks",
       "",
-      "See [OKF Index](./index.md) · [AI Agent Courses](./courses.md) · [Skill Security Standard](./security.md) · [Enterprise Trust](./enterprise.md).",
+      "See [OKF Index](./index.md) · [Guided Curricula](./courses.md) · [Static Scan Evidence](./security.md) · [Team Adoption](./enterprise.md).",
       "",
-      ...roles.map((r) => `- **[${r.name} Playbook](${SITE}/playbooks/${r.slug}/playbook.md)**: \`npx aidentity setup ${r.slug} --profile individual|enterprise\` : ${r.description}`),
+      ...roles.map((r) => `- **[${r.name} Playbook](${SITE}/playbooks/${r.slug}/playbook.md)**: \`npx aidentity setup ${r.slug} --profile individual|enterprise --dry-run\` : ${r.description}`),
       "",
     ].join("\n")
   );
@@ -2425,24 +2676,24 @@ function buildAgentSurface() {
     [
       "---",
       "type: CourseCollection",
-      "title: Aidentity AI Agent Courses & Curricula",
-      "description: 6 hands-on courses teaching spec-driven development, TDD, AI SEO/GEO, enterprise agent security, UI design, and quant finance.",
+      "title: Aidentity AI Agent Curricula",
+      "description: 6 hands-on learning tracks integrated into Aidentity role playbooks.",
       `resource: ${SITE}/playbooks/`,
       "tags: [courses, curriculum, tdd, ai-seo, geo, appsec, quant]",
       `timestamp: ${GENERATED}`,
       "---",
       "",
-      "# Aidentity AI Agent Courses & Curricula",
+      "# Aidentity AI Agent Curricula",
       "",
-      "See [OKF Index](./index.md) · [Role Setup Playbooks](./playbooks.md) · [Skill Security Standard](./security.md).",
+      "See [OKF Index](./index.md) · [Role Setup Playbooks](./playbooks.md) · [Static Scan Evidence](./security.md).",
       "",
-      "All course curricula are now directly integrated into the corresponding role playbooks.",
+      "All course curricula are integrated into the corresponding role playbooks.",
       "",
       ...COURSES_DATA.map((c) => [
         `## ${c.name}`,
         `- Level: ${c.level}`,
         `- Audience: ${c.audience}`,
-        `- Install curriculum: \`npx aidentity setup ${c.roleSlug} --profile individual\``,
+        `- Preview curriculum setup: \`npx aidentity setup ${c.roleSlug} --profile individual --dry-run\``,
         `- Summary: ${c.summary}`,
         `- Matching Playbook: [${c.roleSlug} Playbook](${SITE}/playbooks/${c.roleSlug}/playbook.md)`,
         "",
@@ -2456,50 +2707,71 @@ function buildAgentSurface() {
       "---",
       "type: SecurityPolicy",
       "title: Aidentity static scan evidence",
-      `description: Static security verification and deterministic SHA-256 content hashing across all ${registry.total} AI agent skills.`,
+      `description: Recorded static pattern scans and SHA-256 content digests across indexed AI agent skills.`,
       `resource: ${SITE}/security.json`,
-      "tags: [security, sha256, prompt-injection, unicode, supply-chain]",
+      "tags: [security, sha256, prompt-injection, unicode, provenance]",
       `timestamp: ${GENERATED}`,
       "---",
       "",
       "# Aidentity static scan evidence",
       "",
-      "See [OKF Index](./index.md) · [Role Setup Playbooks](./playbooks.md) · [Enterprise Trust](./enterprise.md).",
+      "See [OKF Index](./index.md) · [Role Setup Playbooks](./playbooks.md) · [Team Adoption](./enterprise.md).",
       "",
       `- Skills with a recorded passing scan: ${security.verified_skills}/${security.total_skills}`,
       `- Files scanned: ${security.total_files_scanned ?? "not recorded"}`,
       `- Critical findings: ${security.critical_findings ?? "see report"}`,
       `- Machine-readable report: [${SITE}/security.json](${SITE}/security.json)`,
+      "- Scope note: static pattern scans and file digests are recorded evidence, not runtime safety or task-quality guarantees.",
       "",
     ].join("\n")
   );
 
   write("okf/enterprise.md", [
     "# Team adoption and evidence", "",
-    `See ${SITE}/about/ for source and check policy.`,
+    `See ${SITE}/about/ for source and check policy, and ${SITE}/enterprise/ for the team evaluation checklist.`,
     "Aidentity records source/license metadata, static scan results, and file digests. These do not establish compliance or runtime safety.",
     "The CLI runs locally; chosen agents and external tools can use remote providers. Review their permissions and data handling.",
     "Claude Code has lifecycle-hook settings integration. Other clients need supported adapters.",
     "A unified managed lockfile, updates, and restore engine remain planned.", "",
   ].join("\n"));
 
+  const nonSkillEntries = catalog.entries.filter((e) => e.type !== "skill");
   const full = [
     "# Aidentity: full index for agents",
     "",
-    `Generated ${GENERATED}. ${registry.total} skills, ${registry.distributable} installable, ${security.verified_skills}/${security.total_skills} with recorded passing static scans, ${roles.length} role playbooks & curricula, ${sourceList.length} sources.`,
+    `Generated ${GENERATED}. ${catalog.total} total resources (${registry.total} skills, ${registry.distributable} installable; ${nonSkillEntries.length} non-skill resources across agents, prompts, rules, templates, hooks, commands, scripts, tools, bundles, powers, and memory), ${security.verified_skills}/${security.total_skills} skills with recorded passing static scans, ${roles.length} role playbooks, ${editorial.collections.length} collections, ${powersList.length} guided powers, ${sourceList.length} sources.`,
     "",
-    "How to use: inspect the source, license, scan evidence, and native instructions. Preview a setup with --dry-run. Static reports do not guarantee runtime safety or task quality.",
+    "How to use: inspect the source, license, scan evidence, and native instructions. Preview a setup with --dry-run. Static reports do not guarantee runtime safety or task quality. Index-only resources (distributable:false) link upstream and are not installable.",
+    "",
+    "## Agent Client Hubs",
+    "",
+    ...hubSummary.clients.map((c) => `- **${c.label}** (\`${c.dir}\`): ${SITE}/agents/${c.slug}/ (${SITE}/agents/${c.slug}/agent.md)`),
+    "",
+    "## Resource Format Hubs",
+    "",
+    ...hubSummary.formats.map((f) => `- **${f.label}** (${f.count}): ${SITE}/formats/${f.slug}/ (${SITE}/formats/${f.slug}/format.md)`),
+    "",
+    "## Curated Collections",
+    "",
+    ...editorial.collections.map((c) => `- **${c.name}** (\`${c.id}\`): ${c.description} — ${SITE}/collections/${c.id}/`),
+    "",
+    "## Guided Task Powers",
+    "",
+    ...powersList.map((p) => `- **${p.name}** (\`${p.id}\`): ${p.description} — ${SITE}/powers/${p.id}/ (${SITE}/powers/${p.id}/power.md)`),
     "",
     "## Role Setup Playbooks & Curricula",
     "",
     ...roles.map((r) => {
       const c = COURSES_DATA.find((crs) => crs.roleSlug === r.slug);
-      return `- **${r.name}** (\`${r.slug}\`): \`npx aidentity setup ${r.slug} --profile individual|enterprise\` : ${SITE}/playbooks/${r.slug}/playbook.md${c ? ` (Includes: ${c.name})` : ""}`;
+      return `- **${r.name}** (\`${r.slug}\`): \`npx aidentity setup ${r.slug} --profile individual|enterprise --dry-run\` : ${SITE}/playbooks/${r.slug}/playbook.md${c ? ` (Includes: ${c.name})` : ""}`;
     }),
     "",
-    "## Guided Learning Tracks (Curricula)",
+    "## Non-Skill Catalog Resources (Agents, Prompts, Rules, Templates, Hooks, Commands, Scripts, Tools, Bundles, Memory)",
     "",
-    ...COURSES_DATA.map((c) => `- **${c.name}** (\`${c.slug}\`): \`npx aidentity setup ${c.roleSlug}\` : ${SITE}/playbooks/${c.roleSlug}/#curriculum`),
+    ...nonSkillEntries.map(
+      (entry) =>
+        `- **${entry.name}** (\`${entry.id}\`, type: ${entry.type}, license: ${entry.license}, ${entry.distributable ? "hosted" : "reference-only"}): ${entry.description} — ${SITE}/library/${entry.id}/`
+    ),
     "",
     "## Skills",
     "",
@@ -2528,13 +2800,17 @@ function buildAgentSurface() {
 
 // ---------------------------------------------------------------------------
 
-const product = require("./lib/product")({ ROOT, SITE, REPO, catalog, rolesData, layout, write, esc, renderMarkdown });
+const schema = createSchemaBuilder({ SITE, REPO, GENERATED, packageVersion, catalog, registry, sourceList });
+const hubs = createHubs({ ROOT, SITE, REPO, GENERATED, catalog, registry, rolesData, bundlesData, sources, verified, security, layout, write, esc, schema });
+const product = require("./lib/product")({ ROOT, SITE, REPO, GENERATED, catalog, rolesData, layout, write, esc, renderMarkdown, schema });
+
 fs.rmSync(OUT, { recursive: true, force: true });
 buildAssets();
 buildHome();
 product.library();
 product.taskPages();
 product.collectionsPage();
+hubs.buildAll();
 buildSetup();
 buildBrowse();
 product.skillDetails();
@@ -2558,6 +2834,6 @@ function countPages(directory) {
 }
 const pages = countPages(OUT);
 console.log(`Built ${pages} pages → ${path.relative(ROOT, OUT)}`);
-console.log(`  ${registry.total} skills · ${(rolesData.roles || []).length} role playbooks & curricula · ${COURSES_DATA.length} guided tracks · ${sourceList.length} sources · ${categoryList.length} categories`);
+console.log(`  ${catalog.total} resources (${registry.total} skills) · ${(rolesData.roles || []).length} role playbooks · ${hubs.getHubSummary().clients.length} client hubs · ${hubs.getHubSummary().formats.length} format hubs · ${hubs.getHubSummary().topics.length} topic hubs · ${sourceList.length} sources`);
 
 
