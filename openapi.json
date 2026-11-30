@@ -1,9 +1,9 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Aidentity Static Registry & Security API",
+    "title": "Aidentity Static Registry & Catalog API",
     "version": "1.0.0",
-    "description": "Read-only JSON endpoints for searching 534 AI agent skills, verifying SHA-256 security digests, and retrieving 21 Individual/Enterprise role setup blueprints.",
+    "description": "Read-only JSON endpoints for searching 640 AI agent resources (534 skills), inspecting recorded static scan digests, and retrieving 21 Individual/Enterprise role setup blueprints.",
     "license": {
       "name": "CC0-1.0",
       "url": "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -15,6 +15,17 @@
     }
   ],
   "paths": {
+    "/catalog.json": {
+      "get": {
+        "operationId": "getFullCatalog",
+        "summary": "Complete catalog of all 640 resources across skills, agents, prompts, rules, templates, hooks, commands, scripts, tools, bundles, powers, and memory",
+        "responses": {
+          "200": {
+            "description": "Unified resource catalog JSON"
+          }
+        }
+      }
+    },
     "/search.json": {
       "get": {
         "operationId": "getCompactSkillSearchIndex",
@@ -39,11 +50,33 @@
     },
     "/security.json": {
       "get": {
-        "operationId": "getSecurityVerificationReport",
-        "summary": "7-gate static security scan report and deterministic SHA-256 digests for all skills",
+        "operationId": "getSecurityScanReport",
+        "summary": "Recorded static pattern scan report and SHA-256 digests for indexed skills",
         "responses": {
           "200": {
-            "description": "Security report JSON"
+            "description": "Static scan report JSON"
+          }
+        }
+      }
+    },
+    "/collections.json": {
+      "get": {
+        "operationId": "getCuratedCollections",
+        "summary": "6 curated resource collections with rationale and resource IDs",
+        "responses": {
+          "200": {
+            "description": "Collections JSON"
+          }
+        }
+      }
+    },
+    "/powers.json": {
+      "get": {
+        "operationId": "getTaskPowers",
+        "summary": "Guided task workflows, resource references, and acceptance checks",
+        "responses": {
+          "200": {
+            "description": "Task powers JSON"
           }
         }
       }
@@ -66,28 +99,6 @@
         "responses": {
           "200": {
             "description": "Bundles JSON"
-          }
-        }
-      }
-    },
-    "/powers.json": {
-      "get": {
-        "operationId": "getTaskPowers",
-        "summary": "Guided task workflows and resource references",
-        "responses": {
-          "200": {
-            "description": "Task powers JSON"
-          }
-        }
-      }
-    },
-    "/catalog.json": {
-      "get": {
-        "operationId": "getFullCatalog",
-        "summary": "Complete catalog of skills, setup prompts, rules, subagents, commands, hooks, and templates",
-        "responses": {
-          "200": {
-            "description": "Catalog JSON"
           }
         }
       }

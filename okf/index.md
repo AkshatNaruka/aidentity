@@ -1,9 +1,9 @@
 ---
 type: Index
 title: Aidentity Open Knowledge Format (OKF) Bundle
-description: Cross-linked markdown knowledge graph of Aidentity skills, 21 role setup playbooks, 6 courses, and 7-gate security verification.
+description: Cross-linked markdown knowledge graph of 640 Aidentity resources, 21 role setup playbooks, 6 collections, and static scan evidence.
 resource: https://akshatnaruka.github.io/aidentity/okf/index.md
-tags: [okf, ai-agent-skills, playbooks, courses, security, claude-code, cursor, codex, gemini-cli]
+tags: [okf, ai-agent-skills, playbooks, collections, powers, claude-code, cursor, codex, opencode, gemini-cli]
 timestamp: 2026-11-30
 ---
 
@@ -15,7 +15,7 @@ This directory contains cross-linked concept files in the [Open Knowledge Format
 
 - [Role Setup Playbooks](./playbooks.md): 21 job role setup blueprints (Individual & Enterprise profiles)
 - [Team adoption](./enterprise.md): Current capabilities, source review, and operational boundaries
-- [AI Agent Courses](./courses.md): 6 structured learning curricula built from verified skills
-- [Skill Security Standard](./security.md): 7-gate static security scanner and SHA-256 verification protocol
-- [Pricing & Licensing](../pricing.md): $0 open-source pricing and SPDX license rules
-- [Full LLMs Index](../llms-full.txt): Complete skill metadata and instruction URLs
+- [Guided Curricula](./courses.md): 6 structured learning tracks integrated into role playbooks
+- [Static Scan Evidence](./security.md): Pattern scan scope, recorded findings, and SHA-256 digests
+- [Pricing & Licensing](../pricing.md): $0 open-source catalog and SPDX license rules
+- [Concise LLMs Index](../llms.txt) and [Full LLMs Index](../llms-full.txt)
