@@ -15,8 +15,10 @@ category. A maintainer will do the import.
 ### Preferred: open a pull request
 
 1. Fork and clone.
-2. Add one record to `registry/skills.json` following the shape in
-   [CONTRIBUTING.md](../CONTRIBUTING.md).
+2. Add a licensed skill under `skills/<source>/<name>/`, or metadata under
+   `registry/pointers/` if it cannot be redistributed. Follow
+   [CONTRIBUTING.md](../CONTRIBUTING.md), update source provenance, and regenerate
+   the registry and catalog. Never hand-edit generated `registry/skills.json`.
 3. Run the gates:
 
    ```bash
@@ -39,7 +41,7 @@ redistribution — use a pointer entry instead.
 - [ ] License is in the allowlist (MIT, Apache-2.0, BSD, ISC, MPL-2.0, CC0,
       CC-BY, CC-BY-SA, Unlicense).
 - [ ] `SKILL.md` has `name` and `description` frontmatter.
-- [ ] No duplicate `name` in the registry.
+- [ ] No duplicate resource ID. Repeated names are disambiguated by scoped IDs.
 - [ ] No prompt-injection shapes, no silent network calls in scripts.
 - [ ] Content is placed with the upstream `LICENSE` and an `ATTRIBUTION.md`.
 - [ ] `./scripts/check-all.sh` passes.
@@ -58,7 +60,9 @@ cp /path/to/upstream/LICENSE skills/<source>/LICENSE
 # 3. record provenance, rebuild, gate
 #    (source entry + registry/manifests/<source>.json, see registry/manifests/)
 node scripts/build-registry.js
+node scripts/scan-skills-security.js
 node scripts/build-catalog.js
+node scripts/generate-notices.js
 node scripts/check-licenses.js
 node scripts/validate.js
 

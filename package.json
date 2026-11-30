@@ -1,7 +1,7 @@
 {
   "name": "aidentity",
   "version": "0.1.0",
-  "description": "Install AI agent skills from a verified, machine-readable registry.",
+  "description": "Find skills, agents, instructions, scripts, and tools in one agent resource library.",
   "keywords": [
     "ai",
     "agents",
@@ -28,25 +28,36 @@
     "registry",
     "skills",
     "bundles",
+    "powers",
     "roles",
     "rules",
     "agents",
     "commands",
     "hooks",
+    "scripts",
+    "tests",
+    "memory/PROJECT_MEMORY.md",
+    "templates",
+    "tools/README.md",
     "prompts/setup",
+    "prompts/domain",
     "README.md",
     "ROLES.md",
-    "LICENSE"
+    "LICENSE",
+    "LICENSE-DATA",
+    "THIRD_PARTY_NOTICES.md"
   ],
   "engines": {
     "node": ">=18"
   },
   "scripts": {
+    "test": "node --test tests/*.test.js",
+    "test:browser": "node scripts/test-product-browser.js",
     "build": "node site/build.js",
     "registry": "node scripts/build-registry.js",
     "security": "node scripts/scan-skills-security.js",
     "setup-prompts": "node scripts/build-setup-prompts.js",
-    "validate": "node scripts/build-registry.js --check && node scripts/scan-skills-security.js --check && node scripts/check-licenses.js && node scripts/validate.js",
+    "validate": "npm test && node scripts/build-registry.js --check && node scripts/scan-skills-security.js --check && node scripts/check-licenses.js && node scripts/validate.js",
     "notices": "node scripts/generate-notices.js",
     "verify": "node scripts/verify-sources.js",
     "serve": "node site/serve.js",
@@ -54,7 +65,7 @@
     "recommend": "node cli/index.js recommend",
     "setup": "node cli/index.js setup",
     "audit": "node cli/index.js audit",
-    "prepublishOnly": "node scripts/build-registry.js --check && node scripts/scan-skills-security.js --check && node scripts/check-licenses.js && node scripts/validate.js"
+    "prepublishOnly": "npm test && node scripts/build-registry.js --check && node scripts/scan-skills-security.js --check && node scripts/check-licenses.js && node scripts/validate.js"
   },
   "funding": [
     {

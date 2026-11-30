@@ -57,7 +57,8 @@ for (const [key, source] of Object.entries(sources)) {
   lines.push(`- **License:** ${source.license}`);
   if (source.copyright) lines.push(`- **Copyright:** ${source.copyright}`);
   lines.push(`- **Entries indexed:** ${count}`);
-  lines.push(`- **Content hosted here:** ${vendored ? "yes" : "no — pointer entries only"}`);
+  const hosted = source.publish === false ? "no - pointer entries only" : source.firstParty ? "yes (first-party)" : "yes";
+  lines.push(`- **Content hosted here:** ${hosted}`);
   if (source.notice) lines.push(`- **Notice:** ${source.notice}`);
   lines.push("");
 

@@ -1,0 +1,48 @@
+{
+  "version": "1.0.0",
+  "powers": [
+    {
+      "id": "fix-a-bug",
+      "name": "Fix a bug",
+      "description": "Reproduce a failure, find its cause, and verify a focused fix.",
+      "mode": "guided",
+      "license": "CC-BY-4.0",
+      "resources": ["obra-superpowers/systematic-debugging", "agent/debugger", "agent/reviewer"],
+      "workflow": [
+        {"title": "Reproduce the failure", "instruction": "Read the project instructions. Record the failing behavior and the command that reproduces it. Add a focused failing test when the project has a suitable harness."},
+        {"title": "Find the cause", "instruction": "Trace inputs and state through the failing path. Explain the evidence for the cause before proposing a change."},
+        {"title": "Make a focused fix", "instruction": "Change the smallest responsible code path. Preserve unrelated edits and avoid mixing refactors into the repair."},
+        {"title": "Verify and review", "instruction": "Run the reproduction and relevant regression checks. Review the diff and report the observed results and any untested conditions."}
+      ],
+      "acceptance": ["A recorded reproduction fails before the change and passes after it.", "Relevant project checks pass, or remaining failures are explained with evidence.", "The final report names changed files, commands run, and proof boundaries."]
+    },
+    {
+      "id": "review-a-change",
+      "name": "Review a change",
+      "description": "Review a diff against its requirements and report actionable findings.",
+      "mode": "guided",
+      "license": "CC-BY-4.0",
+      "resources": ["mattpocock/engineering/code-review", "agent/reviewer", "rule/typescript/coding-style"],
+      "workflow": [
+        {"title": "Set the review boundary", "instruction": "Identify the exact base, head, task requirements, and project instructions. Read changed files and the behavior they call."},
+        {"title": "Check behavior and standards", "instruction": "Trace important inputs, error paths, and compatibility boundaries. Apply the included TypeScript rule only when the project uses TypeScript."},
+        {"title": "Return useful findings", "instruction": "Report concrete issues with file locations, triggers, impact, and a suggested fix. Separate confirmed findings from questions. Do not edit the code unless asked."}
+      ],
+      "acceptance": ["The reviewed base/head and requirements are stated.", "Each finding has a concrete trigger, location, and consequence.", "If no issues are found, state the checks performed and remaining coverage gaps."]
+    },
+    {
+      "id": "understand-a-project",
+      "name": "Understand a project",
+      "description": "Map an unfamiliar codebase and produce a reviewable first task.",
+      "mode": "guided",
+      "license": "CC-BY-4.0",
+      "resources": ["agent/planner", "memory/project-memory", "mattpocock/engineering/grill-with-docs"],
+      "workflow": [
+        {"title": "Read the project", "instruction": "Read AGENTS.md and nested instructions, README, package/build files, and relevant entry points. Inspect the working tree before proposing edits."},
+        {"title": "Map the workflow", "instruction": "Identify state owners, data boundaries, development commands, and the smallest useful task. Verify commands from project files rather than guessing."},
+        {"title": "Write the first plan", "instruction": "Return a short architecture map and a first task with exact files, acceptance checks, and risks. Use the memory template only for project decisions the owner wants to retain; do not collect private transcripts."}
+      ],
+      "acceptance": ["The architecture map points to real files and commands.", "The first task is small enough to review and has a concrete acceptance check.", "Unknowns, existing edits, and required decisions are stated explicitly."]
+    }
+  ]
+}

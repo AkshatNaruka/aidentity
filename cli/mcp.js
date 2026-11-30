@@ -38,94 +38,7 @@ const PLATFORMS = {
   copilot: ".github/skills",
 };
 
-const TOOLS = [
-  {
-    name: "search_skills",
-    description: "Search the Aidentity index of AI agent skills by task, technology or keyword.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        query: { type: "string", description: "What you need, e.g. 'postgres migrations' or 'code review'" },
-        limit: { type: "number", description: "Max results (default 8)" },
-      },
-      required: ["query"],
-    },
-  },
-  {
-    name: "recommend",
-    description: "Recommend a bundle and specific skills for a task.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        task: { type: "string" },
-        limit: { type: "number" },
-      },
-      required: ["task"],
-    },
-  },
-  {
-    name: "get_skill",
-    description: "Get one skill with metadata, security status, and its full SKILL.md instructions.",
-    inputSchema: {
-      type: "object",
-      properties: { id: { type: "string", description: "Skill id, e.g. mattpocock/engineering/code-review" } },
-      required: ["id"],
-    },
-  },
-  {
-    name: "list_bundles",
-    description: "List task-based install sets.",
-    inputSchema: { type: "object", properties: {} },
-  },
-  {
-    name: "list_roles",
-    description: "List all 20 job roles with their skills, rules, subagents, commands, and hooks.",
-    inputSchema: { type: "object", properties: {} },
-  },
-  {
-    name: "setup_role",
-    description:
-      "Generate a role-based setup plan and prompt (Individual or Enterprise profile), and optionally install skills, rules, subagents, commands, and hooks. Dry-run by default.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        role: { type: "string", description: "Role slug or alias, e.g. 'software-engineer', 'architect', 'product-manager', 'designer'" },
-        profile: { type: "string", enum: ["individual", "enterprise"], description: "Default 'individual'" },
-        task: { type: "string", description: "Optional specific project requirement to tailor skills" },
-        platform: { type: "string", enum: Object.keys(PLATFORMS), description: "Default 'claude'" },
-        global: { type: "boolean", description: "Install into home directory instead of project" },
-        dry_run: { type: "boolean", description: "Default true" },
-      },
-      required: ["role"],
-    },
-  },
-  {
-    name: "verify_skill_security",
-    description:
-      "Check the security verification report and SHA-256 digest for a specific skill or the entire registry.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        id: { type: "string", description: "Optional skill id. Omit for registry-wide security summary." },
-      },
-    },
-  },
-  {
-    name: "install_skill",
-    description:
-      "Install a security-verified hosted skill into an agent's skills directory. Dry-run by default; pass dry_run:false to write.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        id: { type: "string" },
-        platform: { type: "string", enum: Object.keys(PLATFORMS) },
-        global: { type: "boolean", description: "Install into the home directory instead of the project" },
-        dry_run: { type: "boolean", description: "Default true" },
-      },
-      required: ["id", "platform"],
-    },
-  },
-];
+const TOOLS = require("./lib/mcp-tools")(Object.keys(PLATFORMS));
 
 function getSkill(id) {
   const skill = registry.skills.find((entry) => entry.id === id);
@@ -191,6 +104,20 @@ function installSkill({ id, platform, global = false, dry_run = true }) {
 
 function callTool(name, args = {}) {
   switch (name) {
+    case "search_resources": {
+      const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, "registry/catalog.json"), "utf8"));
+      const { searchResources } = require("./lib/resources");
+      if (args.limit !== undefined && (!Number.isInteger(args.limit) || args.limit < 1 || args.limit > 100)) throw new Error("limit must be an integer from 1 to 100");
+      if (args.query !== undefined && typeof args.query !== "string") throw new Error("query must be a string");
+      const entries = searchResources(catalog.entries, { query: args.query || "", type: args.type ?? null });
+      return { total: entries.length, entries: entries.slice(0, args.limit || 20) };
+    }
+    case "get_resource":
+      return require("./lib/resources").findResource(JSON.parse(fs.readFileSync(path.join(ROOT, "registry/catalog.json"), "utf8")).entries, args.id);
+    case "list_powers":
+      return require("./lib/powers").loadPowers();
+    case "get_power":
+      return require("./lib/powers").getPower(args.id);
     case "search_skills":
       return search(args.query || "", args.limit || 8);
     case "recommend":
@@ -281,7 +208,7 @@ rl.on("line", (line) => {
       result: {
         protocolVersion: params?.protocolVersion || "2024-11-05",
         capabilities: { tools: {} },
-        serverInfo: { name: "aidentity", version: "1.1.0" },
+        serverInfo: { name: "aidentity", version: require("../package.json").version },
       },
     });
     return;

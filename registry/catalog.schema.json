@@ -15,20 +15,22 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "type", "name", "description", "path", "license"],
+        "required": ["id", "type", "name", "description", "path", "license", "source", "status", "distributable", "install"],
         "properties": {
           "id": { "type": "string" },
-          "type": { "enum": ["skill", "tool", "hook", "command", "agent", "prompt", "template", "memory", "rule"] },
+          "type": { "enum": ["skill", "tool", "hook", "command", "agent", "prompt", "template", "memory", "rule", "script", "bundle", "power"] },
           "name": { "type": "string" },
           "description": { "type": "string" },
           "category": { "type": "string" },
           "tags": { "type": "array", "items": { "type": "string" } },
           "status": { "type": "string" },
-          "path": { "type": "string" },
+          "path": { "type": ["string", "null"] },
           "source": { "type": "object" },
           "license": { "type": "string" },
           "distributable": { "type": "boolean" },
-          "install": { "type": ["string", "null"] }
+          "install": { "type": ["string", "null"] },
+          "upstream": { "type": "object", "required": ["url"], "properties": { "url": { "type": "string", "format": "uri" } } },
+          "resources": { "type": "array", "items": { "type": "string" } }
         }
       }
     }

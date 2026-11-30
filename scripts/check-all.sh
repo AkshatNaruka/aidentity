@@ -3,6 +3,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
+echo "→ tests"
+node --test tests/*.test.js
 echo "→ registry"
 node scripts/build-registry.js --check
 echo "→ security"

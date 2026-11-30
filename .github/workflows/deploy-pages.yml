@@ -7,6 +7,12 @@ on:
       - "site/**"
       - "registry/**"
       - "skills/**"
+      - "powers/**"
+      - "cli/**"
+      - "bundles/**"
+      - "roles/**"
+      - "scripts/**"
+      - "tests/**"
       - "README.md"
       - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
@@ -37,7 +43,10 @@ jobs:
       - name: Build registry and site
         run: |
           node scripts/build-registry.js
+          node scripts/scan-skills-security.js
+          node scripts/build-catalog.js
           node scripts/check-licenses.js
+          npm test
           node site/build.js
 
       # Publishes site/dist to the gh-pages branch. No Actions artifacts, so it

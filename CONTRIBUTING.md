@@ -1,99 +1,60 @@
 # Contributing to Aidentity
 
-> **Automation is optional.** You can submit through the issue form or a pull
-> request; a maintainer runs the same checks locally. No GitHub Actions minutes
-> are required. See [manual submission](docs/manual-submission.md).
+Contribute a resource with documented provenance, a reproducible use case, or an adapter fix. Manual submissions are welcome through the [submit-a-skill form](https://github.com/AkshatNaruka/aidentity/issues/new?template=submit-a-skill.yml). A maintainer can run the same checks locally.
 
-The fastest way to contribute is to add one skill. It takes about 30 seconds.
+## Add one hosted skill
 
-## Add a skill
-
-1. **Fork and clone**
-
-   ```bash
-   git clone https://github.com/<you>/aidentity.git
-   cd aidentity
-   ```
-
-2. **Add the record** to `registry/skills.json` (append to `skills`, keep the array sorted by `id`):
-
-   ```json
-   {
-     "id": "author/skill-name",
-     "name": "skill-name",
-     "description": "One or two sentences. What it does and when to use it. No marketing.",
-     "category": "engineering",
-     "tags": ["testing", "code-review"],
-     "status": "stable",
-     "path": "skills/author/skill-name/SKILL.md",
-     "source": {
-       "key": "author",
-       "repo": "author/skills",
-       "url": "https://github.com/author/skills",
-       "author": "Author Name",
-       "license": "MIT"
-     },
-     "distributable": true,
-     "install": "npx aidentity add author/skill-name"
-   }
-   ```
-
-3. **Validate**
+1. Check the upstream license and the specific files being imported. Record the source URL and revision. A repository's popularity does not establish permission to redistribute it.
+2. Put the skill at `skills/<source-key>/<skill-name>/SKILL.md`. Preserve its frontmatter, required references/scripts, attribution, and upstream license notices. Place the upstream `LICENSE` at `skills/<source-key>/LICENSE`.
+3. If it is a new source, add its provenance and SPDX license to `registry/sources.json`. Existing source keys must keep their identity. For a curated import, record the selected files and revision under `registry/manifests/`, following a neighboring manifest.
+4. Generate and validate:
 
    ```bash
-   ./scripts/check-all.sh
+   node scripts/build-registry.js
+   node scripts/scan-skills-security.js
+   node scripts/build-catalog.js
+   node scripts/generate-notices.js
+   bash scripts/check-all.sh
    ```
 
-4. **Open a PR.** One skill per PR. Don't reformat the whole file.
+5. Open a PR for one skill. Explain its use case, source revision, license, and relevant check results. Keep unrelated records and formatting out of the change.
 
-## Rules (enforced in CI)
+`registry/skills.json`, `registry/catalog.json`, `registry/security.json`, `registry/verified.json`, `THIRD_PARTY_NOTICES.md`, and generated tool/setup documentation are outputs. Change their source inputs and regenerate them with the corresponding script. Never append a hand-written record to a generated registry.
 
-| Rule | Why |
-|---|---|
-| `id` is lowercase, `author/...`, and globally unique | Stable install path forever |
-| `license` is a valid SPDX identifier | Legal clarity is the product |
-| `distributable: false` for anything not under an open license | We index, we don't redistribute |
-| `description` is factual and under ~300 chars | It renders in the site and the CLI |
-| Source URL resolves and contains the skill | Verified, not assumed |
-| No duplicate `id` | Breaks installs |
+## Index a restricted or unclear source
 
-**Skills under a proprietary license are welcome as pointer entries.** They are indexed with `distributable: false` and no content is hosted. That is not a second-class listing — it is the honest one.
+Add metadata under `registry/pointers/`, following `registry/pointers/anthropic-official.json`. Use `distributable: false`, `path: null`, `install: null`, and an exact upstream URL. Register its source if new. Do not copy restricted instructions into the repository. Run the registry builder, static scanner, catalog builder, notices generator, and full gate.
 
-## Add a tool
+Missing, proprietary, or unclear licenses do not authorize redistribution. Preserve the distinction between a reference and installable content.
 
-Tools live in `registry/tools.json`: editors, CLIs, MCP servers, eval harnesses, observability. Same shape, same rules.
+## Add another resource type
 
-## Add a bundle
+The unified catalog is built by `scripts/build-catalog.js` using `scripts/lib/catalog.js`:
 
-Bundles are curated stacks in `bundles/<slug>/bundle.json`:
+- Agents, rules, hooks, commands, prompts, and AGENTS.md/CLAUDE.md templates are discovered from their repository directories.
+- Standalone scripts and the project memory template use deliberate metadata in `registry/resources.json`.
+- Tool references live in `registry/tools.json`; run `node scripts/build-tools-doc.js` after changing them.
+- Bundles live in **`bundles/bundles.json`**. Each references 5–15 existing skill IDs. Explain the intended task and overlap with existing bundles before adding one.
+- Powers live in `powers/powers.json`: guided task workflows with catalog references and acceptance checks, validated by `cli/lib/powers.js`. They do not run an autonomous workflow or add a generic install command.
 
-```json
-{
-  "slug": "ship-a-saas",
-  "name": "Ship a SaaS",
-  "description": "What to install before you write the first line of your product.",
-  "skills": ["mattpocock/engineering/code-review", "addyosmani/test-driven-development"],
-  "order": ["planning", "build", "review", "ship"]
-}
+Non-skill IDs retain the full path below their resource directory, for example `rule/python/coding-style` and `template/expo/AGENTS`. IDs are globally unique. Names are allowed to repeat. A catalog listing does not establish runtime support in every agent.
+
+Imported agent definitions need explicit source and rights evidence before the catalog can label them distributable. Existing unreviewed imports remain references. Do not resolve uncertain provenance by assigning a local MIT label.
+
+## Code changes
+
+Keep the dependency-free Node stack unless the change justifies a dependency. Behavioral changes need focused tests using `node:test`. Run:
+
+```bash
+npm test
+bash scripts/check-all.sh
+node site/build.js
 ```
 
-Bundles are editorial. Open an issue first if you want to add one.
+Regenerate stale outputs through their builders. The full gate checks source/registry consistency, static scan results, licensing, generated documents, and catalog validity. UI changes also need real browser and responsive checks. State what you tested and what you did not test.
 
-## What we won't merge
+## Report a useful task
 
-- Scraped content with no license
-- A copy of an entire upstream repo (link to it instead)
-- Prompt-only "skills" with no workflow
-- Anything that requires a paid account the description doesn't mention
+Use the [use-case form](https://github.com/AkshatNaruka/aidentity/issues/new?template=use-case.yml) for an actual workflow: task, agent/version, resource ID, expected artifact, observed result, and reproducible command. Scrub private paths, prompts, memory, and credentials. Use the broken-entry form for a dead link or incorrect metadata.
 
-## Reporting a broken entry
-
-Use the **broken entry** issue template. Include the `id` and what failed. CI re-verifies weekly, but reports are faster.
-
-## Review SLA
-
-We aim to review every PR within 24 hours. If yours is stale after two days, ping the thread.
-
-## Code of conduct
-
-Be direct about the work, generous with the person. Harassment, gatekeeping, and "just use X" comments are not welcome.
+We aim to keep contributions small enough to review and reproduce. No response-time guarantee is implied. Be direct about the work and considerate toward the person.

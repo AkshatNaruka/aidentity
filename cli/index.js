@@ -5,6 +5,8 @@
  *
  *   aidentity list [--category <name>] [--source <key>]
  *   aidentity search <query>
+ *   aidentity resources [query] [--type <type>] [--json]
+ *   aidentity resource <id> [--json]
  *   aidentity recommend "<task>"
  *   aidentity setup [role] [--profile individual|enterprise] [--agent claude|cursor|codex|gemini|opencode|copilot] [--prompt] [--dry-run] [--global]
  *   aidentity audit [--id <skill-id>] [--json]
@@ -117,6 +119,71 @@ const { positional, flags } = args(process.argv.slice(2));
 const [command, value] = positional;
 
 switch (command) {
+  case "powers": {
+    const data = require("./lib/powers").loadPowers();
+    if (flags.json) console.log(JSON.stringify(data, null, 2));
+    else for (const power of data.powers) console.log(`${bold(power.name)}  ${dim(power.id)}\n  ${power.description}`);
+    break;
+  }
+  case "power": {
+    try {
+      const power = require("./lib/powers").getPower(value);
+      if (flags.json) console.log(JSON.stringify(power, null, 2));
+      else {
+        console.log(`${bold(power.name)}\n${power.description}\n\nGuided workflow; no files have been installed or executed.`);
+        for (const step of power.workflow) console.log(`\n${bold(step.title)}\n  ${step.instruction}`);
+        console.log(`\nAcceptance checks\n${power.acceptance.map((item) => `  - ${item}`).join("\n")}`);
+      }
+    } catch (error) { fail(error.message); }
+    break;
+  }
+  case "resources": {
+    const { searchResources } = require("./lib/resources");
+    const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, "registry/catalog.json"), "utf8"));
+    const query = positional.slice(1).join(" ");
+    try {
+      const entries = searchResources(catalog.entries, { query, type: flags.type ?? null });
+      if (flags.json) {
+        console.log(JSON.stringify({ query, type: flags.type || null, total: entries.length, entries }, null, 2));
+      } else {
+        console.log(dim(`${entries.length} resources${flags.type ? ` · type: ${flags.type}` : ""}`));
+        for (const entry of entries.slice(0, 20)) {
+          console.log(`${bold(entry.name)}  ${dim(`[${entry.type}] ${entry.id}`)}`);
+          console.log(`  ${dim(entry.description.slice(0, 160))}`);
+        }
+        if (!entries.length) console.log("Try fewer words or another --type.");
+        if (entries.length > 20) console.log(dim(`Showing 20 of ${entries.length}. Use --json for every match.`));
+        if (entries.length) console.log(dim("Inspect a result: aidentity resource <exact-id>"));
+      }
+    } catch (error) {
+      fail(error.message);
+    }
+    break;
+  }
+
+  case "resource": {
+    if (!value || positional.length !== 2) fail("usage: aidentity resource <exact-id> [--json]");
+    const { findResource } = require("./lib/resources");
+    const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, "registry/catalog.json"), "utf8"));
+    try {
+      const entry = findResource(catalog.entries, value);
+      if (flags.json) {
+        console.log(JSON.stringify(entry, null, 2));
+      } else {
+        console.log(`${bold(entry.name)}  ${dim(`[${entry.type}] ${entry.id}`)}`);
+        console.log(`  ${entry.description}`);
+        console.log(`  source: ${entry.source.repo} · license: ${entry.license} · status: ${entry.status}`);
+        console.log(`  ${entry.distributable ? `reference: ${entry.path}` : `index only: ${entry.upstream.url}`}`);
+        if (entry.install) console.log(`  install reference: ${entry.install}`);
+        else console.log("  No generic install command. Read the resource's instructions before use.");
+        if (entry.resources) console.log(`  resources:\n    ${entry.resources.join("\n    ")}`);
+      }
+    } catch (error) {
+      fail(error.message);
+    }
+    break;
+  }
+
   case "list": {
     let list = REGISTRY.skills;
     if (flags.category) list = list.filter((skill) => skill.category === flags.category);
@@ -359,11 +426,15 @@ switch (command) {
   case "help":
   case "--help":
   case "-h": {
-    console.log(`aidentity — ${REGISTRY.total} agent skills, security-verified & indexed
+    console.log(`aidentity — an agent resource library with ${REGISTRY.total} indexed skills
   
 Usage
   aidentity setup <role> [options]      install role skills, rules, subagents & hooks (or --prompt)
-  aidentity roles                       list all 21 roles (developer, architect, pm, designer, etc.)
+  aidentity roles                       list ${rolesData.roles.length} role setups
+  aidentity resources [query] [options] search all resource types (--type <type>, --json)
+  aidentity resource <exact-id>         inspect a resource (--json for metadata)
+  aidentity powers                     list guided task workflows
+  aidentity power <id>                  inspect a task workflow (--json for metadata)
   aidentity audit [skill-id]            verify skill security status & SHA-256 digests
   aidentity search <query>              find a skill
   aidentity recommend "<task>"          bundle + skills for a task
