@@ -52,7 +52,7 @@ Read-only:
 
 - `search_skills(query, limit)`
 - `recommend(task, limit)`
-- `get_skill(id)` — metadata plus the full `SKILL.md`
+- `get_skill(id)`: metadata plus the full `SKILL.md`
 - `list_bundles()`
 - `search_resources(query, type, limit)`
 - `get_resource(id)`
@@ -63,8 +63,8 @@ Read-only:
 Write, dry-run by default:
 
 - `setup_role(role, profile, platform, dry_run)`
-- `install_skill(id, platform, global, dry_run)` — writes only when `dry_run: false`
-- `remove_skill(id, platform, global, dry_run)` — same contract
+- `install_skill(id, platform, global, dry_run)`: writes only when `dry_run: false`
+- `remove_skill(id, platform, global, dry_run)`: same contract
 - `doctor(global, platform)`
 
 Resources: `aidentity://registry/summary`, `aidentity://security/summary`, and one per skill.
@@ -80,10 +80,10 @@ Resources: `aidentity://registry/summary`, `aidentity://security/summary`, and o
 
 | Symptom | Check |
 | --- | --- |
-| `MCP connection closed` | `aidentity mcp doctor` — it replays `initialize`, `tools/list`, and a registry tool call against the exact command in each config |
+| `MCP connection closed` | `aidentity mcp doctor`, which replays `initialize`, `tools/list`, and a registry tool call against the exact command in each config |
 | Works in a terminal, fails in the app | The app's `PATH` is smaller. Use the shell launcher; it resolves Node by absolute path |
 | Fails only while rebasing | `aidentity mcp install` once, then the launcher serves the last good snapshot instead |
-| Worked, then stopped after an upgrade | `cat ~/.aidentity/logs/mcp.log` — the last lines name the install that served and the load error |
+| Worked, then stopped after an upgrade | `cat ~/.aidentity/logs/mcp.log`; the last lines name the install that served and the load error |
 | Client shows tools but they error | Run `node cli/mcp.js < /dev/null` and a single `tools/call`; the registry may be mid-write |
 
 `aidentity mcp doctor --json` prints every check per client, which is the useful form for bug reports.
