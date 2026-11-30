@@ -21,7 +21,12 @@ const createHubs = require("./lib/hubs");
 const ROOT = path.join(__dirname, "..");
 const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, "registry/catalog.json"), "utf8"));
 const packageVersion = require("../package.json").version;
-const OUT = path.join(__dirname, "dist");
+const DIST = path.join(__dirname, "dist");
+// Several test files invoke this build at the same time. Each run writes into
+// its own staging directory and swaps it into site/dist once complete, and a
+// lock keeps a second run from reading or clearing a half-finished build.
+const LOCK = path.join(__dirname, ".build.lock");
+const OUT = fs.mkdtempSync(path.join(__dirname, ".build-"));
 const SITE = (() => {
   const url = new URL(process.env.SITE_URL || "https://akshatnaruka.github.io/aidentity");
   url.hostname = url.hostname.toLowerCase();
@@ -2804,36 +2809,81 @@ const schema = createSchemaBuilder({ SITE, REPO, GENERATED, packageVersion, cata
 const hubs = createHubs({ ROOT, SITE, REPO, GENERATED, catalog, registry, rolesData, bundlesData, sources, verified, security, layout, write, esc, schema });
 const product = require("./lib/product")({ ROOT, SITE, REPO, GENERATED, catalog, rolesData, layout, write, esc, renderMarkdown, schema });
 
-fs.rmSync(OUT, { recursive: true, force: true });
-buildAssets();
-buildHome();
-product.library();
-product.taskPages();
-product.collectionsPage();
-hubs.buildAll();
-buildSetup();
-buildBrowse();
-product.skillDetails();
-buildSources();
-buildAbout();
-buildForAgents();
-buildForRoles();
-buildPlaybooks();
-buildCourses();
-buildGuides();
-buildEnterprise();
-buildBundlesPage();
-buildSupport();
-buildDownload();
-buildMachineReadable();
-buildAgentSurface();
+const LOCK_TIMEOUT_MS = 10 * 60 * 1000;
+
+function acquireBuildLock() {
+  const started = Date.now();
+  let waited = false;
+  for (;;) {
+    try {
+      fs.mkdirSync(LOCK);
+      return waited ? "waited" : "owner";
+    } catch (error) {
+      if (error.code !== "EEXIST") throw error;
+    }
+    waited = true;
+    try {
+      if (Date.now() - fs.statSync(LOCK).mtimeMs > LOCK_TIMEOUT_MS) {
+        fs.rmSync(LOCK, { recursive: true, force: true });
+        continue;
+      }
+    } catch {
+      continue;
+    }
+    if (Date.now() - started > LOCK_TIMEOUT_MS) {
+      fs.rmSync(LOCK, { recursive: true, force: true });
+      continue;
+    }
+    Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 100);
+  }
+}
 
 function countPages(directory) {
   return fs.readdirSync(directory, { withFileTypes: true }).reduce((count, entry) =>
     count + (entry.isDirectory() ? countPages(path.join(directory, entry.name)) : Number(entry.name.endsWith('.html'))), 0);
 }
-const pages = countPages(OUT);
-console.log(`Built ${pages} pages → ${path.relative(ROOT, OUT)}`);
-console.log(`  ${catalog.total} resources (${registry.total} skills) · ${(rolesData.roles || []).length} role playbooks · ${hubs.getHubSummary().clients.length} client hubs · ${hubs.getHubSummary().formats.length} format hubs · ${hubs.getHubSummary().topics.length} topic hubs · ${sourceList.length} sources`);
+
+const lockState = acquireBuildLock();
+let completed = false;
+let reused = false;
+try {
+  if (lockState === "waited" && fs.existsSync(path.join(DIST, "index.html"))) {
+    // Another run finished while this one waited; its output is the same bytes.
+    reused = true;
+  } else {
+    buildAssets();
+    buildHome();
+    product.library();
+    product.taskPages();
+    product.collectionsPage();
+    hubs.buildAll();
+    buildSetup();
+    buildBrowse();
+    product.skillDetails();
+    buildSources();
+    buildAbout();
+    buildForAgents();
+    buildForRoles();
+    buildPlaybooks();
+    buildCourses();
+    buildGuides();
+    buildEnterprise();
+    buildBundlesPage();
+    buildSupport();
+    buildDownload();
+    buildMachineReadable();
+    buildAgentSurface();
+
+    fs.rmSync(DIST, { recursive: true, force: true });
+    fs.renameSync(OUT, DIST);
+    completed = true;
+    console.log(`Built ${countPages(DIST)} pages → ${path.relative(ROOT, DIST)}`);
+    console.log(`  ${catalog.total} resources (${registry.total} skills) · ${(rolesData.roles || []).length} role playbooks · ${hubs.getHubSummary().clients.length} client hubs · ${hubs.getHubSummary().formats.length} format hubs · ${hubs.getHubSummary().topics.length} topic hubs · ${sourceList.length} sources`);
+  }
+} finally {
+  fs.rmSync(LOCK, { recursive: true, force: true });
+  if (!completed) fs.rmSync(OUT, { recursive: true, force: true });
+}
+if (reused) console.log(`Reused the build a concurrent run produced → ${path.relative(ROOT, DIST)}`);
 
 
