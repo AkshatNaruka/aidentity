@@ -101,6 +101,7 @@ These commands read metadata. Generic resource discovery does not install files 
 | Memory template | Decisions, constraints, and open questions | [Project memory](memory/PROJECT_MEMORY.md) |
 | Standalone scripts | Curated repository maintenance automation | [Resource metadata](registry/resources.json) |
 | Tools and MCP | External tool references and configuration | [Tool catalog](tools/README.md) |
+| MCP server | Client setup, launcher, and protocol behavior | [MCP server](docs/mcp.md) |
 
 The generated [unified catalog](registry/catalog.json) records current counts and typed IDs. Nested resources have scoped IDs, such as `rule/python/coding-style`, so similarly named files stay distinct. Coverage is deliberate: not every reference file, imported prompt, or script in the repository is listed.
 
@@ -126,6 +127,8 @@ node cli/mcp.js
 ```
 
 The MCP server exposes read-only `search_resources`, `get_resource`, `list_powers`, and `get_power` tools alongside existing skill and role tools. The website, CLI, and MCP use the same catalog and task definitions. Inspect each tool’s write/dry-run behavior before invoking installation; new tools require a release containing them or a local checkout.
+
+To wire the server into Claude Code, Cursor, Codex, Gemini CLI, Antigravity, opencode, or Pi, run `npx aidentity mcp install` and then `npx aidentity mcp doctor`. The install writes one stable launcher outside any checkout and points each client at it; the doctor replays a real session against every client's own command. See [docs/mcp.md](docs/mcp.md).
 
 ## Local manager
 

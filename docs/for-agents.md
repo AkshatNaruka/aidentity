@@ -36,7 +36,13 @@ Tools:
 - `list_bundles()`
 - `install_skill(id, platform, global, dry_run)` — dry-run unless `dry_run: false`
 
-Client config is on <https://akshatnaruka.github.io/aidentity/for-agents/#mcp>.
+Client config is on <https://akshatnaruka.github.io/aidentity/for-agents/#mcp>. To register it in Claude Code, Cursor, Codex, Gemini CLI, Antigravity, opencode, or Pi in one step:
+
+```bash
+npx aidentity mcp install && npx aidentity mcp doctor
+```
+
+The launcher lives at `~/.aidentity/bin/aidentity-mcp` and serves the healthiest Aidentity install at start, so a mid-rebase checkout or a missing Node on a GUI PATH cannot break the connection. Details: [docs/mcp.md](mcp.md).
 
 ## CLI
 

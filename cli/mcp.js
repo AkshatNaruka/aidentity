@@ -329,12 +329,51 @@ function readResource(uri) {
   throw new Error(`unknown resource: ${uri}`);
 }
 
-function send(message) {
-  process.stdout.write(JSON.stringify(message) + "\n");
+// stdout carries JSON-RPC only. If the client goes away mid-write the pipe
+// raises EPIPE, which must not take the process down with an unhandled error.
+let outputClosed = false;
+
+function note(message) {
+  try {
+    process.stderr.write(`aidentity-mcp: ${message}\n`);
+  } catch {
+    // stderr is best-effort; never let logging break the protocol.
+  }
 }
 
-const rl = readline.createInterface({ input: process.stdin });
+function send(message) {
+  if (outputClosed) return;
+  try {
+    process.stdout.write(JSON.stringify(message) + "\n");
+  } catch (error) {
+    outputClosed = true;
+    note(`stdout closed: ${error.message}`);
+  }
+}
+
+process.stdout.on("error", (error) => {
+  outputClosed = true;
+  note(`stdout error: ${error.message}`);
+});
+// A tool handler must never be able to kill the connection. Report on stderr
+// and keep serving: the client can retry the call.
+process.on("uncaughtException", (error) => {
+  note(`uncaught exception: ${(error && error.stack) || error}`);
+});
+process.on("unhandledRejection", (reason) => {
+  note(`unhandled rejection: ${(reason && reason.stack) || reason}`);
+});
+
+const rl = readline.createInterface({ input: process.stdin, crlfDelay: Infinity });
 rl.on("line", (line) => {
+  try {
+    handleLine(line);
+  } catch (error) {
+    note(`failed to handle a request: ${(error && error.stack) || error}`);
+  }
+});
+
+function handleLine(line) {
   const text = line.trim();
   if (!text) return;
   let request;
@@ -344,7 +383,23 @@ rl.on("line", (line) => {
     send({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "parse error" } });
     return;
   }
-  const { id, method, params } = request;
+  if (!request || typeof request !== "object" || Array.isArray(request)) {
+    send({ jsonrpc: "2.0", id: null, error: { code: -32600, message: "invalid request" } });
+    return;
+  }
+  const { id, method } = request;
+  const params = request.params || {};
+  const hasId = Object.prototype.hasOwnProperty.call(request, "id");
+
+  // Notifications carry no id and must never receive a response. Replying to
+  // one is a protocol violation and makes some clients drop the connection.
+  if (!hasId) return;
+  if (typeof method !== "string") {
+    send({ jsonrpc: "2.0", id, error: { code: -32600, message: "method must be a string" } });
+    return;
+  }
+  if (method.startsWith("notifications/")) return;
+
   if (method === "initialize") {
     send({
       jsonrpc: "2.0",
@@ -359,7 +414,6 @@ rl.on("line", (line) => {
     });
     return;
   }
-  if (method === "notifications/initialized") return;
   if (method === "ping") {
     send({ jsonrpc: "2.0", id, result: {} });
     return;
@@ -370,6 +424,20 @@ rl.on("line", (line) => {
   }
   if (method === "resources/list") {
     send({ jsonrpc: "2.0", id, result: { resources: listResources() } });
+    return;
+  }
+  // Advertised capabilities are tools and resources, but clients still probe
+  // these; answering with an empty result is cheaper than a protocol error.
+  if (method === "resources/templates/list") {
+    send({ jsonrpc: "2.0", id, result: { resourceTemplates: [] } });
+    return;
+  }
+  if (method === "prompts/list") {
+    send({ jsonrpc: "2.0", id, result: { prompts: [] } });
+    return;
+  }
+  if (method === "logging/setLevel") {
+    send({ jsonrpc: "2.0", id, result: {} });
     return;
   }
   if (method === "resources/read") {
@@ -398,4 +466,4 @@ rl.on("line", (line) => {
     return;
   }
   send({ jsonrpc: "2.0", id, error: { code: -32601, message: `method not found: ${method}` } });
-});
+}

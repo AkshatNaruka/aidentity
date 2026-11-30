@@ -628,8 +628,64 @@ switch (command) {
   }
 
   case "mcp": {
-    require("./mcp");
-    break;
+    // `aidentity mcp` serves MCP. The subcommands keep the same entry point so
+    // nobody has to remember a second binary to repair a broken client.
+    if (!value) {
+      require("./mcp");
+      break;
+    }
+    if (value === "doctor" || value === "status") {
+      const { clientReport, probeLauncher, launcherStatus } = require("./lib/mcp-doctor");
+      const launcher = launcherStatus();
+      const launcherProbe = launcher.ok ? probeLauncher() : null;
+      const clients = clientReport();
+      const healthy = launcher.ok && clients.every((client) => client.ok);
+      if (flags.json) {
+        json({ healthy, launcher, launcherProbe, clients });
+        process.exit(healthy ? 0 : 1);
+      }
+      console.log(bold("Aidentity MCP doctor"));
+      console.log(`  launcher:  ${launcher.ok ? green("ok") : red("missing")}  ${dim(launcher.bin)}`);
+      if (launcherProbe && !launcherProbe.ok) {
+        const failed = launcherProbe.checks.find((check) => !check.ok);
+        console.log(`             ${red(failed.name)}: ${failed.detail}`);
+      } else if (launcherProbe) {
+        console.log(`             ${dim(`${launcherProbe.checks.length} checks in ${launcherProbe.ms}ms`)}`);
+      }
+      console.log(`  clients:   ${clients.filter((client) => client.ok).length}/${clients.length} healthy`);
+      for (const client of clients) {
+        const mark = client.status === "not-configured" ? dim("-") : client.ok ? green("ok") : red("FAIL");
+        const detail = client.status === "not-configured" ? dim(client.detail) : client.detail;
+        console.log(`    ${mark.padEnd(12)} ${client.label.padEnd(26)} ${detail}`);
+        if (!client.ok && client.command) console.log(`      ${dim(client.command)}`);
+        if (!client.ok && client.stderr) console.log(`      ${dim(client.stderr)}`);
+      }
+      if (!healthy) console.log(`\n  fix: ${bold("aidentity mcp install")}`);
+      process.exit(healthy ? 0 : 1);
+    }
+    if (value === "install") {
+      const { install } = require("./lib/mcp-install");
+      const report = install({ dryRun: Boolean(flags["dry-run"]) });
+      if (flags.json) {
+        json(report);
+        break;
+      }
+      console.log(bold(flags["dry-run"] ? "Aidentity MCP install (dry run)" : "Aidentity MCP install"));
+      console.log(`  package:   ${report.packageRoot}`);
+      for (const action of report.launcher) {
+        console.log(`  ${action.action.padEnd(9)} ${action.file}`);
+      }
+      for (const client of report.clients) {
+        const mark = client.status === "updated" ? green("updated") : client.status === "unchanged" ? dim("unchanged") : client.status === "would-update" ? "would update" : dim(client.status);
+        console.log(`  ${mark.padEnd(9)} ${client.label || client.client}  ${dim(client.file)}`);
+        if (client.error) console.log(`  ${red("error")}     ${client.label}: ${client.error}`);
+      }
+      if (!flags["dry-run"]) {
+        console.log(`\n  next: ${bold("aidentity mcp doctor")}  then restart the agents you use.`);
+      }
+      break;
+    }
+    fail(`unknown mcp subcommand "${value}". Options: doctor | status | install`);
   }
 
   case undefined:
@@ -660,6 +716,8 @@ Usage
   aidentity list                        list everything
   aidentity agents                      supported agent directories
   aidentity mcp                         run local stdio MCP server for agent integration
+  aidentity mcp doctor                  probe the launcher and every agent's aidentity entry
+  aidentity mcp install [--dry-run]     write the stable launcher and point every agent at it
 
 Options
   --profile <p>     individual (default) | enterprise

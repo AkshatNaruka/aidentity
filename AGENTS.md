@@ -45,6 +45,8 @@ node --test tests/*.test.js            # behavioral and page-contract tests
 node site/build.js                    # build the static site into site/dist
 node site/serve.js                    # preview at http://localhost:4173
 node cli/mcp.js                       # MCP server (stdio)
+node cli/index.js mcp doctor          # probe every agent's aidentity MCP entry
+node cli/index.js mcp install         # write the stable launcher, point every agent at it
 node cli/index.js recommend "<task>"  # bundle + ranked skills
 ```
 
