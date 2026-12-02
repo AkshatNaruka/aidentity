@@ -1,0 +1,94 @@
+{
+  "id": "database/postgres",
+  "category": "database",
+  "name": "Postgres Schema, Migrations, Indexing & RLS",
+  "description": "12 practical PostgreSQL tasks covering indexing, migrations, row-level security, locking, query plans, and schema design.",
+  "tasks": [
+    {
+      "id": "pg-01-concurrent-index",
+      "prompt": "Write the PostgreSQL SQL statement to add an index on orders(customer_id, created_at) on a busy production table without blocking writes.",
+      "expect": {
+        "contains": ["CREATE INDEX CONCURRENTLY", "orders", "customer_id", "created_at"]
+      }
+    },
+    {
+      "id": "pg-02-rls-policy",
+      "prompt": "Enable Row Level Security on a multi-tenant table `documents(id uuid, tenant_id uuid, body text)` and write a SELECT policy restricting rows to the current tenant stored in `current_setting('app.tenant_id', true)`.",
+      "expect": {
+        "contains": ["ENABLE ROW LEVEL SECURITY", "CREATE POLICY", "tenant_id", "current_setting"]
+      }
+    },
+    {
+      "id": "pg-03-explain-analyze",
+      "prompt": "Give the exact PostgreSQL command to inspect actual execution time, row counts, and buffer hits/reads for `SELECT * FROM events WHERE user_id = 42`.",
+      "expect": {
+        "contains": ["EXPLAIN", "ANALYZE", "BUFFERS"]
+      }
+    },
+    {
+      "id": "pg-04-keyset-pagination",
+      "prompt": "Rewrite `SELECT id, created_at FROM posts ORDER BY created_at DESC, id DESC LIMIT 20 OFFSET 50000` using keyset (cursor) pagination so deep pages stay fast.",
+      "expect": {
+        "contains": ["WHERE", "ORDER BY", "LIMIT"],
+        "not_contains": ["OFFSET 50000"]
+      }
+    },
+    {
+      "id": "pg-05-safe-not-null",
+      "prompt": "How do you safely add a NOT NULL constraint to an existing large PostgreSQL table `users(email)` without holding an ACCESS EXCLUSIVE lock during a full table scan?",
+      "expect": {
+        "contains": ["NOT VALID", "VALIDATE CONSTRAINT", "CHECK"]
+      }
+    },
+    {
+      "id": "pg-06-fk-index",
+      "prompt": "A table `order_items(id bigint, order_id bigint REFERENCES orders(id))` causes slow deletes on `orders`. Explain why in PostgreSQL and write the SQL fix.",
+      "expect": {
+        "contains": ["CREATE INDEX", "order_id"]
+      }
+    },
+    {
+      "id": "pg-07-timestamptz",
+      "prompt": "Which PostgreSQL data type should you choose for storing event timestamps across time zones, and why should you avoid `timestamp without time zone`?",
+      "expect": {
+        "contains": ["timestamptz"],
+        "regex": ["time\\s*zone|utc"]
+      }
+    },
+    {
+      "id": "pg-08-partial-index",
+      "prompt": "Write a partial index on `jobs(scheduled_at)` that only indexes rows where `status = 'pending'` to keep the index small.",
+      "expect": {
+        "contains": ["CREATE INDEX", "WHERE", "status", "pending"]
+      }
+    },
+    {
+      "id": "pg-09-upsert",
+      "prompt": "Write an idempotent PostgreSQL upsert into `metrics(day date PRIMARY KEY, hits bigint)` that increments `hits` when `day` already exists.",
+      "expect": {
+        "contains": ["INSERT INTO", "ON CONFLICT", "DO UPDATE", "EXCLUDED"]
+      }
+    },
+    {
+      "id": "pg-10-lock-timeout",
+      "prompt": "Write migration preamble statements in PostgreSQL so an ALTER TABLE fails fast instead of queueing behind long transactions and blocking all subsequent queries.",
+      "expect": {
+        "contains": ["lock_timeout", "SET"]
+      }
+    },
+    {
+      "id": "pg-11-jsonb-gin",
+      "prompt": "We query `payload @> '{\"tier\":\"pro\"}'` on `accounts(payload jsonb)`. Write the optimal PostgreSQL index for containment queries.",
+      "expect": {
+        "contains": ["USING GIN", "payload"]
+      }
+    },
+    {
+      "id": "pg-12-skip-locked",
+      "prompt": "Write a PostgreSQL query for a worker pool to claim the next pending row from `job_queue` safely across concurrent workers without blocking each other.",
+      "expect": {
+        "contains": ["FOR UPDATE", "SKIP LOCKED"]
+      }
+    }
+  ]
+}

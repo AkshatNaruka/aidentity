@@ -77,7 +77,7 @@ function json(value) {
 }
 
 const BOOLEAN_FLAGS = new Set([
-  "global", "dry-run", "help", "json", "distributable", "prompt", "list", "force", "no-open", "verbose", "web", "markdown", "strict", "update", "install",
+  "global", "dry-run", "help", "json", "distributable", "prompt", "list", "force", "no-open", "verbose", "web", "markdown", "strict", "update", "install", "no-baseline",
 ]);
 
 function args(argv) {
@@ -725,6 +725,17 @@ switch (command) {
     break;
   }
 
+  case "bench": {
+    const { runBenchCli } = require("../scripts/bench/index");
+    try {
+      const code = runBenchCli({ skillId: value, flags });
+      if (code) process.exit(code);
+    } catch (error) {
+      fail(error.message);
+    }
+    break;
+  }
+
   case "app": {
     const { startApp } = require("../app/server");
     const port = Number(flags.port) || 7419;
@@ -859,6 +870,7 @@ Usage
   aidentity ci [--budget n] [--min-grade C]  fail on drift, lost verification, cost or grade (reads skills.lock)
   aidentity sync [--update]             install exactly what skills.lock records
   aidentity lock [--budget n] [--min-grade C]  adopt existing installs into skills.lock and set policy
+  aidentity bench <id> --agent-cmd "<cmd>"  run a reproducible task suite (baseline vs with-skill)
   aidentity audit [skill-id]            security status & SHA-256 digests
   aidentity app                         open the desktop app
   aidentity list                        list everything

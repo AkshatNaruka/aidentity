@@ -152,6 +152,18 @@ Add the composite action to any repository (no Marketplace publish required):
     min-grade: "C"
 ```
 
+## Benchmark harness
+
+Quality grades check structure; `aidentity bench` measures whether a skill actually lifts pass rate on reproducible 12-task suites in [`bench/`](bench/README.md) versus a no-skill baseline:
+
+```bash
+npx aidentity bench --list
+npx aidentity bench supabase/supabase-postgres-best-practices --dry-run
+npx aidentity bench supabase/supabase-postgres-best-practices --agent-cmd "claude -p" --out bench-result.json
+```
+
+Each task runs in an isolated temporary directory and scores `pass_rate`, `delta_vs_baseline`, and token cost per percentage point of lift.
+
 ## Understand the checks
 
 Every skill belongs to its author. Aidentity keeps upstream attribution and licenses, and represents restricted sources as links with no hosted instruction path or install command.

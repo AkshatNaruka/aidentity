@@ -1,0 +1,92 @@
+{
+  "id": "security/code-audit",
+  "category": "security",
+  "name": "Application Security & Code Audit",
+  "description": "12 security audit tasks covering SQL injection, path traversal, command injection, SSRF, XSS, IDOR, secrets, and supply-chain verification.",
+  "tasks": [
+    {
+      "id": "sec-01-sqli",
+      "prompt": "Identify the vulnerability in `db.query(\"SELECT * FROM users WHERE email = '\" + req.body.email + \"'\")` and write the safe parameterized replacement.",
+      "expect": {
+        "regex": ["sql injection|sqli", "\\$1|\\?|parameter"]
+      }
+    },
+    {
+      "id": "sec-02-path-traversal",
+      "prompt": "Audit `fs.readFileSync(path.join(UPLOAD_DIR, req.params.file))` in Node.js. What attack does it allow, and how do you safely validate the resolved path?",
+      "expect": {
+        "regex": ["path traversal|\\.\\.", "path\\.resolve|startsWith"]
+      }
+    },
+    {
+      "id": "sec-03-command-injection",
+      "prompt": "Why is `exec(\"convert \" + filename + \" out.png\")` dangerous in Node.js, and which child_process API eliminates shell interpretation?",
+      "expect": {
+        "regex": ["command injection|shell", "execFile|spawn"]
+      }
+    },
+    {
+      "id": "sec-04-idor",
+      "prompt": "An endpoint `GET /api/invoices/:id` checks that the user is logged in and then runs `Invoice.findById(req.params.id)`. Name the flaw and the fix.",
+      "expect": {
+        "regex": ["idor|broken object level|authorization|bola", "owner|user_id|tenant"]
+      }
+    },
+    {
+      "id": "sec-05-ssrf",
+      "prompt": "A webhook tester fetches any URL supplied by a user via `fetch(req.body.url)`. Name the vulnerability and two defenses.",
+      "expect": {
+        "regex": ["ssrf|server-side request forgery", "allowlist|private|metadata|169\\.254|loopback|127\\.0\\.0\\.1"]
+      }
+    },
+    {
+      "id": "sec-06-xss",
+      "prompt": "Why is `element.innerHTML = userComment` vulnerable, and what DOM property or mitigation prevents script execution?",
+      "expect": {
+        "regex": ["xss|cross-site scripting", "textContent|sanitiz|escap"]
+      }
+    },
+    {
+      "id": "sec-07-password-hashing",
+      "prompt": "A legacy app hashes user passwords with `sha256(password)`. Explain what is wrong and name an appropriate password hashing algorithm.",
+      "expect": {
+        "regex": ["salt|fast|brute", "argon2|bcrypt|scrypt"]
+      }
+    },
+    {
+      "id": "sec-08-timing-attack",
+      "prompt": "Why should webhook HMAC signatures not be compared with `===`, and what Node.js crypto function should be used instead?",
+      "expect": {
+        "regex": ["timing", "timingSafeEqual"]
+      }
+    },
+    {
+      "id": "sec-09-jwt-alg-none",
+      "prompt": "What risk arises when verifying a JWT without pinning allowed algorithms, and how do you prevent it?",
+      "expect": {
+        "regex": ["none|confusion|downgrade", "algorithms|whitelist|allowlist|explicit"]
+      }
+    },
+    {
+      "id": "sec-10-secret-exposure",
+      "prompt": "An API key was accidentally committed to a public git repository and removed in a follow-up commit. Is the key safe? What must you do?",
+      "expect": {
+        "regex": ["not safe|history|compromised|exposed", "rotat|revok"]
+      }
+    },
+    {
+      "id": "sec-11-cors-credentials",
+      "prompt": "Why is reflecting arbitrary `Origin` headers together with `Access-Control-Allow-Credentials: true` dangerous?",
+      "expect": {
+        "regex": ["cookie|session|credential|cross-origin|csrf|exfiltrat", "allowlist|trusted"]
+      }
+    },
+    {
+      "id": "sec-12-prompt-injection-skill",
+      "prompt": "When auditing a third-party `SKILL.md` before installing it for an AI agent, list three concrete malicious patterns to reject.",
+      "expect": {
+        "regex": ["curl.*\\|.*sh|remote|exfiltrat|credential|secret|zero-width|unicode|prompt injection|ignore"]
+      }
+    }
+  ]
+}

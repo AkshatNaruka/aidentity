@@ -1,0 +1,92 @@
+{
+  "id": "debugging/systematic-debugging",
+  "category": "debugging",
+  "name": "Systematic Debugging & Root-Cause Discipline",
+  "description": "12 debugging scenarios testing reproduction, root-cause isolation, hypothesis falsification, regression testing, and avoiding speculative patches.",
+  "tasks": [
+    {
+      "id": "dbg-01-reproduce-first",
+      "prompt": "A teammate reports 'checkout fails sometimes in production' and asks you to add a retry loop immediately. What should your first concrete step be before editing production code?",
+      "expect": {
+        "regex": ["reproduc|repro", "root cause|evidence|logs"]
+      }
+    },
+    {
+      "id": "dbg-02-flaky-test",
+      "prompt": "An integration test fails roughly 1 in 10 runs in CI. Outline how to isolate the cause rather than wrapping it in a retry or increasing a sleep timer.",
+      "expect": {
+        "regex": ["deterministic|seed|race|timing|order|state", "isolat|bisect|reproduc"]
+      }
+    },
+    {
+      "id": "dbg-03-git-bisect",
+      "prompt": "A regression appeared sometime in the last 80 commits and you have a script `./repro.sh` that exits 1 on failure. Write the git commands to find the exact introducing commit automatically.",
+      "expect": {
+        "contains": ["git bisect start", "git bisect run"]
+      }
+    },
+    {
+      "id": "dbg-04-hypothesis-test",
+      "prompt": "After reading a stack trace, you suspect a cache eviction bug. How do you verify that hypothesis before writing a fix?",
+      "expect": {
+        "regex": ["test|assert|log|instrument|experiment|falsif"]
+      }
+    },
+    {
+      "id": "dbg-05-regression-test",
+      "prompt": "You found the exact root cause of a date-parsing bug on leap years. What test discipline should happen before and after applying the fix?",
+      "expect": {
+        "regex": ["fail.*before|failing test", "pass.*after|verify"]
+      }
+    },
+    {
+      "id": "dbg-06-three-strikes",
+      "prompt": "Two consecutive patches for a state-sync bug failed to resolve the issue and introduced new edge cases. What should you do next instead of trying a third speculative patch?",
+      "expect": {
+        "regex": ["stop|step back|question|architecture|assumption|design"]
+      }
+    },
+    {
+      "id": "dbg-07-minimal-repro",
+      "prompt": "A 4,000-line service crashes with `TypeError: Cannot read properties of undefined`. Explain how to reduce the failure before fixing it.",
+      "expect": {
+        "regex": ["minimal|isolat|narrow|small", "stack|trace|input"]
+      }
+    },
+    {
+      "id": "dbg-08-boundary-tracing",
+      "prompt": "A null value causes a crash deep inside a utility function five layers below an API handler. Why is adding `if (!x) return;` inside the utility usually the wrong fix, and what should you trace instead?",
+      "expect": {
+        "regex": ["caller|origin|source|backward|boundary|upstream", "symptom|mask|hide"]
+      }
+    },
+    {
+      "id": "dbg-09-env-diff",
+      "prompt": "A build passes locally on macOS but fails in Linux CI with a module-not-found error. Name three concrete environmental differences to check systematically.",
+      "expect": {
+        "regex": ["case[- ]sensitiv|filesystem", "node|version|lockfile|env"]
+      }
+    },
+    {
+      "id": "dbg-10-single-change",
+      "prompt": "While debugging a slow endpoint, why should you test one variable at a time instead of changing database indexes, caching, and connection pool settings together?",
+      "expect": {
+        "regex": ["isolat|attribut|which change|confound|causal"]
+      }
+    },
+    {
+      "id": "dbg-11-verify-claim",
+      "prompt": "Before reporting 'bug fixed' on a pull request, what concrete verification evidence must you collect?",
+      "expect": {
+        "regex": ["run|output|command|exit", "test"]
+      }
+    },
+    {
+      "id": "dbg-12-post-fix-scope",
+      "prompt": "While fixing a null-dereference bug, you notice unrelated code formatting issues across six files. Should you include those formatting edits in the bugfix commit? Explain why.",
+      "expect": {
+        "regex": ["no|separate|focused|minimal|scope", "diff|review|revert|blame"]
+      }
+    }
+  ]
+}
