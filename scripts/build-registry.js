@@ -14,6 +14,7 @@
 
 const fs = require("fs");
 const path = require("path");
+const { scoreSkill } = require("./lib/quality");
 
 const ROOT = path.join(__dirname, "..");
 const SKILLS_DIR = path.join(ROOT, "skills");
@@ -41,6 +42,11 @@ function loadPointers() {
       tags: skill.tags || [],
       category: categoryFor({ sourceKey: skill.source.key, rest: [], name: skill.name, description: skill.description, tags: skill.tags || [] }),
       distributable: false,
+      indexed_only: true,
+      // We index the metadata but never had the bytes, so we cannot grade or
+      // vouch for the content. Saying otherwise would break the trust claim.
+      quality: null,
+      context: null,
       install: null,
     }));
 }
@@ -275,20 +281,24 @@ function build() {
       author: "Unknown",
     };
 
-    const fm = parseFrontmatter(fs.readFileSync(file, "utf8"));
+    const raw = fs.readFileSync(file, "utf8");
+    const fm = parseFrontmatter(raw);
     const name = fm.name || rel[rel.length - 1];
     const description = (fm.description || "").replace(/\s+/g, " ").trim();
     const rest = rel.slice(1);
+    const skillDir = path.dirname(file);
+    const dirName = rel[rel.length - 1];
 
-    // Context cost: agents load SKILL.md into the window, so the file size is
-    // the number that matters. ~4 bytes per token is the usual approximation.
-    const tokens = Math.max(1, Math.round(fs.statSync(file).size / 4));
+    // Context cost: agents preload name + description, then load the body only
+    // once the skill activates. `tokens` keeps the original whole-file meaning.
+    const tokens = Math.max(1, Math.round(Buffer.byteLength(raw, "utf8") / 4));
+    const quality = scoreSkill({ frontmatter: fm, raw, skillDir, dirName });
     let status = "stable";
     if (rel.includes("deprecated")) status = "deprecated";
     else if (rel.includes("in-progress")) status = "in-progress";
 
     const id = slugify(rel.join("/"));
-    const tags = inferTags(id, name, description);
+    const tags = inferTags(name, description);
 
     const category = categoryFor({ sourceKey, rest, name, description, tags });
 
@@ -300,6 +310,13 @@ function build() {
       tags,
       status,
       tokens,
+      quality: {
+        score: quality.score,
+        grade: quality.grade,
+        signals: quality.signals,
+        missing: quality.missing,
+      },
+      context: quality.context,
       path: path.relative(ROOT, file),
       source: {
         key: sourceKey,
@@ -322,14 +339,30 @@ function build() {
     bySource[skill.source.key] = (bySource[skill.source.key] || 0) + 1;
   }
 
+  const byGrade = { A: 0, B: 0, C: 0, D: 0, F: 0, unscored: 0 };
+  for (const skill of skills) {
+    if (!skill.quality) byGrade.unscored += 1;
+    else byGrade[skill.quality.grade] += 1;
+  }
+
+  const graded = skills.filter((skill) => skill.quality).sort((a, b) => a.tokens - b.tokens);
+  const median = graded.length ? graded[Math.floor(graded.length / 2)].tokens : 0;
+
   return {
     $schema: "./schema.json",
     name: "aidentity",
-    version: "1.0.0",
+    version: "1.1.0",
     generated_at: new Date().toISOString().slice(0, 10),
     total: skills.length,
     distributable: skills.filter((s) => s.distributable).length,
+    indexed_only: skills.filter((s) => s.indexed_only).length,
     by_source: bySource,
+    by_grade: byGrade,
+    context: {
+      median_tokens: median,
+      total_always_tokens: graded.reduce((sum, s) => sum + (s.context?.always_tokens || 0), 0),
+      total_body_tokens: graded.reduce((sum, s) => sum + (s.context?.body_tokens || 0), 0),
+    },
     skills,
   };
 }

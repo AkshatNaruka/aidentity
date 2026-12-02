@@ -7,6 +7,8 @@ echo "→ tests"
 node --test tests/*.test.js
 echo "→ registry"
 node scripts/build-registry.js --check
+echo "→ imports"
+node scripts/import-skills.js --check
 echo "→ security"
 node scripts/scan-skills-security.js --check
 echo "→ setup prompts"

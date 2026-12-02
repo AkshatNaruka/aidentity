@@ -44,11 +44,47 @@ const BINARY_EXTENSIONS = new Set([
   ".otf",
 ]);
 
-// Known official vendor CLI installers documented in Google Cloud / Astral upstream docs
-const TRUSTED_PIPE_SH_DOMAINS = [
-  /^curl\s+-[A-Za-z]+\s+(https?:\/\/)?cli\.genkit\.dev\s*\|\s*(bash|sh)\b/i,
-  /^`?curl\s+-[A-Za-z]+\s+https:\/\/astral\.sh\/uv\/install\.sh\s*\|\s*(bash|sh)`?$/i,
+// Official vendor CLI installers that ship this pattern in their own docs.
+// Matched on hostname *and* path prefix, so a different script on the same host
+// still fails the scan.
+const TRUSTED_PIPE_SOURCES = [
+  { host: "cli.genkit.dev", path: "/" },
+  { host: "astral.sh", path: "/uv/install.sh" },
+  { host: "static.heygen.ai", path: "/cli/install.sh" },
 ];
+
+const PIPE_URL_RE = /\b(?:curl|wget)\b[^|\n]*/i;
+
+/**
+ * @returns {string|null} the trusted source label, or null when the piped URL is
+ *   not an allowlisted vendor installer.
+ */
+function trustedPipeSource(line) {
+  const command = line.match(PIPE_URL_RE);
+  if (!command) return null;
+
+  // The first token that is not a flag is the download target. Vendors document
+  // it both with and without a scheme (`cli.genkit.dev` vs `https://…`).
+  const token = command[0]
+    .split(/\s+/)
+    .slice(1)
+    .find((part) => part && !part.startsWith("-"));
+  if (!token) return null;
+
+  const cleaned = token.replace(/^["'`]+|["'`]+$/g, "").replace(/[),;]+$/, "");
+  let parsed;
+  try {
+    parsed = new URL(cleaned.includes("://") ? cleaned : `https://${cleaned}`);
+  } catch {
+    return null;
+  }
+  if (parsed.protocol !== "https:") return null;
+
+  const source = TRUSTED_PIPE_SOURCES.find(
+    (candidate) => parsed.hostname === candidate.host && parsed.pathname.startsWith(candidate.path)
+  );
+  return source ? `${source.host}${source.path}` : null;
+}
 
 // Defensive documentation / evaluation contexts where an injection phrase or exploit example is quoted as a warning or security test fixture
 const DEFENSIVE_CONTEXT_RE =
@@ -121,11 +157,14 @@ function scanSkill(skill) {
   const advisories = [];
 
   if (!skill.distributable || !skill.path) {
+    // We only ever saw upstream metadata for this entry. Reporting it as
+    // "verified" would be a false claim, so it is explicitly unscanned.
     return {
       id: skill.id,
-      status: "verified-pointer",
-      risk_level: "safe",
-      verified: true,
+      status: "unscanned",
+      risk_level: "unknown",
+      verified: false,
+      indexed_only: true,
       files_scanned: 0,
       sha256: null,
       capabilities: { scripts: false, network_docs: false },
@@ -244,14 +283,14 @@ function scanSkill(skill) {
       // 5. Pipe remote script to shell
       if (PIPE_TO_SHELL_RE.test(line)) {
         const trimmed = line.trim();
-        const isTrustedVendor = TRUSTED_PIPE_SH_DOMAINS.some((re) => re.test(trimmed));
-        if (isTrustedVendor) {
+        const trusted = trustedPipeSource(trimmed);
+        if (trusted) {
           hasNetworkDocs = true;
           advisories.push({
             rule: "VENDOR_INSTALL_SCRIPT",
             file: relFile,
             line: lineNo,
-            message: "Documents official vendor CLI install script via curl|sh",
+            message: `Documents official vendor CLI install script from ${trusted} via curl|sh`,
           });
         } else if (!isDefensive) {
           findings.push({
@@ -344,10 +383,11 @@ function scanAll() {
   return {
     report: {
       name: "aidentity-security",
-      version: "1.0.0",
+      version: "1.1.0",
       total_skills: results.length,
       verified_skills: results.filter((r) => r.verified).length,
-      failed_skills: results.filter((r) => !r.verified).length,
+      failed_skills: results.filter((r) => r.status === "failed").length,
+      unscanned_skills: results.filter((r) => r.status === "unscanned").length,
       total_files_scanned: totalFiles,
       critical_findings: criticalCount,
       advisories: advisoryCount,

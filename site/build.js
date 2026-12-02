@@ -2070,6 +2070,8 @@ function buildMachineReadable() {
     { loc: "/for-agents/", priority: "0.9", changefreq: "weekly", lastmod: GENERATED },
     { loc: "/about/", priority: "0.75", changefreq: "monthly", lastmod: GENERATED },
     { loc: "/bundles/", priority: "0.8", changefreq: "weekly", lastmod: GENERATED },
+    { loc: "/leaderboard/", priority: "0.9", changefreq: "weekly", lastmod: GENERATED },
+    { loc: "/badges/", priority: "0.6", changefreq: "monthly", lastmod: GENERATED },
     { loc: "/support/", priority: "0.5", changefreq: "monthly" },
     { loc: "/pricing.md", priority: "0.7", changefreq: "monthly", lastmod: GENERATED },
     { loc: "/okf/index.md", priority: "0.75", changefreq: "weekly", lastmod: GENERATED },
@@ -2808,6 +2810,7 @@ function buildAgentSurface() {
 const schema = createSchemaBuilder({ SITE, REPO, GENERATED, packageVersion, catalog, registry, sourceList });
 const hubs = createHubs({ ROOT, SITE, REPO, GENERATED, catalog, registry, rolesData, bundlesData, sources, verified, security, layout, write, esc, schema });
 const product = require("./lib/product")({ ROOT, SITE, REPO, GENERATED, catalog, rolesData, layout, write, esc, renderMarkdown, schema });
+const qualityPages = require("./lib/quality")({ SITE, layout, write, esc, registry });
 
 const LOCK_TIMEOUT_MS = 10 * 60 * 1000;
 
@@ -2871,6 +2874,9 @@ try {
     buildBundlesPage();
     buildSupport();
     buildDownload();
+    qualityPages.leaderboard();
+    qualityPages.badges();
+    qualityPages.badgeFiles();
     buildMachineReadable();
     buildAgentSurface();
 

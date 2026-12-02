@@ -285,6 +285,9 @@ function toResult({ skill, score, hits }) {
     source: skill.source.repo,
     distributable: Boolean(skill.distributable),
     tokens: skill.tokens || null,
+    grade: skill.quality ? skill.quality.grade : null,
+    quality_score: skill.quality ? skill.quality.score : null,
+    context: skill.context || null,
     install: skill.install,
     page: `https://akshatnaruka.github.io/aidentity/skills/${skill.id}/`,
     content_url:

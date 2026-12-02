@@ -57,6 +57,8 @@ const bold = (value) => (color ? `\x1b[1m${value}\x1b[0m` : String(value));
 const red = (value) => (color ? `\x1b[31m${value}\x1b[0m` : String(value));
 const green = (value) => (color ? `\x1b[32m${value}\x1b[0m` : String(value));
 const yellow = (value) => (color ? `\x1b[33m${value}\x1b[0m` : String(value));
+const gradeColor = (grade) =>
+  grade === "A" || grade === "B" ? green(grade) : grade === "C" || grade === "D" ? yellow(grade) : red(grade);
 
 function fail(message, code = 1) {
   console.error(red("error ") + message);
@@ -68,7 +70,7 @@ function json(value) {
 }
 
 const BOOLEAN_FLAGS = new Set([
-  "global", "dry-run", "help", "json", "distributable", "prompt", "list", "force", "no-open", "verbose", "web",
+  "global", "dry-run", "help", "json", "distributable", "prompt", "list", "force", "no-open", "verbose", "web", "markdown",
 ]);
 
 function args(argv) {
@@ -118,12 +120,29 @@ function printSkill(skill) {
   console.log(
     `  ${dim("security:")} ${sec.verified ? green(sec.status) : red(sec.status)} (${sec.files_scanned} files${sec.sha256 ? ` · sha256:${sec.sha256.slice(0, 16)}` : ""})`
   );
-  if (skill.tokens) console.log(`  ${dim("context:")} ~${skill.tokens} tokens`);
+  if (skill.quality) {
+    console.log(
+      `  ${dim("quality:")}  ${gradeColor(skill.quality.grade)} ${dim(`${skill.quality.score}/12`)}` +
+        (skill.quality.missing && skill.quality.missing.length
+          ? `\n  ${dim("missing:")}  ${dim(skill.quality.missing.join(", "))}`
+          : "")
+    );
+  }
+  if (skill.context) {
+    console.log(
+      `  ${dim("context:")}  ${skill.context.always_tokens} always + ${skill.context.body_tokens} on use = ${bold(
+        `~${skill.context.total_tokens} tokens`
+      )}`
+    );
+  } else if (skill.tokens) {
+    console.log(`  ${dim("context:")}  ~${skill.tokens} tokens`);
+  }
   console.log(`  ${dim("install:")} ${skill.install || "not hosted — " + (skill.upstream ? skill.upstream.url : skill.source.url)}`);
 }
 
 function printSearchResult(result) {
-  console.log(`${result.name.padEnd(38)} ${dim(result.id)}`);
+  const grade = result.grade ? ` ${gradeColor(result.grade)}` : "";
+  console.log(`${result.name.padEnd(38)}${grade} ${dim(result.id)}`);
   console.log(`  ${dim(result.description.slice(0, 120))}`);
   if (result.why) console.log(`  ${dim(`matched: ${result.why}`)}`);
   if (result.tokens) console.log(`  ${dim(`~${result.tokens} tokens · ${result.license}`)}`);
@@ -410,6 +429,9 @@ switch (command) {
 
     console.log(`${bold("Aidentity Skill Security Report")}`);
     console.log(`  skills verified: ${green(`${securityData.verified_skills}/${securityData.total_skills}`)}`);
+    if (securityData.unscanned_skills) {
+      console.log(`  indexed only:    ${yellow(`${securityData.unscanned_skills}`)} ${dim("(metadata only — content never inspected)")}`);
+    }
     console.log(`  files scanned:   ${securityData.total_files_scanned}`);
     console.log(`  critical issues: ${securityData.critical_findings === 0 ? green("0") : red(securityData.critical_findings)}`);
     console.log(`  advisories:      ${securityData.advisories || 0}`);
@@ -425,6 +447,26 @@ switch (command) {
       break;
     }
     printSkill(skill);
+    break;
+  }
+
+  case "badge": {
+    if (!value) fail("usage: aidentity badge <id> [--markdown] [--json]");
+    const skill = resolve(value);
+    const { renderBadge, badgeUrl, badgeMarkdown } = require("./lib/badge");
+    const indexedOnly = !skill.distributable;
+    const grade = skill.quality ? skill.quality.grade : null;
+    const markdown = badgeMarkdown(skill.id, { grade, tokens: skill.tokens, indexedOnly });
+
+    if (flags.json) {
+      json({ id: skill.id, grade, tokens: skill.tokens, url: badgeUrl(skill.id), markdown });
+      break;
+    }
+    if (flags.markdown) {
+      console.log(markdown);
+      break;
+    }
+    process.stdout.write(renderBadge({ grade, tokens: skill.tokens, indexedOnly }));
     break;
   }
 
@@ -704,7 +746,8 @@ Usage
   aidentity audit [skill-id]            verify skill security status & SHA-256 digests
   aidentity search <query>              find a skill
   aidentity recommend "<task>"          bundle + skills for a task
-  aidentity info <id>                   source, license, security, context cost
+  aidentity info <id>                   source, license, security, quality grade, context cost
+  aidentity badge <id>                   SVG badge for a skill's README (--markdown for the snippet)
   aidentity add <id...> [options]       install security-verified skills (tracked)
   aidentity installed                   what is installed here, and is it intact
   aidentity remove <id>                 uninstall a skill and update the manifest

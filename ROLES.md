@@ -1,6 +1,6 @@
 # Roles
 
-Find skills and complete one-shot setup prompts by job. 526 security-verified skills across 47 categories.
+Find skills and complete one-shot setup prompts by job. 531 security-verified skills across 48 categories.
 
 ```bash
 # Install a full role setup (skills + rules + subagents + commands + safety hooks)

@@ -211,6 +211,183 @@ test("context cost is recorded for hosted skills", () => {
 });
 
 // ---------------------------------------------------------------------------
+console.log("\nquality grading");
+
+const quality = require("./lib/quality");
+const badge = require("../cli/lib/badge");
+
+test("a complete skill scores 12 out of 12", () => {
+  const description =
+    "Use this skill when you need a complete demonstration of every structural signal a well-formed agent skill declares. " +
+    "It is specific, it explains when to use it, and it exists only as a fixture.";
+  const raw = [
+    "---",
+    "name: demo-skill",
+    `description: "${description}"`,
+    "license: MIT",
+    "---",
+    "",
+    "## Steps",
+    "1. Do the first thing.",
+    "```js",
+    "console.log('example')",
+    "```",
+    "Verify the expected output and check that it matches.",
+    "Handle error cases and troubleshoot failures.",
+  ].join("\n");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "aidentity-skill-"));
+  try {
+    const result = quality.scoreSkill({
+      frontmatter: { name: "demo-skill", description, license: "MIT" },
+      raw,
+      skillDir: dir,
+      dirName: "demo-skill",
+    });
+    assert.strictEqual(result.score, 12, `expected 12, got ${result.score} missing ${result.missing}`);
+    assert.strictEqual(result.grade, "A");
+    assert.deepStrictEqual(result.missing, []);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("a bare skill scores low", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "aidentity-skill-"));
+  try {
+    const result = quality.scoreSkill({
+      frontmatter: { name: "bare" },
+      raw: "---\nname: bare\n---\nDo the thing.",
+      skillDir: dir,
+      dirName: "bare",
+    });
+    assert.ok(result.score <= 4, `expected <=4, got ${result.score}`);
+    assert.ok(["D", "F"].includes(result.grade), `unexpected grade ${result.grade}`);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("grading is deterministic and bounded", () => {
+  for (const entry of registry.skills.filter((skill) => skill.quality)) {
+    const again = quality.gradeFor(entry.quality.score);
+    assert.strictEqual(entry.quality.grade, again, `${entry.id} grade does not match its score`);
+    assert.ok(entry.quality.score >= 0 && entry.quality.score <= 12, `${entry.id} score out of range`);
+  }
+});
+
+test("grade thresholds stay ordered", () => {
+  const mins = quality.GRADES.map((entry) => entry.min);
+  assert.deepStrictEqual(mins, [...mins].sort((a, b) => b - a), "grade thresholds must descend");
+  assert.strictEqual(quality.gradeFor(12), "A");
+  assert.strictEqual(quality.gradeFor(0), "F");
+});
+
+test("context split always sums to the total", () => {
+  for (const entry of registry.skills.filter((skill) => skill.context)) {
+    const { always_tokens: always, body_tokens: body, total_tokens: total } = entry.context;
+    assert.strictEqual(always + body, total, `${entry.id} context does not add up`);
+    assert.ok(total > 0, `${entry.id} has no measured context`);
+  }
+});
+
+test("index-only entries carry no grade and no context", () => {
+  for (const entry of registry.skills.filter((skill) => !skill.distributable)) {
+    assert.strictEqual(entry.quality, null, `${entry.id} claims a grade without content`);
+    assert.strictEqual(entry.context, null, `${entry.id} claims a context cost without content`);
+    assert.strictEqual(entry.indexed_only, true, `${entry.id} should be marked indexed_only`);
+  }
+});
+
+test("grade distribution adds up to the registry total", () => {
+  const sum = Object.values(registry.by_grade).reduce((a, b) => a + b, 0);
+  assert.strictEqual(sum, registry.total, "by_grade must cover every skill");
+  assert.strictEqual(registry.by_grade.unscored, registry.indexed_only, "unscored must equal indexed_only");
+});
+
+// ---------------------------------------------------------------------------
+console.log("\nbadges");
+
+test("badge renders a valid, escaping SVG", () => {
+  const svg = badge.renderBadge({ grade: "A", tokens: 2100 });
+  assert.ok(svg.startsWith("<svg"), "expected an svg root");
+  assert.ok(svg.trim().endsWith("</svg>"), "expected a closed svg");
+  assert.ok(svg.includes('width="20"') || svg.includes('height="20"'), "expected a 20px badge");
+  assert.ok(svg.includes("aidentity"), "expected the brand label");
+  assert.ok(svg.includes("A · 2.1k tok"), "expected grade and token cost");
+  assert.ok(!svg.includes("<script"), "badge must never include script tags");
+});
+
+test("badge labels index-only skills honestly", () => {
+  const svg = badge.renderBadge({ grade: null, indexedOnly: true });
+  assert.ok(svg.includes("indexed"), "expected the indexed label");
+  assert.ok(!svg.includes(" tok"), "index-only badges must not show a token count");
+});
+
+test("badge markdown links to the badge and the skill page", () => {
+  const markdown = badge.badgeMarkdown("supabase/thing", { grade: "B", tokens: 808 });
+  assert.ok(markdown.startsWith("[!["), "expected an image inside a link");
+  assert.ok(markdown.includes(badge.badgeUrl("supabase/thing")), "expected the badge url");
+  assert.ok(markdown.includes(badge.skillUrl("supabase/thing")), "expected the skill url");
+});
+
+test("token formatting is compact and stable", () => {
+  assert.strictEqual(badge.formatTokens(0), "?");
+  assert.strictEqual(badge.formatTokens(640), "640");
+  assert.strictEqual(badge.formatTokens(2100), "2.1k");
+  assert.strictEqual(badge.formatTokens(42000), "42k");
+});
+
+// ---------------------------------------------------------------------------
+console.log("\nimport licence gate");
+
+const importer = require("./import-skills");
+
+test("permissive licences are redistributable", () => {
+  for (const license of ["MIT", "Apache-2.0", "BSD-3-Clause", "ISC", "CC0-1.0"]) {
+    assert.ok(importer.ALLOWED_LICENSES.has(license), `${license} should be allowed`);
+  }
+});
+
+test("unknown and copyleft licences are not vendored", () => {
+  for (const license of ["LicenseRef-NoLicense", "GPL-3.0", "UNLICENSED", "", "Proprietary"]) {
+    assert.ok(!importer.ALLOWED_LICENSES.has(license), `${license || "(empty)"} must not be vendored`);
+  }
+});
+
+test("licence text is verified against the declared licence", () => {
+  assert.ok(importer.looksLikeLicence("MIT License\n\nPermission is hereby granted, free of charge", "MIT"));
+  assert.ok(!importer.looksLikeLicence("Apache License Version 2.0", "MIT"), "MIT must not accept Apache text");
+  assert.ok(!importer.looksLikeLicence("", "MIT"), "empty text must never pass");
+  assert.ok(!importer.looksLikeLicence("MIT License", "GPL-3.0"), "unknown licence has no pattern");
+});
+
+test("frontmatter parser handles quotes, blocks and nested keys", () => {
+  const raw = [
+    "---",
+    "name: demo",
+    'description: "A quoted description"',
+    "metadata:",
+    "  author: someone",
+    "body: |",
+    "  line one",
+    "  line two",
+    "---",
+    "",
+    "rest",
+  ].join("\n");
+  const fm = importer.parseFrontmatter(raw);
+  assert.strictEqual(fm.name, "demo");
+  assert.strictEqual(fm.description, "A quoted description");
+  assert.strictEqual(fm.body, "line one line two");
+});
+
+test("slug is stable and filesystem safe", () => {
+  assert.strictEqual(importer.slug("Remotion Best Practices"), "remotion-best-practices");
+  assert.strictEqual(importer.slug("a/b_c"), "a-b-c");
+  assert.strictEqual(importer.slug("---x---"), "x");
+});
+
+// ---------------------------------------------------------------------------
 fs.rmSync(dir, { recursive: true, force: true });
 
 console.log(`\n${passed} passed, ${failures.length} failed\n`);

@@ -91,6 +91,7 @@ These commands read metadata. Generic resource discovery does not install files 
 | Resource | Purpose | Source |
 |---|---|---|
 | Skills | Task instructions, with optional scripts and references | [Skill registry](registry/skills.json) |
+| Quality grades | Twelve structural signals per skill, A–F, plus context cost | [Leaderboard](https://akshatnaruka.github.io/aidentity/leaderboard/) · [Scorer](scripts/lib/quality.js) |
 | Bundles | Curated skill collections | [Bundles](bundles/bundles.json) |
 | Powers | Guided workflows and acceptance checks | [Task guides](powers/README.md) |
 | Role setups | Selected skills, rules, agents, commands, and hooks | [Role definitions](roles/roles.json) |
@@ -105,6 +106,32 @@ These commands read metadata. Generic resource discovery does not install files 
 
 The generated [unified catalog](registry/catalog.json) records current counts and typed IDs. Nested resources have scoped IDs, such as `rule/python/coding-style`, so similarly named files stay distinct. Coverage is deliberate: not every reference file, imported prompt, or script in the repository is listed.
 
+## Quality grades and context cost
+
+Catalog size is not a quality signal, and install counts are gameable. Seven different repositories named `superpowers`, several with fewer than 35 GitHub stars, captured roughly one in five weekly installs in late 2026. So every hosted skill also carries two measurements you can check yourself.
+
+**Grade.** Twelve yes/no structural checks on the file: a valid name that matches its directory, a description of at least 120 characters, trigger language that says when to use it, step-by-step instructions, examples, a verification method, failure modes, a body within a 6,000-token budget, progressive disclosure, and a declared license. Eleven or twelve out of twelve is A, ten is B, eight or nine is C, six or seven is D, five or below is F. The current distribution is 79 A, 162 B, 175 C, 70 D, and 45 F. Nothing here is a model's opinion: [`scripts/lib/quality.js`](scripts/lib/quality.js) is the whole implementation, so the same bytes always produce the same grade.
+
+**Context cost.** An agent preloads only the name and description (`always_tokens`) and pays for the rest when the skill activates (`body_tokens`). The median skill is 2,173 tokens in total. A twenty-skill install can cost tens of thousands of tokens before you type anything, which is why the leaderboard sorts A-grade skills by cheapest first instead of by popularity.
+
+```bash
+npx aidentity info <skill-id>     # grade, missing signals, always/on-use tokens
+```
+
+Index-only entries carry no grade and no context cost. We never scored bytes we never had.
+
+If you publish a skill, the badge is a static SVG on this origin — no JavaScript, no tracking:
+
+```bash
+npx aidentity badge <skill-id> --markdown
+```
+
+```markdown
+[![Aidentity: A · 2.1k tokens](https://akshatnaruka.github.io/aidentity/badge/<skill-id>.svg)](https://akshatnaruka.github.io/aidentity/skills/<skill-id>/)
+```
+
+[Leaderboard](https://akshatnaruka.github.io/aidentity/leaderboard/) · [Badges](https://akshatnaruka.github.io/aidentity/badges/)
+
 ## Understand the checks
 
 Every skill belongs to its author. Aidentity keeps upstream attribution and licenses, and represents restricted sources as links with no hosted instruction path or install command.
@@ -114,6 +141,7 @@ Different checks establish different facts:
 - **Source checks** record whether an upstream repository was reachable on a stated date.
 - **License checks** enforce the repository's recorded redistribution policy.
 - **Static scans** look for defined patterns and record SHA-256 digests. They do not guarantee safety, model compliance, or successful task execution.
+- **Quality grades** measure whether a skill is structurally complete and how many tokens it costs. They are not a benchmark of whether the skill produces a correct result.
 - **Runtime tests** establish only the behavior and environment actually tested.
 
 Use `npx aidentity audit` to inspect the recorded scan report. Read instructions before installing. Unreviewed imported agents are reference-only in the unified catalog until their provenance is documented. See [source records](registry/sources.json), [scan results](registry/security.json), and [third-party notices](THIRD_PARTY_NOTICES.md).

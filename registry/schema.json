@@ -11,6 +11,25 @@
     "generated_at": { "type": "string", "format": "date" },
     "total": { "type": "integer", "minimum": 0 },
     "distributable": { "type": "integer", "minimum": 0 },
+    "indexed_only": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Entries indexed from upstream metadata without redistributing or scanning content."
+    },
+    "by_grade": {
+      "type": "object",
+      "description": "Quality grade distribution. `unscored` counts index-only entries.",
+      "additionalProperties": { "type": "integer", "minimum": 0 }
+    },
+    "context": {
+      "type": "object",
+      "description": "Aggregate context cost across graded skills, in tokens.",
+      "properties": {
+        "median_tokens": { "type": "integer", "minimum": 0 },
+        "total_always_tokens": { "type": "integer", "minimum": 0 },
+        "total_body_tokens": { "type": "integer", "minimum": 0 }
+      }
+    },
     "by_source": {
       "type": "object",
       "additionalProperties": { "type": "integer", "minimum": 0 }
@@ -51,6 +70,31 @@
           "description": "Approximate context cost of SKILL.md, in tokens. Null for index-only entries."
         },
         "status": { "enum": ["stable", "in-progress", "deprecated"] },
+        "quality": {
+          "type": ["object", "null"],
+          "description": "Twelve-signal structural quality score. Null for index-only entries we never scanned.",
+          "required": ["score", "grade", "signals", "missing"],
+          "properties": {
+            "score": { "type": "integer", "minimum": 0, "maximum": 12 },
+            "grade": { "enum": ["A", "B", "C", "D", "F"] },
+            "signals": { "type": "array", "items": { "type": "string" } },
+            "missing": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "context": {
+          "type": ["object", "null"],
+          "description": "Context cost split into always-loaded index metadata and activation payload.",
+          "required": ["always_tokens", "body_tokens", "total_tokens"],
+          "properties": {
+            "always_tokens": { "type": "integer", "minimum": 0 },
+            "body_tokens": { "type": "integer", "minimum": 0 },
+            "total_tokens": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "indexed_only": {
+          "type": "boolean",
+          "description": "True when the entry is upstream metadata only: no content, no grade, no verification."
+        },
         "path": {
           "type": ["string", "null"],
           "description": "Local path when hosted. Null for pointer entries."
