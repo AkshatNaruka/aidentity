@@ -130,7 +130,7 @@ npx aidentity badge <skill-id> --markdown
 [![Aidentity: A · 2.1k tokens](https://akshatnaruka.github.io/aidentity/badge/<skill-id>.svg)](https://akshatnaruka.github.io/aidentity/skills/<skill-id>/)
 ```
 
-[Leaderboard](https://akshatnaruka.github.io/aidentity/leaderboard/) · [Badges](https://akshatnaruka.github.io/aidentity/badges/)
+[Leaderboard](https://akshatnaruka.github.io/aidentity/leaderboard/) · [Badges](https://akshatnaruka.github.io/aidentity/badges/) · [State of Agent Skills report](docs/state-of-agent-skills.md)
 
 ## Lockfile and CI
 

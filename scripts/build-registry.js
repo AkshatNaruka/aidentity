@@ -15,6 +15,7 @@
 const fs = require("fs");
 const path = require("path");
 const { scoreSkill } = require("./lib/quality");
+const { clusterDuplicates } = require("./lib/dedupe");
 
 const ROOT = path.join(__dirname, "..");
 const SKILLS_DIR = path.join(ROOT, "skills");
@@ -334,6 +335,13 @@ function build() {
   skills.push(...loadPointers());
   skills.sort((a, b) => a.id.localeCompare(b.id));
 
+  const { duplicateMap } = clusterDuplicates(skills);
+  for (const skill of skills) {
+    if (duplicateMap.has(skill.id)) {
+      skill.duplicate_of = duplicateMap.get(skill.id);
+    }
+  }
+
   const bySource = {};
   for (const skill of skills) {
     bySource[skill.source.key] = (bySource[skill.source.key] || 0) + 1;
@@ -356,6 +364,7 @@ function build() {
     total: skills.length,
     distributable: skills.filter((s) => s.distributable).length,
     indexed_only: skills.filter((s) => s.indexed_only).length,
+    duplicates: duplicateMap.size,
     by_source: bySource,
     by_grade: byGrade,
     context: {
