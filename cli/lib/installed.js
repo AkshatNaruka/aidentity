@@ -15,6 +15,7 @@ const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
 const { AGENT_TARGETS } = require("./agents");
+const lock = require("./lock");
 
 const ROOT = path.join(__dirname, "..", "..");
 const MANIFEST_VERSION = 1;
@@ -191,18 +192,24 @@ function installSkills(skills, options = {}) {
   let next = manifest;
   const installed = [];
   const failed = [];
+  const locked = [];
 
   for (const skill of skills) {
     try {
       const result = installOne(skill, { ...options, allSkills: options.allSkills || [] });
       next = upsertItem(next, result.item);
       installed.push({ id: skill.id, destination: result.destination, hash: result.hash });
+      locked.push({ skill, agent: result.item.agent, path: result.item.path, sha256: result.hash });
     } catch (error) {
       failed.push({ id: skill.id, error: error.message });
     }
   }
 
-  if (!options.dryRun && installed.length) writeManifest(next, options);
+  if (!options.dryRun && installed.length) {
+    writeManifest(next, options);
+    // The lock is a project artefact; global installs are personal.
+    if (!options.global) lock.recordInstalls(locked, options.cwd || process.cwd());
+  }
   return { installed, failed, dry_run: Boolean(options.dryRun) };
 }
 
@@ -219,6 +226,7 @@ function removeSkill({ id, agent, cwd = process.cwd(), global = false, kind = "s
     const fallback = path.join(manifestRoot(options), AGENTS[agent || "claude"].dir, path.basename(id));
     if (!fs.existsSync(fallback)) throw new Error(`nothing installed for "${id}"`);
     fs.rmSync(fallback, { recursive: true, force: true });
+    if (!global) lock.recordRemoval({ id, agent: agent || "claude" }, cwd);
     return { removed: [{ id, path: fallback, tracked: false }] };
   }
 
@@ -229,6 +237,7 @@ function removeSkill({ id, agent, cwd = process.cwd(), global = false, kind = "s
     if (fs.existsSync(target)) fs.rmSync(target, { recursive: true, force: true });
     next = dropItem(next, item);
     removed.push({ id, path: target, tracked: true, agent: item.agent });
+    if (!global) lock.recordRemoval({ id, agent: item.agent }, cwd);
   }
   writeManifest(next, options);
   return { removed };
@@ -332,6 +341,7 @@ function updateSkills({ ids = [], cwd = process.cwd(), global = false, dryRun = 
       const manifest = readManifest(options);
       const result = installOne(skill, { ...options, agentKey: item.agent, force: true, allSkills: registry.skills });
       writeManifest(upsertItem(manifest, result.item), options);
+      if (!global) lock.recordInstalls([{ skill, agent: item.agent, path: result.item.path, sha256: result.hash }], cwd);
       results.push({
         id: item.id,
         status: onDisk === item.content_hash ? "updated" : "repaired",
@@ -345,6 +355,90 @@ function updateSkills({ ids = [], cwd = process.cwd(), global = false, dryRun = 
   return results;
 }
 
+// ---------------------------------------------------------------------------
+// Lock: adopt and sync
+// ---------------------------------------------------------------------------
+
+/**
+ * Create or extend skills.lock from what the manifest already tracks. Only
+ * intact installs are adopted: locking a modified skill would bless the edit.
+ */
+function adoptLock({ cwd = process.cwd(), registry }) {
+  const items = listInstalled({ cwd }).filter((item) => item.kind === "skill");
+  const adopted = [];
+  const skipped = [];
+  const records = [];
+  for (const item of items) {
+    const skill = registry.skills.find((entry) => entry.id === item.id);
+    if (!skill) skipped.push({ id: item.id, reason: "not in the registry" });
+    else if (item.status !== "ok") skipped.push({ id: item.id, reason: item.status });
+    else {
+      records.push({ skill, agent: item.agent, path: item.path, sha256: item.content_hash });
+      adopted.push({ id: item.id, agent: item.agent });
+    }
+  }
+  if (records.length) lock.recordInstalls(records, cwd);
+  else if (!lock.readLock(cwd)) lock.writeLock(lock.emptyLock(), cwd);
+  return { lock: lock.lockPath(cwd), adopted, skipped };
+}
+
+/**
+ * Install exactly what skills.lock records. Refuses when the packaged bytes
+ * differ from the locked hash unless `update` is set, so a teammate never
+ * silently gets different instructions from the ones that were reviewed.
+ */
+function syncFromLock({ cwd = process.cwd(), registry, securityFor, update = false, dryRun = false }) {
+  const current = lock.readLock(cwd);
+  if (!current) throw new Error(`no ${lock.LOCK_FILE} in ${cwd}`);
+  const results = [];
+  const records = [];
+  let manifest = readManifest({ cwd });
+
+  for (const [id, entry] of Object.entries(current.skills).sort(([a], [b]) => a.localeCompare(b))) {
+    const skill = registry.skills.find((candidate) => candidate.id === id);
+    if (!skill) {
+      results.push({ id, status: "failed", message: "not in the registry" });
+      continue;
+    }
+    const security = securityFor(id);
+    if (!security || !security.verified) {
+      results.push({ id, status: "failed", message: `security status is ${security ? security.status : "unknown"}` });
+      continue;
+    }
+    const packaged = contentHash(sourceDirFor(skill));
+    if (packaged !== entry.sha256 && !update) {
+      results.push({ id, status: "failed", message: "packaged bytes differ from the lock; rerun with --update to accept them" });
+      continue;
+    }
+
+    for (const [agent, relPath] of Object.entries(entry.agents || {})) {
+      const onDisk = contentHash(path.join(cwd, relPath));
+      if (onDisk === packaged) {
+        results.push({ id, agent, status: "current" });
+        continue;
+      }
+      if (dryRun) {
+        results.push({ id, agent, status: onDisk ? "would-repair" : "would-install" });
+        continue;
+      }
+      try {
+        const result = installOne(skill, { agentKey: agent, cwd, force: true, allSkills: registry.skills });
+        manifest = upsertItem(manifest, result.item);
+        records.push({ skill, agent, path: result.item.path, sha256: result.hash });
+        results.push({ id, agent, status: onDisk ? "repaired" : "installed", path: result.item.path });
+      } catch (error) {
+        results.push({ id, agent, status: "failed", message: error.message });
+      }
+    }
+  }
+
+  if (!dryRun && records.length) {
+    writeManifest(manifest, { cwd });
+    lock.recordInstalls(records, cwd);
+  }
+  return { lock: lock.lockPath(cwd), results, ok: !results.some((result) => result.status === "failed") };
+}
+
 module.exports = {
   AGENTS,
   MANIFEST_VERSION,
@@ -352,6 +446,7 @@ module.exports = {
   readManifest,
   writeManifest,
   contentHash,
+  sourceDirFor,
   skillDirName,
   installOne,
   installSkills,
@@ -359,4 +454,6 @@ module.exports = {
   listInstalled,
   updateSkills,
   doctor,
+  adoptLock,
+  syncFromLock,
 };

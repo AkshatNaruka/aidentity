@@ -16,6 +16,9 @@
  *   aidentity remove <id> [--agent <name>] [--global]
  *   aidentity update [<id...>] [--global] [--dry-run]
  *   aidentity doctor [--global] [--json]
+ *   aidentity ci [--budget <tokens>] [--min-grade <A-F>] [--strict] [--json]
+ *   aidentity sync [--update] [--dry-run] [--json]
+ *   aidentity lock [--budget <tokens>] [--min-grade <A-F>]
  *   aidentity app [--port <n>] [--no-open]
  *
  * Reads registry/skills.json and registry/security.json from the package.
@@ -43,7 +46,11 @@ const {
   doctor,
   contentHash,
   manifestPath,
+  sourceDirFor,
+  adoptLock,
+  syncFromLock,
 } = require("./lib/installed");
+const lockfile = require("./lib/lock");
 
 const ROOT = path.join(__dirname, "..");
 
@@ -70,7 +77,7 @@ function json(value) {
 }
 
 const BOOLEAN_FLAGS = new Set([
-  "global", "dry-run", "help", "json", "distributable", "prompt", "list", "force", "no-open", "verbose", "web", "markdown",
+  "global", "dry-run", "help", "json", "distributable", "prompt", "list", "force", "no-open", "verbose", "web", "markdown", "strict", "update",
 ]);
 
 function args(argv) {
@@ -624,6 +631,100 @@ switch (command) {
     process.exit(broken.length ? 1 : 0);
   }
 
+  case "ci": {
+    const report = lockfile.check({
+      cwd: process.cwd(),
+      registry: REGISTRY,
+      securityFor: getSecurityRecord,
+      hashOf: contentHash,
+      packageHashOf: (skill) => (skill.path ? contentHash(sourceDirFor(skill)) : null),
+      budget: flags.budget,
+      minGrade: flags["min-grade"],
+      strict: Boolean(flags.strict),
+    });
+    if (flags.json) {
+      json(report);
+      process.exit(report.ok ? 0 : 1);
+    }
+    if (flags.markdown) {
+      process.stdout.write(lockfile.renderMarkdown(report));
+      process.exit(report.ok ? 0 : 1);
+    }
+    console.log(bold("Aidentity CI"));
+    console.log(`  lock:    ${report.lock_exists ? path.relative(process.cwd(), report.lock) || report.lock : red("missing")}`);
+    if (report.lock_exists) {
+      const policy = report.policy;
+      const budget = policy.budget != null ? `~${report.tokens} / ${policy.budget} tokens` : `~${report.tokens} tokens ${dim("(no budget)")}`;
+      console.log(`  skills:  ${report.entries.length}`);
+      console.log(`  context: ${report.tokens > (policy.budget ?? Infinity) ? red(budget) : budget}`);
+      if (policy.min_grade) console.log(`  minimum: grade ${policy.min_grade}`);
+      for (const entry of report.entries) {
+        const tag = entry.status === "ok" ? green("ok  ") : entry.status === "warn" ? yellow("warn") : red("FAIL");
+        const grade = entry.grade ? gradeColor(entry.grade) : dim("-");
+        console.log(`    ${tag} ${grade} ${entry.id} ${dim(`${entry.tokens ?? "?"} tok · ${entry.agents.join(", ")}`)}`);
+        for (const problem of entry.problems) console.log(`         ${problem.level === "error" ? red(problem.code) : yellow(problem.code)} ${problem.message}`);
+      }
+    }
+    for (const problem of report.problems.filter((p) => !p.id)) console.log(`  ${red(problem.code)} ${problem.message}`);
+    console.log(report.ok ? green("\n  pass") : red("\n  fail"));
+    process.exit(report.ok ? 0 : 1);
+  }
+
+  case "sync": {
+    let report;
+    try {
+      report = syncFromLock({
+        cwd: process.cwd(),
+        registry: REGISTRY,
+        securityFor: getSecurityRecord,
+        update: Boolean(flags.update),
+        dryRun: Boolean(flags["dry-run"]),
+      });
+    } catch (error) {
+      fail(error.message);
+    }
+    if (flags.json) {
+      json(report);
+      process.exit(report.ok ? 0 : 1);
+    }
+    if (!report.results.length) console.log(`nothing locked in ${path.relative(process.cwd(), report.lock) || report.lock}`);
+    for (const result of report.results) {
+      const text = result.status.replace("would-", "would ").padEnd(13);
+      const label = result.status === "failed" ? red(text) : result.status === "current" ? dim(text) : green(text);
+      console.log(`${label} ${result.id}${result.agent ? dim(` · ${result.agent}`) : ""}${result.message ? dim(` — ${result.message}`) : ""}`);
+    }
+    process.exit(report.ok ? 0 : 1);
+  }
+
+  case "lock": {
+    const report = adoptLock({ cwd: process.cwd(), registry: REGISTRY });
+    if (flags.budget != null || flags["min-grade"] != null) {
+      const current = lockfile.readLock(process.cwd()) || lockfile.emptyLock();
+      const policy = { ...(current.policy || {}) };
+      if (flags.budget != null) {
+        const budget = Number(flags.budget);
+        if (!Number.isFinite(budget) || budget <= 0) fail(`invalid --budget "${flags.budget}"`);
+        policy.budget = budget;
+      }
+      if (flags["min-grade"] != null) {
+        const grade = String(flags["min-grade"]).toUpperCase();
+        if (!lockfile.GRADE_ORDER.includes(grade)) fail(`invalid --min-grade "${flags["min-grade"]}". Use A, B, C, D or F.`);
+        policy.min_grade = grade;
+      }
+      lockfile.writeLock({ ...current, policy }, process.cwd());
+      report.policy = policy;
+    }
+    if (flags.json) {
+      json(report);
+      break;
+    }
+    console.log(`${bold("locked")} ${report.adopted.length} install${report.adopted.length === 1 ? "" : "s"} → ${path.relative(process.cwd(), report.lock) || report.lock}`);
+    for (const entry of report.skipped) console.log(`  ${yellow("skipped")} ${entry.id} ${dim(`(${entry.reason})`)}`);
+    if (report.policy) console.log(dim(`  policy: ${JSON.stringify(report.policy)}`));
+    console.log(dim("  commit it, then run aidentity ci in your pipeline"));
+    break;
+  }
+
   case "app": {
     const { startApp } = require("../app/server");
     const port = Number(flags.port) || 7419;
@@ -754,6 +855,9 @@ Usage
   aidentity update [<id...>]            re-install skills whose package content changed
   aidentity verify                      check installed skills against recorded hashes
   aidentity doctor                      agents, manifest, drift, untracked skills
+  aidentity ci [--budget n] [--min-grade C]  fail on drift, lost verification, cost or grade (reads skills.lock)
+  aidentity sync [--update]             install exactly what skills.lock records
+  aidentity lock [--budget n] [--min-grade C]  adopt existing installs into skills.lock and set policy
   aidentity audit [skill-id]            security status & SHA-256 digests
   aidentity app                         open the desktop app
   aidentity list                        list everything
@@ -773,6 +877,9 @@ Options
   --category <c>    filter search / list
   --source <key>    filter search / list
   --limit <n>       max results
+  --budget <n>      token budget for ci / lock
+  --min-grade <g>   lowest acceptable quality grade for ci / lock
+  --strict          ci: treat outdated locked bytes as a failure
 
 Examples
   aidentity setup software-engineer --profile individual --agent claude

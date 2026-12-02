@@ -132,6 +132,26 @@ npx aidentity badge <skill-id> --markdown
 
 [Leaderboard](https://akshatnaruka.github.io/aidentity/leaderboard/) · [Badges](https://akshatnaruka.github.io/aidentity/badges/)
 
+## Lockfile and CI
+
+Project-level `aidentity add` writes a deterministic, timestamp-free `skills.lock` at the repo root alongside `.aidentity/installed.json`. Commit `skills.lock` so teammates and CI verify the exact bytes, security status, quality grades, and token budget:
+
+```bash
+npx aidentity lock --budget 20000 --min-grade C   # adopt existing installs + set policy
+npx aidentity sync                                 # reproduce locked skills on a fresh clone
+npx aidentity ci                                   # exit 1 on drift, unverified skill, grade or budget violation
+npx aidentity ci --markdown                        # GitHub job summary / PR comment table
+```
+
+Add the composite action to any repository (no Marketplace publish required):
+
+```yaml
+- uses: AkshatNaruka/aidentity/.github/actions/aidentity-ci@main
+  with:
+    budget: "20000"
+    min-grade: "C"
+```
+
 ## Understand the checks
 
 Every skill belongs to its author. Aidentity keeps upstream attribution and licenses, and represents restricted sources as links with no hosted instruction path or install command.

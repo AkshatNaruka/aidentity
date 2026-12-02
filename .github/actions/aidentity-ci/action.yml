@@ -1,0 +1,80 @@
+name: "Aidentity Skills CI"
+description: "Verify skills.lock integrity, security status, quality grades, and context token budget."
+branding:
+  icon: "shield"
+  color: "green"
+
+inputs:
+  budget:
+    description: "Optional maximum token budget across locked skills (overrides policy.budget in skills.lock)"
+    required: false
+    default: ""
+  min-grade:
+    description: "Optional minimum quality grade A-F (overrides policy.min_grade in skills.lock)"
+    required: false
+    default: ""
+  strict:
+    description: "Fail when the registry ships newer bytes than what is recorded in skills.lock"
+    required: false
+    default: "false"
+  working-directory:
+    description: "Directory containing skills.lock"
+    required: false
+    default: "."
+  aidentity-version:
+    description: "npm version specifier for aidentity (e.g. latest or 1.0.0)"
+    required: false
+    default: "latest"
+  summary:
+    description: "Write the markdown report to the GitHub Actions job summary"
+    required: false
+    default: "true"
+
+outputs:
+  report:
+    description: "Path to the generated JSON report"
+    value: ${{ steps.check.outputs.report }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Run Aidentity CI
+      id: check
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      env:
+        AIDENTITY_BUDGET: ${{ inputs.budget }}
+        AIDENTITY_MIN_GRADE: ${{ inputs.min-grade }}
+        AIDENTITY_STRICT: ${{ inputs.strict }}
+        AIDENTITY_VERSION: ${{ inputs.aidentity-version }}
+        AIDENTITY_SUMMARY: ${{ inputs.summary }}
+      run: |
+        set -uo pipefail
+        args=("ci")
+        if [ -n "$AIDENTITY_BUDGET" ]; then
+          args+=("--budget" "$AIDENTITY_BUDGET")
+        fi
+        if [ -n "$AIDENTITY_MIN_GRADE" ]; then
+          args+=("--min-grade" "$AIDENTITY_MIN_GRADE")
+        fi
+        if [ "$AIDENTITY_STRICT" = "true" ]; then
+          args+=("--strict")
+        fi
+
+        if [ -f "cli/index.js" ] && [ -f "registry/skills.json" ]; then
+          run_cmd=(node cli/index.js)
+        else
+          run_cmd=(npx --yes "aidentity@${AIDENTITY_VERSION}")
+        fi
+
+        report_file="${RUNNER_TEMP:-/tmp}/aidentity-ci-report.json"
+        "${run_cmd[@]}" "${args[@]}" --json > "$report_file"
+        status=$?
+        echo "report=$report_file" >> "$GITHUB_OUTPUT"
+
+        if [ "$AIDENTITY_SUMMARY" = "true" ] && [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+          "${run_cmd[@]}" "${args[@]}" --markdown >> "$GITHUB_STEP_SUMMARY" || true
+        fi
+
+        "${run_cmd[@]}" "${args[@]}"
+        exit $status
