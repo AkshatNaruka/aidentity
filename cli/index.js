@@ -77,7 +77,7 @@ function json(value) {
 }
 
 const BOOLEAN_FLAGS = new Set([
-  "global", "dry-run", "help", "json", "distributable", "prompt", "list", "force", "no-open", "verbose", "web", "markdown", "strict", "update",
+  "global", "dry-run", "help", "json", "distributable", "prompt", "list", "force", "no-open", "verbose", "web", "markdown", "strict", "update", "install",
 ]);
 
 function args(argv) {
@@ -773,11 +773,12 @@ switch (command) {
   case "mcp": {
     // `aidentity mcp` serves MCP. The subcommands keep the same entry point so
     // nobody has to remember a second binary to repair a broken client.
-    if (!value) {
+    const subcommand = value || (flags.install ? "install" : null);
+    if (!subcommand) {
       require("./mcp");
       break;
     }
-    if (value === "doctor" || value === "status") {
+    if (subcommand === "doctor" || subcommand === "status") {
       const { clientReport, probeLauncher, launcherStatus } = require("./lib/mcp-doctor");
       const launcher = launcherStatus();
       const launcherProbe = launcher.ok ? probeLauncher() : null;
@@ -806,7 +807,7 @@ switch (command) {
       if (!healthy) console.log(`\n  fix: ${bold("aidentity mcp install")}`);
       process.exit(healthy ? 0 : 1);
     }
-    if (value === "install") {
+    if (subcommand === "install") {
       const { install } = require("./lib/mcp-install");
       const report = install({ dryRun: Boolean(flags["dry-run"]) });
       if (flags.json) {
@@ -828,7 +829,7 @@ switch (command) {
       }
       break;
     }
-    fail(`unknown mcp subcommand "${value}". Options: doctor | status | install`);
+    fail(`unknown mcp subcommand "${subcommand}". Options: doctor | status | install`);
   }
 
   case undefined:

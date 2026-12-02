@@ -75,6 +75,78 @@ module.exports = (platforms = ["claude", "cursor", "codex", "gemini", "opencode"
     }
   },
   {
+    "name": "requires_skill",
+    "description": "Call before starting a task. Returns the minimal security-verified skill set that fits within a context token budget, with grades, match reasons, install status, and a single install command.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "task": {
+          "type": "string",
+          "description": "What you are about to do, e.g. 'write postgres migrations with RLS policies'"
+        },
+        "budget": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Max total tokens across returned skills (default 6000)"
+        },
+        "agent": {
+          "type": "string",
+          "enum": platforms,
+          "description": "Optional target agent to check install status and tailor the install command"
+        },
+        "min_grade": {
+          "type": "string",
+          "enum": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "F"
+          ],
+          "description": "Optional minimum quality grade (A-F)"
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 15,
+          "description": "Max number of skills to select (default 5)"
+        }
+      },
+      "required": [
+        "task"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false
+    }
+  },
+  {
+    "name": "attest",
+    "description": "Prove what skills were loaded: returns quality grade, security verification status, SHA-256 hashes, skills.lock match, and local disk drift check for one skill, a hash, or the whole workspace.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "skill_id": {
+          "type": "string",
+          "description": "Optional skill id to attest. Omit to attest all installed/locked skills in the workspace."
+        },
+        "sha256": {
+          "type": "string",
+          "description": "Optional SHA-256 digest (raw hex or sha256:<hex>) to verify against the registry and local install."
+        },
+        "global": {
+          "type": "boolean",
+          "description": "Check global installs in the home directory instead of the current workspace"
+        }
+      }
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false
+    }
+  },
+  {
     "name": "find_skills_for_task",
     "description": "Primary entry point. Given a description of what you are about to do, return the skills that apply, ranked, each with the reason it matched and its context cost in tokens. Call this before starting a task you do not have a skill for.",
     "inputSchema": {

@@ -1999,6 +1999,8 @@ function buildMachineReadable() {
     `- [Guides](${SITE}/guides/): Practical reference on client skill folders, profiles, static checks, and machine-readable discovery`,
     `- [Sources & Licenses](${SITE}/sources/): Full provenance and check records for ${sourceList.length} upstream repositories`,
     `- [For Agents (CLI & MCP)](${SITE}/for-agents/): Connect local stdio MCP server and inspect public JSON/Markdown APIs`,
+    `- [Quality Leaderboard](${SITE}/leaderboard/): Verified skills ranked by deterministic 12-signal quality grade and context token cost`,
+    `- [Badges](${SITE}/badges/): Static SVG quality & token-cost badges for skill READMEs`,
     `- [Local Skill Manager](${SITE}/download/): Local browser UI (\`npx aidentity app --web\`) and macOS release`,
     `- [About & Checks](${SITE}/about/): Provenance policy, licenses, and static check limits`,
     `- [Team Adoption](${SITE}/enterprise/): Team evaluation checklist, client parity, and operational boundaries`,
@@ -2025,23 +2027,25 @@ function buildMachineReadable() {
     "## Machine-Readable Discovery & APIs",
     `- [Complete LLMs Index](${SITE}/llms-full.txt): Full catalog metadata for all ${catalog.total} resources (skills + non-skill resources)`,
     `- [Unified Catalog JSON](${SITE}/catalog.json): All ${catalog.total} resources with scoped IDs, licenses, and distribution flags`,
-    `- [Skill Search JSON](${SITE}/search.json): Compact search index of ${registry.total} skills with SHA-256 digests and raw SKILL.md URLs`,
+    `- [Skill Search JSON](${SITE}/search.json): Compact search index of ${registry.total} skills with grades, token costs, SHA-256 digests, and raw SKILL.md URLs`,
     `- [Full Skill Registry JSON](${SITE}/registry.json): Schema-validated skill registry`,
     `- [Security Scan Report JSON](${SITE}/security.json): Recorded static scan findings and SHA-256 hashes`,
     `- [Task Powers JSON](${SITE}/powers.json) & [Collections JSON](${SITE}/collections.json)`,
     `- [Roles JSON](${SITE}/roles.json) & [Bundles JSON](${SITE}/bundles.json)`,
     `- [Pricing & Licensing Markdown](${SITE}/pricing.md): Cost ($0) and SPDX license terms`,
     `- [Open Knowledge Format Bundle](${SITE}/okf/index.md): Cross-linked OKF v0.1 Markdown graph`,
-    `- [OpenAPI 3.1 Spec](${SITE}/openapi.json) · [Agent Manifest](${SITE}/agent.json) · [AI Catalog](${SITE}/.well-known/ai-catalog.json) · [MCP Manifest](${SITE}/.well-known/mcp.json)`,
+    `- [Registry Descriptor](${SITE}/.well-known/aidentity.json) · [OpenAPI 3.1 Spec](${SITE}/openapi.json) · [Agent Manifest](${SITE}/agent.json) · [AI Catalog](${SITE}/.well-known/ai-catalog.json) · [MCP Manifest](${SITE}/.well-known/mcp.json)`,
     `- [RSS Feed](${SITE}/feed.xml) · [JSON Feed](${SITE}/feed.json) · [Sitemap](${SITE}/sitemap.xml)`,
     "",
     "## Usage Rules for AI Agents",
     "- Read the resource source, license, and full native instructions before use.",
     "- Index-only resources (`distributable: false`, `content_url: null`) must be linked upstream, never presented as installable.",
     "- Powers are guided workflows, not an autonomous runtime. Report only acceptance checks you actually observed.",
-    "- Static scan reports and SHA-256 digests are signals, not safety or task-quality guarantees.",
+    "- Static scan reports, quality grades, and SHA-256 digests are signals, not safety or task-quality guarantees.",
     "- Preview role setups with `npx aidentity setup <role> --agent <client> --dry-run` before applying changes.",
-    "- Local stdio MCP server: `node cli/mcp.js` (`search_resources`, `get_resource`, `list_powers`, `get_power`, `find_skills_for_task`).",
+    "- One-command MCP setup: `npx aidentity mcp install` (or `npx aidentity mcp --install`), verified with `npx aidentity mcp doctor`.",
+    "- Local stdio MCP server: `node cli/mcp.js` (`requires_skill`, `attest`, `find_skills_for_task`, `search_resources`, `get_resource`, `list_powers`, `get_power`).",
+    "- Lockfile and CI verification: `skills.lock`, `npx aidentity sync`, and `npx aidentity ci`.",
     "- Unified managed updates and restore remain planned. Do not claim they are implemented.",
     "",
   ];
@@ -2411,6 +2415,9 @@ function buildAgentSurface() {
     status: skill.status,
     license: skill.source.license,
     source: skill.source.repo,
+    tokens: skill.tokens || null,
+    grade: skill.quality ? skill.quality.grade : null,
+    quality_score: skill.quality ? skill.quality.score : null,
     verified: Boolean(security.skills && security.skills[skill.id] && security.skills[skill.id].verified),
     sha256: security.skills && security.skills[skill.id] ? security.skills[skill.id].sha256 : null,
     install: install(skill),
@@ -2439,10 +2446,29 @@ function buildAgentSurface() {
   if (fs.existsSync(catalogFile)) write("catalog.json", fs.readFileSync(catalogFile));
   write("powers.json", fs.readFileSync(path.join(ROOT, "powers/powers.json")));
 
+  const mcpTools = require("../cli/lib/mcp-tools")().map((tool) => ({
+    name: tool.name,
+    description: tool.description,
+    readOnly: Boolean(tool.annotations?.readOnlyHint),
+  }));
+
+  const gradeCounts = { A: 0, B: 0, C: 0, D: 0, F: 0 };
+  const hostedTokens = [];
+  for (const skill of skills) {
+    if (skill.quality && skill.quality.grade && skill.quality.grade in gradeCounts) {
+      gradeCounts[skill.quality.grade] += 1;
+    }
+    if (skill.distributable && typeof skill.tokens === "number") {
+      hostedTokens.push(skill.tokens);
+    }
+  }
+  hostedTokens.sort((a, b) => a - b);
+  const medianTokens = hostedTokens.length ? hostedTokens[hostedTokens.length >> 1] : 0;
+
   const manifest = {
     name: "aidentity",
     version: packageVersion,
-    description: `A library of ${catalog.total} agent resources, with source/license metadata and guided task workflows.`,
+    description: `A library of ${catalog.total} agent resources, with source/license metadata, quality grades, context economics, and guided task workflows.`,
     updated: GENERATED,
     counts: {
       resources: catalog.total,
@@ -2458,9 +2484,14 @@ function buildAgentSurface() {
       agent_hubs: hubSummary.clients.length,
       format_hubs: hubSummary.formats.length,
       topic_hubs: hubSummary.topics.length,
+      grades: gradeCounts,
+      median_tokens: medianTokens,
     },
     endpoints: {
       library: `${SITE}/library/`,
+      leaderboard: `${SITE}/leaderboard/`,
+      badges: `${SITE}/badges/`,
+      badge_template: `${SITE}/badge/{id}.svg`,
       agents: `${SITE}/agents/`,
       formats: `${SITE}/formats/`,
       topics: `${SITE}/topics/`,
@@ -2480,6 +2511,7 @@ function buildAgentSurface() {
       pricing: `${SITE}/pricing.md`,
       okf: `${SITE}/okf/index.md`,
       openapi: `${SITE}/openapi.json`,
+      aidentity_descriptor: `${SITE}/.well-known/aidentity.json`,
       ai_catalog: `${SITE}/.well-known/ai-catalog.json`,
       ai_plugin: `${SITE}/.well-known/ai-plugin.json`,
       mcp_manifest: `${SITE}/.well-known/mcp.json`,
@@ -2491,16 +2523,73 @@ function buildAgentSurface() {
       sitemap: `${SITE}/sitemap.xml`,
       mcp: `${SITE}/for-agents/#mcp`,
     },
+    mcp: {
+      install: "npx aidentity mcp install",
+      install_alias: "npx aidentity mcp --install",
+      doctor: "npx aidentity mcp doctor",
+      transport: "stdio",
+      tools: mcpTools,
+    },
     usage: [
+      "Connect local MCP in one command: `npx aidentity mcp install` (then `npx aidentity mcp doctor`).",
+      "Call MCP `requires_skill({ task, budget })` before starting a task to pick minimal verified skills within your token budget.",
+      "Call MCP `attest({ skill_id?, sha256? })` to verify grade, security status, lockfile hash, and local drift.",
       "Preview role setup with `npx aidentity setup <role> --profile <individual|enterprise> --dry-run`.",
       "Inspect /catalog.json, /search.json, and /security.json. Recorded static scans are evidence, not runtime safety guarantees.",
       "Fetch content_url for the full SKILL.md before recommending an install.",
       "Respect distributable: index-only entries (content_url null) must be linked upstream, not installed.",
-      "Install with `npx aidentity add <id>` or by copying the folder from the GitHub repository.",
+      "Install with `npx aidentity add <id>` and verify project installs in CI with `npx aidentity ci`.",
     ],
   };
   write("agent.json", JSON.stringify(manifest, null, 2) + "\n");
   write(".well-known/agent.json", JSON.stringify(manifest, null, 2) + "\n");
+
+  // Registry descriptor (/.well-known/aidentity.json)
+  const aidentityDescriptor = {
+    schema_version: "1.0",
+    name: "aidentity",
+    version: packageVersion,
+    updated_at: GENERATED,
+    homepage: SITE + "/",
+    repository: REPO,
+    registry: {
+      total: registry.total,
+      distributable: registry.distributable,
+      verified: security.verified_skills || 0,
+      sources: sourceList.length,
+      grades: gradeCounts,
+      median_tokens: medianTokens,
+      quality_scale: { min: 0, max: 12, grades: { A: "11-12", B: "10", C: "8-9", D: "6-7", F: "0-5" } },
+    },
+    endpoints: {
+      registry: `${SITE}/registry.json`,
+      catalog: `${SITE}/catalog.json`,
+      search: `${SITE}/search.json`,
+      security: `${SITE}/security.json`,
+      leaderboard: `${SITE}/leaderboard/`,
+      badges: `${SITE}/badges/`,
+      badge_template: `${SITE}/badge/{id}.svg`,
+      llms: `${SITE}/llms.txt`,
+      agent: `${SITE}/agent.json`,
+      mcp: `${SITE}/.well-known/mcp.json`,
+    },
+    mcp: {
+      install: "npx aidentity mcp install",
+      install_alias: "npx aidentity mcp --install",
+      doctor: "npx aidentity mcp doctor",
+      transport: "stdio",
+      command: "npx",
+      args: ["-y", "aidentity", "mcp"],
+      tools: mcpTools.map((tool) => tool.name),
+    },
+    ci: {
+      lockfile: "skills.lock",
+      command: "npx aidentity ci",
+      sync_command: "npx aidentity sync",
+      action: "AkshatNaruka/aidentity/.github/actions/aidentity-ci@main",
+    },
+  };
+  write(".well-known/aidentity.json", JSON.stringify(aidentityDescriptor, null, 2) + "\n");
 
   // AgentReady /.well-known/ai-catalog.json
   const aiCatalog = {
@@ -2511,6 +2600,7 @@ function buildAgentSurface() {
     updated_at: GENERATED,
     pricing_url: `${SITE}/pricing.md`,
     resources: [
+      { type: "registry-descriptor", url: `${SITE}/.well-known/aidentity.json`, description: "Canonical Aidentity registry descriptor, grade stats, MCP setup, and CI lockfile config" },
       { type: "llms-txt", url: `${SITE}/llms.txt`, description: "Concise index overview, client hubs, format hubs, collections, powers, and endpoints" },
       { type: "llms-full-txt", url: `${SITE}/llms-full.txt`, description: `Complete metadata, scan status, and raw file URLs across all ${catalog.total} resources` },
       { type: "catalog-json", url: `${SITE}/catalog.json`, description: `Unified JSON catalog of all ${catalog.total} AI agent resources` },
@@ -2519,7 +2609,7 @@ function buildAgentSurface() {
       { type: "mcp-manifest", url: `${SITE}/.well-known/mcp.json`, description: "Model Context Protocol (MCP) server discovery specification" },
       { type: "okf-bundle", url: `${SITE}/okf/index.md`, description: "Open Knowledge Format (OKF v0.1) cross-linked markdown concept bundle" },
       { type: "enterprise-trust", url: `${SITE}/enterprise/`, description: "Team adoption: source review, static scan limits, and operational boundaries" },
-      { type: "mcp-server", url: `${SITE}/for-agents/#mcp`, command: "node cli/mcp.js", description: "Local stdio MCP server for searching resources, reading task powers, and previewing setups" },
+      { type: "mcp-server", url: `${SITE}/for-agents/#mcp`, command: "node cli/mcp.js", description: "Local stdio MCP server for searching resources, budget-aware skill selection, attestation, and role setups" },
       { type: "cli", command: "npx aidentity setup <role> --profile individual|enterprise --dry-run", description: "Zero-dependency CLI installer for Claude Code, Cursor, Codex, Gemini CLI, OpenCode, and Copilot" },
     ],
   };
@@ -2546,12 +2636,13 @@ function buildAgentSurface() {
     $schema: "https://modelcontextprotocol.io/schema.json",
     name: "aidentity-mcp",
     version: packageVersion,
-    description: "Model Context Protocol (MCP) server for Aidentity to search resources, read guided task powers, inspect recorded static scan digests, and preview role setups.",
+    description: "Model Context Protocol (MCP) server for Aidentity to pick verified skills within a token budget, attest loaded hashes, search resources, read guided task powers, and preview role setups.",
     command: "node",
     args: ["cli/mcp.js"],
-    availability: "Launch with node from this checkout; new tools require a release containing them.",
+    install: "npx aidentity mcp install",
+    availability: "Launch with node from this checkout or install via `npx aidentity mcp install`.",
     transport: "stdio",
-    tools: require("../cli/lib/mcp-tools")().map((tool) => ({ name: tool.name, description: tool.description, readOnly: Boolean(tool.annotations?.readOnlyHint) })),
+    tools: mcpTools,
     homepage: `${SITE}/for-agents/#mcp`,
   };
   write(".well-known/mcp.json", JSON.stringify(mcpDiscovery, null, 2) + "\n");

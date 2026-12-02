@@ -50,9 +50,11 @@ JSON and TOML files are re-parsed after the patch. If the result no longer parse
 
 Read-only:
 
+- `requires_skill(task, budget, agent, min_grade, limit)`: minimal security-verified skill set that fits within a context token budget, with grades and match reasons
+- `attest(skill_id, sha256, global)`: proves grade, security status, SHA-256 hashes, `skills.lock` match, and local disk drift
 - `search_skills(query, limit)`
 - `recommend(task, limit)`
-- `get_skill(id)`: metadata plus the full `SKILL.md`
+- `get_skill(id)`: metadata, quality grade, context split, plus the full `SKILL.md`
 - `list_bundles()`
 - `search_resources(query, type, limit)`
 - `get_resource(id)`

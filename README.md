@@ -168,15 +168,15 @@ Use `npx aidentity audit` to inspect the recorded scan report. Read instructions
 
 ## Use it from an agent
 
-Start with [llms.txt](https://akshatnaruka.github.io/aidentity/llms.txt). The site also publishes [catalog.json](https://akshatnaruka.github.io/aidentity/catalog.json), [search.json](https://akshatnaruka.github.io/aidentity/search.json), and [agent.json](https://akshatnaruka.github.io/aidentity/agent.json).
+Start with [llms.txt](https://akshatnaruka.github.io/aidentity/llms.txt) or the canonical registry descriptor at [.well-known/aidentity.json](https://akshatnaruka.github.io/aidentity/.well-known/aidentity.json). The site also publishes [catalog.json](https://akshatnaruka.github.io/aidentity/catalog.json), [search.json](https://akshatnaruka.github.io/aidentity/search.json), and [agent.json](https://akshatnaruka.github.io/aidentity/agent.json).
 
 ```bash
 node cli/mcp.js
 ```
 
-The MCP server exposes read-only `search_resources`, `get_resource`, `list_powers`, and `get_power` tools alongside existing skill and role tools. The website, CLI, and MCP use the same catalog and task definitions. Inspect each tool’s write/dry-run behavior before invoking installation; new tools require a release containing them or a local checkout.
+The MCP server exposes read-only `requires_skill` (pick minimal verified skills under a token budget), `attest` (verify grade, SHA-256 hash, lockfile match, and local drift), `search_resources`, `get_resource`, `list_powers`, and `get_power` tools alongside existing skill and role tools. The website, CLI, and MCP use the same catalog and task definitions. Inspect each tool’s write/dry-run behavior before invoking installation; new tools require a release containing them or a local checkout.
 
-To wire the server into Claude Code, Cursor, Codex, Gemini CLI, Antigravity, opencode, or Pi, run `npx aidentity mcp install` and then `npx aidentity mcp doctor`. The install writes one stable launcher outside any checkout and points each client at it; the doctor replays a real session against every client's own command. See [docs/mcp.md](docs/mcp.md).
+To wire the server into Claude Code, Cursor, Codex, Gemini CLI, Antigravity, opencode, or Pi, run `npx aidentity mcp install` (or `npx aidentity mcp --install`) and then `npx aidentity mcp doctor`. The install writes one stable launcher outside any checkout and points each client at it; the doctor replays a real session against every client's own command. See [docs/mcp.md](docs/mcp.md).
 
 ## Local manager
 

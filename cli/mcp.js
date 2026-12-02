@@ -43,6 +43,7 @@ const {
   listInstalled,
   doctor,
 } = require("./lib/installed");
+const { requiresSkill, attest } = require("./lib/agent-tools");
 
 const ROOT = path.join(__dirname, "..");
 const PLATFORMS = Object.fromEntries(
@@ -97,6 +98,8 @@ function getSkill(id) {
     source: skill.source.repo,
     author: skill.source.author,
     tokens: skill.tokens || null,
+    quality: skill.quality || null,
+    context: skill.context || null,
     security: {
       status: sec.status,
       verified: Boolean(sec.verified),
@@ -165,6 +168,22 @@ function callTool(name, args = {}) {
       return require("./lib/powers").loadPowers();
     case "get_power":
       return require("./lib/powers").getPower(args.id);
+    case "requires_skill":
+      return requiresSkill({
+        task: args.task,
+        budget: args.budget,
+        agent: args.agent,
+        min_grade: args.min_grade,
+        limit: args.limit,
+        cwd: process.cwd(),
+      });
+    case "attest":
+      return attest({
+        skill_id: args.skill_id,
+        sha256: args.sha256,
+        global: Boolean(args.global),
+        cwd: process.cwd(),
+      });
     case "find_skills_for_task": {
       const results = search(args.task || "", {
         limit: args.limit || 6,
@@ -409,7 +428,7 @@ function handleLine(line) {
         capabilities: { tools: {}, resources: { subscribe: false, listChanged: false } },
         serverInfo: { name: "aidentity", version: require("../package.json").version },
         instructions:
-          "Aidentity indexes AI agent skills. Use find_skills_for_task before starting unfamiliar work, then get_skill to read the instructions or install_skill to add it to the project.",
+          "Aidentity indexes verified AI agent skills with quality grades and token costs. Call requires_skill before starting unfamiliar work to pick a minimal verified set under your token budget, get_skill to read instructions, install_skill to add it, and attest to prove grade, hash, and drift status.",
       },
     });
     return;
