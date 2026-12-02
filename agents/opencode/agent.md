@@ -2,7 +2,7 @@
 type: AgentClientHub
 title: "OpenCode AI Agent Skills & Setup"
 resource: https://akshatnaruka.github.io/aidentity/agents/opencode/
-timestamp: 2026-11-30
+timestamp: 2026-12-02
 ---
 
 # OpenCode AI Agent Skills & Setup
@@ -12,7 +12,7 @@ Open-source multi-provider coding agent supporting .opencode/skills, AGENTS.md p
 - Skill directory: `.opencode/skills`
 - Project instructions: `AGENTS.md / opencode.json`
 - MCP configuration: `opencode.json`
-- Hosted installable skills: 515 (plus 19 upstream reference-only entries)
+- Hosted installable skills: 531 (plus 41 upstream reference-only entries)
 - Dry-run setup preview: `npx aidentity setup software-engineer --agent opencode --profile individual --dry-run`
 - Capability note: Skill file destination and AGENTS.md templates apply cleanly; inspect client docs for native agent definitions and hook events.
 

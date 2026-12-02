@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-buttons="solid" data-motion="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="page-type" content="software"><meta name="site-kind" content="software">
+<title>prisma mongodb upgrade (skill) | Aidentity</title>
+<meta name="description" content="Decision and migration guide for Prisma ORM MongoDB projects on v6, which have no upgrade path to v7. Use when a MongoDB project asks about upgrading…">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<link rel="canonical" href="https://akshatnaruka.github.io/aidentity/skills/prisma-skills/prisma-mongodb-upgrade/">
+<meta property="og:site_name" content="Aidentity"><meta property="og:type" content="article">
+<meta property="og:title" content="prisma mongodb upgrade (skill) | Aidentity"><meta property="og:description" content="Decision and migration guide for Prisma ORM MongoDB projects on v6, which have no upgrade path to v7. Use when a MongoDB project asks about upgrading…">
+<meta property="og:url" content="https://akshatnaruka.github.io/aidentity/skills/prisma-skills/prisma-mongodb-upgrade/"><meta property="og:image" content="https://akshatnaruka.github.io/aidentity/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="prisma mongodb upgrade (skill) | Aidentity">
+<meta property="article:modified_time" content="2026-12-02">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="prisma mongodb upgrade (skill) | Aidentity">
+<meta name="twitter:description" content="Decision and migration guide for Prisma ORM MongoDB projects on v6, which have no upgrade path to v7. Use when a MongoDB project asks about upgrading…"><meta name="twitter:image" content="https://akshatnaruka.github.io/aidentity/assets/og.png">
+<meta name="theme-color" content="#f7f4ed">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png"><link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Aidentity updates" href="../../../feed.xml">
+<link rel="alternate" type="application/feed+json" title="Aidentity JSON Feed" href="../../../feed.json">
+<link rel="ai-catalog" href="../../../.well-known/ai-catalog.json"><link rel="service-desc" href="../../../openapi.json" type="application/json">
+<link rel="alternate" type="text/plain" title="LLMs index" href="../../../llms.txt">
+<link rel="alternate" type="text/plain" title="LLMs full index" href="../../../llms-full.txt">
+<link rel="alternate" type="text/markdown" title="Cost and licensing" href="../../../pricing.md"><link rel="alternate" type="text/markdown" href="https://akshatnaruka.github.io/aidentity/skills/prisma-skills/prisma-mongodb-upgrade/SKILL.md">
+<link rel="preload" href="../../../assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("m-enter")</script>
+<link rel="stylesheet" href="../../../assets/style.css?v=7f625330de"><link rel="stylesheet" href="../../../assets/product.css?v=7f625330de"><link rel="stylesheet" href="../../../assets/workbench.css?v=7f625330de">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://akshatnaruka.github.io/aidentity/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://akshatnaruka.github.io/aidentity/skills/"},{"@type":"ListItem","position":3,"name":"prisma mongodb upgrade","item":"https://akshatnaruka.github.io/aidentity/skills/prisma-skills/prisma-mongodb-upgrade/"}]},{"@type":"TechArticle","headline":"prisma-mongodb-upgrade","description":"Decision and migration guide for Prisma ORM MongoDB projects on v6, which have no upgrade path to v7. Use when a MongoDB project asks about upgrading Prisma, when \"upgrade to prisma 7\" comes up in a project with provider = \"mongodb\", or when evaluating a move to Prisma 8. Triggers on \"upgrade prisma mongodb\", \"prisma 7 mongodb\", \"mongodb prisma migration\", \"prisma 8 mongodb\".","url":"https://akshatnaruka.github.io/aidentity/skills/prisma-skills/prisma-mongodb-upgrade/","mainEntityOfPage":"https://akshatnaruka.github.io/aidentity/skills/prisma-skills/prisma-mongodb-upgrade/","image":"https://akshatnaruka.github.io/aidentity/assets/og.png","inLanguage":"en","author":{"@type":"Person","name":"Prisma"},"license":"MIT","dateModified":"2026-12-02","keywords":"skill, docs, migration, AI agent resource","isPartOf":{"@id":"https://akshatnaruka.github.io/aidentity/#website"},"publisher":{"@id":"https://akshatnaruka.github.io/aidentity/#organization"}},{"@type":"SoftwareSourceCode","name":"prisma-mongodb-upgrade","description":"Decision and migration guide for Prisma ORM MongoDB projects on v6, which have no upgrade path to v7. Use when a MongoDB project asks about upgrading Prisma, when \"upgrade to prisma 7\" comes up in a project with provider = \"mongodb\", or when evaluating a move to Prisma 8. Triggers on \"upgrade prisma mongodb\", \"prisma 7 mongodb\", \"mongodb prisma migration\", \"prisma 8 mongodb\".","url":"https://akshatnaruka.github.io/aidentity/skills/prisma-skills/prisma-mongodb-upgrade/","codeRepository":"https://github.com/prisma/skills","license":"MIT","programmingLanguage":"Markdown"}]}</script>
+</head>
+<body class="product-site" data-page="library">
+<header class="site-head nav" id="site-head"><div class="site-head-inner"><a class="skip skip-link" href="#main">Skip to content</a><a class="wordmark" href="../../../index.html"><span class="brand-square" aria-hidden="true"></span>aidentity<span class="brand-period">.</span></a><span class="header-context">The agent resource library</span><div class="nav-actions"><a class="header-search" href="../../../library/index.html" aria-label="Search resources"><span aria-hidden="true">⌕</span> Search <kbd>/</kbd></a><a class="nav-github" href="https://github.com/AkshatNaruka/aidentity" rel="noopener">GitHub ↗</a><button type="button" class="product-menu" id="nav-mobile-toggle" aria-label="Open navigation" aria-controls="site-nav" aria-expanded="false">Menu</button></div></div></header>
+<nav class="site-nav library-rail" id="site-nav" aria-label="Primary"><div class="rail-group"><p class="rail-label">Workspace</p><a href="../../../index.html"><span class="rail-icon" aria-hidden="true">◈</span><span>Discover</span></a><a href="../../../library/index.html" aria-current="page"><span class="rail-icon" aria-hidden="true">▤</span><span>All resources</span><span class="rail-count">678</span></a><a href="../../../collections/index.html"><span class="rail-icon" aria-hidden="true">▦</span><span>Collections</span><span class="rail-count">6</span></a><a href="../../../powers/index.html"><span class="rail-icon" aria-hidden="true">↗</span><span>Task guides</span><span class="rail-count">3</span></a><a href="../../../library/index.html?view=saved"><span class="rail-icon" aria-hidden="true">☆</span><span>Saved resources</span></a></div><div class="rail-group"><p class="rail-label">Browse by hub</p><a href="../../../agents/index.html"><span class="rail-icon" aria-hidden="true">◎</span><span>By agent client</span><span class="rail-count">6</span></a><a href="../../../formats/index.html"><span class="rail-icon" aria-hidden="true">◇</span><span>By format</span><span class="rail-count">11</span></a><a href="../../../topics/index.html"><span class="rail-icon" aria-hidden="true">≡</span><span>By topic</span></a></div><div class="rail-group"><p class="rail-label">Browse by format</p><a href="../../../library/index.html?type=skill"><span class="rail-icon" aria-hidden="true">◇</span><span>Skills</span><span class="rail-count">572</span></a><a href="../../../library/index.html?type=agent"><span class="rail-icon" aria-hidden="true">◎</span><span>Agents</span><span class="rail-count">34</span></a><a href="../../../library/index.html?type=prompt"><span class="rail-icon" aria-hidden="true">≋</span><span>Prompts</span><span class="rail-count">28</span></a><a href="../../../library/index.html?type=rule"><span class="rail-icon" aria-hidden="true">≡</span><span>Rules</span><span class="rail-count">5</span></a><a href="../../../library/index.html?type=template"><span class="rail-icon" aria-hidden="true">▧</span><span>Templates</span><span class="rail-count">3</span></a><a href="../../../library/index.html?type=tool"><span class="rail-icon" aria-hidden="true">⌘</span><span>Tools</span><span class="rail-count">12</span></a></div><div class="rail-group"><p class="rail-label">Use the library</p><a href="../../../setup/index.html"><span class="rail-icon" aria-hidden="true">↳</span><span>Setup preview</span></a><a href="../../../download/index.html"><span class="rail-icon" aria-hidden="true">↓</span><span>Local manager</span></a><a href="../../../playbooks/index.html"><span class="rail-icon" aria-hidden="true">⊞</span><span>Role playbooks</span></a><a href="../../../guides/index.html"><span class="rail-icon" aria-hidden="true">☷</span><span>Guides</span></a><a href="../../../leaderboard/index.html"><span class="rail-icon" aria-hidden="true">◑</span><span>Quality leaderboard</span></a><a href="../../../badges/index.html"><span class="rail-icon" aria-hidden="true">◧</span><span>Badges</span></a><a href="../../../sources/index.html"><span class="rail-icon" aria-hidden="true">↖</span><span>Sources & licenses</span></a></div><div class="rail-connect"><span class="availability-dot" aria-hidden="true"></span><strong>Bring your own agent.</strong><p>The same catalog via CLI and MCP.</p><a href="../../../for-agents/index.html">Connect your agent →</a></div><div class="rail-bottom"><a href="https://github.com/AkshatNaruka/aidentity/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="../../../about/index.html">About</a></div></nav>
+<main id="main"><section class="utility-hero resource-title"><div class="wrap"><a class="breadcrumb-link" href="../../../library/index.html">Library</a><span class="breadcrumb-divider" aria-hidden="true">/</span><a class="breadcrumb-link" href="../../../library/index.html?type=skill">skill</a><div class="detail-heading"><div><p class="product-eyebrow">prisma/skills</p><h1>prisma mongodb upgrade</h1><p class="product-lead">Decision and migration guide for Prisma ORM MongoDB projects on v6, which have no upgrade path to v7. Use when a MongoDB project asks about upgrading Prisma, when &quot;upgrade to prisma 7&quot; comes up in a project with provider = &quot;mongodb&quot;, or when evaluating a move to Prisma 8. Triggers on &quot;upgrade prisma mongodb&quot;, &quot;prisma 7 mongodb&quot;, &quot;mongodb prisma migration&quot;, &quot;prisma 8 mongodb&quot;.</p><div class="detail-tags"><span class="resource-kind">skill</span><span>MIT</span><span>Hosted resource</span></div></div><button data-js-only class="save-resource detail-save" type="button" data-detail-save="prisma-skills/prisma-mongodb-upgrade" aria-pressed="false">Save resource</button></div><p id="detail-save-status" class="selection-message" role="status"></p></div></section>
+<section class="resource-detail"><div class="wrap resource-detail-grid"><div class="resource-content"><div class="usage-panel"><p class="product-eyebrow">How to use this skill</p><h2>Preview the skill installation</h2><p>Choose a client and copy the dry-run command. Run it from your project, then inspect the proposed files.</p><dl class="usage-destination"><div><dt>Where it goes</dt><dd>Your client’s skill directory</dd></div><div><dt>What to check</dt><dd>Remove --dry-run only after reviewing the preview. Follow your project instructions.</dd></div></dl><label class="client-label" for="resource-agent">Your agent<select id="resource-agent"><option value="claude">Claude Code</option><option value="codex">Codex</option><option value="cursor">Cursor</option><option value="gemini">Gemini CLI</option><option value="opencode">OpenCode</option><option value="copilot">GitHub Copilot</option></select></label><div id="resource-install" data-install-base="npx aidentity add prisma-skills/prisma-mongodb-upgrade"><div class="product-command"><pre><code>npx aidentity add prisma-skills/prisma-mongodb-upgrade --agent claude --dry-run</code></pre><button type="button" class="copy-control" data-copy="npx aidentity add prisma-skills/prisma-mongodb-upgrade --agent claude --dry-run">Copy preview command</button></div></div><p class="section-note">Run in your project terminal. A file destination does not establish runtime compatibility.</p></div>
+<div class="native-file-head"><div><h2>The native file</h2><p>skills/prisma-skills/prisma-mongodb-upgrade/SKILL.md</p></div><button type="button" class="copy-control" data-copy-target="#native-file">Copy native text</button></div><p class="section-note"><a href="source.txt">Read the native file →</a> · Review these instructions before using them.</p><pre id="native-file" hidden>---
+name: prisma-mongodb-upgrade
+description: Decision and migration guide for Prisma ORM MongoDB projects on v6, which have no upgrade path to v7. Use when a MongoDB project asks about upgrading Prisma, when &quot;upgrade to prisma 7&quot; comes up in a project with provider = &quot;mongodb&quot;, or when evaluating a move to Prisma 8. Triggers on &quot;upgrade prisma mongodb&quot;, &quot;prisma 7 mongodb&quot;, &quot;mongodb prisma migration&quot;, &quot;prisma 8 mongodb&quot;.
+license: MIT
+metadata:
+  author: prisma
+  version: &quot;0.2.0&quot;
+---
+
+# Prisma MongoDB Upgrade Path
+
+MongoDB projects are the one Prisma cohort with no road into Prisma 7: **v6 is the terminal
+classic-ORM major for MongoDB, and v7 never ships a MongoDB connector**. The successor path
+is Prisma 8, where MongoDB support is in [Early Access](https://www.prisma.io/docs/orm/supported-databases)
+while PostgreSQL is a release candidate. The official
+[Prisma ORM 6 to 8 (MongoDB) guide](https://www.prisma.io/docs/guides/upgrade-prisma-orm/mongodb)
+is the source of truth for the migration steps. This skill frames the real decision — migrate to
+Prisma 8 (the encouraged path), or stay on v6 where a hard blocker applies — and carries
+the migration mechanics.
+
+**Never do either of these:**
+
+- Never advise a MongoDB project to &quot;upgrade to Prisma 7&quot;. The connector does not exist
+  there. The `prisma-upgrade-v7` guide does not apply to MongoDB projects.
+- Never solve the version question by rewriting the app onto a SQL database. Changing the
+  database engine is a separate, much larger decision that is not yours to make implicitly.
+
+## The version landscape
+
+| Version | MongoDB status |
+|---------|----------------|
+| Prisma ORM v6 | Fully supported (`mongodb` provider); latest 6.x is the current stable path; maintenance line |
+| Prisma ORM v7 | **No MongoDB connector — not an option, ever** |
+| Prisma 8 | MongoDB support in **Early Access** through `@prisma/orm-mongo`; still changes between release candidates — the successor path for MongoDB projects |
+
+## The decision, up front
+
+**Migrating to Prisma 8 is the encouraged path.** MongoDB support in Prisma 8 is Early
+Access: functional and moving quickly — and the Prisma team wants MongoDB users to migrate
+early and share feedback. The migration mechanics are
+detailed in the references.
+
+**Staying on the latest v6 remains a legitimate choice where a hard blocker applies** —
+stated plainly: Prisma 8 has no MongoDB transaction method yet (multi-document writes use
+the `mongodb` driver&#39;s sessions directly), and MongoDB behavior can still change between
+Prisma 8 release candidates.
+
+### Decision table
+
+| Signal | Direction |
+|--------|-----------|
+| No blockers below apply | Migrate to Prisma 8; run the `verify-cutover-checklist` and share feedback with the Prisma team |
+| Greenfield / prototype / internal tool | Migrate to Prisma 8 |
+| Codebase uses multi-document transactions (`$transaction`) — check with grep, do not ask | Plan raw-driver session equivalents first (see `client-api-mapping`), or stay on v6 until Prisma 8 adds a MongoDB transaction method |
+| Team cannot absorb breaking changes between release candidates | Stay on v6 until MongoDB support leaves Early Access |
+| Risk-averse but interested | Point Prisma 8 at the v6 schema with `prisma6Schema(...)` (see `schema-contract-mapping`), rehearse on a copy (see `verify-cutover-checklist`), then migrate |
+
+Note: this section will be updated when Prisma 8 adds a MongoDB transaction method.
+
+### If staying on v6: hygiene (a deliberate stay, not neglect)
+
+- Pin the Prisma packages to the latest 6.x line and keep taking 6.x patch releases.
+- Track Prisma release notes and security advisories for the 6.x line.
+- Keep the classic v6 MongoDB setup: `url = env(&quot;DATABASE_URL&quot;)` in the schema, `db push`
+  workflow, no SQL driver adapters (see [`prisma-orm-setup`](../prisma-orm-setup/references/v6-mongodb.md) for the v6 MongoDB shape).
+- Re-evaluate when Prisma 8&#39;s MongoDB support leaves Early Access, or when the blockers are resolved.
+
+## Reference files
+
+| Reference | What it covers |
+|-----------|----------------|
+| `references/decision-stay-or-migrate.md` | The full decision framing, blocker checks, and stay-hygiene detail |
+| `references/schema-contract-mapping.md` | v6 schema (`mongodb` provider, `@db.ObjectId`, composite types) → Prisma 8 contract concepts |
+| `references/client-api-mapping.md` | v6 client calls → Prisma 8 equivalents, incl. raw escape hatches and transactions — names map, parity does not |
+| `references/migrations-mapping.md` | v6 `db push`-only story → Prisma 8&#39;s plan/migrate/verify/sign flow |
+| `references/verify-cutover-checklist.md` | No-data-moves verification: same DB, index parity, staged round-trip before cutover |
+
+## Verified against
+
+Prisma 8 claims in this skill were checked against the
+[Prisma ORM 6 to 8 (MongoDB) guide](https://www.prisma.io/docs/guides/upgrade-prisma-orm/mongodb),
+written for `@prisma/orm-mongo` 8.0.0-rc.13, and the `prisma-8` skill in
+[prisma/orm](https://github.com/prisma/orm/tree/main/skills/prisma-8) at commit
+`75c1460515fa2f11971533f6a1dec5dab35d4123`. MongoDB support still changes between release
+candidates: **before acting on any Prisma 8 claim, check the installed version**
+(`npm ls @prisma/orm-mongo`) and its synced `prisma-8` skill.
+
+Prisma 8 on MongoDB requires Node.js 22.18+ (24.11+ on the 24 line; 24 recommended),
+TypeScript 5.9+, MongoDB 8.0+, and `mongodb@7` as a peer dependency. The `mongodb@7` driver
+no longer accepts AWS credentials in the connection string.
+
+## Hand-off rule
+
+This skill is the **discovery bridge**, not a replacement for Prisma 8&#39;s own
+documentation. After a project switches to Prisma 8, run `prisma skills sync`, read the
+synced `prisma-8/SKILL.md`, and follow it for day-to-day work — do not keep working from
+this skill&#39;s summaries.
+</pre><details class="native-document" open><summary>Read resource instructions</summary><div class="prose native-content"><h3>Prisma MongoDB Upgrade Path</h3>
+<p>MongoDB projects are the one Prisma cohort with no road into Prisma 7: **v6 is the terminal</p>
+<p>classic-ORM major for MongoDB, and v7 never ships a MongoDB connector**. The successor path</p>
+<p>is Prisma 8, where MongoDB support is in <a href="https://www.prisma.io/docs/orm/supported-databases" rel="noopener">Early Access</a></p>
+<p>while PostgreSQL is a release candidate. The official</p>
+<p><a href="https://www.prisma.io/docs/guides/upgrade-prisma-orm/mongodb" rel="noopener">Prisma ORM 6 to 8 (MongoDB) guide</a></p>
+<p>is the source of truth for the migration steps. This skill frames the real decision, migrate to</p>
+<p>Prisma 8 (the encouraged path), or stay on v6 where a hard blocker applies, and carries</p>
+<p>the migration mechanics.</p>
+<p><strong>Never do either of these:</strong></p>
+<ul>
+<li>Never advise a MongoDB project to &quot;upgrade to Prisma 7&quot;. The connector does not exist</li>
+</ul>
+<p>  there. The <code>prisma-upgrade-v7</code> guide does not apply to MongoDB projects.</p>
+<ul>
+<li>Never solve the version question by rewriting the app onto a SQL database. Changing the</li>
+</ul>
+<p>  database engine is a separate, much larger decision that is not yours to make implicitly.</p>
+<h4>The version landscape</h4>
+<table><thead><tr><th>Version</th><th>MongoDB status</th></tr></thead><tbody>
+<tr><td>Prisma ORM v6</td><td>Fully supported (<code>mongodb</code> provider); latest 6.x is the current stable path; maintenance line</td></tr>
+<tr><td>Prisma ORM v7</td><td><strong>No MongoDB connector, not an option, ever</strong></td></tr>
+<tr><td>Prisma 8</td><td>MongoDB support in <strong>Early Access</strong> through <code>@prisma/orm-mongo</code>; still changes between release candidates, the successor path for MongoDB projects</td></tr>
+</tbody></table>
+<h4>The decision, up front</h4>
+<p><strong>Migrating to Prisma 8 is the encouraged path.</strong> MongoDB support in Prisma 8 is Early</p>
+<p>Access: functional and moving quickly, and the Prisma team wants MongoDB users to migrate</p>
+<p>early and share feedback. The migration mechanics are</p>
+<p>detailed in the references.</p>
+<p><strong>Staying on the latest v6 remains a legitimate choice where a hard blocker applies</strong>, stated plainly: Prisma 8 has no MongoDB transaction method yet (multi-document writes use</p>
+<p>the <code>mongodb</code> driver&#39;s sessions directly), and MongoDB behavior can still change between</p>
+<p>Prisma 8 release candidates.</p>
+<h5>Decision table</h5>
+<table><thead><tr><th>Signal</th><th>Direction</th></tr></thead><tbody>
+<tr><td>No blockers below apply</td><td>Migrate to Prisma 8; run the <code>verify-cutover-checklist</code> and share feedback with the Prisma team</td></tr>
+<tr><td>Greenfield / prototype / internal tool</td><td>Migrate to Prisma 8</td></tr>
+<tr><td>Codebase uses multi-document transactions (<code>$transaction</code>), check with grep, do not ask</td><td>Plan raw-driver session equivalents first (see <code>client-api-mapping</code>), or stay on v6 until Prisma 8 adds a MongoDB transaction method</td></tr>
+<tr><td>Team cannot absorb breaking changes between release candidates</td><td>Stay on v6 until MongoDB support leaves Early Access</td></tr>
+<tr><td>Risk-averse but interested</td><td>Point Prisma 8 at the v6 schema with <code>prisma6Schema(...)</code> (see <code>schema-contract-mapping</code>), rehearse on a copy (see <code>verify-cutover-checklist</code>), then migrate</td></tr>
+</tbody></table>
+<p>Note: this section will be updated when Prisma 8 adds a MongoDB transaction method.</p>
+<h5>If staying on v6: hygiene (a deliberate stay, not neglect)</h5>
+<ul>
+<li>Pin the Prisma packages to the latest 6.x line and keep taking 6.x patch releases.</li>
+<li>Track Prisma release notes and security advisories for the 6.x line.</li>
+<li>Keep the classic v6 MongoDB setup: <code>url = env(&quot;DATABASE_URL&quot;)</code> in the schema, <code>db push</code></li>
+</ul>
+<p>  workflow, no SQL driver adapters (see [<code>prisma-orm-setup</code>](../prisma-orm-setup/references/v6-mongodb.md) for the v6 MongoDB shape).</p>
+<ul>
+<li>Re-evaluate when Prisma 8&#39;s MongoDB support leaves Early Access, or when the blockers are resolved.</li>
+</ul>
+<h4>Reference files</h4>
+<table><thead><tr><th>Reference</th><th>What it covers</th></tr></thead><tbody>
+<tr><td><code>references/decision-stay-or-migrate.md</code></td><td>The full decision framing, blocker checks, and stay-hygiene detail</td></tr>
+<tr><td><code>references/schema-contract-mapping.md</code></td><td>v6 schema (<code>mongodb</code> provider, <code>@db.ObjectId</code>, composite types) → Prisma 8 contract concepts</td></tr>
+<tr><td><code>references/client-api-mapping.md</code></td><td>v6 client calls → Prisma 8 equivalents, incl. raw escape hatches and transactions, names map, parity does not</td></tr>
+<tr><td><code>references/migrations-mapping.md</code></td><td>v6 <code>db push</code>-only story → Prisma 8&#39;s plan/migrate/verify/sign flow</td></tr>
+<tr><td><code>references/verify-cutover-checklist.md</code></td><td>No-data-moves verification: same DB, index parity, staged round-trip before cutover</td></tr>
+</tbody></table>
+<h4>Verified against</h4>
+<p>Prisma 8 claims in this skill were checked against the</p>
+<p><a href="https://www.prisma.io/docs/guides/upgrade-prisma-orm/mongodb" rel="noopener">Prisma ORM 6 to 8 (MongoDB) guide</a>,</p>
+<p>written for <code>@prisma/orm-mongo</code> 8.0.0-rc.13, and the <code>prisma-8</code> skill in</p>
+<p><a href="https://github.com/prisma/orm/tree/main/skills/prisma-8" rel="noopener">prisma/orm</a> at commit</p>
+<p><code>75c1460515fa2f11971533f6a1dec5dab35d4123</code>. MongoDB support still changes between release</p>
+<p>candidates: <strong>before acting on any Prisma 8 claim, check the installed version</strong></p>
+<p>(<code>npm ls @prisma/orm-mongo</code>) and its synced <code>prisma-8</code> skill.</p>
+<p>Prisma 8 on MongoDB requires Node.js 22.18+ (24.11+ on the 24 line; 24 recommended),</p>
+<p>TypeScript 5.9+, MongoDB 8.0+, and <code>mongodb@7</code> as a peer dependency. The <code>mongodb@7</code> driver</p>
+<p>no longer accepts AWS credentials in the connection string.</p>
+<h4>Hand-off rule</h4>
+<p>This skill is the <strong>discovery bridge</strong>, not a replacement for Prisma 8&#39;s own</p>
+<p>documentation. After a project switches to Prisma 8, run <code>prisma skills sync</code>, read the</p>
+<p>synced <code>prisma-8/SKILL.md</code>, and follow it for day-to-day work, do not keep working from</p>
+<p>this skill&#39;s summaries.</p></div></details>
+
+<div class="related-section"><h2>Useful alongside this</h2><p>Related by collection, topic, or format.</p><div class="related-list"><article class="shelf-card"><a href="../../../skills/addyosmani/documentation-and-adrs/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>documentation and adrs</h3><p>Records decisions and documentation</p><div class="shelf-card-meta">addyosmani/agent-skills<span>MIT</span></div></a></article><article class="shelf-card"><a href="../../../skills/addyosmani/source-driven-development/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>source driven development</h3><p>Grounds every implementation decision in official documentation</p><div class="shelf-card-meta">addyosmani/agent-skills<span>MIT</span></div></a></article><article class="shelf-card"><a href="../../../skills/anthropic-official/academy-guide/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>academy guide</h3><p>Stop and check this skill before finishing any reply to a question about how to use Claude or a Claude product, it recommends matching courses, tutorials, and use cases from Claude Academy (academy.claude.com), Anthropic&#39;s learning hub</p><div class="shelf-card-meta">anthropics/skills<span>LicenseRef-Proprietary · Reference only</span></div></a></article></div></div></div>
+<aside class="resource-facts"><h2>Source notes</h2><dl><div><dt>Author / source</dt><dd><a href="https://github.com/prisma/skills" rel="noopener">Prisma ↗</a></dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Catalog status</dt><dd>stable</dd></div><div><dt>Resource ID</dt><dd><code>prisma-skills/prisma-mongodb-upgrade</code></dd></div><div><dt>Native path</dt><dd><code>skills/prisma-skills/prisma-mongodb-upgrade/SKILL.md</code></dd></div><div><dt>Recorded static scan</dt><dd>0 findings across 6 files in the recorded scan</dd></div></dl><p class="section-note">A static scan does not certify runtime safety or task quality.</p><a class="product-text-link" href="../../../security.json">Read scan evidence ↗</a><a class="product-text-link" href="../../../about/index.html">Understand the checks →</a><a class="product-text-link" href="https://github.com/prisma/skills" rel="noopener">View upstream ↗</a></aside></div></section></main>
+<footer class="product-footer"><div class="wrap"><div class="footer-library-top"><a class="wordmark" href="../../../index.html"><span class="brand-square" aria-hidden="true"></span>aidentity.</a><p>A useful resource for your next task.</p><a href="../../../setup/index.html">Find a setup →</a></div><div class="footer-product-bottom"><p>© 2026 Aidentity contributors. Resources retain their upstream licenses.</p><div><a href="../../../agents/index.html">Agent hubs</a><a href="../../../formats/index.html">Formats</a><a href="../../../topics/index.html">Topics</a><a href="../../../playbooks/index.html">Playbooks</a><a href="../../../catalog.json">Catalog JSON</a><a href="../../../llms.txt">llms.txt</a><a href="../../../llms-full.txt">llms-full.txt</a><a href="../../../feed.xml">RSS</a><a href="../../../leaderboard/index.html">Quality</a><a href="../../../badges/index.html">Badges</a><a href="../../../sources/index.html">Source credits</a></div></div></div></footer>
+<script src="../../../assets/app.js?v=7f625330de" defer></script><script src="../../../assets/product.js?v=7f625330de" defer></script>
+</body></html>

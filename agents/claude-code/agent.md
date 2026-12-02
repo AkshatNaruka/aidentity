@@ -2,7 +2,7 @@
 type: AgentClientHub
 title: "Claude Code AI Agent Skills & Setup"
 resource: https://akshatnaruka.github.io/aidentity/agents/claude-code/
-timestamp: 2026-11-30
+timestamp: 2026-12-02
 ---
 
 # Claude Code AI Agent Skills & Setup
@@ -12,7 +12,7 @@ Anthropic's terminal and IDE coding agent. Supports SKILL.md directories under .
 - Skill directory: `.claude/skills`
 - Project instructions: `CLAUDE.md`
 - MCP configuration: `.mcp.json / ~/.claude.json`
-- Hosted installable skills: 515 (plus 19 upstream reference-only entries)
+- Hosted installable skills: 531 (plus 41 upstream reference-only entries)
 - Dry-run setup preview: `npx aidentity setup software-engineer --agent claude --profile individual --dry-run`
 - Capability note: Native lifecycle-hook settings integration is supported by the Aidentity setup preview.
 

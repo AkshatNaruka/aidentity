@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-buttons="solid" data-motion="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="page-type" content="software"><meta name="site-kind" content="software">
+<title>prisma driver adapter implementation (skill) | Aidentity</title>
+<meta name="description" content="Required reference for Prisma ORM 7 SQL driver adapter work. Use when implementing or modifying adapters, adding database drivers, or touching…">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://akshatnaruka.github.io/aidentity/skills/prisma-skills/prisma-driver-adapter-implementation/">
+<meta property="og:site_name" content="Aidentity"><meta property="og:type" content="article">
+<meta property="og:title" content="prisma driver adapter implementation (skill) | Aidentity"><meta property="og:description" content="Required reference for Prisma ORM 7 SQL driver adapter work. Use when implementing or modifying adapters, adding database drivers, or touching…">
+<meta property="og:url" content="https://akshatnaruka.github.io/aidentity/skills/prisma-skills/prisma-driver-adapter-implementation/"><meta property="og:image" content="https://akshatnaruka.github.io/aidentity/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="prisma driver adapter implementation (skill) | Aidentity">
+<meta property="article:modified_time" content="2026-12-02">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="prisma driver adapter implementation (skill) | Aidentity">
+<meta name="twitter:description" content="Required reference for Prisma ORM 7 SQL driver adapter work. Use when implementing or modifying adapters, adding database drivers, or touching…"><meta name="twitter:image" content="https://akshatnaruka.github.io/aidentity/assets/og.png">
+<meta name="theme-color" content="#f7f4ed">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png"><link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Aidentity updates" href="../../../feed.xml">
+<link rel="alternate" type="application/feed+json" title="Aidentity JSON Feed" href="../../../feed.json">
+<link rel="ai-catalog" href="../../../.well-known/ai-catalog.json"><link rel="service-desc" href="../../../openapi.json" type="application/json">
+<link rel="alternate" type="text/plain" title="LLMs index" href="../../../llms.txt">
+<link rel="alternate" type="text/plain" title="LLMs full index" href="../../../llms-full.txt">
+<link rel="alternate" type="text/markdown" title="Cost and licensing" href="../../../pricing.md"><link rel="alternate" type="text/markdown" href="https://akshatnaruka.github.io/aidentity/skills/prisma-skills/prisma-driver-adapter-implementation/SKILL.md">
+<link rel="preload" href="../../../assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("m-enter")</script>
+<link rel="stylesheet" href="../../../assets/style.css?v=7f625330de"><link rel="stylesheet" href="../../../assets/product.css?v=7f625330de"><link rel="stylesheet" href="../../../assets/workbench.css?v=7f625330de">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://akshatnaruka.github.io/aidentity/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://akshatnaruka.github.io/aidentity/skills/"},{"@type":"ListItem","position":3,"name":"prisma driver adapter implementation","item":"https://akshatnaruka.github.io/aidentity/skills/prisma-skills/prisma-driver-adapter-implementation/"}]},{"@type":"TechArticle","headline":"prisma-driver-adapter-implementation","description":"Required reference for Prisma ORM 7 SQL driver adapter work. Use when implementing or modifying adapters, adding database drivers, or touching SqlDriverAdapter, Transaction, savepoint, result mapping, or DriverAdapterError behavior. Covers current transaction lifecycle, optional savepoint hooks, original database-error preservation, and verification.","url":"https://akshatnaruka.github.io/aidentity/skills/prisma-skills/prisma-driver-adapter-implementation/","mainEntityOfPage":"https://akshatnaruka.github.io/aidentity/skills/prisma-skills/prisma-driver-adapter-implementation/","image":"https://akshatnaruka.github.io/aidentity/assets/og.png","inLanguage":"en","author":{"@type":"Person","name":"Prisma"},"license":"MIT","dateModified":"2026-12-02","keywords":"skill, database, AI agent resource","isPartOf":{"@id":"https://akshatnaruka.github.io/aidentity/#website"},"publisher":{"@id":"https://akshatnaruka.github.io/aidentity/#organization"}},{"@type":"SoftwareSourceCode","name":"prisma-driver-adapter-implementation","description":"Required reference for Prisma ORM 7 SQL driver adapter work. Use when implementing or modifying adapters, adding database drivers, or touching SqlDriverAdapter, Transaction, savepoint, result mapping, or DriverAdapterError behavior. Covers current transaction lifecycle, optional savepoint hooks, original database-error preservation, and verification.","url":"https://akshatnaruka.github.io/aidentity/skills/prisma-skills/prisma-driver-adapter-implementation/","codeRepository":"https://github.com/prisma/skills","license":"MIT","programmingLanguage":"Markdown"}]}</script>
+</head>
+<body class="product-site" data-page="library">
+<header class="site-head nav" id="site-head"><div class="site-head-inner"><a class="skip skip-link" href="#main">Skip to content</a><a class="wordmark" href="../../../index.html"><span class="brand-square" aria-hidden="true"></span>aidentity<span class="brand-period">.</span></a><span class="header-context">The agent resource library</span><div class="nav-actions"><a class="header-search" href="../../../library/index.html" aria-label="Search resources"><span aria-hidden="true">⌕</span> Search <kbd>/</kbd></a><a class="nav-github" href="https://github.com/AkshatNaruka/aidentity" rel="noopener">GitHub ↗</a><button type="button" class="product-menu" id="nav-mobile-toggle" aria-label="Open navigation" aria-controls="site-nav" aria-expanded="false">Menu</button></div></div></header>
+<nav class="site-nav library-rail" id="site-nav" aria-label="Primary"><div class="rail-group"><p class="rail-label">Workspace</p><a href="../../../index.html"><span class="rail-icon" aria-hidden="true">◈</span><span>Discover</span></a><a href="../../../library/index.html" aria-current="page"><span class="rail-icon" aria-hidden="true">▤</span><span>All resources</span><span class="rail-count">678</span></a><a href="../../../collections/index.html"><span class="rail-icon" aria-hidden="true">▦</span><span>Collections</span><span class="rail-count">6</span></a><a href="../../../powers/index.html"><span class="rail-icon" aria-hidden="true">↗</span><span>Task guides</span><span class="rail-count">3</span></a><a href="../../../library/index.html?view=saved"><span class="rail-icon" aria-hidden="true">☆</span><span>Saved resources</span></a></div><div class="rail-group"><p class="rail-label">Browse by hub</p><a href="../../../agents/index.html"><span class="rail-icon" aria-hidden="true">◎</span><span>By agent client</span><span class="rail-count">6</span></a><a href="../../../formats/index.html"><span class="rail-icon" aria-hidden="true">◇</span><span>By format</span><span class="rail-count">11</span></a><a href="../../../topics/index.html"><span class="rail-icon" aria-hidden="true">≡</span><span>By topic</span></a></div><div class="rail-group"><p class="rail-label">Browse by format</p><a href="../../../library/index.html?type=skill"><span class="rail-icon" aria-hidden="true">◇</span><span>Skills</span><span class="rail-count">572</span></a><a href="../../../library/index.html?type=agent"><span class="rail-icon" aria-hidden="true">◎</span><span>Agents</span><span class="rail-count">34</span></a><a href="../../../library/index.html?type=prompt"><span class="rail-icon" aria-hidden="true">≋</span><span>Prompts</span><span class="rail-count">28</span></a><a href="../../../library/index.html?type=rule"><span class="rail-icon" aria-hidden="true">≡</span><span>Rules</span><span class="rail-count">5</span></a><a href="../../../library/index.html?type=template"><span class="rail-icon" aria-hidden="true">▧</span><span>Templates</span><span class="rail-count">3</span></a><a href="../../../library/index.html?type=tool"><span class="rail-icon" aria-hidden="true">⌘</span><span>Tools</span><span class="rail-count">12</span></a></div><div class="rail-group"><p class="rail-label">Use the library</p><a href="../../../setup/index.html"><span class="rail-icon" aria-hidden="true">↳</span><span>Setup preview</span></a><a href="../../../download/index.html"><span class="rail-icon" aria-hidden="true">↓</span><span>Local manager</span></a><a href="../../../playbooks/index.html"><span class="rail-icon" aria-hidden="true">⊞</span><span>Role playbooks</span></a><a href="../../../guides/index.html"><span class="rail-icon" aria-hidden="true">☷</span><span>Guides</span></a><a href="../../../leaderboard/index.html"><span class="rail-icon" aria-hidden="true">◑</span><span>Quality leaderboard</span></a><a href="../../../badges/index.html"><span class="rail-icon" aria-hidden="true">◧</span><span>Badges</span></a><a href="../../../sources/index.html"><span class="rail-icon" aria-hidden="true">↖</span><span>Sources & licenses</span></a></div><div class="rail-connect"><span class="availability-dot" aria-hidden="true"></span><strong>Bring your own agent.</strong><p>The same catalog via CLI and MCP.</p><a href="../../../for-agents/index.html">Connect your agent →</a></div><div class="rail-bottom"><a href="https://github.com/AkshatNaruka/aidentity/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="../../../about/index.html">About</a></div></nav>
+<main id="main"><section class="utility-hero resource-title"><div class="wrap"><a class="breadcrumb-link" href="../../../library/index.html">Library</a><span class="breadcrumb-divider" aria-hidden="true">/</span><a class="breadcrumb-link" href="../../../library/index.html?type=skill">skill</a><div class="detail-heading"><div><p class="product-eyebrow">prisma/skills</p><h1>prisma driver adapter implementation</h1><p class="product-lead">Required reference for Prisma ORM 7 SQL driver adapter work. Use when implementing or modifying adapters, adding database drivers, or touching SqlDriverAdapter, Transaction, savepoint, result mapping, or DriverAdapterError behavior. Covers current transaction lifecycle, optional savepoint hooks, original database-error preservation, and verification.</p><div class="detail-tags"><span class="resource-kind">skill</span><span>MIT</span><span>Hosted resource</span></div></div><button data-js-only class="save-resource detail-save" type="button" data-detail-save="prisma-skills/prisma-driver-adapter-implementation" aria-pressed="false">Save resource</button></div><p id="detail-save-status" class="selection-message" role="status"></p></div></section>
+<section class="resource-detail"><div class="wrap resource-detail-grid"><div class="resource-content"><div class="usage-panel"><p class="product-eyebrow">How to use this skill</p><h2>Preview the skill installation</h2><p>Choose a client and copy the dry-run command. Run it from your project, then inspect the proposed files.</p><dl class="usage-destination"><div><dt>Where it goes</dt><dd>Your client’s skill directory</dd></div><div><dt>What to check</dt><dd>Remove --dry-run only after reviewing the preview. Follow your project instructions.</dd></div></dl><label class="client-label" for="resource-agent">Your agent<select id="resource-agent"><option value="claude">Claude Code</option><option value="codex">Codex</option><option value="cursor">Cursor</option><option value="gemini">Gemini CLI</option><option value="opencode">OpenCode</option><option value="copilot">GitHub Copilot</option></select></label><div id="resource-install" data-install-base="npx aidentity add prisma-skills/prisma-driver-adapter-implementation"><div class="product-command"><pre><code>npx aidentity add prisma-skills/prisma-driver-adapter-implementation --agent claude --dry-run</code></pre><button type="button" class="copy-control" data-copy="npx aidentity add prisma-skills/prisma-driver-adapter-implementation --agent claude --dry-run">Copy preview command</button></div></div><p class="section-note">Run in your project terminal. A file destination does not establish runtime compatibility.</p></div>
+<div class="native-file-head"><div><h2>The native file</h2><p>skills/prisma-skills/prisma-driver-adapter-implementation/SKILL.md</p></div><button type="button" class="copy-control" data-copy-target="#native-file">Copy native text</button></div><p class="section-note"><a href="source.txt">Read the native file →</a> · Review these instructions before using them.</p><pre id="native-file" hidden>---
+name: prisma-driver-adapter-implementation
+description: Required reference for Prisma ORM 7 SQL driver adapter work. Use when implementing or modifying adapters, adding database drivers, or touching SqlDriverAdapter, Transaction, savepoint, result mapping, or DriverAdapterError behavior. Covers current transaction lifecycle, optional savepoint hooks, original database-error preservation, and verification.
+license: MIT
+metadata:
+  author: prisma
+  version: &quot;7.9.1&quot;
+---
+
+# Prisma SQL Driver Adapter Implementation
+
+Use this guide with the exact `@prisma/driver-adapter-utils` version installed by the target Prisma release. Driver adapters are a protocol boundary: type-compatible code can still corrupt values, leak connections, or break transactions.
+
+## When to Apply
+
+- Implementing `SqlDriverAdapterFactory`, `SqlMigrationAwareDriverAdapterFactory`, `SqlDriverAdapter`, or `Transaction`
+- Adding nested-transaction/savepoint support
+- Mapping driver values, column metadata, bind arguments, or database errors
+- Debugging `P2039`, transaction leaks, shadow-database failures, or adapter-specific query behavior
+
+## Contract snapshot
+
+```typescript
+interface SqlDriverAdapterFactory extends AdapterInfo {
+  connect(): Promise&lt;SqlDriverAdapter&gt;
+}
+
+interface SqlMigrationAwareDriverAdapterFactory extends SqlDriverAdapterFactory {
+  connectToShadowDb(): Promise&lt;SqlDriverAdapter&gt;
+}
+
+interface SqlDriverAdapter extends AdapterInfo {
+  queryRaw(query: SqlQuery): Promise&lt;SqlResultSet&gt;
+  executeRaw(query: SqlQuery): Promise&lt;number&gt;
+  executeScript(script: string): Promise&lt;void&gt;
+  startTransaction(isolationLevel?: IsolationLevel): Promise&lt;Transaction&gt;
+  getConnectionInfo?(): ConnectionInfo
+  dispose(): Promise&lt;void&gt;
+}
+
+interface Transaction extends AdapterInfo {
+  readonly options: { usePhantomQuery: boolean }
+  queryRaw(query: SqlQuery): Promise&lt;SqlResultSet&gt;
+  executeRaw(query: SqlQuery): Promise&lt;number&gt;
+  commit(): Promise&lt;void&gt;
+  rollback(): Promise&lt;void&gt;
+  createSavepoint?(name: string): Promise&lt;void&gt;
+  rollbackToSavepoint?(name: string): Promise&lt;void&gt;
+  releaseSavepoint?(name: string): Promise&lt;void&gt;
+}
+```
+
+`IsolationLevel` currently includes `READ UNCOMMITTED`, `READ COMMITTED`, `REPEATABLE READ`, `SNAPSHOT`, and `SERIALIZABLE`; validate what the concrete database supports.
+
+## Priority rules
+
+| Priority | Rule | Impact |
+|----------|------|--------|
+| CRITICAL | One dedicated connection per transaction | Prevents interleaving and leaks |
+| CRITICAL | `commit`/`rollback` are lifecycle cleanup hooks | Prevents duplicate COMMIT/ROLLBACK |
+| CRITICAL | Savepoints live on `Transaction`, not adapter-global depth | Makes nested scopes connection-local |
+| CRITICAL | Preserve original database error code/message | Enables useful `P2039` fallback |
+| HIGH | Map arguments and result metadata exactly | Prevents silent value corruption |
+| HIGH | Shadow databases are isolated and always cleaned up | Makes Migrate safe |
+| HIGH | Dispose only resources the adapter owns | Prevents shutting down caller-owned pools |
+
+## Query implementation
+
+`SqlQuery` contains `sql`, `args`, and parallel `argTypes`. Map each argument using both value and `ArgType`; do not discard type/arity information. Execute in the driver&#39;s array/tuple row mode so column order is stable.
+
+```typescript
+class ExampleQueryable {
+  readonly provider = &#39;postgres&#39; as const
+  readonly adapterName = &#39;@acme/adapter-example&#39;
+
+  constructor(protected readonly connection: DriverConnection) {}
+
+  async queryRaw(query: SqlQuery): Promise&lt;SqlResultSet&gt; {
+    try {
+      const result = await this.connection.query({
+        text: query.sql,
+        values: query.args.map((value, index) =&gt;
+          mapArg(value, query.argTypes[index]),
+        ),
+        rowMode: &#39;array&#39;,
+      })
+
+      return {
+        columnNames: result.fields.map((field) =&gt; field.name),
+        columnTypes: result.fields.map(mapColumnType),
+        rows: result.rows,
+      }
+    } catch (error) {
+      throwAdapterError(error)
+    }
+  }
+
+  async executeRaw(query: SqlQuery): Promise&lt;number&gt; {
+    try {
+      const result = await this.connection.execute(
+        query.sql,
+        query.args.map((value, index) =&gt; mapArg(value, query.argTypes[index])),
+      )
+      return result.rowsAffected ?? 0
+    } catch (error) {
+      throwAdapterError(error)
+    }
+  }
+}
+```
+
+### Result mapping
+
+Return `columnNames`, `columnTypes`, and `rows` with identical lengths/order. Map driver metadata to `ColumnTypeEnum` deliberately:
+
+- signed integer widths to `Int32`/`Int64`; preserve 64-bit values without JS number truncation
+- decimal/numeric to `Numeric` using the representation expected by Prisma
+- binary to `Uint8Array`/`Bytes`
+- date-only, time-only, and timestamp to `Date`, `Time`, and `DateTime`
+- UUID, JSON, enum, arrays, and provider-specific unknown values to their explicit types
+- unsupported native types to `DriverAdapterError({ kind: &#39;UnsupportedNativeDataType&#39;, type })`
+
+Test `null`, empty arrays, array element types, big integers, decimals, byte arrays, JSON, dates, and user-defined/unknown native types.
+
+### Script execution
+
+`executeScript` must execute a migration script as the provider expects. Prefer the driver&#39;s native multi-statement/script facility or a real SQL parser. Naively splitting on `;` breaks functions, triggers, quoted strings, and dialect-specific blocks.
+
+## Transaction protocol
+
+`startTransaction` must acquire one dedicated connection, start the database transaction, apply the requested isolation level, and return a `Transaction` bound to that same connection. If setup fails, release it immediately.
+
+```typescript
+async startTransaction(level?: IsolationLevel): Promise&lt;Transaction&gt; {
+  const connection = await this.pool.acquire()
+  try {
+    const tx = new ExampleTransaction(connection, () =&gt; connection.release())
+    await tx.executeRaw({ sql: &#39;BEGIN&#39;, args: [], argTypes: [] })
+    if (level) {
+      await tx.executeRaw({
+        sql: `SET TRANSACTION ISOLATION LEVEL ${validateLevel(level)}`,
+        args: [],
+        argTypes: [],
+      })
+    }
+    return tx
+  } catch (error) {
+    connection.release(error)
+    throwAdapterError(error)
+  }
+}
+```
+
+### Commit and rollback
+
+Prisma coordinates the SQL `COMMIT`/`ROLLBACK` through `executeRaw`. The transaction object&#39;s `commit()` and `rollback()` methods are lifecycle hooks: detach listeners and release the dedicated connection exactly once. They must not issue a second SQL commit/rollback.
+
+```typescript
+class ExampleTransaction extends ExampleQueryable implements Transaction {
+  readonly options = { usePhantomQuery: false }
+  #closed = false
+
+  constructor(connection: DriverConnection, private readonly release: () =&gt; void) {
+    super(connection)
+  }
+
+  async commit() { this.finish() }
+  async rollback() { this.finish() }
+
+  private finish() {
+    if (this.#closed) return
+    this.#closed = true
+    this.release()
+  }
+
+  async createSavepoint(name: string) {
+    await this.control(`SAVEPOINT ${safeSavepoint(name)}`)
+  }
+
+  async rollbackToSavepoint(name: string) {
+    await this.control(`ROLLBACK TO SAVEPOINT ${safeSavepoint(name)}`)
+  }
+
+  async releaseSavepoint(name: string) {
+    await this.control(`RELEASE SAVEPOINT ${safeSavepoint(name)}`)
+  }
+
+  private async control(sql: string) {
+    await this.executeRaw({ sql, args: [], argTypes: [] })
+  }
+}
+```
+
+Implement the optional savepoint methods only where the provider supports them. Validate/quote savepoint identifiers. For providers whose savepoints are intentionally no-ops, document and test that limitation.
+
+Never keep transaction depth on the shared adapter. Parallel transactions make adapter-global depth incorrect; nested state belongs to the returned transaction connection and Prisma&#39;s savepoint calls.
+
+## Error mapping
+
+Wrap recognized driver failures in `DriverAdapterError`. Map known conditions to `MappedError` kinds such as constraint violations, authentication/reachability, missing table/column/database, timeouts, closed transactions, invalid input, value range, and write conflicts.
+
+For database errors, preserve `originalCode` and `originalMessage` even when falling back to the provider-specific raw variant:
+
+```typescript
+import {
+  DriverAdapterError,
+  type Error as DriverAdapterErrorObject,
+  type MappedError,
+} from &#39;@prisma/driver-adapter-utils&#39;
+
+function convertDriverError(error: DatabaseError): DriverAdapterErrorObject {
+  return {
+    originalCode: String(error.code),
+    originalMessage: error.message,
+    ...mapKnownOrRaw(error),
+  }
+}
+
+function mapKnownOrRaw(error: DatabaseError): MappedError {
+  if (error.code === &#39;23505&#39;) {
+    return { kind: &#39;UniqueConstraintViolation&#39;, constraint: parsedConstraint(error) }
+  }
+  return {
+    kind: &#39;postgres&#39;,
+    code: String(error.code ?? &#39;N/A&#39;),
+    severity: error.severity ?? &#39;N/A&#39;,
+    message: error.message,
+    detail: error.detail,
+    column: error.column,
+    hint: error.hint,
+  }
+}
+
+function throwAdapterError(error: unknown): never {
+  if (!isDatabaseError(error)) throw error
+  throw new DriverAdapterError(convertDriverError(error))
+}
+```
+
+Prisma uses preserved original details when an unmapped driver error becomes `P2039`. Do not replace every unknown exception with a fabricated `GenericJs` id; rethrow genuinely unexpected non-driver errors so programming bugs remain visible.
+
+## Factory, ownership, and shadow database
+
+- `connect()` returns a fresh usable adapter connection/pool wrapper.
+- Track whether the factory created the pool. `dispose()` closes owned pools and only detaches listeners from caller-owned pools unless an explicit option transfers ownership.
+- Implement `SqlMigrationAwareDriverAdapterFactory` only when `connectToShadowDb()` can create an isolated shadow database, connect to it, and drop it during disposal/failure cleanup.
+- Never point the shadow adapter at the primary database. Quote generated identifiers and use cryptographically unique names.
+- `getConnectionInfo()` should accurately report `schemaName`, `maxBindValues` when applicable, and `supportsRelationJoins`.
+
+## Verification checklist
+
+- [ ] Typecheck against the exact target `@prisma/driver-adapter-utils` version
+- [ ] `queryRaw` preserves column order, types, nulls, and precision
+- [ ] `executeRaw` reports affected rows correctly
+- [ ] `executeScript` handles provider-specific multi-statement syntax
+- [ ] Concurrent interactive transactions use distinct dedicated connections
+- [ ] Success commits and releases once; failure rolls back and releases once
+- [ ] Nested transaction tests exercise create/rollback/release savepoint hooks
+- [ ] Unsupported isolation levels fail as `InvalidIsolationLevel`
+- [ ] Known constraints map to structured errors
+- [ ] Unmapped database errors retain original code/message and surface useful `P2039`
+- [ ] Dispose ownership is tested for internal and external pools
+- [ ] Shadow database creation, use, failure cleanup, and disposal are isolated
+- [ ] Run Prisma Client integration/E2E tests, not only adapter unit tests
+
+## Source references
+
+- [Driver adapter interfaces](https://github.com/prisma/prisma/blob/v7/packages/driver-adapter-utils/src/types.ts)
+- [PostgreSQL adapter transaction implementation](https://github.com/prisma/prisma/blob/v7/packages/adapter-pg/src/pg.ts)
+- [PostgreSQL adapter error mapping](https://github.com/prisma/prisma/blob/v7/packages/adapter-pg/src/errors.ts)
+</pre><details class="native-document" open><summary>Read resource instructions</summary><div class="prose native-content"><h3>Prisma SQL Driver Adapter Implementation</h3>
+<p>Use this guide with the exact <code>@prisma/driver-adapter-utils</code> version installed by the target Prisma release. Driver adapters are a protocol boundary: type-compatible code can still corrupt values, leak connections, or break transactions.</p>
+<h4>When to Apply</h4>
+<ul>
+<li>Implementing <code>SqlDriverAdapterFactory</code>, <code>SqlMigrationAwareDriverAdapterFactory</code>, <code>SqlDriverAdapter</code>, or <code>Transaction</code></li>
+<li>Adding nested-transaction/savepoint support</li>
+<li>Mapping driver values, column metadata, bind arguments, or database errors</li>
+<li>Debugging <code>P2039</code>, transaction leaks, shadow-database failures, or adapter-specific query behavior</li>
+</ul>
+<h4>Contract snapshot</h4>
+<p><pre><code>interface SqlDriverAdapterFactory extends AdapterInfo {
+  connect(): Promise&lt;SqlDriverAdapter&gt;
+}
+
+interface SqlMigrationAwareDriverAdapterFactory extends SqlDriverAdapterFactory {
+  connectToShadowDb(): Promise&lt;SqlDriverAdapter&gt;
+}
+
+interface SqlDriverAdapter extends AdapterInfo {
+  queryRaw(query: SqlQuery): Promise&lt;SqlResultSet&gt;
+  executeRaw(query: SqlQuery): Promise&lt;number&gt;
+  executeScript(script: string): Promise&lt;void&gt;
+  startTransaction(isolationLevel?: IsolationLevel): Promise&lt;Transaction&gt;
+  getConnectionInfo?(): ConnectionInfo
+  dispose(): Promise&lt;void&gt;
+}
+
+interface Transaction extends AdapterInfo {
+  readonly options: { usePhantomQuery: boolean }
+  queryRaw(query: SqlQuery): Promise&lt;SqlResultSet&gt;
+  executeRaw(query: SqlQuery): Promise&lt;number&gt;
+  commit(): Promise&lt;void&gt;
+  rollback(): Promise&lt;void&gt;
+  createSavepoint?(name: string): Promise&lt;void&gt;
+  rollbackToSavepoint?(name: string): Promise&lt;void&gt;
+  releaseSavepoint?(name: string): Promise&lt;void&gt;
+}</code></pre></p>
+<p><code>IsolationLevel</code> currently includes <code>READ UNCOMMITTED</code>, <code>READ COMMITTED</code>, <code>REPEATABLE READ</code>, <code>SNAPSHOT</code>, and <code>SERIALIZABLE</code>; validate what the concrete database supports.</p>
+<h4>Priority rules</h4>
+<table><thead><tr><th>Priority</th><th>Rule</th><th>Impact</th></tr></thead><tbody>
+<tr><td>CRITICAL</td><td>One dedicated connection per transaction</td><td>Prevents interleaving and leaks</td></tr>
+<tr><td>CRITICAL</td><td><code>commit</code>/<code>rollback</code> are lifecycle cleanup hooks</td><td>Prevents duplicate COMMIT/ROLLBACK</td></tr>
+<tr><td>CRITICAL</td><td>Savepoints live on <code>Transaction</code>, not adapter-global depth</td><td>Makes nested scopes connection-local</td></tr>
+<tr><td>CRITICAL</td><td>Preserve original database error code/message</td><td>Enables useful <code>P2039</code> fallback</td></tr>
+<tr><td>HIGH</td><td>Map arguments and result metadata exactly</td><td>Prevents silent value corruption</td></tr>
+<tr><td>HIGH</td><td>Shadow databases are isolated and always cleaned up</td><td>Makes Migrate safe</td></tr>
+<tr><td>HIGH</td><td>Dispose only resources the adapter owns</td><td>Prevents shutting down caller-owned pools</td></tr>
+</tbody></table>
+<h4>Query implementation</h4>
+<p><code>SqlQuery</code> contains <code>sql</code>, <code>args</code>, and parallel <code>argTypes</code>. Map each argument using both value and <code>ArgType</code>; do not discard type/arity information. Execute in the driver&#39;s array/tuple row mode so column order is stable.</p>
+<p><pre><code>class ExampleQueryable {
+  readonly provider = &#39;postgres&#39; as const
+  readonly adapterName = &#39;@acme/adapter-example&#39;
+
+  constructor(protected readonly connection: DriverConnection) {}
+
+  async queryRaw(query: SqlQuery): Promise&lt;SqlResultSet&gt; {
+    try {
+      const result = await this.connection.query({
+        text: query.sql,
+        values: query.args.map((value, index) =&gt;
+          mapArg(value, query.argTypes[index]),
+        ),
+        rowMode: &#39;array&#39;,
+      })
+
+      return {
+        columnNames: result.fields.map((field) =&gt; field.name),
+        columnTypes: result.fields.map(mapColumnType),
+        rows: result.rows,
+      }
+    } catch (error) {
+      throwAdapterError(error)
+    }
+  }
+
+  async executeRaw(query: SqlQuery): Promise&lt;number&gt; {
+    try {
+      const result = await this.connection.execute(
+        query.sql,
+        query.args.map((value, index) =&gt; mapArg(value, query.argTypes[index])),
+      )
+      return result.rowsAffected ?? 0
+    } catch (error) {
+      throwAdapterError(error)
+    }
+  }
+}</code></pre></p>
+<h5>Result mapping</h5>
+<p>Return <code>columnNames</code>, <code>columnTypes</code>, and <code>rows</code> with identical lengths/order. Map driver metadata to <code>ColumnTypeEnum</code> deliberately:</p>
+<ul>
+<li>signed integer widths to <code>Int32</code>/<code>Int64</code>; preserve 64-bit values without JS number truncation</li>
+<li>decimal/numeric to <code>Numeric</code> using the representation expected by Prisma</li>
+<li>binary to <code>Uint8Array</code>/<code>Bytes</code></li>
+<li>date-only, time-only, and timestamp to <code>Date</code>, <code>Time</code>, and <code>DateTime</code></li>
+<li>UUID, JSON, enum, arrays, and provider-specific unknown values to their explicit types</li>
+<li>unsupported native types to <code>DriverAdapterError({ kind: &#39;UnsupportedNativeDataType&#39;, type })</code></li>
+</ul>
+<p>Test <code>null</code>, empty arrays, array element types, big integers, decimals, byte arrays, JSON, dates, and user-defined/unknown native types.</p>
+<h5>Script execution</h5>
+<p><code>executeScript</code> must execute a migration script as the provider expects. Prefer the driver&#39;s native multi-statement/script facility or a real SQL parser. Naively splitting on <code>;</code> breaks functions, triggers, quoted strings, and dialect-specific blocks.</p>
+<h4>Transaction protocol</h4>
+<p><code>startTransaction</code> must acquire one dedicated connection, start the database transaction, apply the requested isolation level, and return a <code>Transaction</code> bound to that same connection. If setup fails, release it immediately.</p>
+<p><pre><code>async startTransaction(level?: IsolationLevel): Promise&lt;Transaction&gt; {
+  const connection = await this.pool.acquire()
+  try {
+    const tx = new ExampleTransaction(connection, () =&gt; connection.release())
+    await tx.executeRaw({ sql: &#39;BEGIN&#39;, args: [], argTypes: [] })
+    if (level) {
+      await tx.executeRaw({
+        sql: `SET TRANSACTION ISOLATION LEVEL ${validateLevel(level)}`,
+        args: [],
+        argTypes: [],
+      })
+    }
+    return tx
+  } catch (error) {
+    connection.release(error)
+    throwAdapterError(error)
+  }
+}</code></pre></p>
+<h5>Commit and rollback</h5>
+<p>Prisma coordinates the SQL <code>COMMIT</code>/<code>ROLLBACK</code> through <code>executeRaw</code>. The transaction object&#39;s <code>commit()</code> and <code>rollback()</code> methods are lifecycle hooks: detach listeners and release the dedicated connection exactly once. They must not issue a second SQL commit/rollback.</p>
+<p><pre><code>class ExampleTransaction extends ExampleQueryable implements Transaction {
+  readonly options = { usePhantomQuery: false }
+  #closed = false
+
+  constructor(connection: DriverConnection, private readonly release: () =&gt; void) {
+    super(connection)
+  }
+
+  async commit() { this.finish() }
+  async rollback() { this.finish() }
+
+  private finish() {
+    if (this.#closed) return
+    this.#closed = true
+    this.release()
+  }
+
+  async createSavepoint(name: string) {
+    await this.control(`SAVEPOINT ${safeSavepoint(name)}`)
+  }
+
+  async rollbackToSavepoint(name: string) {
+    await this.control(`ROLLBACK TO SAVEPOINT ${safeSavepoint(name)}`)
+  }
+
+  async releaseSavepoint(name: string) {
+    await this.control(`RELEASE SAVEPOINT ${safeSavepoint(name)}`)
+  }
+
+  private async control(sql: string) {
+    await this.executeRaw({ sql, args: [], argTypes: [] })
+  }
+}</code></pre></p>
+<p>Implement the optional savepoint methods only where the provider supports them. Validate/quote savepoint identifiers. For providers whose savepoints are intentionally no-ops, document and test that limitation.</p>
+<p>Never keep transaction depth on the shared adapter. Parallel transactions make adapter-global depth incorrect; nested state belongs to the returned transaction connection and Prisma&#39;s savepoint calls.</p>
+<h4>Error mapping</h4>
+<p>Wrap recognized driver failures in <code>DriverAdapterError</code>. Map known conditions to <code>MappedError</code> kinds such as constraint violations, authentication/reachability, missing table/column/database, timeouts, closed transactions, invalid input, value range, and write conflicts.</p>
+<p>For database errors, preserve <code>originalCode</code> and <code>originalMessage</code> even when falling back to the provider-specific raw variant:</p>
+<p><pre><code>import {
+  DriverAdapterError,
+  type Error as DriverAdapterErrorObject,
+  type MappedError,
+} from &#39;@prisma/driver-adapter-utils&#39;
+
+function convertDriverError(error: DatabaseError): DriverAdapterErrorObject {
+  return {
+    originalCode: String(error.code),
+    originalMessage: error.message,
+    ...mapKnownOrRaw(error),
+  }
+}
+
+function mapKnownOrRaw(error: DatabaseError): MappedError {
+  if (error.code === &#39;23505&#39;) {
+    return { kind: &#39;UniqueConstraintViolation&#39;, constraint: parsedConstraint(error) }
+  }
+  return {
+    kind: &#39;postgres&#39;,
+    code: String(error.code ?? &#39;N/A&#39;),
+    severity: error.severity ?? &#39;N/A&#39;,
+    message: error.message,
+    detail: error.detail,
+    column: error.column,
+    hint: error.hint,
+  }
+}
+
+function throwAdapterError(error: unknown): never {
+  if (!isDatabaseError(error)) throw error
+  throw new DriverAdapterError(convertDriverError(error))
+}</code></pre></p>
+<p>Prisma uses preserved original details when an unmapped driver error becomes <code>P2039</code>. Do not replace every unknown exception with a fabricated <code>GenericJs</code> id; rethrow genuinely unexpected non-driver errors so programming bugs remain visible.</p>
+<h4>Factory, ownership, and shadow database</h4>
+<ul>
+<li><code>connect()</code> returns a fresh usable adapter connection/pool wrapper.</li>
+<li>Track whether the factory created the pool. <code>dispose()</code> closes owned pools and only detaches listeners from caller-owned pools unless an explicit option transfers ownership.</li>
+<li>Implement <code>SqlMigrationAwareDriverAdapterFactory</code> only when <code>connectToShadowDb()</code> can create an isolated shadow database, connect to it, and drop it during disposal/failure cleanup.</li>
+<li>Never point the shadow adapter at the primary database. Quote generated identifiers and use cryptographically unique names.</li>
+<li><code>getConnectionInfo()</code> should accurately report <code>schemaName</code>, <code>maxBindValues</code> when applicable, and <code>supportsRelationJoins</code>.</li>
+</ul>
+<h4>Verification checklist</h4>
+<ul>
+<li>[ ] Typecheck against the exact target <code>@prisma/driver-adapter-utils</code> version</li>
+<li>[ ] <code>queryRaw</code> preserves column order, types, nulls, and precision</li>
+<li>[ ] <code>executeRaw</code> reports affected rows correctly</li>
+<li>[ ] <code>executeScript</code> handles provider-specific multi-statement syntax</li>
+<li>[ ] Concurrent interactive transactions use distinct dedicated connections</li>
+<li>[ ] Success commits and releases once; failure rolls back and releases once</li>
+<li>[ ] Nested transaction tests exercise create/rollback/release savepoint hooks</li>
+<li>[ ] Unsupported isolation levels fail as <code>InvalidIsolationLevel</code></li>
+<li>[ ] Known constraints map to structured errors</li>
+<li>[ ] Unmapped database errors retain original code/message and surface useful <code>P2039</code></li>
+<li>[ ] Dispose ownership is tested for internal and external pools</li>
+<li>[ ] Shadow database creation, use, failure cleanup, and disposal are isolated</li>
+<li>[ ] Run Prisma Client integration/E2E tests, not only adapter unit tests</li>
+</ul>
+<h4>Source references</h4>
+<ul>
+<li><a href="https://github.com/prisma/prisma/blob/v7/packages/driver-adapter-utils/src/types.ts" rel="noopener">Driver adapter interfaces</a></li>
+<li><a href="https://github.com/prisma/prisma/blob/v7/packages/adapter-pg/src/pg.ts" rel="noopener">PostgreSQL adapter transaction implementation</a></li>
+<li><a href="https://github.com/prisma/prisma/blob/v7/packages/adapter-pg/src/errors.ts" rel="noopener">PostgreSQL adapter error mapping</a></li>
+</ul></div></details>
+
+<div class="related-section"><h2>Useful alongside this</h2><p>Related by collection, topic, or format.</p><div class="related-list"><article class="shelf-card"><a href="../../../skills/prisma-skills/prisma-database-setup/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>prisma database setup</h3><p>Deprecated compatibility name for prisma-orm-setup</p><div class="shelf-card-meta">prisma/skills<span>MIT</span></div></a></article><article class="shelf-card"><a href="../../../skills/prisma-skills/prisma-orm-setup/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>prisma orm setup</h3><p>Set up Prisma ORM in an application, connect its database, or troubleshoot the connection of an existing Prisma 6, 7, or 8 app</p><div class="shelf-card-meta">prisma/skills<span>MIT</span></div></a></article><article class="shelf-card"><a href="../../../skills/prisma-skills/prisma-postgres/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>prisma postgres</h3><p>Deprecated compatibility name for prisma-postgres-setup</p><div class="shelf-card-meta">prisma/skills<span>MIT</span></div></a></article></div></div></div>
+<aside class="resource-facts"><h2>Source notes</h2><dl><div><dt>Author / source</dt><dd><a href="https://github.com/prisma/skills" rel="noopener">Prisma ↗</a></dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Catalog status</dt><dd>stable</dd></div><div><dt>Resource ID</dt><dd><code>prisma-skills/prisma-driver-adapter-implementation</code></dd></div><div><dt>Native path</dt><dd><code>skills/prisma-skills/prisma-driver-adapter-implementation/SKILL.md</code></dd></div><div><dt>Recorded static scan</dt><dd>0 findings across 1 files in the recorded scan</dd></div></dl><p class="section-note">A static scan does not certify runtime safety or task quality.</p><a class="product-text-link" href="../../../security.json">Read scan evidence ↗</a><a class="product-text-link" href="../../../about/index.html">Understand the checks →</a><a class="product-text-link" href="https://github.com/prisma/skills" rel="noopener">View upstream ↗</a></aside></div></section></main>
+<footer class="product-footer"><div class="wrap"><div class="footer-library-top"><a class="wordmark" href="../../../index.html"><span class="brand-square" aria-hidden="true"></span>aidentity.</a><p>A useful resource for your next task.</p><a href="../../../setup/index.html">Find a setup →</a></div><div class="footer-product-bottom"><p>© 2026 Aidentity contributors. Resources retain their upstream licenses.</p><div><a href="../../../agents/index.html">Agent hubs</a><a href="../../../formats/index.html">Formats</a><a href="../../../topics/index.html">Topics</a><a href="../../../playbooks/index.html">Playbooks</a><a href="../../../catalog.json">Catalog JSON</a><a href="../../../llms.txt">llms.txt</a><a href="../../../llms-full.txt">llms-full.txt</a><a href="../../../feed.xml">RSS</a><a href="../../../leaderboard/index.html">Quality</a><a href="../../../badges/index.html">Badges</a><a href="../../../sources/index.html">Source credits</a></div></div></div></footer>
+<script src="../../../assets/app.js?v=7f625330de" defer></script><script src="../../../assets/product.js?v=7f625330de" defer></script>
+</body></html>

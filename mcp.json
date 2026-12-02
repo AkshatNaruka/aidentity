@@ -2,12 +2,13 @@
   "$schema": "https://modelcontextprotocol.io/schema.json",
   "name": "aidentity-mcp",
   "version": "1.0.0",
-  "description": "Model Context Protocol (MCP) server for Aidentity to search resources, read guided task powers, inspect recorded static scan digests, and preview role setups.",
+  "description": "Model Context Protocol (MCP) server for Aidentity to pick verified skills within a token budget, attest loaded hashes, search resources, read guided task powers, and preview role setups.",
   "command": "node",
   "args": [
     "cli/mcp.js"
   ],
-  "availability": "Launch with node from this checkout; new tools require a release containing them.",
+  "install": "npx aidentity mcp install",
+  "availability": "Launch with node from this checkout or install via `npx aidentity mcp install`.",
   "transport": "stdio",
   "tools": [
     {
@@ -28,6 +29,16 @@
     {
       "name": "get_power",
       "description": "Read a task guide, resource references, workflow, and acceptance checks. Does not run it.",
+      "readOnly": true
+    },
+    {
+      "name": "requires_skill",
+      "description": "Call before starting a task. Returns the minimal security-verified skill set that fits within a context token budget, with grades, match reasons, install status, and a single install command.",
+      "readOnly": true
+    },
+    {
+      "name": "attest",
+      "description": "Prove what skills were loaded: returns quality grade, security verification status, SHA-256 hashes, skills.lock match, and local disk drift check for one skill, a hash, or the whole workspace.",
       "readOnly": true
     },
     {

@@ -2,7 +2,7 @@
 type: AgentClientHub
 title: "Codex AI Agent Skills & Setup"
 resource: https://akshatnaruka.github.io/aidentity/agents/codex/
-timestamp: 2026-11-30
+timestamp: 2026-12-02
 ---
 
 # Codex AI Agent Skills & Setup
@@ -12,7 +12,7 @@ OpenAI's coding agent CLI and app supporting AGENTS.md instructions, .codex/skil
 - Skill directory: `.codex/skills`
 - Project instructions: `AGENTS.md`
 - MCP configuration: `~/.codex/config.toml`
-- Hosted installable skills: 515 (plus 19 upstream reference-only entries)
+- Hosted installable skills: 531 (plus 41 upstream reference-only entries)
 - Dry-run setup preview: `npx aidentity setup software-engineer --agent codex --profile individual --dry-run`
 - Capability note: Skill file destination and AGENTS.md templates apply directly; verify hook and agent format support in your installed Codex version.
 

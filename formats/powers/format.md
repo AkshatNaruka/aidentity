@@ -2,7 +2,7 @@
 type: FormatHub
 title: "Guided Task Powers for AI Agents"
 resource: https://akshatnaruka.github.io/aidentity/formats/powers/
-timestamp: 2026-11-30
+timestamp: 2026-12-02
 ---
 
 # Guided Task Powers

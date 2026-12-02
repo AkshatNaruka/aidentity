@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-buttons="solid" data-motion="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="page-type" content="software"><meta name="site-kind" content="software">
+<title>prisma upgrade v7 (skill) | Aidentity</title>
+<meta name="description" content="Complete migration guide from Prisma ORM v6 to v7 covering all breaking changes. Use when upgrading Prisma versions, encountering v7 errors, or migrating…">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<link rel="canonical" href="https://akshatnaruka.github.io/aidentity/skills/prisma-skills/prisma-upgrade-v7/">
+<meta property="og:site_name" content="Aidentity"><meta property="og:type" content="article">
+<meta property="og:title" content="prisma upgrade v7 (skill) | Aidentity"><meta property="og:description" content="Complete migration guide from Prisma ORM v6 to v7 covering all breaking changes. Use when upgrading Prisma versions, encountering v7 errors, or migrating…">
+<meta property="og:url" content="https://akshatnaruka.github.io/aidentity/skills/prisma-skills/prisma-upgrade-v7/"><meta property="og:image" content="https://akshatnaruka.github.io/aidentity/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="prisma upgrade v7 (skill) | Aidentity">
+<meta property="article:modified_time" content="2026-12-02">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="prisma upgrade v7 (skill) | Aidentity">
+<meta name="twitter:description" content="Complete migration guide from Prisma ORM v6 to v7 covering all breaking changes. Use when upgrading Prisma versions, encountering v7 errors, or migrating…"><meta name="twitter:image" content="https://akshatnaruka.github.io/aidentity/assets/og.png">
+<meta name="theme-color" content="#f7f4ed">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png"><link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Aidentity updates" href="../../../feed.xml">
+<link rel="alternate" type="application/feed+json" title="Aidentity JSON Feed" href="../../../feed.json">
+<link rel="ai-catalog" href="../../../.well-known/ai-catalog.json"><link rel="service-desc" href="../../../openapi.json" type="application/json">
+<link rel="alternate" type="text/plain" title="LLMs index" href="../../../llms.txt">
+<link rel="alternate" type="text/plain" title="LLMs full index" href="../../../llms-full.txt">
+<link rel="alternate" type="text/markdown" title="Cost and licensing" href="../../../pricing.md"><link rel="alternate" type="text/markdown" href="https://akshatnaruka.github.io/aidentity/skills/prisma-skills/prisma-upgrade-v7/SKILL.md">
+<link rel="preload" href="../../../assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("m-enter")</script>
+<link rel="stylesheet" href="../../../assets/style.css?v=7f625330de"><link rel="stylesheet" href="../../../assets/product.css?v=7f625330de"><link rel="stylesheet" href="../../../assets/workbench.css?v=7f625330de">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://akshatnaruka.github.io/aidentity/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://akshatnaruka.github.io/aidentity/skills/"},{"@type":"ListItem","position":3,"name":"prisma upgrade v7","item":"https://akshatnaruka.github.io/aidentity/skills/prisma-skills/prisma-upgrade-v7/"}]},{"@type":"TechArticle","headline":"prisma-upgrade-v7","description":"Complete migration guide from Prisma ORM v6 to v7 covering all breaking changes. Use when upgrading Prisma versions, encountering v7 errors, or migrating existing projects. Triggers on \"upgrade to prisma 7\", \"prisma 7 migration\", \"prisma-client generator\", \"driver adapter required\".","url":"https://akshatnaruka.github.io/aidentity/skills/prisma-skills/prisma-upgrade-v7/","mainEntityOfPage":"https://akshatnaruka.github.io/aidentity/skills/prisma-skills/prisma-upgrade-v7/","image":"https://akshatnaruka.github.io/aidentity/assets/og.png","inLanguage":"en","author":{"@type":"Person","name":"Prisma"},"license":"MIT","dateModified":"2026-12-02","keywords":"skill, docs, migration, AI agent resource","isPartOf":{"@id":"https://akshatnaruka.github.io/aidentity/#website"},"publisher":{"@id":"https://akshatnaruka.github.io/aidentity/#organization"}},{"@type":"SoftwareSourceCode","name":"prisma-upgrade-v7","description":"Complete migration guide from Prisma ORM v6 to v7 covering all breaking changes. Use when upgrading Prisma versions, encountering v7 errors, or migrating existing projects. Triggers on \"upgrade to prisma 7\", \"prisma 7 migration\", \"prisma-client generator\", \"driver adapter required\".","url":"https://akshatnaruka.github.io/aidentity/skills/prisma-skills/prisma-upgrade-v7/","codeRepository":"https://github.com/prisma/skills","license":"MIT","programmingLanguage":"Markdown"}]}</script>
+</head>
+<body class="product-site" data-page="library">
+<header class="site-head nav" id="site-head"><div class="site-head-inner"><a class="skip skip-link" href="#main">Skip to content</a><a class="wordmark" href="../../../index.html"><span class="brand-square" aria-hidden="true"></span>aidentity<span class="brand-period">.</span></a><span class="header-context">The agent resource library</span><div class="nav-actions"><a class="header-search" href="../../../library/index.html" aria-label="Search resources"><span aria-hidden="true">⌕</span> Search <kbd>/</kbd></a><a class="nav-github" href="https://github.com/AkshatNaruka/aidentity" rel="noopener">GitHub ↗</a><button type="button" class="product-menu" id="nav-mobile-toggle" aria-label="Open navigation" aria-controls="site-nav" aria-expanded="false">Menu</button></div></div></header>
+<nav class="site-nav library-rail" id="site-nav" aria-label="Primary"><div class="rail-group"><p class="rail-label">Workspace</p><a href="../../../index.html"><span class="rail-icon" aria-hidden="true">◈</span><span>Discover</span></a><a href="../../../library/index.html" aria-current="page"><span class="rail-icon" aria-hidden="true">▤</span><span>All resources</span><span class="rail-count">678</span></a><a href="../../../collections/index.html"><span class="rail-icon" aria-hidden="true">▦</span><span>Collections</span><span class="rail-count">6</span></a><a href="../../../powers/index.html"><span class="rail-icon" aria-hidden="true">↗</span><span>Task guides</span><span class="rail-count">3</span></a><a href="../../../library/index.html?view=saved"><span class="rail-icon" aria-hidden="true">☆</span><span>Saved resources</span></a></div><div class="rail-group"><p class="rail-label">Browse by hub</p><a href="../../../agents/index.html"><span class="rail-icon" aria-hidden="true">◎</span><span>By agent client</span><span class="rail-count">6</span></a><a href="../../../formats/index.html"><span class="rail-icon" aria-hidden="true">◇</span><span>By format</span><span class="rail-count">11</span></a><a href="../../../topics/index.html"><span class="rail-icon" aria-hidden="true">≡</span><span>By topic</span></a></div><div class="rail-group"><p class="rail-label">Browse by format</p><a href="../../../library/index.html?type=skill"><span class="rail-icon" aria-hidden="true">◇</span><span>Skills</span><span class="rail-count">572</span></a><a href="../../../library/index.html?type=agent"><span class="rail-icon" aria-hidden="true">◎</span><span>Agents</span><span class="rail-count">34</span></a><a href="../../../library/index.html?type=prompt"><span class="rail-icon" aria-hidden="true">≋</span><span>Prompts</span><span class="rail-count">28</span></a><a href="../../../library/index.html?type=rule"><span class="rail-icon" aria-hidden="true">≡</span><span>Rules</span><span class="rail-count">5</span></a><a href="../../../library/index.html?type=template"><span class="rail-icon" aria-hidden="true">▧</span><span>Templates</span><span class="rail-count">3</span></a><a href="../../../library/index.html?type=tool"><span class="rail-icon" aria-hidden="true">⌘</span><span>Tools</span><span class="rail-count">12</span></a></div><div class="rail-group"><p class="rail-label">Use the library</p><a href="../../../setup/index.html"><span class="rail-icon" aria-hidden="true">↳</span><span>Setup preview</span></a><a href="../../../download/index.html"><span class="rail-icon" aria-hidden="true">↓</span><span>Local manager</span></a><a href="../../../playbooks/index.html"><span class="rail-icon" aria-hidden="true">⊞</span><span>Role playbooks</span></a><a href="../../../guides/index.html"><span class="rail-icon" aria-hidden="true">☷</span><span>Guides</span></a><a href="../../../leaderboard/index.html"><span class="rail-icon" aria-hidden="true">◑</span><span>Quality leaderboard</span></a><a href="../../../badges/index.html"><span class="rail-icon" aria-hidden="true">◧</span><span>Badges</span></a><a href="../../../sources/index.html"><span class="rail-icon" aria-hidden="true">↖</span><span>Sources & licenses</span></a></div><div class="rail-connect"><span class="availability-dot" aria-hidden="true"></span><strong>Bring your own agent.</strong><p>The same catalog via CLI and MCP.</p><a href="../../../for-agents/index.html">Connect your agent →</a></div><div class="rail-bottom"><a href="https://github.com/AkshatNaruka/aidentity/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="../../../about/index.html">About</a></div></nav>
+<main id="main"><section class="utility-hero resource-title"><div class="wrap"><a class="breadcrumb-link" href="../../../library/index.html">Library</a><span class="breadcrumb-divider" aria-hidden="true">/</span><a class="breadcrumb-link" href="../../../library/index.html?type=skill">skill</a><div class="detail-heading"><div><p class="product-eyebrow">prisma/skills</p><h1>prisma upgrade v7</h1><p class="product-lead">Complete migration guide from Prisma ORM v6 to v7 covering all breaking changes. Use when upgrading Prisma versions, encountering v7 errors, or migrating existing projects. Triggers on &quot;upgrade to prisma 7&quot;, &quot;prisma 7 migration&quot;, &quot;prisma-client generator&quot;, &quot;driver adapter required&quot;.</p><div class="detail-tags"><span class="resource-kind">skill</span><span>MIT</span><span>Hosted resource</span></div></div><button data-js-only class="save-resource detail-save" type="button" data-detail-save="prisma-skills/prisma-upgrade-v7" aria-pressed="false">Save resource</button></div><p id="detail-save-status" class="selection-message" role="status"></p></div></section>
+<section class="resource-detail"><div class="wrap resource-detail-grid"><div class="resource-content"><div class="usage-panel"><p class="product-eyebrow">How to use this skill</p><h2>Preview the skill installation</h2><p>Choose a client and copy the dry-run command. Run it from your project, then inspect the proposed files.</p><dl class="usage-destination"><div><dt>Where it goes</dt><dd>Your client’s skill directory</dd></div><div><dt>What to check</dt><dd>Remove --dry-run only after reviewing the preview. Follow your project instructions.</dd></div></dl><label class="client-label" for="resource-agent">Your agent<select id="resource-agent"><option value="claude">Claude Code</option><option value="codex">Codex</option><option value="cursor">Cursor</option><option value="gemini">Gemini CLI</option><option value="opencode">OpenCode</option><option value="copilot">GitHub Copilot</option></select></label><div id="resource-install" data-install-base="npx aidentity add prisma-skills/prisma-upgrade-v7"><div class="product-command"><pre><code>npx aidentity add prisma-skills/prisma-upgrade-v7 --agent claude --dry-run</code></pre><button type="button" class="copy-control" data-copy="npx aidentity add prisma-skills/prisma-upgrade-v7 --agent claude --dry-run">Copy preview command</button></div></div><p class="section-note">Run in your project terminal. A file destination does not establish runtime compatibility.</p></div>
+<div class="native-file-head"><div><h2>The native file</h2><p>skills/prisma-skills/prisma-upgrade-v7/SKILL.md</p></div><button type="button" class="copy-control" data-copy-target="#native-file">Copy native text</button></div><p class="section-note"><a href="source.txt">Read the native file →</a> · Review these instructions before using them.</p><pre id="native-file" hidden>---
+name: prisma-upgrade-v7
+description: Complete migration guide from Prisma ORM v6 to v7 covering all breaking changes. Use when upgrading Prisma versions, encountering v7 errors, or migrating existing projects. Triggers on &quot;upgrade to prisma 7&quot;, &quot;prisma 7 migration&quot;, &quot;prisma-client generator&quot;, &quot;driver adapter required&quot;.
+license: MIT
+metadata:
+  author: prisma
+  version: &quot;7.6.0&quot;
+---
+
+# Upgrade to Prisma ORM 7
+
+Complete guide for migrating from Prisma ORM v6 to v7. This upgrade introduces significant breaking changes around the new `prisma-client` generator, driver adapters, `prisma.config.ts`, explicit environment loading, and generated client entrypoints.
+
+## When to Apply
+
+Reference this skill when:
+- Upgrading from Prisma v6 to v7
+- Updating to the `prisma-client` generator
+- Setting up driver adapters
+- Configuring `prisma.config.ts`
+- Fixing import errors after upgrade
+
+## Rule Categories by Priority
+
+| Priority | Category | Impact | Prefix |
+|----------|----------|--------|--------|
+| 1 | Schema Migration | CRITICAL | `schema-changes` |
+| 2 | Database Connectivity | CRITICAL | `driver-adapters` |
+| 3 | Module System | CRITICAL | `esm-support` |
+| 4 | Config and Env | HIGH | `prisma-config`, `env-variables` |
+| 5 | Removed Features | HIGH | `removed-features` |
+| 6 | Accelerate | HIGH | `accelerate-users` |
+
+## Quick Reference
+
+- `schema-changes` - generator migration, required output paths, generated entrypoints, and `Prisma.validator` replacement
+- `driver-adapters` - required adapter installation for SQL providers, pool differences, and Prisma Postgres adapter choices
+- `esm-support` - ESM-first setup plus CommonJS fallback with `moduleFormat = &quot;cjs&quot;`
+- `prisma-config` - creating and using `prisma.config.ts`
+- `env-variables` - explicit environment loading
+- `removed-features` - removed middleware, metrics, and legacy CLI behavior
+- `accelerate-users` - migration notes for Accelerate users
+
+## Using MongoDB? This guide does not apply
+
+Prisma 7 has no MongoDB connector. Do not apply any step in this guide to a project with
+`provider = &quot;mongodb&quot;` — see the `prisma-mongodb-upgrade` skill for the actual decision
+(stay on v6 deliberately vs migrate to Prisma 8).
+
+## Important Notes
+
+- **MongoDB projects should stay on Prisma 6.x or migrate to Prisma 8** - do not migrate MongoDB apps to Prisma 7&#39;s SQL client path (see `prisma-mongodb-upgrade`)
+- **Node.js 20.19.0+** required
+- **TypeScript 5.4.0+** required
+- **Latest stable Prisma ORM version**: `7.6.0`
+
+## Upgrade Steps Overview
+
+1. Update packages to v7
+2. Choose your module format (`esm` by default, `cjs` if needed)
+3. Update TypeScript configuration
+4. Update the schema generator block
+5. Create `prisma.config.ts`
+6. Install and configure a driver adapter for SQL providers
+7. Update Prisma Client imports
+8. Update client instantiation
+9. Replace deprecated helper patterns like `Prisma.validator`
+10. Run `prisma generate` and test
+
+## Quick Upgrade Commands
+
+```bash
+# Update packages
+npm install @prisma/client@7
+npm install -D prisma@7
+
+# Install a driver adapter (PostgreSQL or Prisma Postgres via direct TCP)
+npm install @prisma/adapter-pg pg
+
+# Install dotenv for env loading
+npm install dotenv
+
+# Regenerate client
+npx prisma generate
+```
+
+## Breaking Changes Summary
+
+| Change | v6 | v7 |
+|--------|----|----|
+| Module format | Implicit / mixed | ESM-first, `moduleFormat = &quot;cjs&quot;` supported |
+| Generator provider | `prisma-client-js` | `prisma-client` is the default, while `prisma-client-js` still exists for legacy setups |
+| Output path | Auto (node_modules) | Required explicit |
+| Driver adapters | Optional | Required for SQL providers |
+| Config file | `.env` + schema | `prisma.config.ts` |
+| Env loading | Automatic | Manual (dotenv) |
+| Generated entrypoints | Single package export | `client`, `browser`, `models`, `enums` entrypoints |
+| Type-safe query fragments | `Prisma.validator()` | TypeScript `satisfies` |
+| Middleware | `$use()` | Client Extensions |
+| Metrics | Preview feature | Removed |
+
+## Rule Files
+
+Detailed migration guides for each breaking change:
+
+```
+references/esm-support.md        - ESM and CommonJS configuration
+references/schema-changes.md     - Generator, output, imports, and generated entrypoints
+references/driver-adapters.md    - Required driver adapter setup
+references/prisma-config.md      - New configuration file
+references/env-variables.md      - Environment variable loading
+references/removed-features.md   - Middleware, metrics, and CLI flags
+references/accelerate-users.md   - Special handling for Accelerate
+```
+
+## Step-by-Step Migration
+
+### 1. Update package.json for ESM-first projects
+
+```json
+{
+  &quot;type&quot;: &quot;module&quot;
+}
+```
+
+If you need to stay on CommonJS, keep your app as CJS and set `moduleFormat = &quot;cjs&quot;` in the generator block instead of forcing ESM.
+
+### 2. Update tsconfig.json
+
+```json
+{
+  &quot;compilerOptions&quot;: {
+    &quot;module&quot;: &quot;ESNext&quot;,
+    &quot;moduleResolution&quot;: &quot;bundler&quot;,
+    &quot;target&quot;: &quot;ES2023&quot;,
+    &quot;strict&quot;: true,
+    &quot;esModuleInterop&quot;: true
+  }
+}
+```
+
+### 3. Update schema.prisma
+
+```prisma
+// Before (v6)
+generator client {
+  provider = &quot;prisma-client-js&quot;
+}
+
+// After (v7)
+generator client {
+  provider = &quot;prisma-client&quot;
+  output   = &quot;../generated/prisma&quot;
+  // Optional if you need CommonJS:
+  // moduleFormat = &quot;cjs&quot;
+}
+```
+
+### 4. Create prisma.config.ts
+
+```typescript
+import &#39;dotenv/config&#39;
+import { defineConfig, env } from &#39;prisma/config&#39;
+
+export default defineConfig({
+  schema: &#39;prisma/schema.prisma&#39;,
+  migrations: {
+    path: &#39;prisma/migrations&#39;,
+  },
+  datasource: {
+    url: env(&#39;DATABASE_URL&#39;),
+  },
+})
+```
+
+### 5. Install a driver adapter (SQL providers only)
+
+```bash
+# PostgreSQL
+npm install @prisma/adapter-pg pg
+
+# MySQL
+npm install @prisma/adapter-mariadb mariadb
+
+# SQLite
+npm install @prisma/adapter-better-sqlite3 better-sqlite3
+
+# Prisma Postgres in standard Node.js apps (recommended)
+npm install @prisma/adapter-pg pg
+
+# Prisma Postgres serverless driver (edge/serverless)
+npm install @prisma/adapter-ppg @prisma/ppg
+
+# Neon
+npm install @prisma/adapter-neon
+```
+
+MongoDB does not have a SQL `@prisma/adapter-*` package in the published Prisma 7.6.0 packages. If you&#39;re upgrading a MongoDB project, stop and keep that project on the latest Prisma 6.x release instead of following the standard Prisma 7 migration path.
+
+### 6. Update client instantiation
+
+```typescript
+// Before (v6)
+import { PrismaClient } from &#39;@prisma/client&#39;
+const prisma = new PrismaClient()
+
+// After (v7)
+import { PrismaClient } from &#39;../generated/prisma/client&#39;
+import { PrismaPg } from &#39;@prisma/adapter-pg&#39;
+
+const adapter = new PrismaPg({
+  connectionString: process.env.DATABASE_URL
+})
+
+const prisma = new PrismaClient({ adapter })
+```
+
+### 7. Replace Prisma.validator with satisfies
+
+```typescript
+import { Prisma } from &#39;../generated/prisma/client&#39;
+
+const userSelect = {
+  id: true,
+  email: true,
+  name: true,
+} satisfies Prisma.UserSelect
+```
+
+### 8. Run migrations and generate
+
+```bash
+npx prisma generate
+npx prisma migrate dev  # if needed
+```
+
+## Troubleshooting
+
+### &quot;Cannot find module&quot; errors
+- Check that the generator `output` path matches your import path
+- Ensure `prisma generate` ran successfully
+
+### SSL certificate errors
+- Add `ssl: { rejectUnauthorized: false }` to the adapter config if you need to preserve old behavior
+- Or configure your certificates properly with `NODE_EXTRA_CA_CERTS` / OpenSSL CA settings
+
+### Connection timeout issues
+- Driver adapters use the underlying driver&#39;s defaults, which differ from v6
+- Configure pool settings explicitly on the adapter if needed
+
+## Resources
+
+- [Official v7 Upgrade Guide](https://www.prisma.io/docs/orm/more/upgrades/to-v7)
+- [Driver Adapters Documentation](https://www.prisma.io/docs/orm/core-concepts/supported-databases/database-drivers)
+- [Prisma Config Reference](https://www.prisma.io/docs/orm/reference/prisma-config-reference)
+
+## How to Use
+
+Follow `references/schema-changes.md` and `references/driver-adapters.md` first, then apply the remaining reference files based on your project setup.
+</pre><details class="native-document" open><summary>Read resource instructions</summary><div class="prose native-content"><h3>Upgrade to Prisma ORM 7</h3>
+<p>Complete guide for migrating from Prisma ORM v6 to v7. This upgrade introduces significant breaking changes around the new <code>prisma-client</code> generator, driver adapters, <code>prisma.config.ts</code>, explicit environment loading, and generated client entrypoints.</p>
+<h4>When to Apply</h4>
+<p>Reference this skill when:</p>
+<ul>
+<li>Upgrading from Prisma v6 to v7</li>
+<li>Updating to the <code>prisma-client</code> generator</li>
+<li>Setting up driver adapters</li>
+<li>Configuring <code>prisma.config.ts</code></li>
+<li>Fixing import errors after upgrade</li>
+</ul>
+<h4>Rule Categories by Priority</h4>
+<table><thead><tr><th>Priority</th><th>Category</th><th>Impact</th><th>Prefix</th></tr></thead><tbody>
+<tr><td>1</td><td>Schema Migration</td><td>CRITICAL</td><td><code>schema-changes</code></td></tr>
+<tr><td>2</td><td>Database Connectivity</td><td>CRITICAL</td><td><code>driver-adapters</code></td></tr>
+<tr><td>3</td><td>Module System</td><td>CRITICAL</td><td><code>esm-support</code></td></tr>
+<tr><td>4</td><td>Config and Env</td><td>HIGH</td><td><code>prisma-config</code>, <code>env-variables</code></td></tr>
+<tr><td>5</td><td>Removed Features</td><td>HIGH</td><td><code>removed-features</code></td></tr>
+<tr><td>6</td><td>Accelerate</td><td>HIGH</td><td><code>accelerate-users</code></td></tr>
+</tbody></table>
+<h4>Quick Reference</h4>
+<ul>
+<li><code>schema-changes</code> - generator migration, required output paths, generated entrypoints, and <code>Prisma.validator</code> replacement</li>
+<li><code>driver-adapters</code> - required adapter installation for SQL providers, pool differences, and Prisma Postgres adapter choices</li>
+<li><code>esm-support</code> - ESM-first setup plus CommonJS fallback with <code>moduleFormat = &quot;cjs&quot;</code></li>
+<li><code>prisma-config</code> - creating and using <code>prisma.config.ts</code></li>
+<li><code>env-variables</code> - explicit environment loading</li>
+<li><code>removed-features</code> - removed middleware, metrics, and legacy CLI behavior</li>
+<li><code>accelerate-users</code> - migration notes for Accelerate users</li>
+</ul>
+<h4>Using MongoDB? This guide does not apply</h4>
+<p>Prisma 7 has no MongoDB connector. Do not apply any step in this guide to a project with</p>
+<p><code>provider = &quot;mongodb&quot;</code>, see the <code>prisma-mongodb-upgrade</code> skill for the actual decision</p>
+<p>(stay on v6 deliberately vs migrate to Prisma 8).</p>
+<h4>Important Notes</h4>
+<ul>
+<li><strong>MongoDB projects should stay on Prisma 6.x or migrate to Prisma 8</strong> - do not migrate MongoDB apps to Prisma 7&#39;s SQL client path (see <code>prisma-mongodb-upgrade</code>)</li>
+<li><strong>Node.js 20.19.0+</strong> required</li>
+<li><strong>TypeScript 5.4.0+</strong> required</li>
+<li><strong>Latest stable Prisma ORM version</strong>: <code>7.6.0</code></li>
+</ul>
+<h4>Upgrade Steps Overview</h4>
+<ol>
+<li>Update packages to v7</li>
+<li>Choose your module format (<code>esm</code> by default, <code>cjs</code> if needed)</li>
+<li>Update TypeScript configuration</li>
+<li>Update the schema generator block</li>
+<li>Create <code>prisma.config.ts</code></li>
+<li>Install and configure a driver adapter for SQL providers</li>
+<li>Update Prisma Client imports</li>
+<li>Update client instantiation</li>
+<li>Replace deprecated helper patterns like <code>Prisma.validator</code></li>
+<li>Run <code>prisma generate</code> and test</li>
+</ol>
+<h4>Quick Upgrade Commands</h4>
+<p><pre><code># Update packages
+npm install @prisma/client@7
+npm install -D prisma@7
+
+# Install a driver adapter (PostgreSQL or Prisma Postgres via direct TCP)
+npm install @prisma/adapter-pg pg
+
+# Install dotenv for env loading
+npm install dotenv
+
+# Regenerate client
+npx prisma generate</code></pre></p>
+<h4>Breaking Changes Summary</h4>
+<table><thead><tr><th>Change</th><th>v6</th><th>v7</th></tr></thead><tbody>
+<tr><td>Module format</td><td>Implicit / mixed</td><td>ESM-first, <code>moduleFormat = &quot;cjs&quot;</code> supported</td></tr>
+<tr><td>Generator provider</td><td><code>prisma-client-js</code></td><td><code>prisma-client</code> is the default, while <code>prisma-client-js</code> still exists for legacy setups</td></tr>
+<tr><td>Output path</td><td>Auto (node_modules)</td><td>Required explicit</td></tr>
+<tr><td>Driver adapters</td><td>Optional</td><td>Required for SQL providers</td></tr>
+<tr><td>Config file</td><td><code>.env</code> + schema</td><td><code>prisma.config.ts</code></td></tr>
+<tr><td>Env loading</td><td>Automatic</td><td>Manual (dotenv)</td></tr>
+<tr><td>Generated entrypoints</td><td>Single package export</td><td><code>client</code>, <code>browser</code>, <code>models</code>, <code>enums</code> entrypoints</td></tr>
+<tr><td>Type-safe query fragments</td><td><code>Prisma.validator()</code></td><td>TypeScript <code>satisfies</code></td></tr>
+<tr><td>Middleware</td><td><code>$use()</code></td><td>Client Extensions</td></tr>
+<tr><td>Metrics</td><td>Preview feature</td><td>Removed</td></tr>
+</tbody></table>
+<h4>Rule Files</h4>
+<p>Detailed migration guides for each breaking change:</p>
+<p><pre><code>references/esm-support.md        - ESM and CommonJS configuration
+references/schema-changes.md     - Generator, output, imports, and generated entrypoints
+references/driver-adapters.md    - Required driver adapter setup
+references/prisma-config.md      - New configuration file
+references/env-variables.md      - Environment variable loading
+references/removed-features.md   - Middleware, metrics, and CLI flags
+references/accelerate-users.md   - Special handling for Accelerate</code></pre></p>
+<h4>Step-by-Step Migration</h4>
+<h5>1. Update package.json for ESM-first projects</h5>
+<p><pre><code>{
+  &quot;type&quot;: &quot;module&quot;
+}</code></pre></p>
+<p>If you need to stay on CommonJS, keep your app as CJS and set <code>moduleFormat = &quot;cjs&quot;</code> in the generator block instead of forcing ESM.</p>
+<h5>2. Update tsconfig.json</h5>
+<p><pre><code>{
+  &quot;compilerOptions&quot;: {
+    &quot;module&quot;: &quot;ESNext&quot;,
+    &quot;moduleResolution&quot;: &quot;bundler&quot;,
+    &quot;target&quot;: &quot;ES2023&quot;,
+    &quot;strict&quot;: true,
+    &quot;esModuleInterop&quot;: true
+  }
+}</code></pre></p>
+<h5>3. Update schema.prisma</h5>
+<p><pre><code>// Before (v6)
+generator client {
+  provider = &quot;prisma-client-js&quot;
+}
+
+// After (v7)
+generator client {
+  provider = &quot;prisma-client&quot;
+  output   = &quot;../generated/prisma&quot;
+  // Optional if you need CommonJS:
+  // moduleFormat = &quot;cjs&quot;
+}</code></pre></p>
+<h5>4. Create prisma.config.ts</h5>
+<p><pre><code>import &#39;dotenv/config&#39;
+import { defineConfig, env } from &#39;prisma/config&#39;
+
+export default defineConfig({
+  schema: &#39;prisma/schema.prisma&#39;,
+  migrations: {
+    path: &#39;prisma/migrations&#39;,
+  },
+  datasource: {
+    url: env(&#39;DATABASE_URL&#39;),
+  },
+})</code></pre></p>
+<h5>5. Install a driver adapter (SQL providers only)</h5>
+<p><pre><code># PostgreSQL
+npm install @prisma/adapter-pg pg
+
+# MySQL
+npm install @prisma/adapter-mariadb mariadb
+
+# SQLite
+npm install @prisma/adapter-better-sqlite3 better-sqlite3
+
+# Prisma Postgres in standard Node.js apps (recommended)
+npm install @prisma/adapter-pg pg
+
+# Prisma Postgres serverless driver (edge/serverless)
+npm install @prisma/adapter-ppg @prisma/ppg
+
+# Neon
+npm install @prisma/adapter-neon</code></pre></p>
+<p>MongoDB does not have a SQL <code>@prisma/adapter-*</code> package in the published Prisma 7.6.0 packages. If you&#39;re upgrading a MongoDB project, stop and keep that project on the latest Prisma 6.x release instead of following the standard Prisma 7 migration path.</p>
+<h5>6. Update client instantiation</h5>
+<p><pre><code>// Before (v6)
+import { PrismaClient } from &#39;@prisma/client&#39;
+const prisma = new PrismaClient()
+
+// After (v7)
+import { PrismaClient } from &#39;../generated/prisma/client&#39;
+import { PrismaPg } from &#39;@prisma/adapter-pg&#39;
+
+const adapter = new PrismaPg({
+  connectionString: process.env.DATABASE_URL
+})
+
+const prisma = new PrismaClient({ adapter })</code></pre></p>
+<h5>7. Replace Prisma.validator with satisfies</h5>
+<p><pre><code>import { Prisma } from &#39;../generated/prisma/client&#39;
+
+const userSelect = {
+  id: true,
+  email: true,
+  name: true,
+} satisfies Prisma.UserSelect</code></pre></p>
+<h5>8. Run migrations and generate</h5>
+<p><pre><code>npx prisma generate
+npx prisma migrate dev  # if needed</code></pre></p>
+<h4>Troubleshooting</h4>
+<h5>&quot;Cannot find module&quot; errors</h5>
+<ul>
+<li>Check that the generator <code>output</code> path matches your import path</li>
+<li>Ensure <code>prisma generate</code> ran successfully</li>
+</ul>
+<h5>SSL certificate errors</h5>
+<ul>
+<li>Add <code>ssl: { rejectUnauthorized: false }</code> to the adapter config if you need to preserve old behavior</li>
+<li>Or configure your certificates properly with <code>NODE_EXTRA_CA_CERTS</code> / OpenSSL CA settings</li>
+</ul>
+<h5>Connection timeout issues</h5>
+<ul>
+<li>Driver adapters use the underlying driver&#39;s defaults, which differ from v6</li>
+<li>Configure pool settings explicitly on the adapter if needed</li>
+</ul>
+<h4>Resources</h4>
+<ul>
+<li><a href="https://www.prisma.io/docs/orm/more/upgrades/to-v7" rel="noopener">Official v7 Upgrade Guide</a></li>
+<li><a href="https://www.prisma.io/docs/orm/core-concepts/supported-databases/database-drivers" rel="noopener">Driver Adapters Documentation</a></li>
+<li><a href="https://www.prisma.io/docs/orm/reference/prisma-config-reference" rel="noopener">Prisma Config Reference</a></li>
+</ul>
+<h4>How to Use</h4>
+<p>Follow <code>references/schema-changes.md</code> and <code>references/driver-adapters.md</code> first, then apply the remaining reference files based on your project setup.</p></div></details>
+
+<div class="related-section"><h2>Useful alongside this</h2><p>Related by collection, topic, or format.</p><div class="related-list"><article class="shelf-card"><a href="../../../skills/addyosmani/documentation-and-adrs/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>documentation and adrs</h3><p>Records decisions and documentation</p><div class="shelf-card-meta">addyosmani/agent-skills<span>MIT</span></div></a></article><article class="shelf-card"><a href="../../../skills/addyosmani/source-driven-development/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>source driven development</h3><p>Grounds every implementation decision in official documentation</p><div class="shelf-card-meta">addyosmani/agent-skills<span>MIT</span></div></a></article><article class="shelf-card"><a href="../../../skills/anthropic-official/academy-guide/index.html"><div class="shelf-card-top"><span class="resource-kind">skill</span><span aria-hidden="true">↗</span></div><h3>academy guide</h3><p>Stop and check this skill before finishing any reply to a question about how to use Claude or a Claude product, it recommends matching courses, tutorials, and use cases from Claude Academy (academy.claude.com), Anthropic&#39;s learning hub</p><div class="shelf-card-meta">anthropics/skills<span>LicenseRef-Proprietary · Reference only</span></div></a></article></div></div></div>
+<aside class="resource-facts"><h2>Source notes</h2><dl><div><dt>Author / source</dt><dd><a href="https://github.com/prisma/skills" rel="noopener">Prisma ↗</a></dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Catalog status</dt><dd>stable</dd></div><div><dt>Resource ID</dt><dd><code>prisma-skills/prisma-upgrade-v7</code></dd></div><div><dt>Native path</dt><dd><code>skills/prisma-skills/prisma-upgrade-v7/SKILL.md</code></dd></div><div><dt>Recorded static scan</dt><dd>0 findings across 8 files in the recorded scan</dd></div></dl><p class="section-note">A static scan does not certify runtime safety or task quality.</p><a class="product-text-link" href="../../../security.json">Read scan evidence ↗</a><a class="product-text-link" href="../../../about/index.html">Understand the checks →</a><a class="product-text-link" href="https://github.com/prisma/skills" rel="noopener">View upstream ↗</a></aside></div></section></main>
+<footer class="product-footer"><div class="wrap"><div class="footer-library-top"><a class="wordmark" href="../../../index.html"><span class="brand-square" aria-hidden="true"></span>aidentity.</a><p>A useful resource for your next task.</p><a href="../../../setup/index.html">Find a setup →</a></div><div class="footer-product-bottom"><p>© 2026 Aidentity contributors. Resources retain their upstream licenses.</p><div><a href="../../../agents/index.html">Agent hubs</a><a href="../../../formats/index.html">Formats</a><a href="../../../topics/index.html">Topics</a><a href="../../../playbooks/index.html">Playbooks</a><a href="../../../catalog.json">Catalog JSON</a><a href="../../../llms.txt">llms.txt</a><a href="../../../llms-full.txt">llms-full.txt</a><a href="../../../feed.xml">RSS</a><a href="../../../leaderboard/index.html">Quality</a><a href="../../../badges/index.html">Badges</a><a href="../../../sources/index.html">Source credits</a></div></div></div></footer>
+<script src="../../../assets/app.js?v=7f625330de" defer></script><script src="../../../assets/product.js?v=7f625330de" defer></script>
+</body></html>

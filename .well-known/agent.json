@@ -1,25 +1,36 @@
 {
   "name": "aidentity",
   "version": "1.0.0",
-  "description": "A library of 640 agent resources, with source/license metadata and guided task workflows.",
-  "updated": "2026-11-30",
+  "description": "A library of 678 agent resources, with source/license metadata, quality grades, context economics, and guided task workflows.",
+  "updated": "2026-12-02",
   "counts": {
-    "resources": 640,
+    "resources": 678,
     "powers": 3,
     "collections": 6,
-    "skills": 534,
-    "installable": 515,
-    "security_verified": 534,
-    "sources": 31,
+    "skills": 572,
+    "installable": 531,
+    "security_verified": 531,
+    "sources": 37,
     "bundles": 8,
     "roles": 21,
     "playbooks": 21,
     "agent_hubs": 6,
     "format_hubs": 11,
-    "topic_hubs": 33
+    "topic_hubs": 38,
+    "grades": {
+      "A": 79,
+      "B": 162,
+      "C": 175,
+      "D": 70,
+      "F": 45
+    },
+    "median_tokens": 2173
   },
   "endpoints": {
     "library": "https://akshatnaruka.github.io/aidentity/library/",
+    "leaderboard": "https://akshatnaruka.github.io/aidentity/leaderboard/",
+    "badges": "https://akshatnaruka.github.io/aidentity/badges/",
+    "badge_template": "https://akshatnaruka.github.io/aidentity/badge/{id}.svg",
     "agents": "https://akshatnaruka.github.io/aidentity/agents/",
     "formats": "https://akshatnaruka.github.io/aidentity/formats/",
     "topics": "https://akshatnaruka.github.io/aidentity/topics/",
@@ -39,6 +50,7 @@
     "pricing": "https://akshatnaruka.github.io/aidentity/pricing.md",
     "okf": "https://akshatnaruka.github.io/aidentity/okf/index.md",
     "openapi": "https://akshatnaruka.github.io/aidentity/openapi.json",
+    "aidentity_descriptor": "https://akshatnaruka.github.io/aidentity/.well-known/aidentity.json",
     "ai_catalog": "https://akshatnaruka.github.io/aidentity/.well-known/ai-catalog.json",
     "ai_plugin": "https://akshatnaruka.github.io/aidentity/.well-known/ai-plugin.json",
     "mcp_manifest": "https://akshatnaruka.github.io/aidentity/.well-known/mcp.json",
@@ -50,11 +62,112 @@
     "sitemap": "https://akshatnaruka.github.io/aidentity/sitemap.xml",
     "mcp": "https://akshatnaruka.github.io/aidentity/for-agents/#mcp"
   },
+  "mcp": {
+    "install": "npx aidentity mcp install",
+    "install_alias": "npx aidentity mcp --install",
+    "doctor": "npx aidentity mcp doctor",
+    "transport": "stdio",
+    "tools": [
+      {
+        "name": "search_resources",
+        "description": "Search the unified catalog of skills, instructions, agents, scripts, tools, and task guides. Read-only metadata.",
+        "readOnly": true
+      },
+      {
+        "name": "get_resource",
+        "description": "Inspect an exact resource ID, source, license, and reference status. Does not install or execute it.",
+        "readOnly": true
+      },
+      {
+        "name": "list_powers",
+        "description": "List guided task workflows and acceptance checks composed from catalog resources.",
+        "readOnly": true
+      },
+      {
+        "name": "get_power",
+        "description": "Read a task guide, resource references, workflow, and acceptance checks. Does not run it.",
+        "readOnly": true
+      },
+      {
+        "name": "requires_skill",
+        "description": "Call before starting a task. Returns the minimal security-verified skill set that fits within a context token budget, with grades, match reasons, install status, and a single install command.",
+        "readOnly": true
+      },
+      {
+        "name": "attest",
+        "description": "Prove what skills were loaded: returns quality grade, security verification status, SHA-256 hashes, skills.lock match, and local disk drift check for one skill, a hash, or the whole workspace.",
+        "readOnly": true
+      },
+      {
+        "name": "find_skills_for_task",
+        "description": "Primary entry point. Given a description of what you are about to do, return the skills that apply, ranked, each with the reason it matched and its context cost in tokens. Call this before starting a task you do not have a skill for.",
+        "readOnly": false
+      },
+      {
+        "name": "search_skills",
+        "description": "Keyword search over the index. Prefer find_skills_for_task for natural-language tasks.",
+        "readOnly": false
+      },
+      {
+        "name": "recommend",
+        "description": "Recommend a curated bundle and specific skills for a task, with the total context cost.",
+        "readOnly": false
+      },
+      {
+        "name": "get_skill",
+        "description": "Get one skill with metadata, security status, context cost, and its full SKILL.md instructions.",
+        "readOnly": false
+      },
+      {
+        "name": "list_bundles",
+        "description": "List curated task-based install sets, with skill counts and total context cost.",
+        "readOnly": false
+      },
+      {
+        "name": "list_roles",
+        "description": "List all job roles with their skills, rules, subagents, commands and hooks.",
+        "readOnly": false
+      },
+      {
+        "name": "setup_role",
+        "description": "Build a role-based setup plan and prompt (Individual or Enterprise profile) and optionally install skills, rules, subagents, commands and hooks. Dry-run by default.",
+        "readOnly": false
+      },
+      {
+        "name": "verify_skill_security",
+        "description": "Check the security verification report and SHA-256 digest for one skill or the whole registry.",
+        "readOnly": false
+      },
+      {
+        "name": "install_skill",
+        "description": "Install security-verified hosted skills into an agent's skills directory and record them in the project manifest. Dry-run by default; pass dry_run:false to write.",
+        "readOnly": false
+      },
+      {
+        "name": "installed_skills",
+        "description": "List what this project (or the home directory) already has installed, with integrity status and context cost.",
+        "readOnly": false
+      },
+      {
+        "name": "remove_skill",
+        "description": "Remove an installed skill and update the manifest. Dry-run by default.",
+        "readOnly": false
+      },
+      {
+        "name": "doctor",
+        "description": "Health check: detected agents, manifest state, content drift, untracked skill directories.",
+        "readOnly": false
+      }
+    ]
+  },
   "usage": [
+    "Connect local MCP in one command: `npx aidentity mcp install` (then `npx aidentity mcp doctor`).",
+    "Call MCP `requires_skill({ task, budget })` before starting a task to pick minimal verified skills within your token budget.",
+    "Call MCP `attest({ skill_id?, sha256? })` to verify grade, security status, lockfile hash, and local drift.",
     "Preview role setup with `npx aidentity setup <role> --profile <individual|enterprise> --dry-run`.",
     "Inspect /catalog.json, /search.json, and /security.json. Recorded static scans are evidence, not runtime safety guarantees.",
     "Fetch content_url for the full SKILL.md before recommending an install.",
     "Respect distributable: index-only entries (content_url null) must be linked upstream, not installed.",
-    "Install with `npx aidentity add <id>` or by copying the folder from the GitHub repository."
+    "Install with `npx aidentity add <id>` and verify project installs in CI with `npx aidentity ci`."
   ]
 }

@@ -2,7 +2,7 @@
 type: CourseRedirect
 title: "AI Coding Agent Mastery: Spec, TDD & Verification"
 target: https://akshatnaruka.github.io/aidentity/playbooks/software-engineer/#curriculum
-timestamp: 2026-11-30
+timestamp: 2026-12-02
 ---
 
 # AI Coding Agent Mastery: Spec, TDD & Verification

@@ -2,7 +2,7 @@
 type: FormatHub
 title: "Coding Rules for AI Agents"
 resource: https://akshatnaruka.github.io/aidentity/formats/rules/
-timestamp: 2026-11-30
+timestamp: 2026-12-02
 ---
 
 # Coding Rules

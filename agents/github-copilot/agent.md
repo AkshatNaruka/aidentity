@@ -2,7 +2,7 @@
 type: AgentClientHub
 title: "GitHub Copilot AI Agent Skills & Setup"
 resource: https://akshatnaruka.github.io/aidentity/agents/github-copilot/
-timestamp: 2026-11-30
+timestamp: 2026-12-02
 ---
 
 # GitHub Copilot AI Agent Skills & Setup
@@ -12,7 +12,7 @@ GitHub's coding assistant across VS Code, JetBrains, and CLI supporting reposito
 - Skill directory: `.github/skills`
 - Project instructions: `.github/copilot-instructions.md / AGENTS.md`
 - MCP configuration: `.vscode/mcp.json`
-- Hosted installable skills: 515 (plus 19 upstream reference-only entries)
+- Hosted installable skills: 531 (plus 41 upstream reference-only entries)
 - Dry-run setup preview: `npx aidentity setup software-engineer --agent copilot --profile individual --dry-run`
 - Capability note: Skill placement targets .github/skills; verify native custom-instruction, prompt-file, and MCP support in your IDE host.
 

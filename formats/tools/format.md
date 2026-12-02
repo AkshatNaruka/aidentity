@@ -2,7 +2,7 @@
 type: FormatHub
 title: "External Tools & MCP Servers for AI Agents"
 resource: https://akshatnaruka.github.io/aidentity/formats/tools/
-timestamp: 2026-11-30
+timestamp: 2026-12-02
 ---
 
 # External Tools & MCP Servers

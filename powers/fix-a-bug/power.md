@@ -2,7 +2,7 @@
 type: TaskPower
 title: "Fix a bug"
 resource: https://akshatnaruka.github.io/aidentity/powers/fix-a-bug/
-timestamp: 2026-11-30
+timestamp: 2026-12-02
 ---
 
 # Fix a bug

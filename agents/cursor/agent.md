@@ -2,7 +2,7 @@
 type: AgentClientHub
 title: "Cursor AI Agent Skills & Setup"
 resource: https://akshatnaruka.github.io/aidentity/agents/cursor/
-timestamp: 2026-11-30
+timestamp: 2026-12-02
 ---
 
 # Cursor AI Agent Skills & Setup
@@ -12,7 +12,7 @@ AI-native code editor supporting .cursor/skills, workspace rules, MCP tools, and
 - Skill directory: `.cursor/skills`
 - Project instructions: `.cursor/rules / AGENTS.md`
 - MCP configuration: `.cursor/mcp.json`
-- Hosted installable skills: 515 (plus 19 upstream reference-only entries)
+- Hosted installable skills: 531 (plus 41 upstream reference-only entries)
 - Dry-run setup preview: `npx aidentity setup software-engineer --agent cursor --profile individual --dry-run`
 - Capability note: Skill file destination is supported; native rules, subagents, and hooks follow Cursor's own format and client version.
 

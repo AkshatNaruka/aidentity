@@ -2,7 +2,7 @@
 type: CourseRedirect
 title: "AI SEO, AEO & Generative Engine Optimization (GEO) Course"
 target: https://akshatnaruka.github.io/aidentity/playbooks/seo-specialist/#curriculum
-timestamp: 2026-11-30
+timestamp: 2026-12-02
 ---
 
 # AI SEO, AEO & Generative Engine Optimization (GEO) Course

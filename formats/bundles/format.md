@@ -2,7 +2,7 @@
 type: FormatHub
 title: "Task Skill Bundles for AI Agents"
 resource: https://akshatnaruka.github.io/aidentity/formats/bundles/
-timestamp: 2026-11-30
+timestamp: 2026-12-02
 ---
 
 # Task Skill Bundles

@@ -2,7 +2,7 @@
 type: AgentClientHub
 title: "Gemini CLI AI Agent Skills & Setup"
 resource: https://akshatnaruka.github.io/aidentity/agents/gemini-cli/
-timestamp: 2026-11-30
+timestamp: 2026-12-02
 ---
 
 # Gemini CLI AI Agent Skills & Setup
@@ -12,7 +12,7 @@ Google's terminal coding agent supporting .gemini/skills, project context markdo
 - Skill directory: `.gemini/skills`
 - Project instructions: `GEMINI.md / AGENTS.md`
 - MCP configuration: `~/.gemini/settings.json`
-- Hosted installable skills: 515 (plus 19 upstream reference-only entries)
+- Hosted installable skills: 531 (plus 41 upstream reference-only entries)
 - Dry-run setup preview: `npx aidentity setup software-engineer --agent gemini --profile individual --dry-run`
 - Capability note: Skill directory placement is implemented; verify client support for rules, commands, and hooks in your Gemini CLI version.
 
