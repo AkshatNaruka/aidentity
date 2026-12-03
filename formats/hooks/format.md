@@ -2,7 +2,7 @@
 type: FormatHub
 title: "Lifecycle Hooks for AI Agents"
 resource: https://akshatnaruka.github.io/aidentity/formats/hooks/
-timestamp: 2026-12-02
+timestamp: 2026-12-03
 ---
 
 # Lifecycle Hooks

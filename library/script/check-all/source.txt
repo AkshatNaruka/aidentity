@@ -19,6 +19,8 @@ echo "→ licenses"
 node scripts/check-licenses.js
 echo "→ tools doc"
 node scripts/build-tools-doc.js --check
+echo "→ check demo asset"
+node scripts/build-check-demo.js --check
 echo "→ state report"
 node scripts/build-state-report.js --check
 echo "→ validate"

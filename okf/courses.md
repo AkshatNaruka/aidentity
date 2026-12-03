@@ -4,7 +4,7 @@ title: Aidentity AI Agent Curricula
 description: 6 hands-on learning tracks integrated into Aidentity role playbooks.
 resource: https://akshatnaruka.github.io/aidentity/playbooks/
 tags: [courses, curriculum, tdd, ai-seo, geo, appsec, quant]
-timestamp: 2026-12-02
+timestamp: 2026-12-03
 ---
 
 # Aidentity AI Agent Curricula

@@ -2,7 +2,7 @@
 type: AgentClientHub
 title: "Claude Code AI Agent Skills & Setup"
 resource: https://akshatnaruka.github.io/aidentity/agents/claude-code/
-timestamp: 2026-12-02
+timestamp: 2026-12-03
 ---
 
 # Claude Code AI Agent Skills & Setup
