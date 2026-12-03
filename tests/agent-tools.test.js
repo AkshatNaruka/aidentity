@@ -140,8 +140,10 @@ test("aidentity mcp --install works as an alias for aidentity mcp install", () =
 });
 
 test("site build emits .well-known/aidentity.json, updated agent.json, and llms.txt MCP links", () => {
-  const build = spawnSync(process.execPath, ["site/build.js"], { cwd: ROOT, encoding: "utf8" });
-  assert.equal(build.status, 0, build.stderr);
+  // Do NOT spawn site/build.js here: it removes site/dist before renaming,
+  // which wipes files out from under other test files running in parallel.
+  // Use the shared helper, which reuses the build npm test already produced.
+  require("./helpers/ensure-site").ensureSite();
 
   const dist = path.join(ROOT, "site", "dist");
   const descriptor = JSON.parse(fs.readFileSync(path.join(dist, ".well-known/aidentity.json"), "utf8"));
