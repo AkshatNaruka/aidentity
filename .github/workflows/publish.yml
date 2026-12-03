@@ -10,7 +10,7 @@ on:
 
 permissions:
   contents: read
-  id-token: write # trusted publishing: npm verifies the workflow via OIDC
+  id-token: write # available for npm trusted publishing / provenance
 
 jobs:
   publish:
@@ -29,10 +29,10 @@ jobs:
           node scripts/check-licenses.js
           node scripts/validate.js
 
-      # No NPM_TOKEN. npm exchanges the GitHub OIDC token for a short-lived
-      # publish credential. Requires a Trusted Publisher entry on npmjs.com:
-      # package aidentity -> Settings -> Trusted Publishing -> GitHub
-      # owner AkshatNaruka, repo aidentity, workflow publish.yml.
+      # Publish with the NPM_TOKEN secret. The token belongs to the `probiex`
+      # account, which owns the `aidentity` package. Trusted publishing via
+      # OIDC is an alternative: npmjs.com -> package aidentity -> Settings ->
+      # Trusted Publishing -> owner AkshatNaruka, repo aidentity, publish.yml.
       - name: Configure npm auth
         run: |
           echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" > ~/.npmrc
@@ -43,9 +43,31 @@ jobs:
       - name: Publish
         env:
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+          npm_config_loglevel: http
         run: |
           if [ "${{ inputs.dry_run }}" = "true" ]; then
             npm publish --access public --dry-run
           else
             npm publish --access public
           fi
+
+      # `npm publish` can report success while the registry is still processing
+      # a large tarball. Never mark the workflow green until the version is
+      # actually resolvable from the public registry.
+      - name: Confirm the version is live
+        if: inputs.dry_run == false
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          for i in $(seq 1 20); do
+            if [ "$(npm view "aidentity@${VERSION}" version --prefer-online 2>/dev/null)" = "${VERSION}" ]; then
+              echo "aidentity@${VERSION} is live on npm"
+              exit 0
+            fi
+            echo "attempt ${i}/20: aidentity@${VERSION} not visible yet"
+            sleep 15
+          done
+          echo "::error::aidentity@${VERSION} never appeared on the registry"
+          npm view aidentity versions --json || true
+          exit 1
