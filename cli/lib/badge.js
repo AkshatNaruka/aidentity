@@ -10,12 +10,13 @@
 
 const SITE = "https://akshatnaruka.github.io/aidentity";
 
+/* Monochrome. The grade letter is the differentiator, not a colour. */
 const GRADE_FILL = {
-  A: "#1f7a4d",
-  B: "#1f5fa8",
-  C: "#8a6a00",
-  D: "#a34a00",
-  F: "#a32020",
+  A: "#000000",
+  B: "#000000",
+  C: "#000000",
+  D: "#000000",
+  F: "#000000",
   indexed: "#555555",
 };
 

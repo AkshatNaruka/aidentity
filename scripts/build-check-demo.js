@@ -30,15 +30,16 @@ const FONT_SIZE = 13.5;
 const CHAR_W = 10; // conservative advance; real monospace is ~8.2px at 13.5px
 const LEFT = PAD + 8;
 
+/* Monochrome only: the Swiss-grid site has no accent colour. */
 const COLORS = {
-  bg: "#14130f",
-  surface: "#1b1a15",
-  border: "#3a382f",
-  dim: "#8b8b83",
-  ink: "#f2efe6",
-  accent: "#e0734d",
-  grade: "#8fd6a5",
-  note: "#a8a498",
+  bg: "#000000",
+  surface: "#111111",
+  border: "#333333",
+  dim: "#888888",
+  ink: "#ffffff",
+  accent: "#ffffff",
+  grade: "#ffffff",
+  note: "#999999",
 };
 
 function esc(value) {
@@ -104,9 +105,9 @@ function render() {
   const height = TITLE_H + bodyH + PAD;
 
   const dots = [
-    [PAD + 14, "#e06c5a"],
-    [PAD + 34, "#e0b45a"],
-    [PAD + 54, "#7fbf7f"],
+    [PAD + 14, "#ffffff"],
+    [PAD + 34, "#999999"],
+    [PAD + 54, "#555555"],
   ]
     .map(([cx, fill]) => `<circle cx="${cx}" cy="${TITLE_H / 2}" r="5.5" fill="${fill}"/>`)
     .join("");

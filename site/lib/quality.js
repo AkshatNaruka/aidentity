@@ -43,9 +43,9 @@ module.exports = function qualityPages(ctx) {
     const url = `${site}/leaderboard/`;
     const body = `
 <section class="utility-hero"><div class="wrap">
-<p class="product-eyebrow">Quality / Measured, not counted</p>
-<h1>Ranked by what is in the file.</h1>
-<p class="product-lead"><strong>Why not rank by installs?</strong> Install counts are gameable. Seven different repositories named <code>superpowers</code>, several with fewer than 35 GitHub stars, captured roughly one in five weekly installs in late 2026. Eight of the fifteen fastest-growing repositories had fewer than 50 stars. So this ranking ignores installs and uses two properties you can verify yourself: a twelve-signal structural grade, and the context cost in tokens.</p>
+<p class="product-eyebrow">Quality / Graded, not counted</p>
+<h1>Ranked by what<br>is in the file.</h1>
+<p class="product-lead">Install counts get gamed. Seven repos named <code>superpowers</code> took ~1 in 5 weekly installs. We rank on grade and token cost.</p>
 </div></section>
 
 <section class="utility-section"><div class="wrap">
@@ -58,12 +58,12 @@ module.exports = function qualityPages(ctx) {
 <span><strong>${grade.F}</strong> F</span>
 <span><strong>${grade.unscored}</strong> index-only, ungraded</span>
 </div>
-<p class="section-note">The grade is computed from the skill file at build time. It is not a judgement of taste and it is not a benchmark of task outcomes.</p>
+<p class="section-note">Grade comes from file bytes. Not taste. Not a benchmark.</p>
 </div></section>
 
 <section class="utility-section"><div class="wrap">
-<h2>Best value: A-grade, cheapest context first</h2>
-<p>An A grade means the skill scored 11 or 12 of 12 on structural signals: a valid name that matches its directory, a specific description, trigger language, steps, examples, a verification method, failure modes, a context budget, progressive disclosure, and a declared license.</p>
+<h2>Best value</h2>
+<p>A = 11 or 12 of 12 signals. Cheapest context first.</p>
 <div class="table-scroll"><table class="table">
 <thead><tr><th>#</th><th>Skill</th><th>Grade</th><th>Tokens</th><th>Always loaded</th></tr></thead>
 <tbody>${skillRows(bestValue)}</tbody>
@@ -72,10 +72,8 @@ module.exports = function qualityPages(ctx) {
 </div></section>
 
 <section class="utility-section"><div class="wrap">
-<h2>Largest context cost</h2>
-<p>A skill only helps if it fits. These are the ten largest hosted skills in the index, measured in tokens. The median skill is ${registry.context.median_tokens.toLocaleString(
-      "en-US"
-    )} tokens in total.</p>
+<h2>Largest</h2>
+<p>Ten largest hosted skills. Median: ${registry.context.median_tokens.toLocaleString("en-US")} tokens.</p>
 <div class="table-scroll"><table class="table">
 <thead><tr><th>#</th><th>Skill</th><th>Grade</th><th>Tokens</th><th>Always loaded</th></tr></thead>
 <tbody>${skillRows(heaviest)}</tbody>
@@ -83,7 +81,7 @@ module.exports = function qualityPages(ctx) {
 </div></section>
 
 <section class="utility-section"><div class="wrap">
-<h2>How the twelve signals work</h2>
+<h2>Signals</h2>
 <div class="table-scroll"><table class="table">
 <thead><tr><th>Signal</th><th>What it checks</th></tr></thead>
 <tbody>
@@ -151,23 +149,23 @@ npx aidentity audit</code></pre></div>
 
     const body = `
 <section class="utility-hero"><div class="wrap">
-<p class="product-eyebrow">Badges / Publisher surface</p>
-<h1>Put the grade in your README.</h1>
-<p class="product-lead"><strong>What does the badge claim?</strong> That a specific version of your skill scored a grade on twelve structural signals and costs a measured number of tokens. It is a static SVG on this origin: no JavaScript, no tracking, no third-party service.</p>
+<p class="product-eyebrow">Badges / Publishers</p>
+<h1>Put the grade<br>in your README.</h1>
+<p class="product-lead">One img tag. Grade and token cost. Static SVG. No JS. No tracking.</p>
 ${sample ? `<p><img src="../badge/${esc(sample.id)}.svg" alt="Example Aidentity quality badge" height="20"></p>` : ""}
 </div></section>
 
 <section class="utility-section"><div class="wrap">
 <h2>Markdown</h2>
 <div class="product-command"><pre><code>${esc(sampleMarkdown)}</code></pre></div>
-<p>Or generate it yourself:</p>
+<p>Or:</p>
 <div class="product-command"><pre><code>npx aidentity badge &lt;skill-id&gt; --markdown</code></pre></div>
-<p class="section-note">A badge describes the file at the time it was graded. If you change your <code>SKILL.md</code>, re-run <code>npx aidentity info &lt;skill-id&gt;</code> to see whether the grade moved.</p>
+<p class="section-note">Badge reflects the grade at build time. Edit <code>SKILL.md</code> → re-run <code>npx aidentity info &lt;skill-id&gt;</code>.</p>
 </div></section>
 
 <section class="utility-section"><div class="wrap">
-<h2>A-grade skills with a badge</h2>
-<p>Each badge is a static SVG. Copy the Markdown into your skill's README.</p>
+<h2>A-grade skills</h2>
+<p>Copy the Markdown into your README.</p>
 <div class="table-scroll"><table class="table">
 <thead><tr><th>Skill</th><th>Grade</th><th>Badge</th><th></th></tr></thead>
 <tbody>${rows}</tbody>

@@ -304,14 +304,14 @@ function layout({
 <link rel="alternate" type="text/markdown" title="Cost and licensing" href="${p}pricing.md">${markdownAlt ? `<link rel="alternate" type="text/markdown" href="${esc(markdownAlt)}">` : ""}
 <link rel="preload" href="${p}assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("m-enter")</script>
-<link rel="stylesheet" href="${p}assets/style.css?v=${BUILD_HASH}"><link rel="stylesheet" href="${p}assets/product.css?v=${BUILD_HASH}"><link rel="stylesheet" href="${p}assets/workbench.css?v=${BUILD_HASH}">
+<link rel="stylesheet" href="${p}assets/style.css?v=${BUILD_HASH}"><link rel="stylesheet" href="${p}assets/product.css?v=${BUILD_HASH}"><link rel="stylesheet" href="${p}assets/workbench.css?v=${BUILD_HASH}"><link rel="stylesheet" href="${p}assets/minimal.css?v=${BUILD_HASH}">
 <script type="application/ld+json">${structured.replace(/</g, "\\u003c")}</script>
 </head>
 <body class="product-site" data-page="${esc(page || "document")}">
 ${shell.header}
 <main id="main">${body}</main>
 ${shell.footer}
-<script src="${p}assets/app.js?v=${BUILD_HASH}" defer></script><script src="${p}assets/product.js?v=${BUILD_HASH}" defer></script>
+<script src="${p}assets/app.js?v=${BUILD_HASH}" defer></script><script src="${p}assets/product.js?v=${BUILD_HASH}" defer></script><script src="${p}assets/motion.js?v=${BUILD_HASH}" defer></script>
 </body></html>`;
 }
 
@@ -2370,7 +2370,7 @@ ${feedItems}
 
   write(
     "404.html",
-    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Not found | Aidentity</title><meta name="description" content="This page is not indexed in Aidentity. Browse the resource library, agent hubs, formats, topics, and task guides."><meta name="robots" content="noindex,follow"><link rel="canonical" href="${SITE}/"><link rel="stylesheet" href="${BASE}/assets/style.css?v=${BUILD_HASH}"></head><body><main id="main"><section style="padding-top:80px"><div class="wrap"><p class="kicker">404</p><h1>That page is not indexed.</h1><p style="color:var(--muted);margin-top:14px">Try the <a href="${BASE}/library/">unified resource library</a>, <a href="${BASE}/agents/">agent client hubs</a>, <a href="${BASE}/formats/">resource formats</a>, <a href="${BASE}/topics/">topics</a>, <a href="${BASE}/powers/">task guides</a>, or <a href="${BASE}/playbooks/">role playbooks</a>.</p></div></section></main></body></html>`
+    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Not found | Aidentity</title><meta name="description" content="This page is not indexed in Aidentity. Browse the resource library, agent hubs, formats, topics, and task guides."><meta name="robots" content="noindex,follow"><link rel="canonical" href="${SITE}/"><link rel="stylesheet" href="${BASE}/assets/style.css?v=${BUILD_HASH}"><link rel="stylesheet" href="${BASE}/assets/minimal.css?v=${BUILD_HASH}"></head><body><main id="main"><section style="padding-top:80px"><div class="wrap"><p class="kicker">404</p><h1>That page is not indexed.</h1><p style="color:var(--muted);margin-top:14px">Try the <a href="${BASE}/library/">unified resource library</a>, <a href="${BASE}/agents/">agent client hubs</a>, <a href="${BASE}/formats/">resource formats</a>, <a href="${BASE}/topics/">topics</a>, <a href="${BASE}/powers/">task guides</a>, or <a href="${BASE}/playbooks/">role playbooks</a>.</p></div></section></main></body></html>`
   );
 }
 
@@ -2379,7 +2379,7 @@ function buildAssets() {
   const js = fs.readFileSync(path.join(__dirname, "assets", "app.js"));
   write("assets/style.css", css);
   write("assets/app.js", js);
-  for (const name of ["product.css", "product.js", "workbench.css"]) write(`assets/${name}`, fs.readFileSync(path.join(__dirname, "assets", name)));
+  for (const name of ["product.css", "product.js", "workbench.css", "minimal.css", "motion.js"]) write(`assets/${name}`, fs.readFileSync(path.join(__dirname, "assets", name)));
   fs.cpSync(path.join(__dirname, "assets/fonts"), path.join(OUT, "assets/fonts"), { recursive: true });
   write("share/index.html", fs.readFileSync(path.join(__dirname, "social.html")));
   // Generated from real `aidentity check` output by scripts/build-check-demo.js.
