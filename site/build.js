@@ -2381,6 +2381,8 @@ function buildAssets() {
   for (const name of ["product.css", "product.js", "workbench.css"]) write(`assets/${name}`, fs.readFileSync(path.join(__dirname, "assets", name)));
   fs.cpSync(path.join(__dirname, "assets/fonts"), path.join(OUT, "assets/fonts"), { recursive: true });
   write("share/index.html", fs.readFileSync(path.join(__dirname, "social.html")));
+  // Generated from real `aidentity check` output by scripts/build-check-demo.js.
+  write("assets/check-demo.svg", fs.readFileSync(path.join(ROOT, "docs", "assets", "check-demo.svg")));
   write(
     "assets/favicon.svg",
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#14130f"/><rect x="9" y="9" width="14" height="14" fill="#b0341d"/></svg>`
@@ -2902,7 +2904,7 @@ function buildAgentSurface() {
 
 const schema = createSchemaBuilder({ SITE, REPO, GENERATED, packageVersion, catalog, registry, sourceList });
 const hubs = createHubs({ ROOT, SITE, REPO, GENERATED, catalog, registry, rolesData, bundlesData, sources, verified, security, layout, write, esc, schema });
-const product = require("./lib/product")({ ROOT, SITE, REPO, GENERATED, catalog, rolesData, layout, write, esc, renderMarkdown, schema });
+const product = require("./lib/product")({ ROOT, SITE, REPO, GENERATED, catalog, registry, rolesData, layout, write, esc, renderMarkdown, schema });
 const qualityPages = require("./lib/quality")({ SITE, layout, write, esc, registry });
 
 const LOCK_TIMEOUT_MS = 10 * 60 * 1000;
