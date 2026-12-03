@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * aidentity — install agent skills, role setups, and verify security from the registry.
+ * aidentity — find and install AI agent skills from a verified directory.
  *
  *   aidentity list [--category <name>] [--source <key>]
  *   aidentity search <query>
@@ -882,7 +882,7 @@ switch (command) {
   case "help":
   case "--help":
   case "-h": {
-    console.log(`aidentity — Find the right AI skill for your task. ${REGISTRY.total} skills graded
+    console.log(`aidentity — Find the right AI skill for your task. ${REGISTRY.total} skills indexed
   
 Usage
   aidentity setup <role> [options]      install role skills, rules, subagents & hooks (or --prompt)
