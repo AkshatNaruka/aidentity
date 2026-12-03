@@ -20,6 +20,23 @@ Check any AI skill before you install it. Aidentity brings skills, agents, instr
 
 Start with a task or a small setup. Full skill instructions load when needed, so the library does not need to become your agent's entire context.
 
+## Check any skill first
+
+```bash
+npx aidentity check ./path/to/SKILL.md
+```
+
+No install, no account, no network, no writes. It reads the file and prints a
+12-signal grade (A-F), which signals are missing, the always-loaded and
+on-activation token cost, and the declared license. Add `--json` for a machine
+report, `--markdown` for a README badge snippet, or `--svg > badge.svg` to save
+one. A local file is always labelled **not scanned** — a structural grade is not
+a security verdict.
+
+```bash
+npx aidentity check supabase/supabase-postgres-best-practices   # any indexed skill
+```
+
 ## Start with a task
 
 - **Fix a bug:** reproduce, diagnose, make a focused change, then verify it.

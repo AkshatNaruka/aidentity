@@ -16,6 +16,33 @@
 const fs = require("fs");
 const path = require("path");
 
+/**
+ * Minimal YAML-frontmatter reader for a SKILL.md file. Handles quoted scalars,
+ * folded blocks (`|`, `>`), and nested keys — enough for the spec's frontmatter.
+ * Shared by the CLI `check` command so it grades the same bytes as the builder.
+ */
+function parseFrontmatter(raw) {
+  if (!raw.startsWith("---")) return {};
+  const end = raw.indexOf("\n---", 3);
+  if (end === -1) return {};
+  const out = {};
+  let key = null;
+  let buffer = [];
+  for (const line of raw.slice(3, end).split(/\r?\n/)) {
+    const match = line.match(/^([A-Za-z0-9_-]+):\s*(.*)$/);
+    if (match && !line.startsWith(" ")) {
+      if (key && buffer.length) out[key] = buffer.join(" ").replace(/\s+/g, " ").trim();
+      key = match[1];
+      const rest = match[2].trim();
+      buffer = rest && !/^[|>][-+]?$/.test(rest) ? [rest.replace(/^["']|["']$/g, "")] : [];
+      continue;
+    }
+    if (key && line.trim() && !/^[|>][-+]?$/.test(line.trim())) buffer.push(line.trim());
+  }
+  if (key && buffer.length) out[key] = buffer.join(" ").replace(/\s+/g, " ").trim();
+  return out;
+}
+
 const TRIGGER_RE = new RegExp(
   [
     "use (it |this )?when",
@@ -159,4 +186,4 @@ function scoreSkill({ frontmatter, raw, skillDir, dirName }) {
   };
 }
 
-module.exports = { scoreSkill, gradeFor, bodyOf, tokenCount, SIGNAL_LABELS, GRADES, NAME_RE };
+module.exports = { scoreSkill, gradeFor, bodyOf, tokenCount, parseFrontmatter, SIGNAL_LABELS, GRADES, NAME_RE };

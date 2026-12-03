@@ -11,6 +11,7 @@
  *   aidentity setup [role] [--profile individual|enterprise] [--agent claude|cursor|codex|gemini|opencode|copilot] [--prompt] [--dry-run] [--global]
  *   aidentity audit [--id <skill-id>] [--json]
  *   aidentity info <id> [--json]
+ *   aidentity check <path|id> [--json] [--markdown] [--svg]
  *   aidentity add <id...> [--agent <name>] [--global] [--force] [--dry-run]
  *   aidentity installed [--global] [--json]
  *   aidentity remove <id> [--agent <name>] [--global]
@@ -78,6 +79,7 @@ function json(value) {
 
 const BOOLEAN_FLAGS = new Set([
   "global", "dry-run", "help", "json", "distributable", "prompt", "list", "force", "no-open", "verbose", "web", "markdown", "strict", "update", "install", "no-baseline",
+  "svg",
 ]);
 
 function args(argv) {
@@ -454,6 +456,39 @@ switch (command) {
       break;
     }
     printSkill(skill);
+    break;
+  }
+
+  case "check": {
+    if (!value) fail("usage: aidentity check <path-to-SKILL.md | skill-id>");
+    const { check, formatReport, renderLocalBadge, CheckError } = require("./lib/check");
+    let report;
+    try {
+      report = check(value);
+    } catch (error) {
+      if (error instanceof CheckError) fail(error.message, error.code);
+      throw error;
+    }
+
+    if (flags.json) {
+      json(report);
+      break;
+    }
+    if (flags.svg) {
+      process.stdout.write(renderLocalBadge(report));
+      break;
+    }
+    if (flags.markdown) {
+      if (report.source === "registry" && report.badge) {
+        console.log(report.badge);
+      } else {
+        const tokens = report.context ? report.context.total_tokens : 0;
+        const alt = report.grade ? `${report.grade} · ${tokens} tokens` : "indexed";
+        console.log(`![Aidentity: ${alt}](badge.svg)`);
+      }
+      break;
+    }
+    console.log(formatReport(report));
     break;
   }
 
@@ -847,7 +882,7 @@ switch (command) {
   case "help":
   case "--help":
   case "-h": {
-    console.log(`aidentity — an agent resource library with ${REGISTRY.total} indexed skills
+    console.log(`aidentity — Check any AI skill before you install it. ${REGISTRY.total} skills graded
   
 Usage
   aidentity setup <role> [options]      install role skills, rules, subagents & hooks (or --prompt)
@@ -859,6 +894,7 @@ Usage
   aidentity audit [skill-id]            verify skill security status & SHA-256 digests
   aidentity search <query>              find a skill
   aidentity recommend "<task>"          bundle + skills for a task
+  aidentity check <path|id>            grade a skill, no install, no account (--json, --markdown, --svg)
   aidentity info <id>                   source, license, security, quality grade, context cost
   aidentity badge <id>                   SVG badge for a skill's README (--markdown for the snippet)
   aidentity add <id...> [options]       install security-verified skills (tracked)
