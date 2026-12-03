@@ -2,11 +2,9 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const { spawnSync } = require("node:child_process");
-const ROOT = path.join(__dirname, "..");
-const build = spawnSync(process.execPath, ["site/build.js"], { cwd: ROOT, encoding: "utf8" });
-assert.equal(build.status, 0, build.stderr);
-const read = (file) => fs.readFileSync(path.join(ROOT, "site/dist", file), "utf8");
+const { ensureSite, ROOT, DIST } = require("./helpers/ensure-site");
+ensureSite();
+const read = (file) => fs.readFileSync(path.join(DIST, file), "utf8");
 
 test("homepage leads to useful tasks and the real library", () => {
   const home = read("index.html");

@@ -42,6 +42,24 @@ test("motion respects reduced motion and never hides content permanently", () =>
   assert.match(js, /setTimeout/);
 });
 
+test("the site is built before tests run", () => {
+  const pkg = require("../package.json");
+  assert.match(pkg.scripts.test, /^node site\/build\.js && node --test/);
+  const gate = fs.readFileSync(path.join(ROOT, "scripts", "check-all.sh"), "utf8");
+  assert.match(gate, /echo "→ build site"\nnode site\/build\.js\necho "→ tests"/);
+});
+
+test("no test file reads site/dist at module load without a build guard", () => {
+  const files = fs.readdirSync(path.join(ROOT, "tests")).filter((f) => f.endsWith(".test.js"));
+  for (const file of files) {
+    const text = fs.readFileSync(path.join(ROOT, "tests", file), "utf8");
+    const top = text.slice(0, text.indexOf("\ntest(") > 0 ? text.indexOf("\ntest(") : 600);
+    if (/site\s*,\s*"dist"|site\/dist/.test(top)) {
+      assert.ok(text.includes("ensureSite"), `${file} reads site/dist without ensureSite()`);
+    }
+  }
+});
+
 test("minimal.css and motion.js are emitted by the build", () => {
   assert.match(layout, /assets\/minimal\.css/);
   assert.match(layout, /assets\/motion\.js/);

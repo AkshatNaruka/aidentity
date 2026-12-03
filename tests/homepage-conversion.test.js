@@ -4,8 +4,11 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const ROOT = path.join(__dirname, "..");
-const home = fs.readFileSync(path.join(ROOT, "site", "dist", "index.html"), "utf8");
+const { ensureSite, INDEX } = require("./helpers/ensure-site");
 const positioning = require("../site/lib/positioning");
+
+ensureSite();
+const home = fs.readFileSync(INDEX, "utf8");
 
 function sectionIndex(name) {
   return home.indexOf(`>${name}<`);
