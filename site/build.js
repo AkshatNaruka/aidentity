@@ -2001,6 +2001,7 @@ function buildMachineReadable() {
     `- [Sources & Licenses](${SITE}/sources/): Full provenance and check records for ${sourceList.length} upstream repositories`,
     `- [For Agents (CLI & MCP)](${SITE}/for-agents/): Connect local stdio MCP server and inspect public JSON/Markdown APIs`,
     `- [Quality Leaderboard](${SITE}/leaderboard/): Verified skills ranked by deterministic 12-signal quality grade and context token cost`,
+    `- [State of Agent Skills](${REPO}/blob/main/docs/state-of-agent-skills.md): Generated report on ${registry.total} indexed skills — only 23.2% declare a license, ${registry.context.median_tokens.toLocaleString("en-US")} median tokens, methodology and caveats`,
     `- [Badges](${SITE}/badges/): Static SVG quality & token-cost badges for skill READMEs`,
     `- [Local Skill Manager](${SITE}/download/): Local browser UI (\`npx aidentity app --web\`) and macOS release`,
     `- [About & Checks](${SITE}/about/): Provenance policy, licenses, and static check limits`,
