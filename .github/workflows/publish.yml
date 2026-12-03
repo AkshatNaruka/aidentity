@@ -40,32 +40,53 @@ jobs:
         env:
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
 
+      # npm's registry can take several minutes to serve a newly published
+      # version. Re-running this workflow while a version is still staged
+      # returns E409 "Cannot publish over previously staged version" — that
+      # means the first publish landed, not that it failed. Be idempotent and
+      # never treat that specific error as a publish failure.
       - name: Publish
         env:
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
-          npm_config_loglevel: http
         run: |
+          VERSION=$(node -p "require('./package.json').version")
           if [ "${{ inputs.dry_run }}" = "true" ]; then
             npm publish --access public --dry-run
-          else
-            npm publish --access public
+            exit 0
+          fi
+          if npm view "aidentity@${VERSION}" version --prefer-online >/dev/null 2>&1; then
+            echo "aidentity@${VERSION} is already published; skipping"
+            exit 0
+          fi
+          set +e
+          OUTPUT=$(npm publish --access public 2>&1)
+          STATUS=$?
+          set -e
+          echo "$OUTPUT"
+          if [ "$STATUS" -ne 0 ]; then
+            if echo "$OUTPUT" | grep -qi "previously staged version"; then
+              echo "aidentity@${VERSION} is already staged; treating as published"
+            else
+              echo "::error::npm publish failed with status ${STATUS}"
+              exit "$STATUS"
+            fi
           fi
 
       # `npm publish` can report success while the registry is still processing
       # a large tarball. Never mark the workflow green until the version is
-      # actually resolvable from the public registry.
+      # actually resolvable from the public registry (up to 15 minutes).
       - name: Confirm the version is live
         if: inputs.dry_run == false
         env:
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           VERSION=$(node -p "require('./package.json').version")
-          for i in $(seq 1 20); do
+          for i in $(seq 1 60); do
             if [ "$(npm view "aidentity@${VERSION}" version --prefer-online 2>/dev/null)" = "${VERSION}" ]; then
               echo "aidentity@${VERSION} is live on npm"
               exit 0
             fi
-            echo "attempt ${i}/20: aidentity@${VERSION} not visible yet"
+            echo "attempt ${i}/60: aidentity@${VERSION} not visible yet"
             sleep 15
           done
           echo "::error::aidentity@${VERSION} never appeared on the registry"
