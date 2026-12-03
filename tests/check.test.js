@@ -152,7 +152,7 @@ test("local badge SVG is valid and carries the grade", () => {
 });
 
 test("the command's positioning stays consistent", () => {
-  assert.equal(LINE, "Check any AI skill before you install it.");
+  assert.equal(LINE, "Find the right AI skill for your task.");
   const help = fs.readFileSync(path.join(ROOT, "cli", "index.js"), "utf8");
   assert.match(help, /case "check":/);
   assert.match(help, /aidentity check <path\|id>/);

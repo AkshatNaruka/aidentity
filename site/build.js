@@ -18,6 +18,7 @@ const path = require("path");
 const { createSchemaBuilder } = require("./lib/schema");
 const createHubs = require("./lib/hubs");
 const positioning = require("./lib/positioning");
+const { TASKS: ALL_TASKS } = require("./lib/tasks");
 
 const ROOT = path.join(__dirname, "..");
 const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, "registry/catalog.json"), "utf8"));
@@ -304,14 +305,14 @@ function layout({
 <link rel="alternate" type="text/markdown" title="Cost and licensing" href="${p}pricing.md">${markdownAlt ? `<link rel="alternate" type="text/markdown" href="${esc(markdownAlt)}">` : ""}
 <link rel="preload" href="${p}assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("m-enter")</script>
-<link rel="stylesheet" href="${p}assets/style.css?v=${BUILD_HASH}"><link rel="stylesheet" href="${p}assets/product.css?v=${BUILD_HASH}"><link rel="stylesheet" href="${p}assets/workbench.css?v=${BUILD_HASH}"><link rel="stylesheet" href="${p}assets/minimal.css?v=${BUILD_HASH}">
+<link rel="stylesheet" href="${p}assets/style.css?v=${BUILD_HASH}"><link rel="stylesheet" href="${p}assets/product.css?v=${BUILD_HASH}"><link rel="stylesheet" href="${p}assets/workbench.css?v=${BUILD_HASH}">
 <script type="application/ld+json">${structured.replace(/</g, "\\u003c")}</script>
 </head>
 <body class="product-site" data-page="${esc(page || "document")}">
 ${shell.header}
 <main id="main">${body}</main>
 ${shell.footer}
-<script src="${p}assets/app.js?v=${BUILD_HASH}" defer></script><script src="${p}assets/product.js?v=${BUILD_HASH}" defer></script><script src="${p}assets/motion.js?v=${BUILD_HASH}" defer></script>
+<script src="${p}assets/app.js?v=${BUILD_HASH}" defer></script><script src="${p}assets/product.js?v=${BUILD_HASH}" defer></script>
 </body></html>`;
 }
 
@@ -1975,12 +1976,13 @@ function buildMachineReadable() {
   const editorial = require("./lib/editorial");
   const powersList = require("../powers/powers.json").powers;
   const hubSummary = hubs.getHubSummary();
+  const { TASKS } = require("./lib/tasks");
 
   // Concise, structured llms.txt per llmstxt.org (<25 KB; full catalog lives in llms-full.txt)
   const llms = [
     "# Aidentity",
     "",
-    `> ${positioning.LINE} A free, open-source check on ${registry.total} AI agent skills (${registry.distributable} hosted and scored) across ${sourceList.length} attributed upstream sources, plus ${catalog.total} catalogued resources. Every hosted skill gets a 12-signal grade, a static security scan, a SHA-256 digest, and a measured context cost. Setups preview with --dry-run.`,
+    `> ${positioning.LINE} A free, open-source directory of ${registry.total} AI agent skills (${registry.distributable} hosted and graded) across ${sourceList.length} attributed upstream sources, plus ${catalog.total} catalogued resources. Browse by task, role, agent or format. Every hosted skill carries a 12-signal grade, a static security scan, a SHA-256 digest, and a measured context cost. Setups preview with --dry-run.`,
     "",
     "## Key Facts",
     `- Total catalog resources: ${catalog.total} across ${Object.keys(catalog.by_type).length} native formats`,
@@ -1990,8 +1992,14 @@ function buildMachineReadable() {
     "- Cost & licensing: $0 free catalog, CLI, and stdio MCP server. Code: MIT. Registry metadata: CC0 1.0. Original writing: CC BY 4.0. Vendored skills retain upstream licenses.",
     "- Explicit boundaries: unified managed updates and automatic rollback across all formats remain planned; index-only entries are never installable.",
     "",
+    "## Quick Answer",
+    `Aidentity is a free, open directory of ${registry.total} AI agent skills indexed across ${sourceList.length} attributed upstream sources. ${registry.distributable} are hosted, graded A-F on twelve structural signals, statically scanned and installable with one command. Browse by task, role, agent or format; each task page compares skills by grade, token cost and licence. Ranked by grade and context cost, not install counts. Updated ${GENERATED}.`,
+    "",
+    "## Task Paths",
+    ...TASKS.map((t) => `- [${t.name}](${SITE}/tasks/${t.slug}/): ${t.intent} ([comparison + FAQ](${SITE}/tasks/${t.slug}/), [JSON](${SITE}/tasks.json))`),
+    "",
     "## Core Pages",
-    `- [Home](${SITE}/): Overview, search, starter prompt, collections, task guides, and agent hubs`,
+    `- [Home](${SITE}/): Search the directory, pick a task, browse collections and agent hubs`,
     `- [Unified Resource Library](${SITE}/library/): Search and filter all ${catalog.total} resources by format, topic, source, and availability`,
     `- [Collections](${SITE}/collections/): ${editorial.collections.length} curated starting paths through the catalog`,
     `- [Task Guides / Powers](${SITE}/powers/): ${powersList.length} guided engineering workflows with acceptance checks`,
@@ -2000,6 +2008,8 @@ function buildMachineReadable() {
     `- [Guides](${SITE}/guides/): Practical reference on client skill folders, profiles, static checks, and machine-readable discovery`,
     `- [Sources & Licenses](${SITE}/sources/): Full provenance and check records for ${sourceList.length} upstream repositories`,
     `- [For Agents (CLI & MCP)](${SITE}/for-agents/): Connect local stdio MCP server and inspect public JSON/Markdown APIs`,
+    `- [Browse by Task](${SITE}/tasks/): ${TASKS.length} task paths with compared skills by grade, token cost and licence`,
+    ...TASKS.map((t) => `- [${t.name} Skills](${SITE}/tasks/${t.slug}/): ${t.intent} ([JSON](${SITE}/tasks.json))`),
     `- [Quality Leaderboard](${SITE}/leaderboard/): Verified skills ranked by deterministic 12-signal quality grade and context token cost`,
     `- [State of Agent Skills](${REPO}/blob/main/docs/state-of-agent-skills.md): Generated report on ${registry.total} indexed skills — only 23.2% declare a license, ${registry.context.median_tokens.toLocaleString("en-US")} median tokens, methodology and caveats`,
     `- [Badges](${SITE}/badges/): Static SVG quality & token-cost badges for skill READMEs`,
@@ -2061,6 +2071,8 @@ function buildMachineReadable() {
   const urls = [
     { loc: "/", priority: "1.0", changefreq: "daily", lastmod: GENERATED },
     { loc: "/library/", priority: "0.95", changefreq: "weekly", lastmod: GENERATED },
+    { loc: "/tasks/", priority: "0.95", changefreq: "weekly", lastmod: GENERATED },
+    ...ALL_TASKS.map((t) => ({ loc: `/tasks/${t.slug}/`, priority: "0.9", changefreq: "weekly", lastmod: GENERATED })),
     { loc: "/collections/", priority: "0.85", changefreq: "weekly", lastmod: GENERATED },
     ...editorial.collections.map((c) => ({ loc: `/collections/${c.id}/`, priority: "0.8", changefreq: "monthly", lastmod: GENERATED })),
     { loc: "/powers/", priority: "0.9", changefreq: "weekly", lastmod: GENERATED },
@@ -2194,7 +2206,7 @@ ${uniqueUrls
       "User-Agent: *",
       "Allow: /",
       "",
-      `${positioning.LINE} A free, open-source catalog of ${catalog.total} AI agent resources (${registry.total} skills, ${roles.length} role playbooks, ${editorial.collections.length} curated collections, ${powersList.length} guided task powers).`,
+      `${positioning.LINE} A free, open-source directory of ${catalog.total} AI agent resources (${registry.total} skills, ${roles.length} role playbooks, ${editorial.collections.length} curated collections, ${powersList.length} guided task powers).`,
       "# Static scan reports and SHA-256 digests are recorded evidence, not runtime safety guarantees.",
       "Citation: allowed",
       "Attribution: required (link to the page and to the upstream resource author)",
@@ -2370,7 +2382,7 @@ ${feedItems}
 
   write(
     "404.html",
-    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Not found | Aidentity</title><meta name="description" content="This page is not indexed in Aidentity. Browse the resource library, agent hubs, formats, topics, and task guides."><meta name="robots" content="noindex,follow"><link rel="canonical" href="${SITE}/"><link rel="stylesheet" href="${BASE}/assets/style.css?v=${BUILD_HASH}"><link rel="stylesheet" href="${BASE}/assets/minimal.css?v=${BUILD_HASH}"></head><body><main id="main"><section style="padding-top:80px"><div class="wrap"><p class="kicker">404</p><h1>That page is not indexed.</h1><p style="color:var(--muted);margin-top:14px">Try the <a href="${BASE}/library/">unified resource library</a>, <a href="${BASE}/agents/">agent client hubs</a>, <a href="${BASE}/formats/">resource formats</a>, <a href="${BASE}/topics/">topics</a>, <a href="${BASE}/powers/">task guides</a>, or <a href="${BASE}/playbooks/">role playbooks</a>.</p></div></section></main></body></html>`
+    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Not found | Aidentity</title><meta name="description" content="This page is not indexed in Aidentity. Browse the resource library, agent hubs, formats, topics, and task guides."><meta name="robots" content="noindex,follow"><link rel="canonical" href="${SITE}/"><link rel="stylesheet" href="${BASE}/assets/style.css?v=${BUILD_HASH}"></head><body><main id="main"><section style="padding-top:80px"><div class="wrap"><p class="kicker">404</p><h1>That page is not indexed.</h1><p style="color:var(--muted);margin-top:14px">Try the <a href="${BASE}/library/">unified resource library</a>, <a href="${BASE}/agents/">agent client hubs</a>, <a href="${BASE}/formats/">resource formats</a>, <a href="${BASE}/topics/">topics</a>, <a href="${BASE}/powers/">task guides</a>, or <a href="${BASE}/playbooks/">role playbooks</a>.</p></div></section></main></body></html>`
   );
 }
 
@@ -2379,7 +2391,7 @@ function buildAssets() {
   const js = fs.readFileSync(path.join(__dirname, "assets", "app.js"));
   write("assets/style.css", css);
   write("assets/app.js", js);
-  for (const name of ["product.css", "product.js", "workbench.css", "minimal.css", "motion.js"]) write(`assets/${name}`, fs.readFileSync(path.join(__dirname, "assets", name)));
+  for (const name of ["product.css", "product.js", "workbench.css"]) write(`assets/${name}`, fs.readFileSync(path.join(__dirname, "assets", name)));
   fs.cpSync(path.join(__dirname, "assets/fonts"), path.join(OUT, "assets/fonts"), { recursive: true });
   write("share/index.html", fs.readFileSync(path.join(__dirname, "social.html")));
   // Generated from real `aidentity check` output by scripts/build-check-demo.js.
@@ -2495,6 +2507,9 @@ function buildAgentSurface() {
       library: `${SITE}/library/`,
       leaderboard: `${SITE}/leaderboard/`,
       badges: `${SITE}/badges/`,
+      tasks: `${SITE}/tasks/`,
+      tasks_json: `${SITE}/tasks.json`,
+      task_template: `${SITE}/tasks/{slug}/`,
       badge_template: `${SITE}/badge/{id}.svg`,
       agents: `${SITE}/agents/`,
       formats: `${SITE}/formats/`,
@@ -2573,6 +2588,9 @@ function buildAgentSurface() {
       security: `${SITE}/security.json`,
       leaderboard: `${SITE}/leaderboard/`,
       badges: `${SITE}/badges/`,
+      tasks: `${SITE}/tasks/`,
+      tasks_json: `${SITE}/tasks.json`,
+      task_template: `${SITE}/tasks/{slug}/`,
       badge_template: `${SITE}/badge/{id}.svg`,
       llms: `${SITE}/llms.txt`,
       agent: `${SITE}/agent.json`,
@@ -2600,7 +2618,7 @@ function buildAgentSurface() {
   const aiCatalog = {
     schema_version: "1.0",
     name: "Aidentity",
-    description: `${positioning.MACHINE_SHORT} Open catalog of ${catalog.total} AI agent resources (${registry.total} skills, ${roles.length} role setup playbooks, ${editorial.collections.length} curated collections, and ${powersList.length} guided task powers).`,
+    description: `${positioning.MACHINE_SHORT} Open directory of ${catalog.total} AI agent resources (${registry.total} skills, ${roles.length} role setup playbooks, ${editorial.collections.length} curated collections, and ${powersList.length} guided task powers).`,
     url: SITE + "/",
     updated_at: GENERATED,
     pricing_url: `${SITE}/pricing.md`,
@@ -2973,6 +2991,7 @@ try {
     qualityPages.leaderboard();
     qualityPages.badges();
     qualityPages.badgeFiles();
+    const taskSummary = require("./lib/task-pages")({ SITE, REPO, GENERATED, layout, write, esc, registry });
     buildMachineReadable();
     buildAgentSurface();
 

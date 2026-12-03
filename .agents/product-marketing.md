@@ -1,16 +1,18 @@
 # Product marketing context
 
-**Document version:** v2
-**Last updated:** 2026-11-28
+**Document version:** v3
+**Last updated:** 2026-12-03
 **Status:** Codebase-derived working draft. Audience and value hypotheses need user interviews.
 
 ## Product overview
 
-**Current product:** Aidentity is an open-source agent resource registry with a static web app, npm CLI, and MCP server. It provides skill installation and role setup, with provenance, license metadata, and static scan results.
+**Current product:** Aidentity is an online directory for AI agent skills. 580 skills indexed, 531 hosted and graded, across 39 attributed sources. Ten generated task pages compare skills by grade, token cost and licence, with a one-command install. A static web app, npm CLI, MCP server, lockfile and CI gate sit on the same registry.
 
-**Proposed direction:** One place to find and maintain the skills, instructions, agents, scripts, and tools for a specific task. One portable setup across the agents a developer uses.
+**Direction:** Be the directory people come to when they are confused about which skill to use. Discovery by task first; verification (grades, scans, hashes) is a property of each listing, not the headline. Do not compete on catalog size against 1.5M–4M-skill indexes.
 
-**Category:** Agent setup and resource management. The registry remains the data foundation.
+**Category:** AI agent skill directory. The registry remains the data foundation.
+
+**Market context (Dec 2026):** ~47% of public SKILL.md files are byte-identical duplicates; 13.7% of skills.sh top-600 listings no longer install; install counts are gameable; big directories publish no licence or provenance. Users ask for "picks by task". See docs/research/2026-12-03-skills-directory-market.md.
 
 **Business model:** Current code is MIT, registry data CC0, original documentation CC BY 4.0, vendored resources retain upstream licenses. Sponsorship links exist. No new monetization or pricing is assumed.
 
@@ -18,7 +20,8 @@
 
 Initial audience hypothesis: developers and small technical teams using two or more coding agents. Primary user and initial decision-maker are often the same person.
 
-- Find an appropriate resource without manually comparing many repositories.
+- Find an appropriate skill for a task without manually comparing many repositories (primary job).
+- Compare a short list by grade, token cost, licence and install command.
 - Understand its source, license, compatibility, and intended task before installing.
 - Keep a project setup consistent and recover after a bad update.
 
@@ -62,6 +65,8 @@ Paid budget and team availability are unknown. Plan for maintainer-led organic e
 No customer-validated marketing learnings recorded.
 
 ## Changelog
+
+- v3 (2026-12-03): Reframed from "check a skill" to "find a skill for your task". Added task-based directory pages, market research and AI-search structure. Verification demoted to a per-listing trust signal.
 
 - v2 (2026-11-28): Updated implemented scope to the web library, guided powers, selection sharing, and MCP discovery. Kept adoption and lifecycle claims as hypotheses.
 

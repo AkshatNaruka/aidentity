@@ -882,7 +882,7 @@ switch (command) {
   case "help":
   case "--help":
   case "-h": {
-    console.log(`aidentity — Check any AI skill before you install it. ${REGISTRY.total} skills graded
+    console.log(`aidentity — Find the right AI skill for your task. ${REGISTRY.total} skills graded
   
 Usage
   aidentity setup <role> [options]      install role skills, rules, subagents & hooks (or --prompt)

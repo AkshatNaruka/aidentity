@@ -31,7 +31,7 @@ function createSchemaBuilder({ SITE, REPO, GENERATED, packageVersion, catalog, r
     "@type": "WebSite",
     "@id": `${site}/#website`,
     name: "Aidentity",
-    alternateName: "Aidentity agent skill checks",
+    alternateName: "Aidentity AI agent skill directory",
     url: `${site}/`,
     inLanguage: "en",
     description: `${positioning.MACHINE_SHORT} ${catalog.total} catalogued resources with source, license, and static scan metadata.`,

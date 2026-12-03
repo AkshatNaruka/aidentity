@@ -2731,6 +2731,26 @@ SOFTWARE.
 
 ---
 
+## mvanhorn — [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill)
+
+- **License:** MIT
+- **Entries indexed:** 1
+- **Content hosted here:** no - pointer entries only
+
+> MIT licensed. Index-only by choice: the upstream skill ships 217 files; we link rather than mirror.
+
+---
+
+## Garry Tan — [garrytan/gstack](https://github.com/garrytan/gstack)
+
+- **License:** MIT
+- **Entries indexed:** 7
+- **Content hosted here:** no - pointer entries only
+
+> MIT licensed. Index-only by choice: the upstream repo is large and ships bundled tools; we link rather than mirror.
+
+---
+
 ## Aidentity itself
 
 - Code (`cli/`, `site/`, `scripts/`): MIT. See `LICENSE`.

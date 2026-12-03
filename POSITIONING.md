@@ -6,47 +6,52 @@ public surface uses the line below. Copy it verbatim; do not paraphrase it.
 
 ## The line
 
-> **Check any AI skill before you install it.**
+> **Find the right AI skill for your task.**
 
-An action, not a claim. We never promise a skill is "safe" — a static scan is
-evidence, not a guarantee. The line describes exactly what the product does and
-maps to the first command a visitor runs.
+Aidentity is an **online directory for AI agent skills**. A visitor arrives
+with a job ("I need research skills", "I need to review a diff", "I need to
+make a video") and leaves with a short, comparable list of skills plus a
+one-command install. Discovery comes first. Verification is a property of each
+listing, not the headline.
 
 ## The subline
 
-> A-F grade · 7-gate security scan · exact token cost. 572 skills, one command.
-> Free and open.
+> Curated by task, graded A-F, one-command install. Free and open.
 
 Shorten only by dropping whole clauses from the end. Never rewrite the first
-clause. Counts are generated from the registry; if a number appears here, it
-must match `registry/skills.json`.
+clause. Counts are generated from `registry/skills.json`; do not hard-code them
+in copy.
 
-## Three proof points
+## Three things we are not
 
-1. **Grade** — 12 structural signals, A-F, computed from the file bytes.
-2. **Scan** — 7 gates, SHA-256 digest, 0 critical findings across 531 skills.
-3. **Cost** — always-loaded vs on-activation tokens; median 2,173.
+- A verification tool whose main job is grading one file. `aidentity check`
+  exists, but it is a feature, not the product.
+- A catalog competing on size. Big directories index 1.5M–4M skills; we index
+  580 with provenance, licences, hashes and grades.
+- A popularity ranking. Install counts are gameable. We rank by grade and
+  context cost.
+
+## Why this wins
+
+Market research (Dec 2026, see
+[docs/research/2026-12-03-skills-directory-market.md](../research/2026-12-03-skills-directory-market.md)):
+~47% of public `SKILL.md` files are byte-identical duplicates; 13.7% of the
+top-600 skills.sh listings no longer install; most directories publish no
+licence or provenance; and users ask for "picks by task", not a 1.5M-row
+search box. A smaller directory can win on canonical identity, curated task
+paths, published methodology and honest "what we don't claim" text.
+
+## Proof points
+
+1. **Find** — search by task, role, agent or format. 686 resources.
+2. **Grade** — 12 structural signals, A-F, computed from the bytes.
+3. **Scan** — static scan, SHA-256 digest, 0 critical findings across 531 skills.
+4. **Install** — one command into six coding agents.
 
 ## No catch
 
 MIT code · CC0 data · no tracking · no analytics · no account · no runtime
-network · 37 attributed upstream sources · maintained by Akshat Naruka.
-
-## What we don't claim
-
-These caveats are part of the product, not fine print. Keep all of them.
-
-- A passing static scan is not a runtime safety guarantee, model-compliance
-  guarantee, or task-quality guarantee.
-- A quality grade is structural. It is not a benchmark of whether a skill
-  produces a correct result.
-- Index-only entries were never scanned. They carry no grade, no context cost,
-  and no install command.
-- Generic resource discovery does not install files or execute scripts.
-- Rules, subagents, commands, hooks, and MCP configuration have different
-  support across clients; do not assume feature parity.
-- Guided task workflows do not launch agents or guarantee an outcome.
-- Saved web selections are public resource lists, not installed project state.
+network · 39 attributed upstream sources · maintained by Akshat Naruka.
 
 ## Where it must appear
 

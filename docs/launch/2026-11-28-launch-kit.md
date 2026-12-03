@@ -4,13 +4,13 @@ Status: draft copy for the implemented web/CLI/MCP discovery experience. Publish
 
 ## Positioning
 
-Check any AI skill before you install it. A free, open-source check on AI agent skills with 12-signal grades, 7-gate static scans, and measured context cost. Find skills, instructions, agents, scripts, and tools together; inspect their source; follow a task guide; and preview a local setup.
+Find the right AI skill for your task. A free, open-source check on AI agent skills with 12-signal grades, 7-gate static scans, and measured context cost. Find skills, instructions, agents, scripts, and tools together; inspect their source; follow a task guide; and preview a local setup.
 
 Primary action: open a task guide and complete its first concrete step. Secondary action: inspect and save a resource selection. The differentiation to test is deliberate selection across formats with visible provenance. Complete cross-agent lifecycle management remains a future product hypothesis.
 
 ## Short repository description
 
-Check any AI skill before you install it. Skills, instructions, scripts, task guides, CLI, and MCP, with visible sources and licenses.
+Find the right AI skill for your task. Skills, instructions, scripts, task guides, CLI, and MCP, with visible sources and licenses.
 
 Suggested repository topics, for maintainer review: `ai-agents`, `agent-skills`, `agents-md`, `developer-tools`, `mcp`, `claude-code`, `codex`, `cursor`, `gemini-cli`, `opencode`. These settings have not been changed remotely.
 

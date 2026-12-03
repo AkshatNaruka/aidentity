@@ -1,11 +1,11 @@
 /**
- * Ensure site/dist exists and is newer than the homepage source before a test
+ * Ensure site/dist exists and is newer than the site sources before a test
  * reads it.
  *
  * CI runs `npm test` before `node site/build.js`, so a test that reads
  * site/dist at load time cannot assume the site has been built. Building here
  * also makes each test file runnable on its own and keeps local runs honest
- * after an edit to site/lib/discovery.js.
+ * after any edit to the generator or its lib modules.
  *
  * site/build.js has its own build lock, so concurrent test processes safely
  * share one build instead of racing.
@@ -19,12 +19,27 @@ const path = require("node:path");
 const ROOT = path.join(__dirname, "..", "..");
 const DIST = path.join(ROOT, "site", "dist");
 const INDEX = path.join(DIST, "index.html");
-const HOME_SOURCE = path.join(ROOT, "site", "lib", "discovery.js");
+
+const WATCHED = [
+  "site/build.js",
+  "site/lib/discovery.js",
+  "site/lib/product.js",
+  "site/lib/quality.js",
+  "site/lib/shell.js",
+  "site/lib/tasks.js",
+  "site/lib/task-pages.js",
+  "site/lib/positioning.js",
+  "site/assets/workbench.css",
+];
 
 function ensureSite() {
   let stale = !fs.existsSync(INDEX);
-  if (!stale && fs.existsSync(HOME_SOURCE)) {
-    stale = fs.statSync(HOME_SOURCE).mtimeMs > fs.statSync(INDEX).mtimeMs;
+  if (!stale) {
+    const builtAt = fs.statSync(INDEX).mtimeMs;
+    stale = WATCHED.some((file) => {
+      const full = path.join(ROOT, file);
+      return fs.existsSync(full) && fs.statSync(full).mtimeMs > builtAt;
+    });
   }
   if (!stale) return;
 

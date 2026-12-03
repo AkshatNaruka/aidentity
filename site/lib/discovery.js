@@ -4,7 +4,7 @@ const { collections, featured, getRelated, getUsage } = require('./editorial');
 const positioning = require('./positioning');
 
 module.exports = function discovery(ctx) {
-  const { ROOT, SITE, REPO, catalog, registry, layout, write, esc, renderMarkdown, schema } = ctx;
+  const { ROOT, SITE, REPO, catalog, registry, rolesData, layout, write, esc, renderMarkdown, schema } = ctx;
   const site = String(SITE).replace(/\/$/, '');
   const byId = new Map(catalog.entries.map(entry => [entry.id, entry]));
   const security = JSON.parse(fs.readFileSync(path.join(ROOT, 'registry/security.json'), 'utf8'));
@@ -43,6 +43,7 @@ module.exports = function discovery(ctx) {
   }
 
   function home() {
+    const { TASKS, picks, count } = require("./tasks");
     const clientLinks = [
       ['claude-code', 'Claude Code', '.claude/skills'],
       ['cursor', 'Cursor', '.cursor/skills'],
@@ -55,78 +56,55 @@ module.exports = function discovery(ctx) {
     const passRate = (signal) =>
       Math.round((graded.filter((skill) => skill.quality.signals.includes(signal)).length / graded.length) * 1000) / 10;
     const licensePct = passRate("license");
-    const verifyPct = passRate("verification");
     const reportUrl = `${REPO}/blob/main/docs/state-of-agent-skills.md`;
-    const checkCommand = "npx aidentity check ./path/to/SKILL.md";
 
-    const marqueeFacts = [
-      `${registry.total} graded`,
-      `${security.verified_skills} verified`,
-      `${security.critical_findings} critical findings`,
-      `${registry.context.median_tokens.toLocaleString("en-US")} median tokens`,
-      `${sourceCount} sources`,
-      `${licensePct}% declare a license`,
-      "MIT code",
-      "CC0 data",
-      "no tracking",
-    ];
-    const marquee = `<div class="marquee" aria-hidden="true"><div class="marquee-track">${[0, 1]
-      .map(() => marqueeFacts.map((fact) => `<span>${esc(fact)}</span>`).join(""))
-      .join("")}</div></div>`;
-
-    const proofCards = positioning.PROOF.map(
-      (item, i) => `<a class="collection-card" data-reveal href="${['leaderboard/index.html', 'security.json', 'badges/index.html', 'about/index.html'][i]}"><span class="sec-num">0${i + 1}</span><h3>${esc(item.label)}</h3><p>${esc(item.text)}</p></a>`
+    const taskCards = TASKS.map(
+      (task) => `<a class="collection-card" href="tasks/${task.slug}/index.html"><span class="collection-symbol" aria-hidden="true">${esc(
+        task.icon
+      )}</span><div><h3>${esc(task.name)}</h3><p>${esc(task.intent)}</p><span>${count(task)} skills →</span></div></a>`
     ).join("");
 
-    const gradeRows = ["A", "B", "C", "D", "F"]
-      .map((g) => `<span><strong>${registry.by_grade[g]}</strong> ${g}</span>`)
+    const taskQuickLinks = TASKS.slice(0, 6)
+      .map((task) => `<a href="tasks/${task.slug}/index.html">${esc(task.name)} <span aria-hidden="true">↗</span></a>`)
       .join("");
 
-    const caveatList = positioning.NOT_CLAIMED.map((line) => `<li>${esc(line)}</li>`).join("");
+    const topGrade = registry.skills
+      .filter((skill) => skill.distributable && skill.quality && skill.quality.grade === "A")
+      .sort((a, b) => a.tokens - b.tokens || a.id.localeCompare(b.id))
+      .slice(0, 6);
 
-    const measuredTable = `<div class="table-scroll"><table class="table">
-<thead><tr><th>Metric</th><th>Value</th></tr></thead>
-<tbody>
-<tr><td>Hosted skills scanned</td><td class="mono">${security.verified_skills} / ${registry.distributable}</td></tr>
-<tr><td>Files scanned</td><td class="mono">${security.total_files_scanned.toLocaleString("en-US")}</td></tr>
-<tr><td>Critical findings</td><td class="mono">${security.critical_findings}</td></tr>
-<tr><td>Median context cost</td><td class="mono">${registry.context.median_tokens.toLocaleString("en-US")} tokens</td></tr>
-<tr><td>Declare a license</td><td class="mono">${licensePct}%</td></tr>
-<tr><td>Tell agent how to verify</td><td class="mono">${verifyPct}%</td></tr>
-<tr><td>Never scanned</td><td class="mono">${registry.indexed_only}</td></tr>
-</tbody></table></div>`;
-
-    const noCatch = ["MIT code", "CC0 data", "No tracking", "No account", "No runtime network", `${sourceCount} sources`]
-      .map((label) => `<div><b>${esc(label)}</b></div>`)
+    const gradeRows = topGrade
+      .map(
+        (skill, i) => `<a class="row" href="skills/${esc(skill.id)}/index.html"><span class="r-name">${esc(
+          skill.name
+        )}</span><span class="r-meta mono">A · ${skill.tokens.toLocaleString("en-US")} tok · ${esc(
+          skill.source.repo
+        )}</span></a>`
+      )
       .join("");
 
-    page('index.html', null, `<section class="discover-hero hero" data-enter><div class="wrap"><p class="product-eyebrow">01 / Verified index</p><h1>Check any AI skill<br>before you install it.</h1><div class="hero-lower"><div class="discover-intro hero-copy"><p class="product-lead">${registry.total} skills graded A-F. Scanned. Measured. One command.</p><div class="product-command hero-command"><pre><code>${esc(checkCommand)}</code></pre><button type="button" class="copy-control" data-copy="${esc(checkCommand)}">Copy command</button></div><p class="hero-fact">No install. No account. No network. No writes.</p></div><aside class="app-frame hero-demo" data-visual aria-label="Real output of aidentity check"><div class="note-top"><span class="resource-kind">Real output</span><span aria-hidden="true">↗</span></div><img src="assets/check-demo.svg" alt="aidentity check output: grade B (10/12), missing verification and edge_cases, 217 always plus 591 on use equals 808 tokens, license MIT, scan verified" style="display:block;width:100%;height:auto"><p class="note-destination">Generated from the CLI, not a mockup.</p></aside></div></div></section>
+    const roleLinks = rolesData.roles
+      .slice(0, 8)
+      .map((role) => `<a class="tag" href="playbooks/${esc(role.slug)}/index.html">${esc(role.name)}</a>`)
+      .join("");
 
-${marquee}
+    page('index.html', null, `<section class="discover-hero hero" data-enter><div class="wrap"><div class="discover-intro hero-copy"><p class="product-eyebrow"><span class="availability-dot" aria-hidden="true"></span> The AI agent skill directory</p><h1>Find the right skill<br><em>for your task.</em></h1><p class="product-lead">${registry.total} skills · ${catalog.total} resources · curated by task, graded A-F, one-command install.</p><form class="discovery-search" action="library/index.html" role="search"><label for="home-query">What do you need to do?</label><div><span aria-hidden="true">⌕</span><input type="search" id="home-query" name="q" placeholder="research, debug, design, video, postgres..." autocomplete="off"><button class="btn btn-primary" type="submit">Search resources</button></div></form><div class="suggested-searches"><span>Try</span><a href="tasks/research/index.html">Research ↗</a><a href="tasks/debug/index.html">Debugging ↗</a><a href="tasks/design/index.html">Design ↗</a><a href="tasks/video/index.html">Video ↗</a></div></div><aside class="starter-note app-frame" data-ui="task-directory" data-visual aria-label="Browse skills by task"><div class="note-top"><span class="resource-kind">Start with a task</span><span aria-hidden="true">↗</span></div><h2>Confused?<br>Pick a job.</h2><p class="note-context">Ten task paths. Each one compares skills by grade, token cost and licence.</p><div class="task-quick-links">${taskQuickLinks}</div><a class="small-link" href="tasks/index.html">All tasks →</a></aside></div></section>
 
-<section class="discovery-section"><div class="wrap"><div class="catalog-strip" data-reveal><span><strong>${registry.total}</strong> graded</span><span><strong>${security.verified_skills}</strong> verified</span><span><strong>${security.critical_findings}</strong> critical findings</span><span><strong>${registry.context.median_tokens.toLocaleString("en-US")}</strong> median tokens</span><a href="about/index.html">Read the checks ↗</a></div></div></section>
+<section class="discovery-section"><div class="wrap">${sectionHead('Start with a task', 'All tasks', 'tasks/index.html')}<p class="product-lead" style="margin-top:0;margin-bottom:24px;max-width:70ch">Not sure which skill you need? Start from the job. Every task page lists hosted, graded skills you can compare and install.</p><div class="collections-grid">${taskCards}</div></div></section>
 
-<section class="discovery-section"><div class="wrap">${sectionHead('One number', 'Full report', reportUrl)}<div class="trust-grid" data-reveal><article data-reveal><p class="product-eyebrow">02 / Why</p><h2>${licensePct}%</h2><p><strong>declare a license.</strong> 1.9M public skills. Mean quality 6.2 / 12. 36.8% have a security flaw. Install counts get gamed. We measure.</p><a class="product-text-link" href="leaderboard/index.html">Leaderboard →</a></article><article data-reveal><p class="product-eyebrow">Not popularity</p><h2>7 repos.<br>One name.</h2><p>Seven repositories named <code>superpowers</code> took ~1 in 5 weekly installs. Several had under 35 stars. We rank on grade and token cost.</p><a class="product-text-link" href="badges/index.html">Badges →</a></article></div></div></section>
+<section class="discovery-section"><div class="wrap"><div class="catalog-strip"><span><strong>${registry.total}</strong> skills indexed</span><span><strong>${registry.distributable}</strong> hosted & installable</span><span><strong>${sourceCount}</strong> attributed sources</span><span><strong>${registry.by_grade.A}</strong> A-grade skills</span><a href="about/index.html">How we check skills <span aria-hidden="true">↗</span></a></div></div></section>
 
-<section class="discovery-section"><div class="wrap">${sectionHead('Four checks', 'All resources', 'library/index.html')}<div class="collections-grid">${proofCards}</div><p class="section-note">Every measurement comes from file bytes. No model opinion.</p></div></section>
+<section class="discovery-section"><div class="wrap">${sectionHead('A-grade picks', 'Full leaderboard', 'leaderboard/index.html')}<p style="color:var(--ink-soft);max-width:70ch;margin-bottom:20px">11 or 12 of 12 structural signals. Cheapest context first, so they leave room for your actual task.</p><div class="rows">${gradeRows}</div></div></section>
 
-<section class="discovery-section"><div class="wrap">${sectionHead('Numbers', 'Methodology', reportUrl)}<p class="product-lead" style="margin-top:0;margin-bottom:28px;max-width:70ch">${registry.total} indexed. ${registry.distributable} hosted and scored. ${registry.indexed_only} index-only. ${sourceCount} sources. <a href="${reportUrl}">Full report</a>.</p>${measuredTable}<h3 style="margin-top:40px">Grades</h3><div class="catalog-strip">${gradeRows}<span><strong>${registry.by_grade.unscored}</strong> ungraded</span></div><p class="section-note">11–12 = A · 10 = B · 8–9 = C · 6–7 = D · 0–5 = F. Twelve structural signals in <code>scripts/lib/quality.js</code>. Re-run: <code>node scripts/build-state-report.js</code>.</p><h3 style="margin-top:40px">What we don't claim</h3><ul class="workflow-list">${caveatList}</ul></div></section>
+<section class="discovery-section" id="collections"><div class="wrap">${sectionHead('Curated collections', 'View all', 'collections/index.html')}<div class="collections-grid">${collections.map(c => collectionCard(c)).join('')}</div></div></section>
 
-<section class="discovery-section"><div class="wrap">${sectionHead('One command', 'CLI reference', 'for-agents/index.html')}<p class="product-lead" style="margin-top:0;max-width:70ch">Run one command. Install nothing.</p><div class="product-command hero-command" data-reveal><pre><code>${esc(checkCommand)}</code></pre><button type="button" class="copy-control" data-copy="${esc(checkCommand)}">Copy command</button></div><div class="product-command" style="margin-top:16px"><pre><code>npx aidentity info &lt;skill-id&gt;
-npx aidentity add &lt;skill-id&gt; --agent claude --dry-run
-npx aidentity ci --budget 20000 --min-grade C</code></pre></div><p class="section-note">A local file is always labelled not scanned. A structural grade is not a security verdict.</p></div></section>
+<section class="discovery-section"><div class="wrap">${sectionHead('By role, agent, or format', 'All hubs', 'agents/index.html')}<h3 style="margin-bottom:14px">Role playbooks</h3><div class="suggested-searches" style="margin-bottom:32px">${roleLinks}</div><div class="collections-grid">${clientLinks.map(([slug, label, dir]) => `<a class="collection-card" href="agents/${slug}/index.html"><span class="collection-symbol" aria-hidden="true">◎</span><div><h3>${esc(label)}</h3><p>Preview setups and install hosted skills to <code>${esc(dir)}</code>.</p><span>Open hub →</span></div></a>`).join('')}</div><div class="suggested-searches" style="margin-top:20px"><span>Explore</span><a href="formats/index.html">By format ↗</a><a href="topics/index.html">By topic ↗</a><a href="bundles/index.html">Bundles ↗</a><a href="guides/index.html">Guides ↗</a></div></div></section>
 
-<section class="discovery-section"><div class="wrap">${sectionHead('No catch', 'About & evidence', 'about/index.html')}<div class="stat-grid" data-reveal>${noCatch}</div><p class="section-note" style="margin-top:20px">Maintained by Akshat Naruka. Every skill belongs to its author. A listing is not an endorsement of every instruction it contains.</p></div></section>
+<section class="discovery-section" id="tasks"><div class="wrap">${sectionHead('Guided task workflows', 'View all', 'powers/index.html')}<div class="guide-shelf">${require('../../powers/powers.json').powers.map(power => `<a href="powers/${power.id}/index.html"><span class="resource-kind">Guided workflow</span><h3>${esc(power.name)}</h3><p>${esc(power.description)}</p><div class="guide-steps">${power.workflow.map(step => `<span>${esc(step.title)}</span>`).join('<i aria-hidden="true">→</i>')}</div><span class="guide-link">Read guide ↗</span></a>`).join('')}</div></div></section>
 
-<section class="discovery-section"><div class="wrap">${sectionHead('Browse', 'All resources', 'library/index.html')}<form class="discovery-search" action="library/index.html" role="search"><label for="home-query">Search ${catalog.total} resources</label><div><span aria-hidden="true">⌕</span><input type="search" id="home-query" name="q" placeholder="What are you working on?" autocomplete="off"><button class="btn btn-primary" type="submit">Search</button></div></form><div class="suggested-searches"><span>Try</span><a href="library/index.html?q=debugging">Debugging ↗</a><a href="library/index.html?q=design">Design ↗</a><a href="library/index.html?q=memory">Memory ↗</a></div><div class="shelf-grid" style="margin-top:36px">${featured.map(item => card(byId.get(item.id), '', item)).join('')}</div></div></section>
+<section class="discovery-section"><div class="wrap">${sectionHead('Every listing shows the receipts', 'Read the checks', 'about/index.html')}<p class="product-lead" style="margin-top:0;max-width:70ch">A directory is only useful if you can trust the entries. Each hosted skill carries a 12-signal grade, a static scan record, a SHA-256 digest and its exact token cost. Only ${licensePct}% of scanned skills declare a licence — we say so instead of hiding it.</p><div class="catalog-strip"><span><strong>${security.verified_skills}</strong> scanned</span><span><strong>${security.critical_findings}</strong> critical findings</span><span><strong>${registry.context.median_tokens.toLocaleString("en-US")}</strong> median tokens</span><a href="${reportUrl}">State of Agent Skills ↗</a></div><p class="section-note">A passing scan is evidence, not a runtime safety guarantee. A grade is structural, not a benchmark. Index-only entries are never presented as installable.</p></div></section>
 
-<section class="discovery-section" id="collections"><div class="wrap">${sectionHead('Collections', 'View all', 'collections/index.html')}<div class="collections-grid">${collections.map(c => collectionCard(c)).join('')}</div></div></section>
-
-<section class="discovery-section" id="tasks"><div class="wrap">${sectionHead('Task guides', 'View all', 'powers/index.html')}<div class="guide-shelf">${require('../../powers/powers.json').powers.map(power => `<a href="powers/${power.id}/index.html"><span class="resource-kind">Guided workflow</span><h3>${esc(power.name)}</h3><p>${esc(power.description)}</p><div class="guide-steps">${power.workflow.map(step => `<span>${esc(step.title)}</span>`).join('<i aria-hidden="true">→</i>')}</div><span class="guide-link">Read guide ↗</span></a>`).join('')}</div></div></section>
-
-<section class="discovery-section" id="what-is-aidentity"><div class="wrap">${sectionHead('Agents', 'All hubs', 'agents/index.html')}<p class="product-lead" style="margin-top:0;margin-bottom:28px;max-width:70ch"><strong>What is Aidentity?</strong> ${esc(positioning.LINE)} ${catalog.total} resources, ${installableSkills} installable skills. Dry-run previews via CLI and MCP.</p><div class="collections-grid">${clientLinks.map(([slug, label, dir]) => `<a class="collection-card" href="agents/${slug}/index.html"><h3>${esc(label)}</h3><p>Install to <code>${esc(dir)}</code>.</p></a>`).join('')}</div><div class="suggested-searches" style="margin-top:20px"><span>Hubs</span><a href="formats/index.html">Formats ↗</a><a href="topics/index.html">Topics ↗</a><a href="playbooks/index.html">Playbooks ↗</a><a href="guides/index.html">Guides ↗</a></div></div></section>
-
-<section class="discovery-section"><div class="wrap"><div class="connect-band"><div><span class="resource-kind">CLI + MCP</span><h2>Same catalog.<br>Inside your agent.</h2><a class="product-text-link" href="for-agents/index.html">Connect →</a></div><div><p class="terminal-label">Preview a setup</p>${command('npx aidentity setup software-engineer --agent claude --dry-run')}<a class="small-link" href="setup/index.html">Other agents →</a></div></div></div></section>`, 0, 'home', `${positioning.SHORT} Browse ${catalog.total} agent resources across skills, agents, prompts, rules, templates, and MCP tools.`, `${site}/`, { jsonld: schema.home() });
+<section class="discovery-section"><div class="wrap"><div class="connect-band"><div><span class="resource-kind">One command</span><h2>Take any skill<br>into your agent.</h2><p>Preview with <code>--dry-run</code>, then install into Claude Code, Cursor, Codex, Gemini CLI, OpenCode or Copilot.</p><a class="product-text-link" href="for-agents/index.html">CLI & MCP →</a></div><div><p class="terminal-label">Install a skill</p>${command('npx aidentity add supabase/supabase-postgres-best-practices --agent claude --dry-run')}<a class="small-link" href="library/index.html">Browse all ${registry.total} skills →</a></div></div></div></section>`, 0, 'home', `${positioning.SHORT} Browse ${catalog.total} agent resources by task, role, agent or format.`, `${site}/`, { jsonld: schema.home() });
   }
 
   function resourceRow(entry, prefix) {

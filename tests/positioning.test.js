@@ -68,18 +68,19 @@ test("no stale counts appear in live surfaces", () => {
   }
 });
 
-test("the README leads with the pitch, the demo and one command", () => {
+test("the README leads with the directory, task paths and install", () => {
   const readme = read("README.md");
   const pitchAt = readme.indexOf(positioning.LINE);
-  const demoAt = readme.indexOf("docs/assets/check-demo.svg");
-  const commandAt = readme.indexOf("npx aidentity check ./path/to/SKILL.md");
+  const tasksAt = readme.indexOf("## Start with a task");
+  const installAt = readme.indexOf("## Install any skill");
   const referenceAt = readme.indexOf("## Reference");
   assert.ok(pitchAt >= 0, "missing pitch");
-  assert.ok(demoAt > pitchAt, "demo must be above the fold, after the pitch");
-  assert.ok(commandAt > demoAt, "one command must follow the demo");
-  assert.ok(commandAt < referenceAt, "the command must be above the Reference divider");
-  assert.ok(readme.indexOf("## The problem") < referenceAt, "the problem section must be above Reference");
+  assert.ok(tasksAt > pitchAt, "task paths must follow the pitch");
+  assert.ok(installAt > tasksAt, "install must follow the task paths");
+  assert.ok(installAt < referenceAt, "install must be above the Reference divider");
+  assert.ok(readme.indexOf("tasks/research/") > tasksAt, "research task must be listed");
   assert.ok(readme.indexOf("What we don't claim") < referenceAt, "caveats must be above Reference");
+  assert.match(readme, /online directory for AI agent skills/);
 });
 
 test("the no-catch and caveat copy is preserved", () => {
@@ -89,9 +90,10 @@ test("the no-catch and caveat copy is preserved", () => {
   for (const line of positioning.NOT_CLAIMED) assert.ok(line.length > 40);
 });
 
-test("proof points cover grade, scan, cost and integrity", () => {
+test("proof points lead with discovery, then trust and install", () => {
   assert.deepEqual(
     positioning.PROOF.map((p) => p.label),
-    ["Grade", "Scan", "Cost", "Proof"]
+    ["Find", "Grade", "Scan", "Install"]
   );
+  assert.ok(positioning.PROOF[0].text.includes("task"));
 });
