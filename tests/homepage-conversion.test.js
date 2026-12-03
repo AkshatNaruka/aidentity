@@ -120,6 +120,44 @@ test("tasks.json is generated and matches the pages", () => {
   }
 });
 
+test("every link on every task page resolves", () => {
+  for (const task of TASKS) {
+    const file = path.join(DIST, "tasks", task.slug, "index.html");
+    const html = fs.readFileSync(file, "utf8");
+    for (const match of html.matchAll(/(?:href|src)="([^"#]+)(?:#[^"]*)?"/g)) {
+      const href = match[1].split("?")[0];
+      if (/^[a-z]+:|^\/\//i.test(href) || !href) continue;
+      const resolved = path.resolve(path.dirname(file), href);
+      assert.ok(fs.existsSync(resolved), `${task.slug}: broken link ${href}`);
+    }
+  }
+});
+
+test("task tables are accessible and the answer matches the table", () => {
+  const html = fs.readFileSync(path.join(DIST, "tasks", "research", "index.html"), "utf8");
+  assert.match(html, /scope="col"/);
+  assert.match(html, /data-label="Skill"/);
+  assert.match(html, /<caption/);
+  assert.match(html, /View all \d+ matching skills/);
+  assert.match(html, /breadcrumb/);
+  const answer = html.match(/<strong>Quick answer\.<\/strong>([\s\S]*?)<\/p>/)[1];
+  const firstA = html.match(/<td data-label="Skill"><a[^>]*><strong>([^<]+)<\/strong>/)[1];
+  assert.ok(answer.includes(firstA), "Quick Answer must name the first table row");
+});
+
+test("the head-term page exists with FAQPage and ItemList schema", () => {
+  const file = path.join(DIST, "best-agent-skills", "index.html");
+  assert.ok(fs.existsSync(file));
+  const html = fs.readFileSync(file, "utf8");
+  assert.match(html, /Best AI agent/);
+  assert.match(html, /skills\.sh alternative/);
+  assert.match(html, /self-reported/i);
+  const scripts = [...html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
+  const json = JSON.parse(scripts[0][1]);
+  assert.ok(json["@graph"].some((n) => n["@type"] === "FAQPage"));
+  assert.ok(json["@graph"].some((n) => n["@type"] === "ItemList"));
+});
+
 test("task pages are discoverable by crawlers and agents", () => {
   const llms = fs.readFileSync(path.join(DIST, "llms.txt"), "utf8");
   assert.match(llms, /## Quick Answer/);

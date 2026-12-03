@@ -28,6 +28,10 @@ Market context and sources live in
 - No invented testimonials, user counts, adoption numbers or growth promises.
   [Product marketing context](../../.agents/product-marketing.md) rules those
   out. We publish receipts, not adjectives.
+- Competitor counts and market percentages are **self-reported and do not
+  reconcile**. Say "claimed" or "reported" and link
+  [the research with caveats](../research/2026-12-03-skills-directory-market.md).
+  Our own numbers come from generated files and can be reproduced.
 - Do not claim a scan guarantees safety. The product does not claim that.
 
 ## Assets
@@ -45,8 +49,9 @@ Market context and sources live in
 
 **First comment:**
 
-> There are 1.5M–4M public agent skills and no good way to pick one. Roughly
-> 47% of public SKILL.md files are byte-identical duplicates, 13.7% of the
+> Public directories claim 1.5M–4M agent skills (self-reported, conflicting
+> counts) and offer little help picking one. Research reports ~47% of public
+> SKILL.md files are byte-identical duplicates and 13.7% of the
 > top-600 skills.sh listings no longer install, and install counts are
 > anonymous and gameable. Big directories are search boxes over that mess.
 >
@@ -72,11 +77,11 @@ Market context and sources live in
 
 ## X / thread
 
-1. 1.5M–4M public AI agent skills. ~47% are byte-identical duplicates. 13.7% of the top-600 listings no longer install.
+1. Public directories claim 1.5M–4M AI agent skills (self-reported, conflicting). Research reports ~47% byte-identical duplicates and 13.7% of the top-600 listings no longer install.
 2. Install counts are anonymous and gameable — seven repos named `superpowers` took ~1 in 5 weekly installs.
 3. So we built a directory that starts with the job, not the search box: ten task paths, each comparing skills by grade, token cost and licence.
 4. Only 23.2% of scanned skills declare a licence. We say so instead of hiding it.
-5. 580 skills · 531 hosted and graded · 39 attributed sources · 0 critical static findings. All reproducible.
+5. 580 skills · 531 hosted and graded · 49 index-only/unscanned · 7 advisories · 0 critical static findings. All reproducible.
 6. `npx aidentity add <skill-id> --dry-run` previews before it writes.
 7. Task pages have a Quick Answer, comparison table and FAQ so AI answer engines can cite them. [tasks.json] for agents.
 8. Full receipts: link to the State of Agent Skills report. Regenerate with `node scripts/build-state-report.js`.

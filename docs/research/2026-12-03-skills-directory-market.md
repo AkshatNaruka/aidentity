@@ -85,7 +85,7 @@ hard numbers, comparison tables, "Quick Answer" summaries, explicit "updated
 
 ## What this means for Aidentity
 
-Aidentity cannot win on catalog size (572 skills vs 1.5M–4M). It can win on
+Aidentity cannot win on catalog size (580 skills vs 1.5M–4M). It can win on
 exactly the gaps above: canonical IDs with licences and digests, a published
 12-signal grade, curated **task paths** with comparison tables, and honest
 "what we don't claim" text. Those are implemented as `/tasks/<slug>/`,

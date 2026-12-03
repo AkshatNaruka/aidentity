@@ -160,3 +160,32 @@ cost and no install command. Counts: 580 skills, 531 hosted, 49 index-only,
 | Copy overclaims | All five caveats retained; launch kit forbids invented numbers and safety claims |
 | Stale `site/dist` breaks CI again | Build step in `npm test` and `check-all.sh`, plus `ensureSite()` watching all generator files |
 | Restoring the old UI reintroduces old bugs | Restored from a known-good commit; full gate and visual renders re-verified |
+
+## Review pass (frontend/UX + growth/AI-SEO reviewers)
+
+Two background reviewer roles audited the built pages. Fixes applied:
+
+- **Dead links**: task pages are at depth 2; comparison rows and hero CTAs
+  needed `../../` prefixes. Added a test that walks every link on every task
+  page and asserts it resolves.
+- **Citable answer named the wrong picks**: curated seeds are now sorted by
+  grade, `answer()` and FAQ Q1 name the A-grade picks, and "How to choose"
+  describes the real ordering. Removed the unsupported claim that the table
+  shows SHA-256 and token splits.
+- **Accessibility**: `scope="col"`, `data-label` on every `<td>`, `<caption>`,
+  visible breadcrumb, 36px tap targets, dark-mode `theme-color` meta.
+- **Tablet layout**: removed the dead blockquote grid rule, gave
+  `.task-quick-links` the full grid width at the 1023px breakpoint.
+- **Navigation**: "Browse by task" moved into the top Workspace rail group;
+  "Browse by format" renamed "Browse by type"; header/footer copy updated.
+- **Head term**: new `/best-agent-skills/` page with a Quick Answer, ten
+  cheapest A-grade skills, a self-reported-counts comparison table, FAQ and
+  FAQPage/ItemList schema. In sitemap and `llms.txt`.
+- **AI-search structure**: ItemList entries now carry grade, tokens, licence
+  and description; `llms.txt` has a trimmed Quick Answer and inline task
+  answers; `llms-full.txt` has full Task Answers with FAQ; task FAQ gained a
+  fifth "for Claude Code" question; removed "7-gate" from agent-facing files
+  to satisfy the repo's honesty guardrail.
+- **Honesty**: market numbers in the launch kit are now labelled as
+  self-reported/claimed with a link to the caveated research; "0 critical
+  findings" now also states 7 advisories and 49 unscanned entries.

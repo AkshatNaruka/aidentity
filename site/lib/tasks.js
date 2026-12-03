@@ -125,16 +125,17 @@ function matches(task, limit = 60) {
     if (skill && skill.distributable && skill.quality) byId.set(id, fromRegistry(skill));
   }
 
+  const byGrade = (a, b) =>
+    (GRADE_RANK[a.grade] ?? 9) - (GRADE_RANK[b.grade] ?? 9) ||
+    (a.tokens || 0) - (b.tokens || 0) ||
+    a.id.localeCompare(b.id);
+
   const seedIds = new Set(task.seeds || []);
-  const curated = (task.seeds || []).map((id) => byId.get(id)).filter(Boolean);
-  const rest = [...byId.values()]
-    .filter((result) => !seedIds.has(result.id))
-    .sort(
-      (a, b) =>
-        (GRADE_RANK[a.grade] ?? 9) - (GRADE_RANK[b.grade] ?? 9) ||
-        (a.tokens || 0) - (b.tokens || 0) ||
-        a.id.localeCompare(b.id)
-    );
+  const curated = (task.seeds || [])
+    .map((id) => byId.get(id))
+    .filter(Boolean)
+    .sort(byGrade);
+  const rest = [...byId.values()].filter((result) => !seedIds.has(result.id)).sort(byGrade);
 
   const all = [...curated, ...rest];
   return limit ? all.slice(0, limit) : all;
@@ -148,24 +149,34 @@ function count(task) {
   return matches(task, 120).length;
 }
 
+/** A-grade picks, in page order. Falls back to the top of the table. */
+function topGrades(skills, limit = 3) {
+  const a = skills.filter((s) => s.grade === "A");
+  return (a.length ? a : skills).slice(0, limit).map((s) => s.name).join(", ");
+}
+
 /** 40-60 word, self-contained answer block for AI extraction. */
 function answer(task, skills) {
-  const top = skills.slice(0, 3).map((s) => s.name).join(", ");
+  const top = topGrades(skills);
   const a = skills.filter((s) => s.grade === "A").length;
   return (
     `Aidentity lists ${count(task)} hosted skills for ${task.name.toLowerCase()}, graded A-F on twelve ` +
-    `structural signals. ${a} carry an A grade. Leading picks include ${top}. ` +
-    `Each listing shows its licence, SHA-256 scan record, always-loaded and on-activation token cost, ` +
-    `and a one-command install. Ranked by grade and context cost, not install counts.`
+    `structural signals. ${a} carry an A grade. Leading A-grade picks include ${top}. ` +
+    `Each listing shows its grade, token cost, licence and one-command install. ` +
+    `Curated picks come first, then skills are ordered by grade and lowest context cost, not install counts.`
   );
 }
 
 function faq(task, skills) {
-  const names = skills.slice(0, 3).map((s) => s.name).join(", ");
+  const names = topGrades(skills);
   return [
     {
       q: `What are the best ${task.name.toLowerCase()} skills?`,
-      a: `For ${task.name.toLowerCase()}, start with ${names}. All three are hosted, graded, and statically scanned. The table above compares grade, token cost and licence so you can pick for your own context budget.`,
+      a: `For ${task.name.toLowerCase()}, start with ${names}. These are the highest-graded hosted skills for this task, all statically scanned. The table above compares grade, token cost, licence and install command so you can pick for your own context budget.`,
+    },
+    {
+      q: `What are the best ${task.name.toLowerCase()} skills for Claude Code?`,
+      a: `The A-grade picks above work in Claude Code and every other supported agent. Install with npx aidentity add <skill-id> --agent claude --dry-run to preview the files, then omit --dry-run. All picks are hosted, graded and carry a static scan record.`,
     },
     {
       q: `How do I install a ${task.name.toLowerCase()} skill?`,
@@ -173,13 +184,13 @@ function faq(task, skills) {
     },
     {
       q: "Are these skills safe to install?",
-      a: "A passing static scan is evidence, not a guarantee. Each hosted skill has a SHA-256 digest and a 7-gate static scan record; read the SKILL.md before installing. Index-only entries are never presented as installable.",
+      a: "A passing static scan is evidence, not a guarantee. Each hosted skill has a SHA-256 digest and a static security scan record; read the SKILL.md before installing. Index-only entries are never presented as installable.",
     },
     {
       q: "How were these skills picked?",
-      a: "The list is generated from Aidentity's BM25 index over skill names, descriptions and categories, then filtered to hosted, graded entries and sorted by quality grade followed by lowest token cost. No install counts are used.",
+      a: "An editor picked a small set of relevant skills for the task. Those come first, ordered by grade. The rest come from Aidentity's BM25 index over names, descriptions and categories, filtered to hosted, graded entries, then sorted by grade and lowest token cost. No install counts are used.",
     },
   ];
 }
 
-module.exports = { TASKS, matches, picks, count, answer, faq, GRADE_RANK };
+module.exports = { TASKS, matches, picks, count, answer, faq, topGrades, GRADE_RANK };

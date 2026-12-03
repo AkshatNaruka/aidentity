@@ -294,7 +294,7 @@ function layout({
 <meta property="og:image:alt" content="${esc(fullTitle)}">${ogType === "article" ? `\n<meta property="article:modified_time" content="${GENERATED}">` : ""}
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(fullTitle)}">
 <meta name="twitter:description" content="${esc(summary)}"><meta name="twitter:image" content="${SITE}/assets/og.png">
-<meta name="theme-color" content="#f7f4ed">
+<meta name="theme-color" content="#f7f4ed" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#181b17" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="${p}assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${p}assets/apple-touch-icon.png"><link rel="manifest" href="${p}manifest.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="Aidentity updates" href="${p}feed.xml">
@@ -1993,11 +1993,16 @@ function buildMachineReadable() {
     "- Explicit boundaries: unified managed updates and automatic rollback across all formats remain planned; index-only entries are never installable.",
     "",
     "## Quick Answer",
-    `Aidentity is a free, open directory of ${registry.total} AI agent skills indexed across ${sourceList.length} attributed upstream sources. ${registry.distributable} are hosted, graded A-F on twelve structural signals, statically scanned and installable with one command. Browse by task, role, agent or format; each task page compares skills by grade, token cost and licence. Ranked by grade and context cost, not install counts. Updated ${GENERATED}.`,
+    `Aidentity is a free directory of ${registry.total} AI agent skills from ${sourceList.length} attributed sources. ${registry.distributable} are hosted, graded A-F on twelve structural signals, statically scanned and installable with one command. Pick a task; each page compares skills by grade, token cost and licence, not install counts. Updated ${GENERATED}.`,
     "",
     "## Task Paths",
     ...TASKS.map((t) => `- [${t.name}](${SITE}/tasks/${t.slug}/): ${t.intent} ([comparison + FAQ](${SITE}/tasks/${t.slug}/), [JSON](${SITE}/tasks.json))`),
     "",
+    "## Task Answers",
+    ...TASKS.flatMap((t) => {
+      const picks = require("./lib/tasks").picks(t, 8);
+      return [`### ${t.name}`, require("./lib/tasks").answer(t, picks), ""];
+    }),
     "## Core Pages",
     `- [Home](${SITE}/): Search the directory, pick a task, browse collections and agent hubs`,
     `- [Unified Resource Library](${SITE}/library/): Search and filter all ${catalog.total} resources by format, topic, source, and availability`,
@@ -2009,6 +2014,7 @@ function buildMachineReadable() {
     `- [Sources & Licenses](${SITE}/sources/): Full provenance and check records for ${sourceList.length} upstream repositories`,
     `- [For Agents (CLI & MCP)](${SITE}/for-agents/): Connect local stdio MCP server and inspect public JSON/Markdown APIs`,
     `- [Browse by Task](${SITE}/tasks/): ${TASKS.length} task paths with compared skills by grade, token cost and licence`,
+    `- [Best AI Agent Skills](${SITE}/best-agent-skills/): Ten cheapest A-grade skills, a directory comparison table and FAQ for "best agent skills 2026"`,
     ...TASKS.map((t) => `- [${t.name} Skills](${SITE}/tasks/${t.slug}/): ${t.intent} ([JSON](${SITE}/tasks.json))`),
     `- [Quality Leaderboard](${SITE}/leaderboard/): Verified skills ranked by deterministic 12-signal quality grade and context token cost`,
     `- [State of Agent Skills](${REPO}/blob/main/docs/state-of-agent-skills.md): Generated report on ${registry.total} indexed skills — only 23.2% declare a license, ${registry.context.median_tokens.toLocaleString("en-US")} median tokens, methodology and caveats`,
@@ -2072,6 +2078,7 @@ function buildMachineReadable() {
     { loc: "/", priority: "1.0", changefreq: "daily", lastmod: GENERATED },
     { loc: "/library/", priority: "0.95", changefreq: "weekly", lastmod: GENERATED },
     { loc: "/tasks/", priority: "0.95", changefreq: "weekly", lastmod: GENERATED },
+    { loc: "/best-agent-skills/", priority: "0.9", changefreq: "weekly", lastmod: GENERATED },
     ...ALL_TASKS.map((t) => ({ loc: `/tasks/${t.slug}/`, priority: "0.9", changefreq: "weekly", lastmod: GENERATED })),
     { loc: "/collections/", priority: "0.85", changefreq: "weekly", lastmod: GENERATED },
     ...editorial.collections.map((c) => ({ loc: `/collections/${c.id}/`, priority: "0.8", changefreq: "monthly", lastmod: GENERATED })),
@@ -2857,6 +2864,7 @@ function buildAgentSurface() {
   ].join("\n"));
 
   const nonSkillEntries = catalog.entries.filter((e) => e.type !== "skill");
+  const { TASKS: FULL_TASKS, picks: fullPicks, answer: fullAnswer, faq: fullFaq } = require("./lib/tasks");
   const full = [
     "# Aidentity: full index for agents",
     "",
@@ -2887,6 +2895,18 @@ function buildAgentSurface() {
       return `- **${r.name}** (\`${r.slug}\`): \`npx aidentity setup ${r.slug} --profile individual|enterprise --dry-run\` : ${SITE}/playbooks/${r.slug}/playbook.md${c ? ` (Includes: ${c.name})` : ""}`;
     }),
     "",
+    "## Task Answers",
+    "",
+    ...FULL_TASKS.flatMap((t) => {
+      const picks = fullPicks(t, 8);
+      return [
+        `### ${t.name} skills`,
+        "",
+        fullAnswer(t, picks),
+        "",
+        ...fullFaq(t, picks).flatMap((f) => [`**Q: ${f.q}**`, "", f.a, ""]),
+      ];
+    }),
     "## Non-Skill Catalog Resources (Agents, Prompts, Rules, Templates, Hooks, Commands, Scripts, Tools, Bundles, Memory)",
     "",
     ...nonSkillEntries.map(
