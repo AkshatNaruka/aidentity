@@ -11,7 +11,7 @@ timestamp: 2026-12-03
 
 See [OKF Index](./index.md) · [Role Setup Playbooks](./playbooks.md) · [Team Adoption](./enterprise.md).
 
-- Skills with a recorded passing scan: 531/572
+- Skills with a recorded passing scan: 531/580
 - Files scanned: 2607
 - Critical findings: 0
 - Machine-readable report: [https://akshatnaruka.github.io/aidentity/security.json](https://akshatnaruka.github.io/aidentity/security.json)
