@@ -3,6 +3,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
+echo "→ build site"
+node site/build.js
 echo "→ tests"
 node --test tests/*.test.js
 echo "→ registry"
