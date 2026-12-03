@@ -17,6 +17,9 @@ echo "→ catalog"
 node scripts/build-catalog.js --check
 echo "→ licenses"
 node scripts/check-licenses.js
+echo "→ notices"
+node scripts/generate-notices.js
+git diff --exit-code THIRD_PARTY_NOTICES.md
 echo "→ tools doc"
 node scripts/build-tools-doc.js --check
 echo "→ check demo asset"
