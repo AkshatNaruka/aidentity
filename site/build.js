@@ -17,6 +17,7 @@ const fs = require("fs");
 const path = require("path");
 const { createSchemaBuilder } = require("./lib/schema");
 const createHubs = require("./lib/hubs");
+const positioning = require("./lib/positioning");
 
 const ROOT = path.join(__dirname, "..");
 const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, "registry/catalog.json"), "utf8"));
@@ -257,9 +258,9 @@ function layout({
 }) {
   const p = up(depth);
   const shell = require("./lib/shell")({ p, page, catalog, esc, repo: REPO });
-  const fullTitle = title ? `${title} | Aidentity` : "Aidentity | A resource library for your AI agents";
+  const fullTitle = title ? `${title} | Aidentity` : positioning.TITLE;
   const summary = truncateMeta(
-    description || "Find skills, instructions, agents, scripts, and tools in one library. Inspect their source and follow a task guide with your AI agent.",
+    description || positioning.SHORT,
     158
   );
   const location = canonical || SITE + "/";
@@ -1979,7 +1980,7 @@ function buildMachineReadable() {
   const llms = [
     "# Aidentity",
     "",
-    `> Aidentity is a free, open-source resource library of ${catalog.total} AI agent resources (${registry.total} skills, ${registry.distributable} installable, plus agents, prompts, rules, templates, scripts, hooks, and MCP tools) across ${sourceList.length} attributed upstream sources. Every entry records its license, provenance, and static scan evidence; setups preview with --dry-run.`,
+    `> ${positioning.LINE} A free, open-source check on ${registry.total} AI agent skills (${registry.distributable} hosted and scored) across ${sourceList.length} attributed upstream sources, plus ${catalog.total} catalogued resources. Every hosted skill gets a 12-signal grade, a static security scan, a SHA-256 digest, and a measured context cost. Setups preview with --dry-run.`,
     "",
     "## Key Facts",
     `- Total catalog resources: ${catalog.total} across ${Object.keys(catalog.by_type).length} native formats`,
@@ -2192,7 +2193,7 @@ ${uniqueUrls
       "User-Agent: *",
       "Allow: /",
       "",
-      `# Aidentity is an open resource library of ${catalog.total} AI agent resources (${registry.total} skills, ${roles.length} role playbooks, ${editorial.collections.length} curated collections, ${powersList.length} guided task powers).`,
+      `${positioning.LINE} A free, open-source catalog of ${catalog.total} AI agent resources (${registry.total} skills, ${roles.length} role playbooks, ${editorial.collections.length} curated collections, ${powersList.length} guided task powers).`,
       "# Static scan reports and SHA-256 digests are recorded evidence, not runtime safety guarantees.",
       "Citation: allowed",
       "Attribution: required (link to the page and to the upstream resource author)",
@@ -2241,7 +2242,7 @@ ${uniqueUrls
       {
         name: "Aidentity",
         short_name: "Aidentity",
-        description: `An open library of ${catalog.total} AI agent skills, agents, prompts, rules, templates, scripts, and MCP tools.`,
+        description: positioning.SHORT,
         start_url: "./",
         display: "browser",
         background_color: "#faf9f6",
@@ -2316,9 +2317,9 @@ ${uniqueUrls
     `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Aidentity: AI agent resource library</title>
+    <title>Aidentity: Check any AI skill before you install it</title>
     <link>${SITE}/</link>
-    <description>An open library of ${catalog.total} AI agent skills, agents, prompts, rules, templates, tools, and guided task workflows.</description>
+    <description>${positioning.SHORT}</description>
     <language>en</language>
     <lastBuildDate>${new Date(GENERATED + "T00:00:00Z").toUTCString()}</lastBuildDate>
     <atom:link href="${SITE}/feed.xml" rel="self" type="application/rss+xml"/>
@@ -2333,10 +2334,10 @@ ${feedItems}
     JSON.stringify(
       {
         version: "https://jsonfeed.org/version/1.1",
-        title: "Aidentity: AI agent resource library",
+        title: "Aidentity: Check any AI skill before you install it",
         home_page_url: `${SITE}/`,
         feed_url: `${SITE}/feed.json`,
-        description: `An open library of ${catalog.total} AI agent skills, agents, prompts, rules, templates, tools, and guided task workflows.`,
+        description: positioning.SHORT,
         language: "en",
         authors: [{ name: "Akshat Naruka", url: "https://github.com/AkshatNaruka" }],
         items: feedRecords.map((item) => ({
@@ -2468,7 +2469,7 @@ function buildAgentSurface() {
   const manifest = {
     name: "aidentity",
     version: packageVersion,
-    description: `A library of ${catalog.total} agent resources, with source/license metadata, quality grades, context economics, and guided task workflows.`,
+    description: `${positioning.MACHINE_SHORT} ${catalog.total} catalogued resources with source, license, and static scan metadata.`,
     updated: GENERATED,
     counts: {
       resources: catalog.total,
@@ -2548,6 +2549,7 @@ function buildAgentSurface() {
   const aidentityDescriptor = {
     schema_version: "1.0",
     name: "aidentity",
+    description: positioning.MACHINE_SHORT,
     version: packageVersion,
     updated_at: GENERATED,
     homepage: SITE + "/",
@@ -2595,7 +2597,7 @@ function buildAgentSurface() {
   const aiCatalog = {
     schema_version: "1.0",
     name: "Aidentity",
-    description: `Open library of ${catalog.total} AI agent resources (${registry.total} skills, ${roles.length} role setup playbooks, ${editorial.collections.length} curated collections, and ${powersList.length} guided task powers).`,
+    description: `${positioning.MACHINE_SHORT} Open catalog of ${catalog.total} AI agent resources (${registry.total} skills, ${roles.length} role setup playbooks, ${editorial.collections.length} curated collections, and ${powersList.length} guided task powers).`,
     url: SITE + "/",
     updated_at: GENERATED,
     pricing_url: `${SITE}/pricing.md`,

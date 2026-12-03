@@ -1,3 +1,5 @@
+const positioning = require("./positioning");
+
 function createSchemaBuilder({ SITE, REPO, GENERATED, packageVersion, catalog, registry, sourceList }) {
   const site = String(SITE).replace(/\/$/, "");
   const ogImage = `${site}/assets/og.png`;
@@ -29,10 +31,10 @@ function createSchemaBuilder({ SITE, REPO, GENERATED, packageVersion, catalog, r
     "@type": "WebSite",
     "@id": `${site}/#website`,
     name: "Aidentity",
-    alternateName: "Aidentity AI Agent Resource Library",
+    alternateName: "Aidentity agent skill checks",
     url: `${site}/`,
     inLanguage: "en",
-    description: `Open library of ${catalog.total} AI agent resources (${registry.total} skills, agents, prompts, rules, templates, scripts, tools, and guided task workflows) with source, license, and static scan metadata.`,
+    description: `${positioning.MACHINE_SHORT} ${catalog.total} catalogued resources with source, license, and static scan metadata.`,
     publisher: { "@id": `${site}/#organization` },
   };
 

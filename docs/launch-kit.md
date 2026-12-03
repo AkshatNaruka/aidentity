@@ -5,23 +5,24 @@ channel with the same text on the same morning.
 
 ## The line
 
-> Aidentity is a verified index of 394 AI agent skills. Every entry has an author,
-> a license and a last-checked date. Install any of them into Claude Code, Cursor,
-> Codex, Gemini CLI, OpenCode or Copilot with one command.
+> Check any AI skill before you install it. A free, open-source check on 572 AI agent skills: 12-signal
+> quality grades, 7-gate static scans, SHA-256 digests, and measured context
+> cost. 531 hosted, 37 attributed sources, one command.
 
 ## Show HN
 
-**Title:** `Show HN: A verified index of 394 AI agent skills, installable in one command`
+**Title:** `Show HN: Check any AI skill before you install it. 572 skills graded A-F`
 
 **First comment:**
 
 > I kept finding skill lists that were accurate once. Links rot, licenses are
 > unstated, and every agent uses a different folder.
 >
-> Aidentity normalizes 394 skills from 15 repositories into one registry. Each
+> Aidentity checks 572 skills from 37 upstream sources. Each
 > entry has a stable ID, category, status, upstream author, license and a
-> verification date. CI re-checks every source weekly. Content whose license
-> forbids redistribution (19 Anthropic skills) is indexed with a link, not copied.
+> verification date, a 12-signal quality grade, a static scan record, and a measured
+> context cost. CI re-checks every source weekly. Content whose license forbids
+> redistribution (41 index-only entries) is linked, not copied.
 >
 > Install: `npx aidentity add <id>`. It detects the agent and writes to its skills
 > directory. There are 8 task bundles if you don't want to pick individually.
@@ -34,17 +35,17 @@ Do not ask for upvotes. Answer every comment for two hours.
 ## Product Hunt
 
 - **Tagline:** npm for agent skills — search, verify, install.
-- **Description:** 394 skills, 15 sources, license and author on every entry. One command installs into six agents. Weekly verification, no account.
+- **Description:** 572 skills, 37 sources, grade, scan record and license on every entry. One command installs into six agents. Weekly verification, no account.
 - **First comment:** the license story — why 19 skills are index-only, and why that is the honest default.
 - **Gallery:** OG image, browse page, a skill page, the terminal install.
 
 ## X / Twitter thread
 
 1. Agent skills are the new packages. There is no index.
-2. 394 skills, 15 repos, six agents, four different folder conventions.
+2. 1.9M public skills, mean quality 6.2/12, and install counts that are gamed.
 3. So I built one: stable IDs, licenses, authors, last-verified dates.
 4. `npx aidentity add <id>` — auto-detects Claude Code, Cursor, Codex, Gemini, OpenCode, Copilot.
-5. 19 Anthropic skills are indexed but not hosted. Their license forbids it. Every index should say this out loud.
+5. 41 entries are index-only: we never scanned bytes we never had. Say it out loud.
 6. Registry is CC0 JSON: `registry.json`. Site: link. Feedback welcome.
 
 Attach the OG image and a 20-second terminal recording.
@@ -65,7 +66,7 @@ problem, not the product.
 
 ## Dev.to / Hashnode
 
-Title: **I checked 15 agent-skill repositories. The hard part was not the skills.**
+Title: **I checked 37 agent-skill repositories. The hard part was not the skills.**
 Sections: link rot, license ambiguity, folder conventions, the registry schema,
 what I excluded and why, how to contribute.
 

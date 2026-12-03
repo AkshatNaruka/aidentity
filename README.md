@@ -1,7 +1,7 @@
 <div align="center">
 
 <h1>Aidentity</h1>
-<p><strong>A resource library for your AI agents.</strong><br>Find skills, agents, instructions, scripts, and tools in one catalog.</p>
+<p><strong>Check any AI skill before you install it.</strong><br>A-F grade, 7-gate security scan, exact token cost. One command. Free and open.</p>
 
 <a href="https://akshatnaruka.github.io/aidentity/">Browse the web app</a> ·
 <a href="https://akshatnaruka.github.io/aidentity/powers/">Task guides</a> ·
@@ -16,7 +16,7 @@
 </p>
 </div>
 
-Aidentity brings skills, agents, instructions, scripts, and tools into one library with visible source and license metadata. Choose a task guide, inspect its resources, and preview a role setup for your agent. Save a small selection in the web app and share it by link or export public resource IDs.
+Check any AI skill before you install it. Aidentity brings skills, agents, instructions, scripts, and tools into one library with visible source and license metadata. Choose a task guide, inspect its resources, and preview a role setup for your agent. Save a small selection in the web app and share it by link or export public resource IDs.
 
 Start with a task or a small setup. Full skill instructions load when needed, so the library does not need to become your agent's entire context.
 
