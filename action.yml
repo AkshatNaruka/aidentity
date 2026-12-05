@@ -1,0 +1,103 @@
+name: Aidentity skill check
+description: Grade AI agent skills, enforce a token budget and minimum grade, and write the result to the job summary.
+author: Aidentity
+branding:
+  icon: award
+  color: green
+
+inputs:
+  path:
+    description: Directory containing skills.lock, a SKILL.md, or a path to one SKILL.md.
+    required: false
+    default: .
+  min-grade:
+    description: Minimum acceptable grade A-F. Empty disables the grade gate.
+    required: false
+    default: ""
+  budget:
+    description: Maximum total context tokens. Empty disables the budget gate.
+    required: false
+    default: ""
+  strict:
+    description: Treat warnings as failures in lockfile mode.
+    required: false
+    default: "false"
+  version:
+    description: aidentity npm version or dist-tag to run.
+    required: false
+    default: latest
+
+outputs:
+  report:
+    description: Markdown report, also written to the job summary.
+    value: ${{ steps.check.outputs.report }}
+
+runs:
+  using: composite
+  steps:
+    - id: check
+      shell: bash
+      env:
+        AI_TARGET: ${{ inputs.path }}
+        AI_MIN_GRADE: ${{ inputs.min-grade }}
+        AI_BUDGET: ${{ inputs.budget }}
+        AI_STRICT: ${{ inputs.strict }}
+        AI_VERSION: ${{ inputs.version }}
+      run: |
+        set -euo pipefail
+
+        report="$RUNNER_TEMP/aidentity-report.md"
+        status=0
+        cli=(npx --yes "aidentity@${AI_VERSION}")
+        gates=()
+        if [ -n "${AI_MIN_GRADE}" ]; then gates+=(--min-grade "${AI_MIN_GRADE}"); fi
+        if [ -n "${AI_BUDGET}" ]; then gates+=(--budget "${AI_BUDGET}"); fi
+        if [ "${AI_STRICT}" = "true" ]; then gates+=(--strict); fi
+
+        skill_file=""
+        if [ -d "${AI_TARGET}" ] && [ -f "${AI_TARGET}/skills.lock" ]; then
+          echo "Aidentity: checking skills.lock in ${AI_TARGET}"
+          "${cli[@]}" ci --markdown "${gates[@]}" > "${report}" || status=$?
+        else
+          if [ -f "${AI_TARGET}" ]; then
+            skill_file="${AI_TARGET}"
+          elif [ -f "${AI_TARGET}/SKILL.md" ]; then
+            skill_file="${AI_TARGET}/SKILL.md"
+          else
+            echo "::error::No skills.lock or SKILL.md found at ${AI_TARGET}."
+            echo "Run 'npx aidentity lock' in the project, or point 'path' at a SKILL.md." | tee "${report}" >/dev/null
+            exit 1
+          fi
+          echo "Aidentity: grading ${skill_file}"
+          "${cli[@]}" check "${skill_file}" --json > "${RUNNER_TEMP}/aidentity-check.json" || status=$?
+          AI_REPORT_JSON="${RUNNER_TEMP}/aidentity-check.json" AI_REPORT_MD="${report}" \
+            node -e '
+              const fs = require("fs");
+              const report = JSON.parse(fs.readFileSync(process.env.AI_REPORT_JSON, "utf8"));
+              const rank = { A: 0, B: 1, C: 2, D: 3, F: 4 };
+              const grade = report.grade || "F";
+              const tokens = (report.context && report.context.total_tokens) || 0;
+              const problems = [];
+              const min = (process.env.AI_MIN_GRADE || "").toUpperCase();
+              if (min && rank[grade] > rank[min]) problems.push(`grade ${grade} is below ${min}`);
+              if (process.env.AI_BUDGET && tokens > Number(process.env.AI_BUDGET)) {
+                problems.push(`${tokens} tokens exceeds ${process.env.AI_BUDGET}`);
+              }
+              const lines = ["## Aidentity skill check", ""];
+              lines.push(`**${report.name || report.id || "skill"}** — grade **${grade}** (${report.score ?? "?"}/12), ${tokens} tokens`);
+              if (report.missing && report.missing.length) lines.push(`Missing signals: ${report.missing.join(", ")}`);
+              lines.push("", problems.length ? `❌ ${problems.join("; ")}` : "✅ Passed");
+              fs.writeFileSync(process.env.AI_REPORT_MD, lines.join("\n") + "\n");
+              for (const problem of problems) console.log(`::error::${problem}`);
+              process.exit(problems.length ? 1 : 0);
+            ' || status=$?
+        fi
+
+        cat "${report}" >> "${GITHUB_STEP_SUMMARY}"
+        {
+          echo "report<<AIDENTITY_REPORT_EOF"
+          cat "${report}"
+          echo "AIDENTITY_REPORT_EOF"
+        } >> "${GITHUB_OUTPUT}"
+
+        exit "${status}"

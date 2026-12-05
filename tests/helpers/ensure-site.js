@@ -25,11 +25,15 @@ const WATCHED = [
   "site/lib/discovery.js",
   "site/lib/product.js",
   "site/lib/quality.js",
+  "site/lib/check.js",
   "site/lib/shell.js",
   "site/lib/tasks.js",
   "site/lib/task-pages.js",
   "site/lib/positioning.js",
   "site/assets/workbench.css",
+  "site/assets/check.js",
+  "scripts/lib/quality-core.js",
+  "cli/lib/badge.js",
 ];
 
 function ensureSite() {

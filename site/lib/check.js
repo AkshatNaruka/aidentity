@@ -1,0 +1,95 @@
+/**
+ * Static page at /check/ — the free, local SKILL.md grader.
+ *
+ * The page itself is plain HTML; grading runs in the browser from the shared
+ * quality-core.js and badge.js modules, so nothing is uploaded and the grade
+ * matches `npx aidentity check`.
+ */
+
+const { SIGNAL_LABELS } = require("../../scripts/lib/quality-core");
+
+module.exports = function buildCheck(ctx) {
+  const { SITE, layout, write, esc, schema } = ctx;
+  const site = String(SITE).replace(/\/$/, "");
+  const url = `${site}/check/`;
+
+  const signalRows = Object.entries(SIGNAL_LABELS)
+    .map(
+      ([key, label]) =>
+        `<tr><td class="mono">${esc(key)}</td><td>${esc(label)}</td></tr>`
+    )
+    .join("\n");
+
+  const body = `<section class="utility-hero"><div class="wrap">
+<p class="product-eyebrow">Skill grader / Free and local</p>
+<h1>Grade any SKILL.md<br>in five seconds.</h1>
+<p class="product-lead"><strong>Is your agent skill well-formed?</strong> Paste a <code>SKILL.md</code> and get the same twelve-signal grade, context cost and badge that <code>npx aidentity check</code> produces. Grading runs in your browser. Nothing is uploaded, executed or scanned, and no account is needed.</p>
+</div></section>
+
+<section class="utility-section"><div class="wrap">
+<form id="grader-form" class="grader-grid" novalidate>
+  <div class="grader-panel">
+    <label class="grader-label" for="grader-input">SKILL.md</label>
+    <textarea id="grader-input" class="grader-input" spellcheck="false" autocomplete="off" placeholder="---&#10;name: my-skill&#10;description: Use this skill when ...&#10;license: MIT&#10;---&#10;&#10;## Steps&#10;1. ..."></textarea>
+    <div class="grader-controls">
+      <button type="submit" class="btn btn-primary">Grade this skill</button>
+      <button type="button" id="grader-example" class="btn btn-secondary">Load example</button>
+      <button type="button" id="grader-clear" class="btn btn-secondary">Clear</button>
+      <label class="grader-field" for="grader-folder">Folder name (optional)
+        <input id="grader-folder" type="text" inputmode="text" autocomplete="off" placeholder="my-skill">
+      </label>
+    </div>
+    <p class="grader-note">The folder name is checked against the skill name only when you provide it. A pasted file has no directory, so companion folders such as <code>references/</code> are inferred from links in the body.</p>
+  </div>
+
+  <aside class="grader-panel grader-result" id="grader-result" aria-live="polite">
+    <p class="grader-empty">Paste a SKILL.md and choose Grade. Results appear here.</p>
+  </aside>
+</form>
+<p class="section-note">A structural grade measures completeness, not correctness or safety. It cannot tell you whether the skill produces a good result, and it does not replace reading the file.</p>
+</div></section>
+
+<section class="utility-section"><div class="wrap trust-content">
+<h2>What the twelve signals mean</h2>
+<p>Each hosted skill in the directory is scored against the same twelve deterministic checks. Two runs on the same bytes always produce the same grade: 11–12 is A, 10 is B, 8–9 is C, 6–7 is D, and 0–5 is F.</p>
+<div class="table-scroll"><table class="table">
+<thead><tr><th>Signal</th><th>What it checks</th></tr></thead>
+<tbody>
+${signalRows}
+</tbody></table></div>
+<h2>Why a web grader</h2>
+<p>The CLI stays the source of truth: <code>npx aidentity check ./path/to/SKILL.md</code> grades a local file or directory and prints the same signals. This page exists so a publisher can check a skill before opening a pull request, and so a reader can see the rubric without installing anything.</p>
+<p class="section-note">Limits: no security scan is run here, hidden Unicode and command patterns are not detected, and the result is not a task-quality benchmark. For the scanned, hosted version see the <a href="../library/index.html">library</a> and the <a href="../leaderboard/index.html">quality leaderboard</a>.</p>
+</div></section>
+
+<script src="../assets/quality-core.js" defer></script>
+<script src="../assets/badge.js" defer></script>
+<script src="../assets/check.js" defer></script>`;
+
+  write(
+    "check/index.html",
+    layout({
+      title: "Grade a SKILL.md — free agent skill checker",
+      description:
+        "Paste a SKILL.md and get an A–F structural grade, missing signals, token cost and a badge. Runs locally in your browser. The same twelve-signal rubric as npx aidentity check.",
+      depth: 1,
+      body,
+      page: "check",
+      canonical: url,
+      jsonld: schema.techArticle
+        ? schema.techArticle({
+            headline: "Grade a SKILL.md — free agent skill checker",
+            description:
+              "A free, local twelve-signal grader for AI agent skills, with the same rubric as the Aidentity CLI.",
+            url,
+            breadcrumbs: [
+              { name: "Home", url: `${site}/` },
+              { name: "Skill grader", url },
+            ],
+            keywords: ["SKILL.md validator", "agent skill grader", "Claude skill checker"],
+            about: "Structural quality scoring for AI agent skills",
+          })
+        : undefined,
+    })
+  );
+};

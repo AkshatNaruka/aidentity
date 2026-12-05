@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Added a browser grader at `/check/` that applies the same 12 signals, token estimate, and badge as the CLI. No upload; the file stays in the page.
+- Search now reports when nothing matches and links to the submit form instead of returning a weak result. Exact IDs rank first.
+- Hosted skill pages offer a copy-paste README badge with the recorded grade and token cost.
+- Added a composite GitHub Action (`action.yml`) that gates a `skills.lock` project or a single `SKILL.md` on grade and context budget.
+- The quality leaderboard now shows when upstream sources were last checked, from `verified.json`.
+- Added `/not-hosted/`, which lists every index-only resource, its upstream license, and why it is not mirrored.
+- Added custom-domain support: building with `SITE_URL` writes `CNAME` for the Pages deploy.
+- The macOS app has a menu bar item for grading a local `SKILL.md` without opening the window.
 - Rebuilt the homepage around a working library and a clear task-first entry.
 - Added search across skills, agents, rules, templates, prompts, commands, hooks, scripts, memory templates, tools, bundles, and powers.
 - Added native resource detail pages with source, license, and reference-only status.
