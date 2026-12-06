@@ -17,6 +17,7 @@ const FLOW = [
   {
     slug: "frame",
     name: "Frame the work",
+    short: "Frame",
     intent: "Interview the idea until every assumption is a decision.",
     icon: "◈",
     skill: "mattpocock/productivity/grilling",
@@ -34,6 +35,7 @@ const FLOW = [
   {
     slug: "research",
     name: "Research the facts",
+    short: "Research",
     intent: "Answer the open question from primary sources, in a cited file.",
     icon: "⌕",
     skill: "mattpocock/engineering/research",
@@ -51,6 +53,7 @@ const FLOW = [
   {
     slug: "spec",
     name: "Write the spec",
+    short: "Spec",
     intent: "Turn the agreed conversation into a written spec with acceptance.",
     icon: "≋",
     skill: "mattpocock/engineering/to-spec",
@@ -68,6 +71,7 @@ const FLOW = [
   {
     slug: "tickets",
     name: "Split into tickets",
+    short: "Tickets",
     intent: "Cut the spec into small tickets an agent can finish alone.",
     icon: "▤",
     skill: "mattpocock/engineering/to-tickets",
@@ -85,6 +89,7 @@ const FLOW = [
   {
     slug: "implement",
     name: "Implement test-first",
+    short: "Implement",
     intent: "Build each ticket with a failing test before the change.",
     icon: "⌁",
     skill: "mattpocock/engineering/tdd",
@@ -102,6 +107,7 @@ const FLOW = [
   {
     slug: "review",
     name: "Review the diff",
+    short: "Review",
     intent: "Check the change against the spec and your standards.",
     icon: "◎",
     skill: "mattpocock/engineering/code-review",
@@ -119,6 +125,7 @@ const FLOW = [
   {
     slug: "retro",
     name: "Retro and hand off",
+    short: "Retro",
     intent: "Turn the session into repo improvements and a clear handoff.",
     icon: "↺",
     skill: "mattpocock/in-progress/retro",
