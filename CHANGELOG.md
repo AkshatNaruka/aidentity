@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- Added `/learn/`, seven answer-first guides covering skill definitions, selection, token cost, the 12-signal grade, safety, client compatibility, and licensing. Each page has a visible short answer, FAQ, TechArticle/FAQPage schema, and a Markdown mirror.
+- Added `/data/` and `/catalog.csv`: the full catalog as one CC0 table with source, license, distribution status, grade, and token cost, plus a column dictionary, method, license distribution, and citation.
+- Skill pages now open with a short answer that states the grade, token cost, license, and install command, and they emit FAQPage schema for the four questions readers ask most.
+- The `/check/` grader now has a visible FAQ and FAQPage schema.
+- Added `scripts/check-ai-surface.js` and `npm run check:ai` to probe a deployed site for robots, llms.txt, ai.txt, sitemap, CSV, and schema coverage.
+- Added `scripts/skills-sh.js`, a read-only skills.sh lookup that prints an index-only pointer template without copying upstream content.
+- Added `docs/ai-visibility.md` and `docs/launch.md`, with the per-engine checklist, query set, measurement plan, launch sequence, and copy templates.
+- Removed retired `SearchAction` and `HowTo` schema. Added `Learn` and `Open data` to navigation, the footer, `llms.txt`, `agent.json`, and the AI catalog.
+- Repositioned the README around the three invisible costs: context, license, and review.
 - Added a browser grader at `/check/` that applies the same 12 signals, token estimate, and badge as the CLI. No upload; the file stays in the page.
 - Search now reports when nothing matches and links to the submit form instead of returning a weak result. Exact IDs rank first.
 - Hosted skill pages offer a copy-paste README badge with the recorded grade and token cost.
