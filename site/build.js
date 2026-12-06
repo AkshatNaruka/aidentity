@@ -1985,6 +1985,7 @@ function buildMachineReadable() {
   const powersList = require("../powers/powers.json").powers;
   const hubSummary = hubs.getHubSummary();
   const { TASKS } = require("./lib/tasks");
+  const { FLOW } = require("./lib/flow");
 
   // Concise, structured llms.txt per llmstxt.org (<25 KB; full catalog lives in llms-full.txt)
   const llms = [
@@ -2057,6 +2058,9 @@ function buildMachineReadable() {
     "## Role Setup Playbooks",
     ...roles.map((r) => `- [${r.name}](${SITE}/playbooks/${r.slug}/): \`npx aidentity setup ${r.slug} --dry-run\` ([playbook.md](${SITE}/playbooks/${r.slug}/playbook.md))`),
     "",
+    "## The Flow: Idea to Ship",
+    `- [The flow](${SITE}/flow/): Seven ordered steps from a rough idea to a reviewed change, each with a graded skill and a higher-graded alternative`,
+    "",
     "## Machine-Readable Discovery & APIs",
     `- [Complete LLMs Index](${SITE}/llms-full.txt): Full catalog metadata for all ${catalog.total} resources (skills + non-skill resources)`,
     `- [Unified Catalog JSON](${SITE}/catalog.json): All ${catalog.total} resources with scoped IDs, licenses, and distribution flags`,
@@ -2066,6 +2070,7 @@ function buildMachineReadable() {
     `- [Skill Search JSON](${SITE}/search.json): Compact search index of ${registry.total} skills with grades, token costs, SHA-256 digests, and raw SKILL.md URLs`,
     `- [Full Skill Registry JSON](${SITE}/registry.json): Schema-validated skill registry`,
     `- [Security Scan Report JSON](${SITE}/security.json): Recorded static scan findings and SHA-256 hashes`,
+    `- [The Flow JSON](${SITE}/flow.json): Seven steps, each with the canonical skill, a higher-graded alternative, grade, token cost, licence, and install command`,
     `- [Task Powers JSON](${SITE}/powers.json) & [Collections JSON](${SITE}/collections.json)`,
     `- [Roles JSON](${SITE}/roles.json) & [Bundles JSON](${SITE}/bundles.json)`,
     `- [Pricing & Licensing Markdown](${SITE}/pricing.md): Cost ($0) and SPDX license terms`,
@@ -2102,6 +2107,8 @@ function buildMachineReadable() {
     ...editorial.collections.map((c) => ({ loc: `/collections/${c.id}/`, priority: "0.8", changefreq: "monthly", lastmod: GENERATED })),
     { loc: "/powers/", priority: "0.9", changefreq: "weekly", lastmod: GENERATED },
     ...powersList.map((power) => ({ loc: `/powers/${power.id}/`, priority: "0.85", changefreq: "weekly", lastmod: GENERATED })),
+    { loc: "/flow/", priority: "0.95", changefreq: "weekly", lastmod: GENERATED },
+    ...FLOW.map((step) => ({ loc: `/flow/${step.slug}/`, priority: "0.9", changefreq: "weekly", lastmod: GENERATED })),
     ...hubs.getSitemapEntries(),
     { loc: "/setup/", priority: "0.9", changefreq: "weekly", lastmod: GENERATED },
     { loc: "/download/", priority: "0.85", changefreq: "monthly", lastmod: GENERATED },
@@ -2546,6 +2553,8 @@ function buildAgentSurface() {
       badges: `${SITE}/badges/`,
       tasks: `${SITE}/tasks/`,
       tasks_json: `${SITE}/tasks.json`,
+      flow: `${SITE}/flow/`,
+      flow_json: `${SITE}/flow.json`,
       task_template: `${SITE}/tasks/{slug}/`,
       badge_template: `${SITE}/badge/{id}.svg`,
       agents: `${SITE}/agents/`,
@@ -2633,6 +2642,8 @@ function buildAgentSurface() {
       badges: `${SITE}/badges/`,
       tasks: `${SITE}/tasks/`,
       tasks_json: `${SITE}/tasks.json`,
+      flow: `${SITE}/flow/`,
+      flow_json: `${SITE}/flow.json`,
       task_template: `${SITE}/tasks/{slug}/`,
       badge_template: `${SITE}/badge/{id}.svg`,
       llms: `${SITE}/llms.txt`,
@@ -2783,6 +2794,13 @@ function buildAgentSurface() {
           operationId: "getTaskBundles",
           summary: "Curated task-based skill bundles",
           responses: { "200": { description: "Bundles JSON" } },
+        },
+      },
+      "/flow.json": {
+        get: {
+          operationId: "getTheFlow",
+          summary: "Seven-step idea-to-ship flow, each with the canonical skill, a higher-graded alternative, grade, token cost, licence, and install command",
+          responses: { "200": { description: "The flow JSON" } },
         },
       },
     },
@@ -3058,6 +3076,7 @@ try {
     qualityPages.badges();
     qualityPages.badgeFiles();
     const taskSummary = require("./lib/task-pages")({ SITE, REPO, GENERATED, layout, write, esc, registry });
+    const flowSummary = require("./lib/flow-pages")({ SITE, GENERATED, layout, write, esc });
     buildMachineReadable();
     buildAgentSurface();
 

@@ -152,10 +152,23 @@ function installFromArgs(args) {
   };
 }
 
+// The catalog is read on every resource call; stat it and reuse the parsed
+// copy until the file's mtime moves, so a hot tool call is not a disk read.
+const CATALOG_PATH = path.join(ROOT, "registry/catalog.json");
+let catalogCache = null;
+
+function getCatalog() {
+  const mtimeMs = fs.statSync(CATALOG_PATH).mtimeMs;
+  if (!catalogCache || catalogCache.mtimeMs !== mtimeMs) {
+    catalogCache = { mtimeMs, data: JSON.parse(fs.readFileSync(CATALOG_PATH, "utf8")) };
+  }
+  return catalogCache.data;
+}
+
 function callTool(name, args = {}) {
   switch (name) {
     case "search_resources": {
-      const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, "registry/catalog.json"), "utf8"));
+      const catalog = getCatalog();
       const { searchResources } = require("./lib/resources");
       if (args.limit !== undefined && (!Number.isInteger(args.limit) || args.limit < 1 || args.limit > 100)) throw new Error("limit must be an integer from 1 to 100");
       if (args.query !== undefined && typeof args.query !== "string") throw new Error("query must be a string");
@@ -163,7 +176,7 @@ function callTool(name, args = {}) {
       return { total: entries.length, entries: entries.slice(0, args.limit || 20) };
     }
     case "get_resource":
-      return require("./lib/resources").findResource(JSON.parse(fs.readFileSync(path.join(ROOT, "registry/catalog.json"), "utf8")).entries, args.id);
+      return require("./lib/resources").findResource(getCatalog().entries, args.id);
     case "list_powers":
       return require("./lib/powers").loadPowers();
     case "get_power":
@@ -350,14 +363,54 @@ function readResource(uri) {
 
 // stdout carries JSON-RPC only. If the client goes away mid-write the pipe
 // raises EPIPE, which must not take the process down with an unhandled error.
+// A dead stderr is just as fatal to logging: writing to it raises a new error
+// from inside the error handler, so remember it and stop logging entirely.
 let outputClosed = false;
+let stderrClosed = false;
+let shuttingDown = false;
+let rl = null;
+
+process.stderr.on("error", () => {
+  stderrClosed = true;
+});
 
 function note(message) {
+  if (stderrClosed) return;
   try {
     process.stderr.write(`aidentity-mcp: ${message}\n`);
   } catch {
     // stderr is best-effort; never let logging break the protocol.
   }
+}
+
+// The single exit path. Closing readline stops further reads, and the drain
+// wait keeps buffered responses from being truncated by process.exit().
+function shutdown(code = 0) {
+  if (shuttingDown) return;
+  shuttingDown = true;
+  try {
+    if (rl) rl.close();
+  } catch {
+    // closing readline must never block the exit.
+  }
+  const exit = () => {
+    try {
+      process.exit(code);
+    } catch {
+      // a failing exit must not re-enter note() and spin.
+    }
+  };
+  if (!outputClosed && process.stdout && process.stdout.writableLength > 0) {
+    // Bounded: a drain that never arrives (the pipe died under the buffer)
+    // still leaves the process within a second instead of hanging on.
+    const timer = setTimeout(exit, 1000);
+    process.stdout.once("drain", () => {
+      clearTimeout(timer);
+      exit();
+    });
+    return;
+  }
+  exit();
 }
 
 function send(message) {
@@ -373,17 +426,20 @@ function send(message) {
 process.stdout.on("error", (error) => {
   outputClosed = true;
   note(`stdout error: ${error.message}`);
+  shutdown(0);
 });
 // A tool handler must never be able to kill the connection. Report on stderr
-// and keep serving: the client can retry the call.
+// and keep serving: the client can retry the call. With both pipes gone there
+// is nobody left to answer, so stop instead of spinning.
 process.on("uncaughtException", (error) => {
   note(`uncaught exception: ${(error && error.stack) || error}`);
+  if (outputClosed && stderrClosed) shutdown(0);
 });
 process.on("unhandledRejection", (reason) => {
   note(`unhandled rejection: ${(reason && reason.stack) || reason}`);
 });
 
-const rl = readline.createInterface({ input: process.stdin, crlfDelay: Infinity });
+rl = readline.createInterface({ input: process.stdin, crlfDelay: Infinity });
 rl.on("line", (line) => {
   try {
     handleLine(line);
@@ -391,6 +447,18 @@ rl.on("line", (line) => {
     note(`failed to handle a request: ${(error && error.stack) || error}`);
   }
 });
+
+// The client is gone as soon as the input side ends or a signal arrives.
+rl.on("close", () => shutdown(0));
+process.stdin.on("end", () => shutdown(0));
+process.stdin.on("close", () => shutdown(0));
+process.on("SIGINT", () => shutdown(0));
+process.on("SIGTERM", () => shutdown(0));
+// A stdio server whose parent died is reparented to init and has nobody left
+// to answer; it must never outlive the client that spawned it.
+setInterval(() => {
+  if (process.ppid === 1) shutdown(0);
+}, 10_000).unref();
 
 function handleLine(line) {
   const text = line.trim();
