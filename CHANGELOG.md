@@ -9,6 +9,7 @@
 - The quality leaderboard now shows when upstream sources were last checked, from `verified.json`.
 - Added `/not-hosted/`, which lists every index-only resource, its upstream license, and why it is not mirrored.
 - Added custom-domain support: building with `SITE_URL` writes `CNAME` for the Pages deploy.
+- The registry reproducibility check now ignores `generated_at`, so CI no longer fails on a date rollover when no content changed.
 - The macOS app has a menu bar item for grading a local `SKILL.md` without opening the window.
 - Rebuilt the homepage around a working library and a clear task-first entry.
 - Added search across skills, agents, rules, templates, prompts, commands, hooks, scripts, memory templates, tools, bundles, and powers.

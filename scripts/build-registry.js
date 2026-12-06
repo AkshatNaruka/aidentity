@@ -16,6 +16,7 @@ const fs = require("fs");
 const path = require("path");
 const { scoreSkill } = require("./lib/quality");
 const { clusterDuplicates } = require("./lib/dedupe");
+const { serialize, matchesIgnoringGeneratedAt } = require("./lib/registry-check");
 
 const ROOT = path.join(__dirname, "..");
 const SKILLS_DIR = path.join(ROOT, "skills");
@@ -377,11 +378,11 @@ function build() {
 }
 
 const registry = build();
-const serialized = JSON.stringify(registry, null, 2) + "\n";
+const serialized = serialize(registry);
 
 if (process.argv.includes("--check")) {
   const current = fs.existsSync(OUT_FILE) ? fs.readFileSync(OUT_FILE, "utf8") : "";
-  if (current !== serialized) {
+  if (!matchesIgnoringGeneratedAt(current, registry)) {
     console.error("registry/skills.json is stale. Run: node scripts/build-registry.js");
     process.exit(1);
   }
