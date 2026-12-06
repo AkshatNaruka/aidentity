@@ -203,7 +203,7 @@ module.exports = (platforms = ["claude", "cursor", "codex", "gemini", "opencode"
   },
   {
     "name": "recommend",
-    "description": "Recommend a curated bundle and specific skills for a task, with the total context cost.",
+    "description": "Recommend a curated bundle, specific skills, and the matching step of the idea-to-ship flow for a task, with the total context cost.",
     "inputSchema": {
       "type": "object",
       "properties": {

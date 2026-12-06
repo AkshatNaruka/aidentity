@@ -313,6 +313,18 @@ switch (command) {
       }
       console.log("");
     }
+    if (result.flow && result.flow.length) {
+      console.log(dim("the flow:"));
+      for (const step of result.flow) {
+        const primary = step.skill;
+        console.log(`  ${bold(step.name)}${primary ? `  ${primary.grade} · ${primary.tokens} tok` : ""}`);
+        if (primary && primary.install) console.log(`    ${dim(primary.install)}`);
+        const alt = step.alternatives[0];
+        if (alt) console.log(`    ${dim(`higher: ${alt.name} (${alt.grade}, ${alt.tokens} tok)`)}`);
+        console.log(`    ${dim(step.url)}`);
+      }
+      console.log("");
+    }
     if (!result.skills.length) {
       console.log(`No direct matches for "${task}".`);
       if (result.suggestions.length) {
@@ -328,6 +340,30 @@ switch (command) {
       console.log("");
     }
     for (const skill of result.skills) printSearchResult(skill);
+    break;
+  }
+
+  case "flow": {
+    const { resolved } = require("./lib/flow");
+    const steps = resolved();
+    if (flags.json) {
+      json({ name: "The flow: idea to ship", steps });
+      break;
+    }
+    console.log(bold(`The flow: idea to ship, in ${steps.length} steps`));
+    steps.forEach((step, i) => {
+      const primary = step.primary;
+      const alt = step.alternatives[0];
+      console.log("");
+      console.log(`${String(i + 1).padStart(2, "0")}  ${bold(step.name)}`);
+      console.log(`    ${step.intent}`);
+      if (primary) console.log(`    ${dim("canonical:")} ${primary.name} ${primary.grade} · ${primary.tokens} tok · ${primary.install}`);
+      if (alt) console.log(`    ${dim("higher:")}    ${alt.name} ${alt.grade} · ${alt.tokens} tok`);
+      if (step.task) console.log(`    ${dim("task path:")} https://akshatnaruka.github.io/aidentity/tasks/${step.task}/`);
+      console.log(`    ${dim("guide:")}     https://akshatnaruka.github.io/aidentity/flow/${step.slug}/`);
+    });
+    console.log("");
+    console.log(dim("JSON: aidentity flow --json · MCP: aidentity mcp (tool: recommend)"));
     break;
   }
 
@@ -906,7 +942,8 @@ Usage
   aidentity power <id>                  inspect a task workflow (--json for metadata)
   aidentity audit [skill-id]            verify skill security status & SHA-256 digests
   aidentity search <query>              find a skill
-  aidentity recommend "<task>"          bundle + skills for a task
+  aidentity recommend "<task>"          bundle + skills + the matching flow step
+  aidentity flow                        the seven-step idea-to-ship flow (--json)
   aidentity check <path|id>            grade a skill, no install, no account (--json, --markdown, --svg)
   aidentity info <id>                   source, license, security, quality grade, context cost
   aidentity badge <id>                   SVG badge for a skill's README (--markdown for the snippet)
@@ -947,6 +984,7 @@ Examples
   aidentity setup software-engineer --profile individual --agent claude
   aidentity search "postgres migrations"
   aidentity recommend "build a stripe billing flow"
+  aidentity flow
   aidentity add supabase/supabase-postgres-best-practices --agent cursor
   aidentity installed
   aidentity doctor`);

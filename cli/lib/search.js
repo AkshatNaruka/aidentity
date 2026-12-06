@@ -23,6 +23,8 @@ const bundleFile = path.join(ROOT, "bundles", "bundles.json");
 const bundles = fs.existsSync(bundleFile)
   ? JSON.parse(fs.readFileSync(bundleFile, "utf8")).bundles
   : [];
+const { matchFlow } = require("./flow");
+const SITE_URL = "https://akshatnaruka.github.io/aidentity";
 
 // ---------------------------------------------------------------------------
 // Tokenization
@@ -513,6 +515,28 @@ function recommend(task, limit = 5) {
         }
       : null,
     from_bundle: fromBundle,
+    flow: matchFlow(task).map((step) => ({
+      step: step.slug,
+      name: step.name,
+      url: `${SITE_URL}/flow/${step.slug}/`,
+      task: step.task ? `${SITE_URL}/tasks/${step.task}/` : null,
+      skill: step.primary
+        ? {
+            id: step.primary.id,
+            name: step.primary.name,
+            grade: step.primary.grade,
+            tokens: step.primary.tokens,
+            install: step.primary.install,
+          }
+        : null,
+      alternatives: step.alternatives.slice(0, 2).map((alt) => ({
+        id: alt.id,
+        name: alt.name,
+        grade: alt.grade,
+        tokens: alt.tokens,
+        install: alt.install,
+      })),
+    })),
     skills: matches,
     suggestions: matches.length ? [] : suggest(task),
     install_bundle: topBundle
