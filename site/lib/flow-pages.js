@@ -74,17 +74,28 @@ module.exports = function buildFlowPages(ctx) {
     ],
   }).replace(/</g, "\\u003c");
 
-  const cards = steps
+  const pathNodes = steps
+    .map(
+      (step, i) => `<li><span class="flow-path-num">${String(i + 1).padStart(2, "0")}</span><span class="flow-path-name">${esc(step.short || step.name)}</span></li>`
+    )
+    .join("");
+
+  const spineRows = steps
     .map((step, i) => {
-      const alt = alternative(step);
       const primary = step.primary;
-      return `<a class="collection-card" href="${step.slug}/index.html">
-<p class="product-eyebrow">Step ${i + 1} · ${esc(step.name)}</p>
-<h3>${esc(primary ? primary.name : step.name)}</h3>
-<p>${esc(step.intent)}</p>
-<div class="guide-steps"><span>${primary ? `${gradeTag(primary.grade)} ${fmt(primary.tokens)} tok` : "unscored"}</span><i aria-hidden="true">→</i><span>${alt ? esc(alt.name) : "No higher-graded alternative"}</span></div>
-<span class="product-text-link">Open step →</span>
-</a>`;
+      const alt = alternative(step);
+      const receipt = primary
+        ? `<span class="flow-chip">${gradeTag(primary.grade)} ${fmt(primary.tokens)} tok</span>`
+        : `<span class="flow-chip flow-chip-muted">unscored</span>`;
+      const higher = alt
+        ? `<span class="flow-alt">Higher: <strong>${esc(alt.name)}</strong> ${gradeTag(alt.grade)}</span>`
+        : `<span class="flow-alt">No higher-graded alternative</span>`;
+      return `<li class="flow-step"><a class="flow-step-link" href="${step.slug}/index.html">
+<span class="flow-step-number">${String(i + 1).padStart(2, "0")}</span>
+<span class="flow-step-copy"><span class="flow-step-name">${esc(step.name)}</span><span class="flow-step-intent">${esc(step.intent)}</span></span>
+<span class="flow-step-receipt">${receipt}${higher}</span>
+<span class="flow-step-arrow" aria-hidden="true">→</span>
+</a></li>`;
     })
     .join("\n");
 
@@ -163,16 +174,23 @@ module.exports = function buildFlowPages(ctx) {
 <p class="product-eyebrow">The flow / Idea to ship</p>
 <h1>Idea to ship,<br>in seven steps.</h1>
 <p class="product-lead"><strong>Quick answer.</strong> A rough idea becomes a reviewed change through seven ordered steps: frame, research, spec, tickets, implement, review, retro. Each step names a hosted, graded skill and, where one exists, the higher-graded alternative for the same job.</p>
-<p class="breadcrumb"><a href="../index.html">Home</a> / The flow</p>
-<div class="hero-actions"><a class="btn btn-primary" href="frame/index.html">Start at frame →</a><a class="btn btn-ghost" href="../tasks/index.html">Browse task paths</a></div>
+<div class="flow-path-wrap"><ol class="flow-path" aria-label="The seven steps, in order">${pathNodes}</ol></div>
+<div class="hero-actions"><a class="btn btn-primary" href="frame/index.html">Start at frame →</a><a class="btn btn-ghost" href="flow.json">Download flow.json</a></div>
 </div></section>
 
 <section class="utility-section"><div class="wrap trust-content">
-<h2>The seven steps</h2>
+<dl class="flow-facts">
+<div><dt>Steps</dt><dd>Seven, in order</dd></div>
+<div><dt>Automatic runs</dt><dd>None</dd></div>
+<div><dt>Grades</dt><dd>Every low grade shown</dd></div>
+<div><dt>For agents</dt><dd><a href="flow.json">flow.json</a></dd></div>
+</dl>
+
+<h2>The spine</h2>
 <p>Order matters. Each step feeds the next, and skipping one is how a change reaches review with nothing to check it against.</p>
-<div class="collections-grid">
-${cards}
-</div>
+<ol class="flow-spine">
+${spineRows}
+</ol>
 
 <h2>Every step, and what grades higher</h2>
 <p>The canonical pick is the skill this flow uses. Where a same-job skill grades higher, it is shown beside it rather than swapped in silently.</p>
@@ -278,7 +296,7 @@ ${FAQ.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("\n")}
         ],
       }).replace(/</g, "\\u003c");
 
-      const nav = `<div class="hero-actions">${prev ? `<a class="btn btn-ghost" href="../${prev.slug}/index.html">← ${esc(prev.name)}</a>` : `<a class="btn btn-ghost" href="../index.html">← The flow</a>`}${next ? `<a class="btn btn-primary" href="../${next.slug}/index.html">${esc(next.name)} →</a>` : `<a class="btn btn-primary" href="../index.html">Back to the flow →</a>`}</div>`;
+      const nav = `<nav class="flow-nav" aria-label="Step navigation">${prev ? `<a href="../${prev.slug}/index.html"><span>Previous · step ${i}</span><strong>← ${esc(prev.name)}</strong></a>` : `<a href="../index.html"><span>The flow</span><strong>← All seven steps</strong></a>`}${next ? `<a class="is-next" href="../${next.slug}/index.html"><span>Next · step ${i + 2}</span><strong>${esc(next.name)} →</strong></a>` : `<a class="is-next" href="../index.html"><span>Done</span><strong>Back to the flow →</strong></a>`}</nav>`;
 
       const stepMarkdown = [
         `# ${step.name}`,
@@ -366,6 +384,13 @@ ${FAQ.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("\n")}
 <p class="product-lead"><strong>Use this step when</strong> ${esc(step.intent)} ${esc(step.why)}</p>
 <p class="breadcrumb"><a href="../../index.html">Home</a> / <a href="../index.html">The flow</a> / ${esc(step.name)}</p>
 </div></section>
+
+<section class="flow-progress"><div class="wrap flow-progress-wrap"><ol aria-label="The seven steps">${steps
+            .map(
+              (s, j) =>
+                `<li${j === i ? ' class="is-current"' : ""}><a href="../${s.slug}/index.html"${j === i ? ' aria-current="step"' : ""}><span class="flow-progress-name">${j + 1}. ${esc(s.short || s.name)}</span></a></li>`
+            )
+            .join("")}</ol></div></section>
 
 <section class="utility-section"><div class="wrap trust-content">
 <h2>Use this step</h2>
