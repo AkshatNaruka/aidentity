@@ -2,7 +2,7 @@
 type: FormatHub
 title: "Specialist Agents for AI Agents"
 resource: https://akshatnaruka.github.io/aidentity/formats/agents/
-timestamp: 2026-12-03
+timestamp: 2026-12-06
 ---
 
 # Specialist Agents

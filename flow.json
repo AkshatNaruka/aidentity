@@ -1,0 +1,339 @@
+{
+  "name": "The flow: idea to ship",
+  "description": "An ordered path from a rough idea to a reviewed change. Each step names a hosted, graded AI agent skill and, where one exists, a higher-graded alternative.",
+  "url": "https://akshatnaruka.github.io/aidentity/flow/",
+  "updated": "2026-12-06",
+  "steps": [
+    {
+      "position": 1,
+      "slug": "frame",
+      "name": "Frame the work",
+      "intent": "Interview the idea until every assumption is a decision.",
+      "why": "Most bad code starts as an unstated assumption. Grilling settles the whole frontier of decisions in rounds, before a spec exists.",
+      "url": "https://akshatnaruka.github.io/aidentity/flow/frame/",
+      "acceptance": [
+        "Every assumption is written down as a decision.",
+        "You disagreed at least once; a session with no pushback settled nothing.",
+        "The frontier is empty: no branch is left as an unstated assumption."
+      ],
+      "example": {
+        "title": "One question that settles a branch",
+        "before": "ASSISTANT: I'll build a settings page with a sidebar, dark mode, and email notifications.\nUSER: ok",
+        "after": "ASSISTANT: Before I plan: (1) Does 'notifications' mean email, in-app, or both? (2) Is dark mode required or a stretch goal? (3) Can a user change settings twice a day?\nUSER: both; stretch; yes.\nDECISION: settings = email + in-app, dark mode deferred, user-editable.",
+        "note": "The second session turns three assumptions into decisions before a spec exists."
+      },
+      "task": null,
+      "task_url": null,
+      "skill": {
+        "id": "mattpocock/productivity/grilling",
+        "name": "grilling",
+        "grade": "C",
+        "score": 8,
+        "tokens": 497,
+        "license": "MIT",
+        "source": "mattpocock/skills",
+        "install": "npx aidentity add mattpocock/productivity/grilling",
+        "url": "https://akshatnaruka.github.io/aidentity/skills/mattpocock/productivity/grilling/"
+      },
+      "entry": {
+        "id": "mattpocock/productivity/grill-me",
+        "name": "grill-me",
+        "grade": "F",
+        "tokens": 39,
+        "install": "npx aidentity add mattpocock/productivity/grill-me"
+      },
+      "alternatives": []
+    },
+    {
+      "position": 2,
+      "slug": "research",
+      "name": "Research the facts",
+      "intent": "Answer the open question from primary sources, in a cited file.",
+      "why": "Delegated reading keeps your context clean and leaves a document you can react to, hand to another agent, or throw away.",
+      "url": "https://akshatnaruka.github.io/aidentity/flow/research/",
+      "acceptance": [
+        "Exactly one new Markdown file appears, with a link on every claim.",
+        "Two links followed at random land on primary sources, not a blog's account.",
+        "Exactly one background task started; a duplicate is the nesting bug."
+      ],
+      "example": {
+        "title": "A research file that survives review",
+        "before": "Research doc: 'JWT refresh is basically fine, everyone uses it.'\nLinks: none.",
+        "after": "## Does our token refresh survive clock skew?\n\nClaim: refresh fails if the server clock drifts more than 30 s [RFC 6749 section 5.1].\nSource: https://www.rfc-editor.org/rfc/rfc6749#section-5.1\nOpen: test with a 45 s skew.",
+        "note": "One file, one claim per line, a link on each. No recursive subagents."
+      },
+      "task": "research",
+      "task_url": "https://akshatnaruka.github.io/aidentity/tasks/research/",
+      "skill": {
+        "id": "mattpocock/engineering/research",
+        "name": "research",
+        "grade": "C",
+        "score": 8,
+        "tokens": 199,
+        "license": "MIT",
+        "source": "mattpocock/skills",
+        "install": "npx aidentity add mattpocock/engineering/research",
+        "url": "https://akshatnaruka.github.io/aidentity/skills/mattpocock/engineering/research/"
+      },
+      "entry": null,
+      "alternatives": []
+    },
+    {
+      "position": 3,
+      "slug": "spec",
+      "name": "Write the spec",
+      "intent": "Turn the agreed conversation into a written spec with acceptance.",
+      "why": "A spec is the contract the rest of the flow reviews against. If it is not written down, review has nothing to check.",
+      "url": "https://akshatnaruka.github.io/aidentity/flow/spec/",
+      "acceptance": [
+        "The spec states the problem, non-goals, and acceptance checks.",
+        "Every requirement is testable.",
+        "The spec links the research file it relies on."
+      ],
+      "example": {
+        "title": "A spec review can check",
+        "before": "## Settings\nAdd a settings page. It should be good and fast.",
+        "after": "## Settings\nProblem: users cannot turn off email digests.\nNon-goals: theme, profile photo.\nAcceptance:\n- Toggle persists after reload.\n- Digest send respects the flag within 1 minute.\n- No change for users who never opened settings.",
+        "note": "Every line is testable, so review has something to check."
+      },
+      "task": "writing",
+      "task_url": "https://akshatnaruka.github.io/aidentity/tasks/writing/",
+      "skill": {
+        "id": "mattpocock/engineering/to-spec",
+        "name": "to-spec",
+        "grade": "D",
+        "score": 7,
+        "tokens": 761,
+        "license": "MIT",
+        "source": "mattpocock/skills",
+        "install": "npx aidentity add mattpocock/engineering/to-spec",
+        "url": "https://akshatnaruka.github.io/aidentity/skills/mattpocock/engineering/to-spec/"
+      },
+      "entry": null,
+      "alternatives": [
+        {
+          "id": "lukedj78-dev-flow/prd-to-tasks",
+          "name": "prd-to-tasks",
+          "grade": "A",
+          "tokens": 2088,
+          "license": "MIT",
+          "source": "lukedj78/dev-flow",
+          "install": "npx aidentity add lukedj78-dev-flow/prd-to-tasks",
+          "url": "https://akshatnaruka.github.io/aidentity/skills/lukedj78-dev-flow/prd-to-tasks/"
+        }
+      ]
+    },
+    {
+      "position": 4,
+      "slug": "tickets",
+      "name": "Split into tickets",
+      "intent": "Cut the spec into small tickets an agent can finish alone.",
+      "why": "Small tickets keep each agent run reviewable and keep a failure local instead of spreading it across the change.",
+      "url": "https://akshatnaruka.github.io/aidentity/flow/tickets/",
+      "acceptance": [
+        "Each ticket can be built and reviewed on its own.",
+        "Each ticket names files and an acceptance check.",
+        "No ticket hides a design decision that belongs in the spec."
+      ],
+      "example": {
+        "title": "A ticket an agent can finish alone",
+        "before": "TICKET: Build settings.",
+        "after": "TICKET: Persist the digest flag\nFiles: src/settings/store.ts, src/settings/Store.test.ts\nDo: add digestEmail: boolean, default true.\nAcceptance: store round-trips the flag; the test fails before the change.",
+        "note": "Small, file-scoped, with its own acceptance check."
+      },
+      "task": null,
+      "task_url": null,
+      "skill": {
+        "id": "mattpocock/engineering/to-tickets",
+        "name": "to-tickets",
+        "grade": "D",
+        "score": 7,
+        "tokens": 1418,
+        "license": "MIT",
+        "source": "mattpocock/skills",
+        "install": "npx aidentity add mattpocock/engineering/to-tickets",
+        "url": "https://akshatnaruka.github.io/aidentity/skills/mattpocock/engineering/to-tickets/"
+      },
+      "entry": null,
+      "alternatives": [
+        {
+          "id": "addyosmani/planning-and-task-breakdown",
+          "name": "planning-and-task-breakdown",
+          "grade": "B",
+          "tokens": 2641,
+          "license": "MIT",
+          "source": "addyosmani/agent-skills",
+          "install": "npx aidentity add addyosmani/planning-and-task-breakdown",
+          "url": "https://akshatnaruka.github.io/aidentity/skills/addyosmani/planning-and-task-breakdown/"
+        },
+        {
+          "id": "lukedj78-dev-flow/prd-to-tasks",
+          "name": "prd-to-tasks",
+          "grade": "A",
+          "tokens": 2088,
+          "license": "MIT",
+          "source": "lukedj78/dev-flow",
+          "install": "npx aidentity add lukedj78-dev-flow/prd-to-tasks",
+          "url": "https://akshatnaruka.github.io/aidentity/skills/lukedj78-dev-flow/prd-to-tasks/"
+        }
+      ]
+    },
+    {
+      "position": 5,
+      "slug": "implement",
+      "name": "Implement test-first",
+      "intent": "Build each ticket with a failing test before the change.",
+      "why": "Red-green-refactor is the only loop that proves the change does what the ticket says. A passing test you wrote after the code proves little.",
+      "url": "https://akshatnaruka.github.io/aidentity/flow/implement/",
+      "acceptance": [
+        "A test fails before the change and passes after it.",
+        "The change is the smallest one that passes.",
+        "Refactors happen with tests green."
+      ],
+      "example": {
+        "title": "The test comes first",
+        "before": "// added feature\nexport function toggleDigest(user, on) {\n  user.digestEmail = on;\n}",
+        "after": "// test first\ntest('toggleDigest round-trips', () => {\n  const u = { digestEmail: true };\n  toggleDigest(u, false);\n  assert.equal(u.digestEmail, false);\n});\n// then the smallest change that passes",
+        "note": "A test written after the code proves the code runs, not that it does the job."
+      },
+      "task": null,
+      "task_url": null,
+      "skill": {
+        "id": "mattpocock/engineering/tdd",
+        "name": "tdd",
+        "grade": "C",
+        "score": 9,
+        "tokens": 887,
+        "license": "MIT",
+        "source": "mattpocock/skills",
+        "install": "npx aidentity add mattpocock/engineering/tdd",
+        "url": "https://akshatnaruka.github.io/aidentity/skills/mattpocock/engineering/tdd/"
+      },
+      "entry": {
+        "id": "mattpocock/engineering/implement",
+        "name": "implement",
+        "grade": "F",
+        "tokens": 108,
+        "install": "npx aidentity add mattpocock/engineering/implement"
+      },
+      "alternatives": [
+        {
+          "id": "addyosmani/incremental-implementation",
+          "name": "incremental-implementation",
+          "grade": "B",
+          "tokens": 2377,
+          "license": "MIT",
+          "source": "addyosmani/agent-skills",
+          "install": "npx aidentity add addyosmani/incremental-implementation",
+          "url": "https://akshatnaruka.github.io/aidentity/skills/addyosmani/incremental-implementation/"
+        }
+      ]
+    },
+    {
+      "position": 6,
+      "slug": "review",
+      "name": "Review the diff",
+      "intent": "Check the change against the spec and your standards.",
+      "why": "Review is where the spec, the tests and the diff meet. It needs the spec, not just the patch.",
+      "url": "https://akshatnaruka.github.io/aidentity/flow/review/",
+      "acceptance": [
+        "Each finding has a trigger, a location, and a consequence.",
+        "Confirmed findings are separated from open questions.",
+        "The review states which spec requirements it verified."
+      ],
+      "example": {
+        "title": "A finding review can act on",
+        "before": "Review: 'Looks fine, maybe add some tests.'",
+        "after": "FINDING: toggleDigest writes the user record without awaiting save(); a failure is silent.\nLocation: src/settings/store.ts:42. Spec: acceptance check 1.\nConsequence: the flag appears on but is lost on reload.\nQUESTION: should save() be fire-and-forget for offline use?",
+        "note": "Trigger, location, consequence, and the spec line it breaks."
+      },
+      "task": null,
+      "task_url": null,
+      "skill": {
+        "id": "mattpocock/engineering/code-review",
+        "name": "code-review",
+        "grade": "D",
+        "score": 7,
+        "tokens": 1647,
+        "license": "MIT",
+        "source": "mattpocock/skills",
+        "install": "npx aidentity add mattpocock/engineering/code-review",
+        "url": "https://akshatnaruka.github.io/aidentity/skills/mattpocock/engineering/code-review/"
+      },
+      "entry": null,
+      "alternatives": [
+        {
+          "id": "addyosmani/code-review-and-quality",
+          "name": "code-review-and-quality",
+          "grade": "B",
+          "tokens": 5139,
+          "license": "MIT",
+          "source": "addyosmani/agent-skills",
+          "install": "npx aidentity add addyosmani/code-review-and-quality",
+          "url": "https://akshatnaruka.github.io/aidentity/skills/addyosmani/code-review-and-quality/"
+        },
+        {
+          "id": "obra-superpowers/receiving-code-review",
+          "name": "receiving-code-review",
+          "grade": "B",
+          "tokens": 1551,
+          "license": "MIT",
+          "source": "obra/superpowers",
+          "install": "npx aidentity add obra-superpowers/receiving-code-review",
+          "url": "https://akshatnaruka.github.io/aidentity/skills/obra-superpowers/receiving-code-review/"
+        }
+      ]
+    },
+    {
+      "position": 7,
+      "slug": "retro",
+      "name": "Retro and hand off",
+      "intent": "Turn the session into repo improvements and a clear handoff.",
+      "why": "A session that ends without a note repeats its mistakes. Retro names the repo changes; handoff lets the next agent continue.",
+      "url": "https://akshatnaruka.github.io/aidentity/flow/retro/",
+      "acceptance": [
+        "The retro names concrete repo improvements, not generalities.",
+        "A handoff file lets another agent continue without asking.",
+        "No assumption from the session is left unstated."
+      ],
+      "example": {
+        "title": "A retro that changes the repo",
+        "before": "Retro: 'Good session. Communication was clear.'",
+        "after": "RETRO\n- The store test missed a save() failure; add a failing-save case to the shared test helper.\n- digestEmail defaults live in two files; move to one constant.\nHANDOFF: tickets 2-4 remain; see tickets.md.",
+        "note": "Concrete repo changes plus a handoff another agent can continue from."
+      },
+      "task": null,
+      "task_url": null,
+      "skill": {
+        "id": "mattpocock/in-progress/retro",
+        "name": "retro",
+        "grade": "F",
+        "score": 5,
+        "tokens": 847,
+        "license": "MIT",
+        "source": "mattpocock/skills",
+        "install": "npx aidentity add mattpocock/in-progress/retro",
+        "url": "https://akshatnaruka.github.io/aidentity/skills/mattpocock/in-progress/retro/"
+      },
+      "entry": {
+        "id": "mattpocock/productivity/handoff",
+        "name": "handoff",
+        "grade": "F",
+        "tokens": 224,
+        "install": "npx aidentity add mattpocock/productivity/handoff"
+      },
+      "alternatives": [
+        {
+          "id": "aidentity/agent-brain",
+          "name": "agent-brain",
+          "grade": "A",
+          "tokens": 2267,
+          "license": "MIT",
+          "source": "AkshatNaruka/aidentity",
+          "install": "npx aidentity add aidentity/agent-brain",
+          "url": "https://akshatnaruka.github.io/aidentity/skills/aidentity/agent-brain/"
+        }
+      ]
+    }
+  ]
+}

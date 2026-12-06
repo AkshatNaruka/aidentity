@@ -2,7 +2,7 @@
 type: FormatHub
 title: "AGENTS.md & Project Templates for AI Agents"
 resource: https://akshatnaruka.github.io/aidentity/formats/templates/
-timestamp: 2026-12-03
+timestamp: 2026-12-06
 ---
 
 # AGENTS.md & Project Templates

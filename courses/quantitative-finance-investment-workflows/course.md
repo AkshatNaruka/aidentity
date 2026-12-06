@@ -2,7 +2,7 @@
 type: CourseRedirect
 title: "Quantitative Trading, Risk Management & Institutional Financial Modeling"
 target: https://akshatnaruka.github.io/aidentity/playbooks/quant-researcher/#curriculum
-timestamp: 2026-12-03
+timestamp: 2026-12-06
 ---
 
 # Quantitative Trading, Risk Management & Institutional Financial Modeling

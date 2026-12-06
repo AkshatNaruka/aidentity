@@ -2,7 +2,7 @@
 type: AgentClientHub
 title: "Codex AI Agent Skills & Setup"
 resource: https://akshatnaruka.github.io/aidentity/agents/codex/
-timestamp: 2026-12-03
+timestamp: 2026-12-06
 ---
 
 # Codex AI Agent Skills & Setup
