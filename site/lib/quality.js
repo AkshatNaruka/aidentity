@@ -6,9 +6,29 @@
  */
 
 module.exports = function qualityPages(ctx) {
-  const { SITE, layout, write, esc, registry } = ctx;
+  const { SITE, layout, write, esc, registry, verified, GENERATED } = ctx;
   const { renderBadge, badgeMarkdown } = require("../../cli/lib/badge");
   const site = String(SITE).replace(/\/$/, "");
+
+  const checkedAt = (verified && verified.checked_at ? String(verified.checked_at) : "").slice(0, 10);
+  const ageDays = checkedAt ? Math.max(0, Math.round((Date.parse(GENERATED) - Date.parse(checkedAt)) / 86400000)) : null;
+  const verifyOk = verified && Number.isFinite(verified.ok) ? verified.ok : null;
+  const verifyTotal = verified && Number.isFinite(verified.total_sources) ? verified.total_sources : null;
+  const verifyDead = verified && Number.isFinite(verified.dead) ? verified.dead : null;
+  const sourceMeta = new Map();
+  for (const skill of registry.skills) {
+    if (skill.source && skill.source.key && !sourceMeta.has(skill.source.key)) sourceMeta.set(skill.source.key, skill.source);
+  }
+  const verificationRows = Object.entries((verified && verified.sources) || {})
+    .map(([key, entry]) => ({
+      key,
+      url: entry.url || (sourceMeta.get(key) || {}).url || "",
+      repo: (sourceMeta.get(key) || {}).repo || key,
+      ok: entry.ok !== false,
+      status: entry.status,
+      checked: String(entry.checked_at || checkedAt || "").slice(0, 10),
+    }))
+    .sort((a, b) => a.checked.localeCompare(b.checked) || a.repo.localeCompare(b.repo));
 
   const hosted = registry.skills.filter((skill) => skill.distributable && skill.quality);
   const grade = registry.by_grade;
@@ -81,6 +101,23 @@ module.exports = function qualityPages(ctx) {
 <tbody>${skillRows(heaviest)}</tbody>
 </table></div>
 </div></section>
+
+${
+      verifyTotal
+        ? `<section class="utility-section"><div class="wrap">
+<h2>Checked against the upstream, not against stars</h2>
+<p>There is no install counter on this site. The freshness signal is a real HTTP request: <code>node scripts/verify-sources.js</code> re-checks every source URL and writes <a href="../verified.json">verified.json</a>.</p>
+<div class="catalog-strip"><span><strong>${verifyOk}</strong> reachable</span><span><strong>${verifyDead}</strong> dead</span><span><strong>${verificationRows.length}</strong> checked</span>${ageDays != null ? `<span><strong>${ageDays}</strong> days since check</span>` : ""}</div>
+${ageDays != null && ageDays > 30 ? `<p class="section-note">⚠ The last recorded run is more than 30 days old. Treat source status as stale until it is re-run.</p>` : ""}
+<details class="verification-list"><summary>Show the ${verificationRows.length} checked sources</summary><div class="table-scroll"><table class="table"><thead><tr><th>Source</th><th>Last check</th><th>Status</th></tr></thead><tbody>${verificationRows
+            .map(
+              (row) => `<tr><td><a href="${esc(row.url)}" rel="noopener">${esc(row.repo)} ↗</a><div class="mono">${esc(row.key)}</div></td><td class="mono">${esc(row.checked)}</td><td>${row.ok ? `<span class="tag ok">${esc(row.status || 200)}</span>` : `<span class="tag bad">${esc(row.status || "error")}</span>`}</td></tr>`
+            )
+            .join("")}</tbody></table></div></details>
+<p class="section-note">A 200 response means the URL resolved. It does not mean the content is unchanged or safe; the SHA-256 digest and scan record cover that separately.</p>
+</div></section>`
+        : ""
+    }
 
 <section class="utility-section"><div class="wrap">
 <h2>How the twelve signals work</h2>

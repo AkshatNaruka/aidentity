@@ -83,7 +83,7 @@ const SYNONYM_GROUPS = [
   ["kubernetes", "k8s", "gke", "cluster", "helm", "container", "docker"],
   ["cloud", "gcp", "google-cloud", "aws", "azure", "cloud-run", "serverless", "infra", "infrastructure"],
   ["stripe", "billing", "payment", "checkout", "subscription", "invoice", "pricing", "monetization"],
-  ["design", "ui", "ux", "interface", "layout", "visual", "typography", "aesthetic", "style"],
+  ["design", "ui", "ux", "interface", "layout", "visual", "typography", "aesthetic", "style", "figma", "sketch", "prototype", "mockup"],
   ["test", "testing", "tdd", "qa", "spec", "coverage", "jest", "vitest", "playwright"],
   ["debug", "debugging", "bug", "fix", "troubleshoot", "diagnose", "error", "crash", "regression"],
   ["doc", "docs", "documentation", "readme", "writing", "prose", "guide", "tutorial"],
@@ -246,6 +246,12 @@ function searchDetailed(query, { limit = 8, category, source, license, distribut
         else if (doc.haystack.includes(phrase)) score += 3;
       }
 
+      // Exact identity: a query that names the skill or its id should win
+      // outright, regardless of how many synonyms other entries accumulate.
+      const nameLower = skill.name.toLowerCase();
+      if (nameLower === phrase) score += 24;
+      else if (phrase.length > 2 && skill.id.toLowerCase().endsWith(`/${phrase}`)) score += 14;
+
       // Priorities.
       if (skill.status === "stable") score += 0.6;
       if (skill.distributable) score += 0.4;
@@ -297,12 +303,73 @@ function toResult({ skill, score, hits }) {
     upstream: skill.upstream ? skill.upstream.url : skill.source.url,
     score: Number(score.toFixed(3)),
     why: why(hits),
+    // True when at least one term the user typed (not a synonym) appears in the
+    // entry. False means the result matched only through expansion.
+    exact: hits.some((hit) => !hit.synonym),
   };
 }
 
 function search(query, limitOrOptions = 8) {
   const options = typeof limitOrOptions === "number" ? { limit: limitOrOptions } : limitOrOptions || {};
   return searchDetailed(query, options).map(toResult);
+}
+
+/**
+ * Which query terms the corpus has never seen. A non-empty list means a search
+ * can only answer with synonyms, so the caller should say so instead of
+ * presenting the nearest entries as if they were the requested skill.
+ */
+function queryCoverage(query) {
+  const queryTokens = [...new Set(tokenize(query))];
+  const uncovered = queryTokens.filter((term) => !(INDEX.df.get(term) > 0));
+  return { tokens: queryTokens, uncovered };
+}
+
+/** Query terms that do not appear in the top result's own fields. */
+function missingInTop(tokens, top) {
+  if (!top) return [];
+  const topTokens = new Set(tokenize(`${top.name} ${top.description} ${(top.tags || []).join(" ")} ${top.category}`));
+  return tokens.filter((term) => !topTokens.has(term));
+}
+
+/**
+ * The single most useful missing term, rendered as the word the user typed.
+ * Prefer a term absent from the whole corpus; otherwise the rarest missing term.
+ */
+function humanGap(query, tokens, uncovered, top) {
+  let gapStem = uncovered[0];
+  if (!gapStem) {
+    const missing = missingInTop(tokens, top);
+    if (missing.length) gapStem = missing.sort((a, b) => (INDEX.df.get(a) || 0) - (INDEX.df.get(b) || 0))[0];
+  }
+  if (!gapStem) return null;
+  const words = String(query || "")
+    .toLowerCase()
+    .split(/[^a-z0-9+#.]+/)
+    .filter(Boolean);
+  return words.find((word) => stem(word) === gapStem) || gapStem;
+}
+
+/**
+ * Search plus an honesty check. `exact` is true only when the top result
+ * contains a term the user actually typed. When false, `uncovered` names the
+ * terms the registry cannot satisfy and `suggestions` offers the nearest ids.
+ */
+function searchReport(query, limitOrOptions = 8) {
+  const options = typeof limitOrOptions === "number" ? { limit: limitOrOptions } : limitOrOptions || {};
+  const results = searchDetailed(query, options).map(toResult);
+  const { tokens, uncovered } = queryCoverage(query);
+  const exact = results.length > 0 && results[0].exact;
+  return {
+    query: String(query || ""),
+    count: results.length,
+    exact,
+    uncovered,
+    missing: exact ? [] : missingInTop(tokens, results[0]),
+    gap: exact ? null : humanGap(query, tokens, uncovered, results[0]),
+    results,
+    suggestions: exact ? [] : suggest(query, 5),
+  };
 }
 
 /**
@@ -425,9 +492,15 @@ function recommend(task, limit = 5) {
     : [];
 
   const matches = search(task, limit);
+  const { tokens, uncovered } = queryCoverage(task);
+  const exact = matches.length > 0 && matches[0].exact;
 
   return {
     task,
+    exact,
+    uncovered,
+    missing: exact ? [] : missingInTop(tokens, matches[0]),
+    gap: exact ? null : humanGap(task, tokens, uncovered, matches[0]),
     bundle: topBundle
       ? {
           slug: topBundle.slug,
@@ -453,6 +526,8 @@ module.exports = {
   bundles,
   search,
   searchDetailed,
+  searchReport,
+  queryCoverage,
   defaults,
   recommend,
   suggest,

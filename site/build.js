@@ -17,6 +17,9 @@ const fs = require("fs");
 const path = require("path");
 const { createSchemaBuilder } = require("./lib/schema");
 const createHubs = require("./lib/hubs");
+const buildCheckPage = require("./lib/check");
+const buildNotHosted = require("./lib/not-hosted");
+const { cnameFor } = require("./lib/cname");
 const positioning = require("./lib/positioning");
 const { TASKS: ALL_TASKS } = require("./lib/tasks");
 
@@ -39,9 +42,12 @@ const REPO = "https://github.com/AkshatNaruka/aidentity";
 const GENERATED = new Date().toISOString().slice(0, 10);
 const BUILD_HASH = (() => {
   const hash = crypto.createHash("sha256");
-  for (const asset of ["style.css", "product.css", "workbench.css", "app.js", "product.js"]) {
+  for (const asset of ["style.css", "product.css", "workbench.css", "app.js", "product.js", "check.js"]) {
     const file = path.join(__dirname, "assets", asset);
     if (fs.existsSync(file)) hash.update(fs.readFileSync(file));
+  }
+  for (const shared of [path.join(ROOT, "scripts/lib/quality-core.js"), path.join(ROOT, "cli/lib/badge.js")]) {
+    if (fs.existsSync(shared)) hash.update(fs.readFileSync(shared));
   }
   return hash.digest("hex").slice(0, 10);
 })();
@@ -2092,9 +2098,11 @@ function buildMachineReadable() {
     { loc: "/guides/", priority: "0.85", changefreq: "weekly", lastmod: GENERATED },
     { loc: "/enterprise/", priority: "0.85", changefreq: "weekly", lastmod: GENERATED },
     { loc: "/sources/", priority: "0.8", changefreq: "weekly", lastmod: GENERATED },
+    { loc: "/not-hosted/", priority: "0.7", changefreq: "monthly", lastmod: GENERATED },
     { loc: "/for-agents/", priority: "0.9", changefreq: "weekly", lastmod: GENERATED },
     { loc: "/about/", priority: "0.75", changefreq: "monthly", lastmod: GENERATED },
     { loc: "/bundles/", priority: "0.8", changefreq: "weekly", lastmod: GENERATED },
+    { loc: "/check/", priority: "0.95", changefreq: "weekly", lastmod: GENERATED },
     { loc: "/leaderboard/", priority: "0.9", changefreq: "weekly", lastmod: GENERATED },
     { loc: "/badges/", priority: "0.6", changefreq: "monthly", lastmod: GENERATED },
     { loc: "/support/", priority: "0.5", changefreq: "monthly" },
@@ -2398,7 +2406,10 @@ function buildAssets() {
   const js = fs.readFileSync(path.join(__dirname, "assets", "app.js"));
   write("assets/style.css", css);
   write("assets/app.js", js);
-  for (const name of ["product.css", "product.js", "workbench.css"]) write(`assets/${name}`, fs.readFileSync(path.join(__dirname, "assets", name)));
+  for (const name of ["product.css", "product.js", "workbench.css", "check.js"]) write(`assets/${name}`, fs.readFileSync(path.join(__dirname, "assets", name)));
+  // Shared pure modules served to the browser so the grader matches the CLI.
+  write("assets/quality-core.js", fs.readFileSync(path.join(ROOT, "scripts/lib/quality-core.js")));
+  write("assets/badge.js", fs.readFileSync(path.join(ROOT, "cli/lib/badge.js")));
   fs.cpSync(path.join(__dirname, "assets/fonts"), path.join(OUT, "assets/fonts"), { recursive: true });
   write("share/index.html", fs.readFileSync(path.join(__dirname, "social.html")));
   // Generated from real `aidentity check` output by scripts/build-check-demo.js.
@@ -2944,7 +2955,7 @@ function buildAgentSurface() {
 const schema = createSchemaBuilder({ SITE, REPO, GENERATED, packageVersion, catalog, registry, sourceList });
 const hubs = createHubs({ ROOT, SITE, REPO, GENERATED, catalog, registry, rolesData, bundlesData, sources, verified, security, layout, write, esc, schema });
 const product = require("./lib/product")({ ROOT, SITE, REPO, GENERATED, catalog, registry, rolesData, layout, write, esc, renderMarkdown, schema });
-const qualityPages = require("./lib/quality")({ SITE, layout, write, esc, registry });
+const qualityPages = require("./lib/quality")({ SITE, layout, write, esc, registry, verified, GENERATED });
 
 const LOCK_TIMEOUT_MS = 10 * 60 * 1000;
 
@@ -3008,6 +3019,10 @@ try {
     buildBundlesPage();
     buildSupport();
     buildDownload();
+    buildCheckPage({ SITE, layout, write, esc, schema });
+    buildNotHosted({ SITE, REPO, catalog, layout, write, esc, schema });
+    const cname = cnameFor(SITE);
+    if (cname) write("CNAME", `${cname}\n`);
     qualityPages.leaderboard();
     qualityPages.badges();
     qualityPages.badgeFiles();

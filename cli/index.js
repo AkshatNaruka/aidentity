@@ -28,7 +28,7 @@
 
 const fs = require("fs");
 const path = require("path");
-const { recommend, search, suggest, registry: REGISTRY } = require("./lib/search");
+const { recommend, search, searchReport, suggest, registry: REGISTRY } = require("./lib/search");
 const { AGENT_TARGETS, detectAgent } = require("./lib/agents");
 const {
   rolesData,
@@ -260,7 +260,7 @@ switch (command) {
   case "search": {
     if (!value) fail('usage: aidentity search <query> [--category <c>] [--limit <n>] [--json]');
     const query = positional.slice(1).join(" ");
-    const results = search(query, {
+    const report = searchReport(query, {
       limit: Number(flags.limit) || 10,
       category: flags.category,
       source: flags.source,
@@ -268,19 +268,26 @@ switch (command) {
       distributable: Boolean(flags.distributable),
     });
     if (flags.json) {
-      json({ query, count: results.length, results, suggestions: results.length ? [] : suggest(query) });
+      json({ query, count: report.count, exact: report.exact, uncovered: report.uncovered, missing: report.missing, gap: report.gap, results: report.results, suggestions: report.suggestions });
       break;
     }
-    if (!results.length) {
+    if (!report.results.length) {
       const near = suggest(query);
       console.log(`nothing matches "${query}"`);
       if (near.length) {
         console.log(dim("\ndid you mean:"));
         for (const entry of near) console.log(`  ${entry.name.padEnd(38)} ${dim(entry.id)}`);
       }
+      if (report.uncovered.length) console.log(dim(`\nno skill mentions: ${report.uncovered.join(", ")}`));
       break;
     }
-    for (const result of results) printSearchResult(result);
+    if (!report.exact) {
+      const gap = report.gap || "the exact phrase";
+      console.log(dim(`No skill matches ${gap} yet. Showing the closest related skills.`));
+      console.log(dim("Submit one: https://github.com/AkshatNaruka/aidentity/issues/new?template=submit-a-skill.yml"));
+      console.log("");
+    }
+    for (const result of report.results) printSearchResult(result);
     break;
   }
 
@@ -313,6 +320,12 @@ switch (command) {
         for (const entry of result.suggestions) console.log(`  ${entry.name.padEnd(38)} ${dim(entry.id)}`);
       }
       break;
+    }
+    if (!result.exact) {
+      const gap = result.gap || "the exact phrase";
+      console.log(dim(`No skill matches ${gap} yet. Closest related below.`));
+      console.log(dim("Submit one: https://github.com/AkshatNaruka/aidentity/issues/new?template=submit-a-skill.yml"));
+      console.log("");
     }
     for (const skill of result.skills) printSearchResult(skill);
     break;

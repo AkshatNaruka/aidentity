@@ -148,6 +148,50 @@ Generated files are views of source metadata. Do not edit
 `registry/skills.json`, `registry/catalog.json`, `registry/security.json`,
 `docs/state-of-agent-skills.md` or `site/dist/**` by hand.
 
+### Custom domain
+
+The deploy workflow publishes `site/dist` to `gh-pages`. To bind a custom
+domain, build with `SITE_URL` set to the full origin:
+
+```bash
+SITE_URL=https://aidentity.dev node site/build.js
+```
+
+This writes `site/dist/CNAME` (omitted for the default `github.io` address).
+Canonical URLs, the sitemap and JSON-LD all use `SITE_URL`, so no other change
+is needed. Point the domain's DNS at GitHub Pages, then set the same value in
+the deploy job.
+
+### Use in CI
+
+The repo ships a composite Action. It grades either a `skills.lock` project or a
+single `SKILL.md`, writes a Markdown report to the job summary, and fails on a
+grade or budget gate.
+
+```yaml
+- uses: AkshatNaruka/aidentity@main
+  with:
+    path: .
+    min-grade: B
+    budget: 12000
+```
+
+Omit `min-grade` or `budget` to disable that gate. For one file, set
+`path: path/to/SKILL.md`. The report is also exposed as the `report` output.
+
+### Desktop app (macOS)
+
+`npm run app:build:mac` packages the local app with Electron. It runs the
+catalog on `127.0.0.1` and adds a menu bar item: **Quick grade a SKILL.md…**
+picks a file, grades it locally, and shows the grade in a native notification
+and dialog. The file does not leave the machine.
+
+```bash
+npm install
+npm run app:build:mac   # dist/Aidentity.app
+npm run app             # run from source
+```
+
 ### Contributing
 
 One skill per pull request. Confirm the upstream licence permits redistribution
