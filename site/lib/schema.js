@@ -159,7 +159,7 @@ function createSchemaBuilder({ SITE, REPO, GENERATED, packageVersion, catalog, r
       );
     },
 
-    resourceDetail({ entry, url, breadcrumbs, scan }) {
+    resourceDetail({ entry, url, breadcrumbs, scan, faqs, answer }) {
       const keywords = [entry?.type, entry?.category, ...(Array.isArray(entry?.tags) ? entry.tags : []), "AI agent resource"]
         .filter(Boolean)
         .join(", ");
@@ -170,6 +170,7 @@ function createSchemaBuilder({ SITE, REPO, GENERATED, packageVersion, catalog, r
           "@type": "TechArticle",
           headline: entry?.name,
           description: entry?.description,
+          abstract: answer || undefined,
           url,
           mainEntityOfPage: url,
           image: ogImage,
@@ -194,6 +195,17 @@ function createSchemaBuilder({ SITE, REPO, GENERATED, packageVersion, catalog, r
           programmingLanguage: entry?.type === "script" || entry?.type === "hook" ? "Shell/JavaScript" : "Markdown",
         });
       }
+      if (Array.isArray(faqs) && faqs.length) {
+        nodes.push({
+          "@type": "FAQPage",
+          "@id": `${url}#faq`,
+          mainEntity: faqs.map((item) => ({
+            "@type": "Question",
+            name: item.q,
+            acceptedAnswer: { "@type": "Answer", text: item.a },
+          })),
+        });
+      }
       return graph(...nodes);
     },
 
@@ -214,6 +226,145 @@ function createSchemaBuilder({ SITE, REPO, GENERATED, packageVersion, catalog, r
           about,
           isPartOf: { "@id": `${site}/#website` },
           publisher: { "@id": `${site}/#organization` },
+        }
+      );
+    },
+
+    articleFaq({ headline, description, url, breadcrumbs, items, keywords, about }) {
+      const nodes = [
+        breadcrumbList(breadcrumbs),
+        {
+          "@type": "TechArticle",
+          headline,
+          description,
+          url,
+          mainEntityOfPage: url,
+          image: ogImage,
+          inLanguage: "en",
+          author: {
+            "@type": "Person",
+            name: "Akshat Naruka",
+            url: "https://github.com/AkshatNaruka",
+          },
+          keywords: Array.isArray(keywords) ? keywords.join(", ") : keywords,
+          dateModified: GENERATED,
+          about,
+          isPartOf: { "@id": `${site}/#website` },
+          publisher: { "@id": `${site}/#organization` },
+        },
+        {
+          "@type": "FAQPage",
+          "@id": `${url}#faq`,
+          mainEntity: (items || []).map((item) => ({
+            "@type": "Question",
+            name: item.q,
+            acceptedAnswer: { "@type": "Answer", text: item.a },
+          })),
+        },
+      ];
+      return graph(...nodes);
+    },
+
+    faqPage({ url, breadcrumbs, items, name, description }) {
+      return graph(
+        breadcrumbList(breadcrumbs),
+        {
+          "@type": "FAQPage",
+          "@id": `${url}#faq`,
+          name: name || undefined,
+          description: description || undefined,
+          url,
+          inLanguage: "en",
+          isPartOf: { "@id": `${site}/#website` },
+          publisher: { "@id": `${site}/#organization` },
+          mainEntity: (items || []).map((item) => ({
+            "@type": "Question",
+            name: item.q,
+            acceptedAnswer: { "@type": "Answer", text: item.a },
+          })),
+        }
+      );
+    },
+
+    howTo({ name, description, url, breadcrumbs, steps, totalTime }) {
+      return graph(
+        breadcrumbList(breadcrumbs),
+        {
+          "@type": "HowTo",
+          name,
+          description,
+          url,
+          inLanguage: "en",
+          totalTime: totalTime || undefined,
+          step: (steps || []).map((step, index) => ({
+            "@type": "HowToStep",
+            position: index + 1,
+            name: step.name,
+            text: step.text,
+            url: step.url || `${url}#step-${index + 1}`,
+          })),
+          isPartOf: { "@id": `${site}/#website` },
+          publisher: { "@id": `${site}/#organization` },
+        }
+      );
+    },
+
+    datasetPage({ url, breadcrumbs, name, description, downloads, keywords, variableMeasured }) {
+      return graph(
+        breadcrumbList(breadcrumbs),
+        {
+          "@type": "Dataset",
+          "@id": `${url}#dataset`,
+          name,
+          description,
+          url,
+          license: "https://creativecommons.org/publicdomain/zero/1.0/",
+          creator: { "@id": `${site}/#organization` },
+          publisher: { "@id": `${site}/#organization` },
+          dateModified: GENERATED,
+          isAccessibleForFree: true,
+          keywords: Array.isArray(keywords) ? keywords.join(", ") : keywords,
+          variableMeasured: (variableMeasured || []).map((value) => ({
+            "@type": "PropertyValue",
+            name: value,
+          })),
+          distribution: (downloads || []).map((download) => ({
+            "@type": "DataDownload",
+            name: download.name,
+            encodingFormat: download.encodingFormat,
+            contentUrl: download.url,
+          })),
+        }
+      );
+    },
+
+    sourcePage({ url, breadcrumbs, source, items }) {
+      return graph(
+        breadcrumbList(breadcrumbs),
+        {
+          "@type": "CollectionPage",
+          name: `${source.repo} skills`,
+          description: `${items.length} catalogued resources from ${source.repo}, licensed ${source.license}.`,
+          url,
+          inLanguage: "en",
+          dateModified: GENERATED,
+          isPartOf: { "@id": `${site}/#website` },
+          publisher: { "@id": `${site}/#organization` },
+          about: {
+            "@type": "Organization",
+            name: source.author || source.repo,
+            url: source.url,
+          },
+          mainEntity: {
+            "@type": "ItemList",
+            numberOfItems: items.length,
+            itemListElement: items.slice(0, 50).map((item, index) => ({
+              "@type": "ListItem",
+              position: index + 1,
+              name: item.name,
+              url: item.url,
+            })),
+          },
         }
       );
     },

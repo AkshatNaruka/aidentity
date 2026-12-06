@@ -29,6 +29,7 @@ One source of truth. The site, the CLI, and the docs all read it.
 - `cli/mcp.js` is a zero-dependency MCP server: search, recommend, get, list bundles, install (dry-run by default).
 - `cli/index.js recommend "<task>"` returns a bundle and ranked skills.
 - Raw `SKILL.md` files are published at `/skills/<id>/SKILL.md`.
+- Answer-first guides live in `site/lib/learn.js`; the open dataset page and CSV live in `site/lib/data.js`. Keep the visible FAQ, the FAQPage schema, and the Markdown mirror in sync; `tests/aeo-surfaces.test.js` enforces it.
 - New resources and powers are discovery/guidance only; do not imply automatic task execution or managed update/restore.
 - Index-only entries (`distributable: false`) must never be presented as installable.
 
@@ -48,6 +49,8 @@ node cli/mcp.js                       # MCP server (stdio)
 node cli/index.js mcp doctor          # probe every agent's aidentity MCP entry
 node cli/index.js mcp install         # write the stable launcher, point every agent at it
 node cli/index.js recommend "<task>"  # bundle + ranked skills
+node scripts/check-ai-surface.js [url] # probe a deployed site's AI discovery surface
+node scripts/skills-sh.js search "<q>"  # read-only skills.sh lookup + pointer template
 ```
 
 ## Adding a skill

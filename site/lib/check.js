@@ -20,6 +20,29 @@ module.exports = function buildCheck(ctx) {
     )
     .join("\n");
 
+  const faqs = [
+    {
+      q: "Does the grader upload my SKILL.md?",
+      a: "No. The twelve-signal rubric runs in your browser and the text is never sent to a server. The CLI runs locally for the same reason.",
+    },
+    {
+      q: "What do the twelve signals measure?",
+      a: "They measure structure: a name, a specific description, a trigger, steps, examples, verification, failure modes, a context budget, progressive disclosure, and a license. They do not measure whether the skill produces a correct result.",
+    },
+    {
+      q: "Why did my skill get a low grade?",
+      a: "The most common gaps are a missing trigger sentence, no numbered steps, no example, no verification step, no failure modes, and no license. The result lists each missing signal so you can fix the cheapest one first.",
+    },
+    {
+      q: "Can I grade a whole project?",
+      a: "Use the CLI check against a directory or a skills.lock file, or run the composite GitHub Action. The action can fail a job when a grade or token budget is below the threshold you set.",
+    },
+    {
+      q: "Is a high grade a safety guarantee?",
+      a: "No. The grader does not execute the skill or scan for malicious content. Read the instructions and any scripts, check the license, and run untrusted skills in a branch or container.",
+    },
+  ];
+
   const body = `<section class="utility-hero"><div class="wrap">
 <p class="product-eyebrow">Skill grader / Free and local</p>
 <h1>Grade any SKILL.md<br>in five seconds.</h1>
@@ -62,6 +85,11 @@ ${signalRows}
 <p class="section-note">Limits: no security scan is run here, hidden Unicode and command patterns are not detected, and the result is not a task-quality benchmark. For the scanned, hosted version see the <a href="../library/index.html">library</a> and the <a href="../leaderboard/index.html">quality leaderboard</a>.</p>
 </div></section>
 
+<section class="utility-section"><div class="wrap trust-content">
+<h2>Frequently asked questions</h2>
+${faqs.map((item) => `<h3>${esc(item.q)}</h3><p>${esc(item.a)}</p>`).join("\n")}
+</div></section>
+
 <script src="../assets/quality-core.js" defer></script>
 <script src="../assets/badge.js" defer></script>
 <script src="../assets/check.js" defer></script>`;
@@ -76,8 +104,8 @@ ${signalRows}
       body,
       page: "check",
       canonical: url,
-      jsonld: schema.techArticle
-        ? schema.techArticle({
+      jsonld: schema.articleFaq
+        ? schema.articleFaq({
             headline: "Grade a SKILL.md — free agent skill checker",
             description:
               "A free, local twelve-signal grader for AI agent skills, with the same rubric as the Aidentity CLI.",
@@ -86,6 +114,7 @@ ${signalRows}
               { name: "Home", url: `${site}/` },
               { name: "Skill grader", url },
             ],
+            items: faqs,
             keywords: ["SKILL.md validator", "agent skill grader", "Claude skill checker"],
             about: "Structural quality scoring for AI agent skills",
           })

@@ -19,6 +19,8 @@ const { createSchemaBuilder } = require("./lib/schema");
 const createHubs = require("./lib/hubs");
 const buildCheckPage = require("./lib/check");
 const buildNotHosted = require("./lib/not-hosted");
+const buildLearn = require("./lib/learn");
+const buildData = require("./lib/data");
 const { cnameFor } = require("./lib/cname");
 const positioning = require("./lib/positioning");
 const { TASKS: ALL_TASKS } = require("./lib/tasks");
@@ -352,7 +354,7 @@ function commandBlock(command, label) {
 // Minimal, safe markdown renderer. Escapes first, then applies structure, so
 // untrusted text can never inject markup. Covers what SKILL.md files use:
 // headings, lists, fenced code, tables, quotes, inline code, links, emphasis.
-function renderMarkdown(markdown) {
+function renderMarkdown(markdown, headingOffset = 2) {
   const codeBlocks = [];
   let text = String(markdown || "")
     .replace(/\s*—\s*/g, ", ")
@@ -431,7 +433,7 @@ function renderMarkdown(markdown) {
     if (heading) {
       closeList();
       closeQuote();
-      const level = Math.min(heading[1].length + 2, 5);
+      const level = Math.min(heading[1].length + headingOffset, 6);
       out.push(`<h${level}>${inline(heading[2])}</h${level}>`);
       continue;
     }
@@ -2001,6 +2003,13 @@ function buildMachineReadable() {
     "## Quick Answer",
     `Aidentity is a free directory of ${registry.total} AI agent skills from ${sourceList.length} attributed sources. ${registry.distributable} are hosted, graded A-F on twelve structural signals, statically scanned and installable with one command. Pick a task; each page compares skills by grade, token cost and licence, not install counts. Updated ${GENERATED}.`,
     "",
+    "## Learn (Answer-First Guides)",
+    ...buildLearn.INDEX.map((article) => `- [${article.title}](${SITE}/learn/${article.slug}/): ${article.description} ([Markdown](${SITE}/learn/${article.slug}.md))`),
+    "",
+    "## Open Data",
+    `- [Open Data Page](${SITE}/data/): ${catalog.total} resources with source, license, grade, token cost, and citation guidance`,
+    `- [Catalog CSV](${SITE}/catalog.csv): One row per resource; CC0 metadata`,
+    "",
     "## Task Paths",
     ...TASKS.map((t) => `- [${t.name}](${SITE}/tasks/${t.slug}/): ${t.intent} ([comparison + FAQ](${SITE}/tasks/${t.slug}/), [JSON](${SITE}/tasks.json))`),
     "",
@@ -2051,6 +2060,9 @@ function buildMachineReadable() {
     "## Machine-Readable Discovery & APIs",
     `- [Complete LLMs Index](${SITE}/llms-full.txt): Full catalog metadata for all ${catalog.total} resources (skills + non-skill resources)`,
     `- [Unified Catalog JSON](${SITE}/catalog.json): All ${catalog.total} resources with scoped IDs, licenses, and distribution flags`,
+    `- [Catalog CSV](${SITE}/catalog.csv): One row per resource with grade, token cost, license, and source; CC0 metadata`,
+    `- [Learn Guides](${SITE}/learn/): Seven answer-first pages on skill definitions, cost, grading, safety, compatibility, and licensing`,
+    `- [Open Data](${SITE}/data/): Dataset downloads, column dictionary, method, and citation`,
     `- [Skill Search JSON](${SITE}/search.json): Compact search index of ${registry.total} skills with grades, token costs, SHA-256 digests, and raw SKILL.md URLs`,
     `- [Full Skill Registry JSON](${SITE}/registry.json): Schema-validated skill registry`,
     `- [Security Scan Report JSON](${SITE}/security.json): Recorded static scan findings and SHA-256 hashes`,
@@ -2103,6 +2115,10 @@ function buildMachineReadable() {
     { loc: "/about/", priority: "0.75", changefreq: "monthly", lastmod: GENERATED },
     { loc: "/bundles/", priority: "0.8", changefreq: "weekly", lastmod: GENERATED },
     { loc: "/check/", priority: "0.95", changefreq: "weekly", lastmod: GENERATED },
+    { loc: "/learn/", priority: "0.95", changefreq: "weekly", lastmod: GENERATED },
+    ...buildLearn.INDEX.map((article) => ({ loc: `/learn/${article.slug}/`, priority: "0.9", changefreq: "monthly", lastmod: GENERATED })),
+    { loc: "/data/", priority: "0.9", changefreq: "monthly", lastmod: GENERATED },
+    { loc: "/catalog.csv", priority: "0.8", changefreq: "weekly", lastmod: GENERATED },
     { loc: "/leaderboard/", priority: "0.9", changefreq: "weekly", lastmod: GENERATED },
     { loc: "/badges/", priority: "0.6", changefreq: "monthly", lastmod: GENERATED },
     { loc: "/support/", priority: "0.5", changefreq: "monthly" },
@@ -2231,6 +2247,9 @@ ${uniqueUrls
       `LLMs: ${SITE}/llms.txt`,
       `LLMs-Full: ${SITE}/llms-full.txt`,
       `Catalog: ${SITE}/catalog.json`,
+      `CSV: ${SITE}/catalog.csv`,
+      `Learn: ${SITE}/learn/`,
+      `Data: ${SITE}/data/`,
       `Search: ${SITE}/search.json`,
       `Registry: ${SITE}/registry.json`,
       `Roles: ${SITE}/roles.json`,
@@ -2540,6 +2559,9 @@ function buildAgentSurface() {
       security: `${SITE}/security.json`,
       roles: `${SITE}/roles.json`,
       catalog: `${SITE}/catalog.json`,
+      catalog_csv: `${SITE}/catalog.csv`,
+      learn: `${SITE}/learn/`,
+      data: `${SITE}/data/`,
       collections: `${SITE}/collections.json`,
       bundles: `${SITE}/bundles.json`,
       playbooks: `${SITE}/playbooks/`,
@@ -2602,6 +2624,9 @@ function buildAgentSurface() {
     endpoints: {
       registry: `${SITE}/registry.json`,
       catalog: `${SITE}/catalog.json`,
+      catalog_csv: `${SITE}/catalog.csv`,
+      learn: `${SITE}/learn/`,
+      data: `${SITE}/data/`,
       search: `${SITE}/search.json`,
       security: `${SITE}/security.json`,
       leaderboard: `${SITE}/leaderboard/`,
@@ -2645,6 +2670,10 @@ function buildAgentSurface() {
       { type: "llms-txt", url: `${SITE}/llms.txt`, description: "Concise index overview, client hubs, format hubs, collections, powers, and endpoints" },
       { type: "llms-full-txt", url: `${SITE}/llms-full.txt`, description: `Complete metadata, scan status, and raw file URLs across all ${catalog.total} resources` },
       { type: "catalog-json", url: `${SITE}/catalog.json`, description: `Unified JSON catalog of all ${catalog.total} AI agent resources` },
+      { type: "catalog-csv", url: `${SITE}/catalog.csv`, description: `One row per resource across ${catalog.total} entries with grade, token cost, license, and source; CC0 metadata` },
+      { type: "learn", url: `${SITE}/learn/`, description: "Answer-first guides on skill definitions, token cost, grading, safety, client compatibility, and licensing" },
+      { type: "open-dataset", url: `${SITE}/data/`, description: "Dataset downloads, column dictionary, method, and citation guidance" },
+      { type: "skill-grader", url: `${SITE}/check/`, description: "Free local 12-signal SKILL.md grader with visible FAQ and FAQPage schema" },
       { type: "openapi", url: `${SITE}/openapi.json`, description: "OpenAPI 3.1 specification for static JSON endpoints" },
       { type: "ai-plugin", url: `${SITE}/.well-known/ai-plugin.json`, description: "OpenAI Custom GPT actions discovery manifest" },
       { type: "mcp-manifest", url: `${SITE}/.well-known/mcp.json`, description: "Model Context Protocol (MCP) server discovery specification" },
@@ -3021,6 +3050,8 @@ try {
     buildDownload();
     buildCheckPage({ SITE, layout, write, esc, schema });
     buildNotHosted({ SITE, REPO, catalog, layout, write, esc, schema });
+    buildLearn({ SITE, REPO, registry, catalog, security, layout, write, esc, renderMarkdown, schema });
+    buildData({ SITE, registry, catalog, security, layout, write, esc, schema });
     const cname = cnameFor(SITE);
     if (cname) write("CNAME", `${cname}\n`);
     qualityPages.leaderboard();

@@ -147,6 +147,43 @@ module.exports = function discovery(ctx) {
     if (entry.distributable && entry.path && !['tool', 'bundle', 'power'].includes(entry.type)) raw = fs.readFileSync(path.join(ROOT, entry.path), 'utf8');
     const install = entry.distributable && entry.type === 'skill' && entry.install;
     const graded = entry.type === 'skill' && entry.distributable ? skillById.get(entry.id) : null;
+    const firstSentence = (() => {
+      const text = clean(entry.description);
+      const match = text.match(/^(.{40,220}?[.!?])(?:\s|$)/);
+      return match ? match[1] : text.slice(0, 220);
+    })();
+    const category = entry.category && entry.category !== 'skill' ? `${entry.category} ` : '';
+    const answer = graded && graded.quality && graded.quality.grade
+      ? `${name(entry)} is a ${category}skill from ${entry.source.repo}. It scores ${graded.quality.grade} on ${graded.quality.score}/12 structural signals and costs about ${graded.tokens.toLocaleString('en-US')} tokens of context. License: ${entry.license}. Install with ${entry.install}.`
+      : entry.distributable
+        ? `${name(entry)} is a ${entry.type} from ${entry.source.repo}. License: ${entry.license}.`
+        : `${name(entry)} is a ${entry.type} from ${entry.source.repo}, indexed but not hosted by Aidentity. License: ${entry.license}. Read the instructions at the upstream source.`;
+    const faqs = entry.type === 'skill'
+      ? [
+          { q: `What does ${name(entry)} do?`, a: firstSentence },
+          {
+            q: `How many tokens does ${name(entry)} cost?`,
+            a: graded
+              ? `About ${graded.tokens.toLocaleString('en-US')} tokens for the skill body, measured as UTF-8 bytes divided by four. Reference files add more when the agent opens them.`
+              : 'Aidentity does not measure this entry because the content is not hosted. Read the upstream file for its size.',
+          },
+          {
+            q: `Is ${name(entry)} free to use?`,
+            a: /proprietary|unverified|unknown/i.test(entry.license || '')
+              ? `The upstream license is recorded as ${entry.license}. Treat the content as not redistributable unless the author grants a license. Aidentity's registry metadata is CC0 1.0.`
+              : `The upstream content is licensed ${entry.license}. Aidentity's registry metadata is CC0 1.0. Check the upstream license before copying the skill into your repository.`,
+          },
+          {
+            q: `How do I install ${name(entry)}?`,
+            a: entry.install
+              ? `Run ${entry.install} --agent claude --dry-run, inspect the preview, then remove --dry-run.`
+              : 'Aidentity does not host this entry, so there is no install command. Read it at the upstream source under its license.',
+          },
+        ]
+      : [];
+    const faqHtml = faqs.length
+      ? `<div class="faq-block"><h2>Common questions</h2>${faqs.map((item) => `<h3>${esc(item.q)}</h3><p>${esc(item.a)}</p>`).join('')}</div>`
+      : '';
     const badgeCta = graded && graded.quality && graded.quality.grade
       ? (() => {
           const markdown = badgeMarkdown(entry.id, { grade: graded.quality.grade, tokens: graded.tokens, site });
@@ -154,14 +191,15 @@ module.exports = function discovery(ctx) {
           return `<div class="badge-cta"><div><p class="product-eyebrow">Quality badge</p><h2>Put this grade in your README.</h2><p>Scored <strong>${graded.quality.grade}</strong> on ${graded.quality.score}/12 signals, about ${graded.tokens.toLocaleString('en-US')} tokens. The badge is a static SVG on this origin with no tracking.</p><a class="product-text-link" href="${p}check/index.html">Grade a new version →</a></div><div><p><img src="${src}" alt="Aidentity badge: grade ${graded.quality.grade}, ${graded.tokens} tokens" height="20" loading="lazy"></p><div class="product-command"><pre><code>${esc(markdown)}</code></pre>${copy(markdown, 'Copy badge Markdown')}</div></div></div>`;
         })()
       : '';
-    const body = `<section class="utility-hero resource-title"><div class="wrap"><a class="breadcrumb-link" href="${p}library/index.html">Library</a><span class="breadcrumb-divider" aria-hidden="true">/</span><a class="breadcrumb-link" href="${p}library/index.html?type=${entry.type}">${entry.type}</a><div class="detail-heading"><div><p class="product-eyebrow">${esc(entry.source.repo)}</p><h1>${esc(name(entry))}</h1><p class="product-lead">${esc(clean(entry.description))}</p><div class="detail-tags"><span class="resource-kind">${entry.type}</span><span>${esc(entry.license)}</span><span>${entry.distributable ? 'Hosted resource' : 'Reference only'}</span></div></div><button data-js-only class="save-resource detail-save" type="button" data-detail-save="${esc(entry.id)}" aria-pressed="false">Save resource</button></div><p id="detail-save-status" class="selection-message" role="status"></p></div></section>
+    const body = `<section class="utility-hero resource-title"><div class="wrap"><a class="breadcrumb-link" href="${p}library/index.html">Library</a><span class="breadcrumb-divider" aria-hidden="true">/</span><a class="breadcrumb-link" href="${p}library/index.html?type=${entry.type}">${entry.type}</a><div class="detail-heading"><div><p class="product-eyebrow">${esc(entry.source.repo)}</p><h1>${esc(name(entry))}</h1><p class="answer-block"><strong>Short answer:</strong> ${esc(answer)}</p><p class="product-lead">${esc(clean(entry.description))}</p><div class="detail-tags"><span class="resource-kind">${entry.type}</span><span>${esc(entry.license)}</span><span>${entry.distributable ? 'Hosted resource' : 'Reference only'}</span></div></div><button data-js-only class="save-resource detail-save" type="button" data-detail-save="${esc(entry.id)}" aria-pressed="false">Save resource</button></div><p id="detail-save-status" class="selection-message" role="status"></p></div></section>
 <section class="resource-detail"><div class="wrap resource-detail-grid"><div class="resource-content"><div class="usage-panel"><p class="product-eyebrow">How to use this ${entry.type}</p><h2>${esc(usage.title)}</h2><p>${esc(usage.action)}</p><dl class="usage-destination"><div><dt>Where it goes</dt><dd>${esc(usage.destination)}</dd></div><div><dt>What to check</dt><dd>${esc(usage.check)}</dd></div></dl>${install ? `<label class="client-label" for="resource-agent">Your agent<select id="resource-agent"><option value="claude">Claude Code</option><option value="codex">Codex</option><option value="cursor">Cursor</option><option value="gemini">Gemini CLI</option><option value="opencode">OpenCode</option><option value="copilot">GitHub Copilot</option></select></label><div id="resource-install" data-install-base="${esc(entry.install)}">${command(entry.install + ' --agent claude --dry-run')}</div><p class="section-note">Run in your project terminal. A file destination does not establish runtime compatibility.</p>` : `<a class="btn btn-secondary" href="${esc(origin)}" rel="noopener">Read upstream instructions ↗</a>`}${entry.type === 'power' ? `<p><a class="btn btn-primary" href="${p}powers/${entry.id.slice(6)}/index.html">Read task guide</a></p>` : ''}</div>
 ${badgeCta}
 ${raw ? `<div class="native-file-head"><div><h2>The native file</h2><p>${esc(entry.path)}</p></div><button type="button" class="copy-control" data-copy-target="#native-file">Copy native text</button></div><p class="section-note"><a href="source.txt">Read the native file →</a> · Review these instructions before using them.</p><pre id="native-file" hidden>${esc(raw)}</pre><details class="native-document" open><summary>Read resource instructions</summary><div class="prose native-content">${entry.type === 'script' || entry.type === 'hook' ? `<pre class="resource-source"><code>${esc(raw)}</code></pre>` : renderMarkdown(raw.replace(/^---[\s\S]*?\n---\s*\n?/, ''))}</div></details>` : !entry.distributable ? `<div class="reference-notice"><h2>Reference only</h2><p>Aidentity links to this resource. Its instructions and install commands are available only from the upstream source under its terms.</p></div>` : ''}
 ${entry.resources ? `<h2>Included resources</h2><div class="related-list">${entry.resources.map(id => { const e = byId.get(id); return e ? card(e, p) : ''; }).join('')}</div>` : ''}
+${faqHtml}
 <div class="related-section"><h2>Useful alongside this</h2><p>Related by collection, topic, or format.</p><div class="related-list">${getRelated(catalog.entries, entry).map(e => card(e, p)).join('')}</div></div></div>
 <aside class="resource-facts"><h2>Source notes</h2><dl><div><dt>Author / source</dt><dd><a href="${esc(origin)}" rel="noopener">${esc(entry.source.author || entry.source.repo)} ↗</a></dd></div><div><dt>License</dt><dd>${esc(entry.license)}</dd></div><div><dt>Catalog status</dt><dd>${esc(entry.status)}</dd></div><div><dt>Resource ID</dt><dd><code>${esc(entry.id)}</code></dd></div>${entry.path && entry.distributable ? `<div><dt>Native path</dt><dd><code>${esc(entry.path)}</code></dd></div>` : ''}<div><dt>Recorded static scan</dt><dd>${esc(scanNote)}</dd></div></dl><p class="section-note">A static scan does not certify runtime safety or task quality.</p><a class="product-text-link" href="${p}security.json">Read scan evidence ↗</a><a class="product-text-link" href="${p}about/index.html">Understand the checks →</a><a class="product-text-link" href="${esc(origin)}" rel="noopener">View upstream ↗</a>${collections.filter(c => c.ids.includes(entry.id)).map(c => `<a class="in-collection" href="${p}collections/${c.id}/index.html"><span>In this collection</span>${esc(c.name)} ↗</a>`).join('')}</aside></div></section>`;
-    return { body, depth, raw, scan, canonical: canonicalFor(entry) };
+    return { body, depth, raw, scan, faqs, answer, canonical: canonicalFor(entry) };
   }
 
   function writeDetail(entry, canonicalSkill) {
@@ -197,6 +235,8 @@ ${entry.resources ? `<h2>Included resources</h2><div class="related-list">${entr
           url: result.canonical,
           breadcrumbs,
           scan: result.scan,
+          faqs: result.faqs,
+          answer: result.answer,
         }),
       }
     );

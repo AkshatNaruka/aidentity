@@ -24,6 +24,59 @@ context cost in tokens.
 
 Site: https://akshatnaruka.github.io/aidentity/
 
+## Why this exists
+
+Three things are invisible in most skill lists:
+
+- **Cost.** A skill competes for the same context window as your code, logs, and instructions.
+- **License.** A copy you cannot legally redistribute is not a resource.
+- **Review.** A description is not evidence that the instructions are complete.
+
+Aidentity makes all three visible, then publishes the data so you can check the claim.
+
+## Try it
+
+```console
+$ npx aidentity recommend "review a Postgres migration"
+bundle: Data & AI  data-ai
+  ~7282 tokens installed
+  install: npx aidentity add supabase/supabase-postgres-best-practices ...
+
+supabase-postgres-best-practices       B  supabase/supabase-postgres-best-practices
+  ~808 tokens · MIT
+prisma-postgres-upgrade                C  prisma-skills/prisma-postgres-upgrade
+  ~1644 tokens · MIT
+```
+
+```bash
+npx aidentity check ./path/to/SKILL.md        # grade any skill, locally
+npx aidentity add <skill-id> --agent claude --dry-run
+```
+
+The browser grader does the same check without installing anything:
+https://akshatnaruka.github.io/aidentity/check/
+
+## What makes it different
+
+| | Aidentity | Awesome list | Install index |
+|---|---|---|---|
+| Ranked by | task fit, grade, token cost | editor taste | installs |
+| License recorded | yes, per source | sometimes | rarely |
+| Token cost | measured for hosted skills | no | no |
+| Static scan | yes, evidence only | no | no |
+| Machine-readable | CSV, JSON, llms.txt, MCP | no | sometimes |
+| Index-only policy | explicit and visible | n/a | n/a |
+
+## Learn and open data
+
+- **[Learn](https://akshatnaruka.github.io/aidentity/learn/)** — seven answer-first guides: what a skill is, how to choose one, token cost, the 12-signal grade, safety, client compatibility, and licensing.
+- **[Open data](https://akshatnaruka.github.io/aidentity/data/)** — the full catalog as CSV and JSON under CC0, with the method and a citation.
+- **[AI visibility](docs/ai-visibility.md)** — how the site is built to be crawled, parsed, and cited by ChatGPT, Perplexity, Copilot, Gemini, and Claude.
+- **[Launch playbook](docs/launch.md)** — channels, sequence, copy templates, and metrics.
+
+If this saves you a bad install, star the repo so the next person finds it:
+https://github.com/AkshatNaruka/aidentity
+
 ## Start with a task
 
 Not sure which skill you need? Pick the job. Each [task
@@ -105,9 +158,13 @@ The directory publishes machine-readable surfaces:
 [llms-full.txt](https://akshatnaruka.github.io/aidentity/llms-full.txt),
 [tasks.json](https://akshatnaruka.github.io/aidentity/tasks.json),
 [catalog.json](https://akshatnaruka.github.io/aidentity/catalog.json),
+[catalog.csv](https://akshatnaruka.github.io/aidentity/catalog.csv),
 [search.json](https://akshatnaruka.github.io/aidentity/search.json),
 [agent.json](https://akshatnaruka.github.io/aidentity/agent.json) and
 [.well-known/aidentity.json](https://akshatnaruka.github.io/aidentity/.well-known/aidentity.json).
+The [Learn hub](https://akshatnaruka.github.io/aidentity/learn/) and
+[open data page](https://akshatnaruka.github.io/aidentity/data/) carry the
+method, the citations, and the dataset license.
 A zero-dependency stdio MCP server exposes `search_resources`, `get_resource`,
 `requires_skill` and `attest`:
 
