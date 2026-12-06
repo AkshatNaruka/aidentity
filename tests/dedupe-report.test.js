@@ -3,7 +3,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const { clusterDuplicates, jaccard, tokenizeDescription } = require("../scripts/lib/dedupe");
-const { buildReport } = require("../scripts/build-state-report");
+const { buildReport, withoutGeneratedDate } = require("../scripts/build-state-report");
 
 const ROOT = path.join(__dirname, "..");
 const registry = JSON.parse(fs.readFileSync(path.join(ROOT, "registry/skills.json"), "utf8"));
@@ -96,6 +96,7 @@ test("State of Agent Skills report matches registry data and stays up to date on
   assert.equal(stats.signal_breakdown.length, 12);
   assert.ok(markdown.includes("# State of Agent Skills"));
   assert.ok(markdown.includes("## Near-duplicate clusters"));
-  assert.equal(fs.readFileSync(path.join(ROOT, "docs/state-of-agent-skills.md"), "utf8"), markdown);
+  assert.match(markdown, /Updated `\d{4}-\d{2}-\d{2}`/);
+  assert.equal(withoutGeneratedDate(fs.readFileSync(path.join(ROOT, "docs/state-of-agent-skills.md"), "utf8")), withoutGeneratedDate(markdown));
   assert.equal(jaccard(tokenizeDescription("postgres rls"), tokenizeDescription("postgres rls")), 1);
 });

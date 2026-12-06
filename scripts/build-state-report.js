@@ -236,11 +236,13 @@ function buildReport() {
   return { stats, markdown: renderReport(stats) };
 }
 
+const withoutGeneratedDate = (text) => text.replace(/Updated `\d{4}-\d{2}-\d{2}`/, "Updated `<date>`");
+
 if (require.main === module) {
   const { markdown } = buildReport();
   if (process.argv.includes("--check")) {
     const current = fs.existsSync(OUT_FILE) ? fs.readFileSync(OUT_FILE, "utf8") : "";
-    if (current !== markdown) {
+    if (withoutGeneratedDate(current) !== withoutGeneratedDate(markdown)) {
       console.error("docs/state-of-agent-skills.md is stale. Run: node scripts/build-state-report.js");
       process.exit(1);
     }
@@ -252,4 +254,4 @@ if (require.main === module) {
   console.log(`Wrote ${path.relative(ROOT, OUT_FILE)}`);
 }
 
-module.exports = { computeStats, renderReport, buildReport };
+module.exports = { computeStats, renderReport, buildReport, withoutGeneratedDate };
