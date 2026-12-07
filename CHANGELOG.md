@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Simplified the site into a skills-directory layout: horizontal navigation, a single search-led hero, a compact top-skills table, and flatter library rows.
 - Removed the flow section from the Discover page and the flow entry from the left sidebar; the remaining 28 sidebar links resolve.
 - Fixed the State of Agent Skills report check so a date rollover no longer fails the deploy workflow.
 - Added `/learn/`, seven answer-first guides covering skill definitions, selection, token cost, the 12-signal grade, safety, client compatibility, and licensing. Each page has a visible short answer, FAQ, TechArticle/FAQPage schema, and a Markdown mirror.
