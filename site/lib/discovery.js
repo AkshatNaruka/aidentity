@@ -46,7 +46,6 @@ module.exports = function discovery(ctx) {
 
   function home() {
     const { TASKS, picks, count } = require("./tasks");
-    const { FLOW, resolveStep } = require("./flow");
     const clientLinks = [
       ['claude-code', 'Claude Code', '.claude/skills'],
       ['cursor', 'Cursor', '.cursor/skills'],
@@ -93,11 +92,6 @@ module.exports = function discovery(ctx) {
 
     page('index.html', null, `<section class="discover-hero hero" data-enter><div class="wrap"><div class="discover-intro hero-copy"><p class="product-eyebrow"><span class="availability-dot" aria-hidden="true"></span> The AI agent skill directory</p><h1>Find the right skill<br><em>for your task.</em></h1><p class="product-lead">${registry.total} skills · ${catalog.total} resources · curated by task, graded A-F, one-command install.</p><form class="discovery-search" action="library/index.html" role="search"><label for="home-query">What do you need to do?</label><div><span aria-hidden="true">⌕</span><input type="search" id="home-query" name="q" placeholder="research, debug, design, video, postgres..." autocomplete="off"><button class="btn btn-primary" type="submit">Search resources</button></div></form><div class="suggested-searches"><span>Try</span><a href="tasks/research/index.html">Research ↗</a><a href="tasks/debug/index.html">Debugging ↗</a><a href="tasks/design/index.html">Design ↗</a><a href="tasks/video/index.html">Video ↗</a></div><p class="hero-grader-link">Already wrote a skill? <a href="check/index.html">Grade its SKILL.md free →</a></p></div><aside class="starter-note app-frame" data-ui="task-directory" data-visual aria-label="Browse skills by task"><div class="note-top"><span class="resource-kind">Start with a task</span><span aria-hidden="true">↗</span></div><h2>Confused?<br>Pick a job.</h2><p class="note-context">Ten task paths. Each one compares skills by grade, token cost and licence.</p><div class="task-quick-links">${taskQuickLinks}</div><a class="small-link" href="tasks/index.html">All tasks →</a></aside></div></section>
 
-<section class="discovery-section" id="flow"><div class="wrap">${sectionHead('The flow, idea to ship', 'Open the flow', 'flow/index.html')}<p class="product-lead" style="margin-top:0;margin-bottom:24px;max-width:70ch">Seven steps, in order. One graded skill per step, with the higher-graded alternative shown beside it when one exists.</p><div class="flow-rail-wrap"><div class="flow-rail">${FLOW.map(resolveStep).map((step, i) => {
-      const p = step.primary;
-      const grade = p ? `<span class="tag ${p.grade === 'A' || p.grade === 'B' ? 'ok' : p.grade === 'F' ? 'bad' : 'warn'}">${p.grade}</span>` : '';
-      return `<a href="flow/${step.slug}/index.html"><span class="flow-rail-num">${String(i + 1).padStart(2, '0')}</span><span class="flow-rail-name">${esc(step.short || step.name)}</span><span class="flow-rail-skill">${esc(p ? p.name : 'unscored')} ${grade}</span></a>`;
-    }).join('')}</div></div><p class="flow-rail-more"><a href="flow/index.html">Open all seven steps →</a></p></div></section>
 
 <section class="discovery-section"><div class="wrap">${sectionHead('Start with a task', 'All tasks', 'tasks/index.html')}<p class="product-lead" style="margin-top:0;margin-bottom:24px;max-width:70ch">Not sure which skill you need? Start from the job. Every task page lists hosted, graded skills you can compare and install.</p><div class="collections-grid">${taskCards}</div></div></section>
 
