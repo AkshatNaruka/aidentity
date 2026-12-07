@@ -50,22 +50,22 @@ module.exports = function buildCheck(ctx) {
 </div></section>
 
 <section class="utility-section"><div class="wrap">
-<form id="grader-form" class="grader-grid" novalidate>
-  <div class="grader-panel">
-    <label class="grader-label" for="grader-input">SKILL.md</label>
-    <textarea id="grader-input" class="grader-input" spellcheck="false" autocomplete="off" placeholder="---&#10;name: my-skill&#10;description: Use this skill when ...&#10;license: MIT&#10;---&#10;&#10;## Steps&#10;1. ..."></textarea>
-    <div class="grader-controls">
+<form id="grader-form" class="check-layout" novalidate>
+  <div class="ui-panel">
+    <label class="ui-label" for="grader-input">SKILL.md</label>
+    <textarea id="grader-input" class="ui-input check-textarea" spellcheck="false" autocomplete="off" placeholder="---&#10;name: my-skill&#10;description: Use this skill when ...&#10;license: MIT&#10;---&#10;&#10;## Steps&#10;1. ..."></textarea>
+    <div class="ui-actions">
       <button type="submit" class="btn btn-primary">Grade this skill</button>
       <button type="button" id="grader-example" class="btn btn-secondary">Load example</button>
       <button type="button" id="grader-clear" class="btn btn-secondary">Clear</button>
-      <label class="grader-field" for="grader-folder">Folder name (optional)
-        <input id="grader-folder" type="text" inputmode="text" autocomplete="off" placeholder="my-skill">
+      <label class="ui-field" for="grader-folder">Folder name (optional)
+        <input id="grader-folder" class="ui-input" type="text" inputmode="text" autocomplete="off" placeholder="my-skill">
       </label>
     </div>
-    <p class="grader-note">The folder name is checked against the skill name only when you provide it. A pasted file has no directory, so companion folders such as <code>references/</code> are inferred from links in the body.</p>
+    <p class="ui-note">The folder name is checked against the skill name only when you provide it. A pasted file has no directory, so companion folders such as <code>references/</code> are inferred from links in the body.</p>
   </div>
 
-  <aside class="grader-panel grader-result" id="grader-result" aria-live="polite">
+  <aside class="ui-panel grader-result" id="grader-result" aria-live="polite">
     <p class="grader-empty">Paste a SKILL.md and choose Grade. Results appear here.</p>
   </aside>
 </form>
