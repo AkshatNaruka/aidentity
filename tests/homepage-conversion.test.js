@@ -46,11 +46,9 @@ test("catalog counts are generated, not hardcoded", () => {
 test("directory sections appear in the right order", () => {
   const order = [
     "Start with a task",
-    "A-grade picks",
-    "Curated collections",
-    "By role, agent, or format",
-    "Guided task workflows",
-    "Every listing shows the receipts",
+    "A-grade skills, cheapest first.",
+    "Three steps.",
+    "Use it from your agent.",
   ];
   let last = -1;
   for (const name of order) {
