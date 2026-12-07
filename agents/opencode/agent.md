@@ -2,7 +2,7 @@
 type: AgentClientHub
 title: "OpenCode AI Agent Skills & Setup"
 resource: https://akshatnaruka.github.io/aidentity/agents/opencode/
-timestamp: 2026-12-06
+timestamp: 2026-12-07
 ---
 
 # OpenCode AI Agent Skills & Setup

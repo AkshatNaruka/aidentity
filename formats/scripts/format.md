@@ -2,7 +2,7 @@
 type: FormatHub
 title: "Maintenance Scripts for AI Agents"
 resource: https://akshatnaruka.github.io/aidentity/formats/scripts/
-timestamp: 2026-12-06
+timestamp: 2026-12-07
 ---
 
 # Maintenance Scripts

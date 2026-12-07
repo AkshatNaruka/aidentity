@@ -2,7 +2,7 @@
 type: AgentClientHub
 title: "GitHub Copilot AI Agent Skills & Setup"
 resource: https://akshatnaruka.github.io/aidentity/agents/github-copilot/
-timestamp: 2026-12-06
+timestamp: 2026-12-07
 ---
 
 # GitHub Copilot AI Agent Skills & Setup

@@ -2,7 +2,7 @@
 type: CourseRedirect
 title: "Full-Stack Product Design, UI Systems & Conversion Engineering"
 target: https://akshatnaruka.github.io/aidentity/playbooks/designer/#curriculum
-timestamp: 2026-12-06
+timestamp: 2026-12-07
 ---
 
 # Full-Stack Product Design, UI Systems & Conversion Engineering

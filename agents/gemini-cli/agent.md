@@ -2,7 +2,7 @@
 type: AgentClientHub
 title: "Gemini CLI AI Agent Skills & Setup"
 resource: https://akshatnaruka.github.io/aidentity/agents/gemini-cli/
-timestamp: 2026-12-06
+timestamp: 2026-12-07
 ---
 
 # Gemini CLI AI Agent Skills & Setup

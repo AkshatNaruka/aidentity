@@ -2,7 +2,7 @@
 type: TaskPower
 title: "Review a change"
 resource: https://akshatnaruka.github.io/aidentity/powers/review-a-change/
-timestamp: 2026-12-06
+timestamp: 2026-12-07
 ---
 
 # Review a change

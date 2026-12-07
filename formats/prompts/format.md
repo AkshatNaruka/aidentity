@@ -2,7 +2,7 @@
 type: FormatHub
 title: "Reusable Prompts for AI Agents"
 resource: https://akshatnaruka.github.io/aidentity/formats/prompts/
-timestamp: 2026-12-06
+timestamp: 2026-12-07
 ---
 
 # Reusable Prompts

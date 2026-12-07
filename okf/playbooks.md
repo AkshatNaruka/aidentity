@@ -4,7 +4,7 @@ title: Aidentity Role Setup Playbooks (21 Jobs · Individual & Enterprise)
 description: Role-based setup blueprints for configuring AI coding agents with dry-run previews.
 resource: https://akshatnaruka.github.io/aidentity/playbooks/
 tags: [playbooks, roles, individual, enterprise, agent-setup]
-timestamp: 2026-12-06
+timestamp: 2026-12-07
 ---
 
 # Aidentity Role Setup Playbooks

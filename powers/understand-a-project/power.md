@@ -2,7 +2,7 @@
 type: TaskPower
 title: "Understand a project"
 resource: https://akshatnaruka.github.io/aidentity/powers/understand-a-project/
-timestamp: 2026-12-06
+timestamp: 2026-12-07
 ---
 
 # Understand a project

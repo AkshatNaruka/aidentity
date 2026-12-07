@@ -2,7 +2,7 @@
 type: FormatHub
 title: "Agent Skills (SKILL.md) for AI Agents"
 resource: https://akshatnaruka.github.io/aidentity/formats/skills/
-timestamp: 2026-12-06
+timestamp: 2026-12-07
 ---
 
 # Agent Skills (SKILL.md)

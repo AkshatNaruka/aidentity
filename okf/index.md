@@ -4,7 +4,7 @@ title: Aidentity Open Knowledge Format (OKF) Bundle
 description: Cross-linked markdown knowledge graph of 686 Aidentity resources, 21 role setup playbooks, 6 collections, and static scan evidence.
 resource: https://akshatnaruka.github.io/aidentity/okf/index.md
 tags: [okf, ai-agent-skills, playbooks, collections, powers, claude-code, cursor, codex, opencode, gemini-cli]
-timestamp: 2026-12-06
+timestamp: 2026-12-07
 ---
 
 # Aidentity Knowledge Bundle (OKF v0.1)

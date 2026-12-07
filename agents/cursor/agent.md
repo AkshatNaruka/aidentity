@@ -2,7 +2,7 @@
 type: AgentClientHub
 title: "Cursor AI Agent Skills & Setup"
 resource: https://akshatnaruka.github.io/aidentity/agents/cursor/
-timestamp: 2026-12-06
+timestamp: 2026-12-07
 ---
 
 # Cursor AI Agent Skills & Setup
