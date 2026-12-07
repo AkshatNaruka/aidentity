@@ -100,7 +100,7 @@
     badgeBox.innerHTML = badgeSvg;
     result.appendChild(badgeBox);
 
-    var controls = element("div", "grader-controls");
+    var controls = element("div", "ui-actions");
     var download = element("button", "btn btn-secondary", "Download badge SVG");
     download.type = "button";
     download.addEventListener("click", function () {
@@ -118,7 +118,7 @@
     result.appendChild(
       element(
         "p",
-        "grader-note",
+        "ui-note",
         "Structural grade only. No security scan, no execution. Folder match is checked only when you provide a folder name."
       )
     );
