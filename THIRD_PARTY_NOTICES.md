@@ -1744,6 +1744,16 @@ MIT License
 
 ---
 
+## NYMPHAR.AI — [nymphar-ai/lead-scorer-plugin](https://github.com/nymphar-ai/lead-scorer-plugin)
+
+- **License:** LicenseRef-Proprietary
+- **Entries indexed:** 1
+- **Content hosted here:** no - pointer entries only
+
+> Index metadata only. The publisher reserves redistribution rights.
+
+---
+
 ## Jesse Vincent — [obra/superpowers](https://github.com/obra/superpowers)
 
 - **License:** MIT
