@@ -1,5 +1,7 @@
 # AGENTS
 
+[Registry discovery](CONTEXT.md) covers inputs, expected output and verification.
+
 Guidance for AI agents (OpenCode, Claude Code, Codex, Cursor, Copilot, Gemini CLI) working **on this repository**.
 
 ## What this repo is
