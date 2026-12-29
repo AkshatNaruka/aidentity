@@ -78,3 +78,14 @@ test("existing skill search remains available", () => {
   assert.equal(result.status, 0, result.stderr);
   assert.match(result.stdout, /obra-superpowers\/systematic-debugging/);
 });
+
+test("blank listings filter and sort without reading search metadata or mutating input", () => {
+  const { searchResources } = require("../cli/lib/resources");
+  const entries = ["b", "a", "c"].map(id => ({
+    id, type: id === "c" ? "skill" : "template",
+    get description() { throw new Error("unexpected search indexing"); },
+  }));
+  const result = searchResources(entries, { query: "  ", type: "template" });
+  assert.deepEqual(result.map(e => e.id), ["a", "b"]);
+  assert.deepEqual(entries.map(e => e.id), ["b", "a", "c"]);
+});

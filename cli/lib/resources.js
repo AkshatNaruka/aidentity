@@ -9,9 +9,10 @@ function searchResources(entries, { query = "", type = null } = {}) {
   const rank = (entry) => entry.id.toLowerCase() === normalized ? 2 : entry.name.toLowerCase() === normalized ? 1 : 0;
   return entries.filter((entry) => {
     if (type && entry.type !== type) return false;
+    if (!tokens.length) return true;
     const text = [entry.id, entry.name, entry.description, entry.category, ...(entry.tags || []), entry.source?.repo].join(" ").toLowerCase();
     return tokens.every((token) => text.includes(token));
-  }).sort((a, b) => rank(b) - rank(a) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  }).sort((a, b) => (normalized ? rank(b) - rank(a) : 0) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
 }
 
 function findResource(entries, id) {
